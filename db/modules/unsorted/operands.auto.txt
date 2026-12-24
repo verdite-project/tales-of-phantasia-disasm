@@ -2,18 +2,52 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C0:200A .loword(data_C02AB9)  # xptr adc base, then the index of C0:200E
 C0:20B3 .loword(data_C02C4E)  # xptr adc base, then the index of C0:20BA
+C0:7A9D .loword(Packed_Block0027)  # ptrarg Y of the call at C0:7AA2
+C0:7AA0 ^Packed_Block0027  # ptrarg bank of the call at C0:7AA2
+C0:7ADD .loword(Packed_Block0034)  # ptrarg Y of the call at C0:7AE2
+C0:7AE0 ^Packed_Block0034  # ptrarg bank of the call at C0:7AE2
+C0:7B1D .loword(Packed_Block0046)  # ptrarg Y of the call at C0:7B22
+C0:7B20 ^Packed_Block0046  # ptrarg bank of the call at C0:7B22
+C0:7B5D .loword(Packed_Block0080)  # ptrarg Y of the call at C0:7B62
+C0:7B60 ^Packed_Block0080  # ptrarg bank of the call at C0:7B62
+C0:7B9D .loword(Packed_Block0299)  # ptrarg Y of the call at C0:7BA2
+C0:7BA0 ^Packed_Block0299  # ptrarg bank of the call at C0:7BA2
+C0:7BDD .loword(Packed_Block0061)  # ptrarg Y of the call at C0:7BE2
+C0:7BE0 ^Packed_Block0061  # ptrarg bank of the call at C0:7BE2
+C0:7C1D .loword(Packed_Block0081)  # ptrarg Y of the call at C0:7C22
+C0:7C20 ^Packed_Block0081  # ptrarg bank of the call at C0:7C22
 C0:7C30 .loword(data_DA4C28)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C42 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C54 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C66 .loword(data_DA4C48)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C78 .loword(data_DA4C68)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C8A .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7F7F .loword(Packed_Block0054)  # ptrarg Y of the call at C0:7F84
+C0:7F82 ^Packed_Block0054  # ptrarg bank of the call at C0:7F84
 C0:80E1 .loword(data_DA4C08)  # xptr Y holds the address, used as the index of C0:8626
 C0:8295 .loword(data_C082F0)  # xptr Y holds the address, used as the index of C0:82D4
 C0:82AC .loword(data_C082FA)  # xptr Y holds the address, used as the index of C0:82D4
 C0:82C3 .loword(data_C08304)  # xptr Y holds the address, used as the index of C0:82D4
+C0:86F1 .loword(Packed_Block0054)  # ptrarg Y of the call at C0:86F6
+C0:86F4 ^Packed_Block0054  # ptrarg bank of the call at C0:86F6
 C0:8739 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
 C0:8747 .loword(data_DA4BE0)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8BD0 .loword(Packed_Block0039)  # ptrarg Y of the call at C0:8BD5
+C0:8BD3 ^Packed_Block0039  # ptrarg bank of the call at C0:8BD5
+C0:8C42 .loword(Packed_Block0072)  # ptrarg Y of the call at C0:8C47
+C0:8C45 ^Packed_Block0072  # ptrarg bank of the call at C0:8C47
+C0:8C7A .loword(Packed_Block0078)  # ptrarg Y of the call at C0:8C7F
+C0:8C7D ^Packed_Block0078  # ptrarg bank of the call at C0:8C7F
+C0:8CB2 .loword(Packed_Block0082)  # ptrarg Y of the call at C0:8CB7
+C0:8CB5 ^Packed_Block0082  # ptrarg bank of the call at C0:8CB7
+C0:8CEA .loword(Packed_Block0047)  # ptrarg Y of the call at C0:8CEF
+C0:8CED ^Packed_Block0047  # ptrarg bank of the call at C0:8CEF
+C0:8CFC .loword(Packed_Block0038)  # ptrarg Y of the call at C0:8D01
+C0:8CFF ^Packed_Block0038  # ptrarg bank of the call at C0:8D01
+C0:8D79 .loword(data_C09F81)  # ptr24 low word to C0:8D79, used by [$4322]
+C0:8D7F ^data_C09F81  # ptr24 bank byte of the pointer at C0:8D79
+C0:8D8C .loword(data_C09F02)  # ptr24 low word to C0:8D8C, used by [$4312]
+C0:8D92 ^data_C09F02  # ptr24 bank byte of the pointer at C0:8D8C
 C0:C00E .loword(data_C0BF72)  # ptr24 low word to C0:C00E, used by [$4302]
 C0:C014 ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C00E
 C0:C0DB .loword(data_C0BF72)  # ptr24 low word to C0:C0DB, used by [$4302]
@@ -24,39 +58,453 @@ C0:C229 .loword(data_C0BF72)  # ptr24 low word to C0:C229, used by [$4302]
 C0:C22F ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C229
 C0:C254 .loword(data_C0BF72)  # ptr24 low word to C0:C254, used by [$4302]
 C0:C25A ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C254
+C0:C43B .loword(Packed_Block0061)  # ptrarg Y of the call at C0:C440
+C0:C43E ^Packed_Block0061  # ptrarg bank of the call at C0:C440
+C0:C470 .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C5CB .loword(Packed_Block0061)  # ptrarg Y of the call at C0:C5D0
+C0:C5CE ^Packed_Block0061  # ptrarg bank of the call at C0:C5D0
+C0:C5DD .loword(Packed_Block0077)  # ptrarg Y of the call at C0:C5E2
+C0:C5E0 ^Packed_Block0077  # ptrarg bank of the call at C0:C5E2
+C0:C632 .loword(Packed_Block0303)  # ptrarg Y of the call at C0:C637
+C0:C635 ^Packed_Block0303  # ptrarg bank of the call at C0:C637
 C0:C662 .loword(data_DA4920)  # xptr X holds the address, used as the index of C9:CF0B
 C0:C670 .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
 C0:C67E .loword(data_DA4938)  # xptr X holds the address, used as the index of C9:CF0B
 C0:C68C .loword(data_DA4D28)  # xptr X holds the address, used as the index of C9:CF0B
 C0:E1CE .loword(data_C0E25D)  # xptr Y holds the address, used as the index of C0:E1DF
-C2:70F9 ^data_46A000  # ptr24 bank byte of the pointer at C2:70FD
-C2:70FD .loword(data_46A000)  # ptr24 low word to C2:70FD, used by [$00F1]
-C2:713D ^data_4B35FB  # ptr24 bank byte of the pointer at C2:7141
-C2:7141 .loword(data_4B35FB)  # ptr24 low word to C2:7141, used by [$00F1]
+C0:F0FB .loword(Packed_Block0215)  # ptrarg Y of the call at C0:F100
+C0:F0FE ^Packed_Block0215  # ptrarg bank of the call at C0:F100
+C2:28F9 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C2:290B
+C2:28FD .loword(Packed_Block0367)  # ptrarg $F1 of the call at C2:290B
+C2:70F9 ^Packed_Block0312  # ptrarg bank (DMA source bank register) of the call at C2:710B
+C2:70FD .loword(Packed_Block0312)  # ptrarg $F1 of the call at C2:710B
+C2:713D ^Packed_Block0347  # ptrarg bank (DMA source bank register) of the call at C2:714F
+C2:7141 .loword(Packed_Block0347)  # ptrarg $F1 of the call at C2:714F
+C2:73C8 ^Packed_Block0194  # ptrarg bank (DMA source bank register) of the call at C2:73DA
+C2:73CC .loword(Packed_Block0194)  # ptrarg $F1 of the call at C2:73DA
+C2:7559 ^Packed_Block0355  # ptrarg bank (DMA source bank register) of the call at C2:756B
+C2:755D .loword(Packed_Block0355)  # ptrarg $F1 of the call at C2:756B
+C2:7A0A ^Packed_Block0313  # ptrarg bank (DMA source bank register) of the call at C2:7A1C
+C2:7A0E .loword(Packed_Block0313)  # ptrarg $F1 of the call at C2:7A1C
+C2:7A54 .loword(data_EF9206)  # ptr24 table base added to an offset, stored to [$4302] (bank $EF)
+C2:7B5C .loword(data_C27C3E)  # ptr24 low word to C2:7B5C, used by [$4352]
+C2:7B65 ^data_C27C3E  # ptr24 bank byte of the pointer at C2:7B5C
+C2:7B89 .loword(data_C27C76)  # ptr24 low word to C2:7B89, used by [$4332]
+C2:7B8F ^data_C27C76  # ptr24 bank byte of the pointer at C2:7B89
+C2:7E1E ^Packed_Block0360  # ptrarg bank (DMA source bank register) of the call at C2:7E30
+C2:7E22 .loword(Packed_Block0360)  # ptrarg $F1 of the call at C2:7E30
+C2:81FD ^Packed_Block0356  # ptrarg bank (DMA source bank register) of the call at C2:820F
+C2:8201 .loword(Packed_Block0356)  # ptrarg $F1 of the call at C2:820F
+C2:8272 .loword(data_C283CF)  # ptr24 low word to C2:8272, used by [$4352]
+C2:827B ^data_C283CF  # ptr24 bank byte of the pointer at C2:8272
+C2:8865 ^Packed_Block0359  # ptrarg bank (DMA source bank register) of the call at C2:8877
+C2:8869 .loword(Packed_Block0359)  # ptrarg $F1 of the call at C2:8877
+C2:89ED .loword(data_C28ACE)  # ptr24 low word to C2:89ED, used by [$4342]
+C2:89F6 ^data_C28ACE  # ptr24 bank byte of the pointer at C2:89ED
 C2:8CDA .loword(data_42D100)  # ptr24 low word to C2:8CDA, used by [$0000]
 C2:8CF2 ^(data_42D100) & $3F  # ptr24 bank byte of the pointer at C2:8CDA
-C2:A035 ^data_4B84D1  # ptr24 bank byte of the pointer at C2:A039
-C2:A039 .loword(data_4B84D1)  # ptr24 low word to C2:A039, used by [$00F1]
+C2:9243 ^Packed_Block0354  # ptrarg bank (DMA source bank register) of the call at C2:9255
+C2:9247 .loword(Packed_Block0354)  # ptrarg $F1 of the call at C2:9255
+C2:96BD ^Packed_Block0314  # ptrarg bank (DMA source bank register) of the call at C2:96CF
+C2:96C1 .loword(Packed_Block0314)  # ptrarg $F1 of the call at C2:96CF
+C2:9702 ^Packed_Block0345  # ptrarg bank (DMA source bank register) of the call at C2:9714
+C2:9706 .loword(Packed_Block0345)  # ptrarg $F1 of the call at C2:9714
+C2:9D96 ^Packed_Block0357  # ptrarg bank (DMA source bank register) of the call at C2:9DA8
+C2:9D9A .loword(Packed_Block0357)  # ptrarg $F1 of the call at C2:9DA8
+C2:A035 ^Packed_Block0358  # ptrarg bank (DMA source bank register) of the call at C2:A047
+C2:A039 .loword(Packed_Block0358)  # ptrarg $F1 of the call at C2:A047
 C2:A4C8 ^data_C2A656  # ptr24 bank byte of the pointer at C2:A4CE
 C2:A4CE .loword(data_C2A656)  # ptr24 low word to C2:A4CE, used by [$0088]
-C2:A929 ^data_4B9D92  # ptr24 bank byte of the pointer at C2:A92D
-C2:A92D .loword(data_4B9D92)  # ptr24 low word to C2:A92D, used by [$00F1]
+C2:A929 ^Packed_Block0366  # ptrarg bank (DMA source bank register) of the call at C2:A93B
+C2:A92D .loword(Packed_Block0366)  # ptrarg $F1 of the call at C2:A93B
 C2:A968 ^data_C2AAD4  # ptr24 bank byte of the pointer at C2:A96C
 C2:A96C .loword(data_C2AAD4)  # ptr24 low word to C2:A96C, used by [$0088]
 C2:AA1B .loword(data_C2AAE4)  # ptr24 low word to C2:AA1B, used by [$4352]
 C2:AA24 ^data_C2AAE4  # ptr24 bank byte of the pointer at C2:AA1B
+C2:AF0C ^Packed_Block0362  # ptrarg bank (DMA source bank register) of the call at C2:AF1E
+C2:AF10 .loword(Packed_Block0362)  # ptrarg $F1 of the call at C2:AF1E
+C2:AF2D ^Packed_Block0365  # ptrarg bank (DMA source bank register) of the call at C2:AF3F
+C2:AF31 .loword(Packed_Block0365)  # ptrarg $F1 of the call at C2:AF3F
+C2:B23D ^Packed_Block0363  # ptrarg bank (DMA source bank register) of the call at C2:B24F
+C2:B241 .loword(Packed_Block0363)  # ptrarg $F1 of the call at C2:B24F
+C3:AE3B .loword(Packed_Block0061)  # ptrarg Y of the call at C3:AE40
+C3:AE3E ^Packed_Block0061  # ptrarg bank of the call at C3:AE40
+C3:AE7B .loword(Packed_Block0060)  # ptrarg Y of the call at C3:AE80
+C3:AE7E ^Packed_Block0060  # ptrarg bank of the call at C3:AE80
+C3:AEB8 .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
+C3:AECA .loword(data_DA4960)  # xptr X holds the address, used as the index of C9:CF0B
+C3:AEDC .loword(data_DA58A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:AEEE .loword(data_DA5988)  # xptr X holds the address, used as the index of C9:CF0B
+C3:AF00 .loword(data_DA58C8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:AF12 .loword(data_DA59A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:AF24 .loword(data_DA5968)  # xptr X holds the address, used as the index of C9:CF0B
+C3:BBC4 .loword(data_C3B2A6)  # mvn source of C3:BBCD
+C3:BBCD data_C3B2A6,$000000  # mvn bank of C3:BBCD
+C3:BE77 .loword(Packed_Block0062)  # ptrarg Y of the call at C3:BE7C
+C3:BE7A ^Packed_Block0062  # ptrarg bank of the call at C3:BE7C
+C3:BEB7 .loword(Packed_Block0014)  # ptrarg Y of the call at C3:BEBC
+C3:BEBA ^Packed_Block0014  # ptrarg bank of the call at C3:BEBC
+C3:BECA .loword(data_DA4D68)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C08E .loword(data_DA4DA8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C0A2 .loword(data_DA4E08)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C0B6 .loword(data_DA4E68)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C0CA .loword(data_DA4EC8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C0DF .loword(Packed_Block0021)  # ptrarg Y of the call at C3:C0E4
+C3:C0E2 ^Packed_Block0021  # ptrarg bank of the call at C3:C0E4
+C3:C11F .loword(Packed_Block0006)  # ptrarg Y of the call at C3:C124
+C3:C122 ^Packed_Block0006  # ptrarg bank of the call at C3:C124
+C3:C135 .loword(Packed_Block0043)  # ptrarg Y of the call at C3:C13A
+C3:C138 ^Packed_Block0043  # ptrarg bank of the call at C3:C13A
+C3:C263 .loword(Packed_Block0030)  # ptrarg Y of the call at C3:C268
+C3:C266 ^Packed_Block0030  # ptrarg bank of the call at C3:C268
+C3:C2A3 .loword(Packed_Block0009)  # ptrarg Y of the call at C3:C2A8
+C3:C2A6 ^Packed_Block0009  # ptrarg bank of the call at C3:C2A8
+C3:C2B6 .loword(data_DA4F28)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C2C8 .loword(data_DA4F88)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C3F5 .loword(Packed_Block0023)  # ptrarg Y of the call at C3:C3FA
+C3:C3F8 ^Packed_Block0023  # ptrarg bank of the call at C3:C3FA
+C3:C435 .loword(Packed_Block0002)  # ptrarg Y of the call at C3:C43A
+C3:C438 ^Packed_Block0002  # ptrarg bank of the call at C3:C43A
+C3:C44B .loword(Packed_Block0003)  # ptrarg Y of the call at C3:C450
+C3:C44E ^Packed_Block0003  # ptrarg bank of the call at C3:C450
+C3:C45E .loword(data_DA4FA8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C470 .loword(data_DA4F48)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C606 .loword(Packed_Block0042)  # ptrarg Y of the call at C3:C60B
+C3:C609 ^Packed_Block0042  # ptrarg bank of the call at C3:C60B
+C3:C646 .loword(Packed_Block0007)  # ptrarg Y of the call at C3:C64B
+C3:C649 ^Packed_Block0007  # ptrarg bank of the call at C3:C64B
+C3:C65C .loword(Packed_Block0011)  # ptrarg Y of the call at C3:C661
+C3:C65F ^Packed_Block0011  # ptrarg bank of the call at C3:C661
+C3:C66F .loword(data_DA4FE8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C82D .loword(data_DA5408)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C842 .loword(data_DA53E8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C857 .loword(data_DA53C8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C86C .loword(data_DA53A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C881 .loword(data_DA5388)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C895 .loword(data_DA5368)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C8A9 .loword(data_DA5348)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C8BD .loword(data_DA5328)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C8D1 .loword(data_DA5308)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C8E5 .loword(data_DA52E8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C8F9 .loword(data_DA5048)  # xptr X holds the address, used as the index of C9:CF0B
+C3:C90E .loword(Packed_Block0029)  # ptrarg Y of the call at C3:C913
+C3:C911 ^Packed_Block0029  # ptrarg bank of the call at C3:C913
+C3:C94E .loword(Packed_Block0031)  # ptrarg Y of the call at C3:C953
+C3:C951 ^Packed_Block0031  # ptrarg bank of the call at C3:C953
+C3:CA6F .loword(Packed_Block0032)  # ptrarg Y of the call at C3:CA74
+C3:CA72 ^Packed_Block0032  # ptrarg bank of the call at C3:CA74
+C3:CAAF .loword(Packed_Block0012)  # ptrarg Y of the call at C3:CAB4
+C3:CAB2 ^Packed_Block0012  # ptrarg bank of the call at C3:CAB4
+C3:CAC5 .loword(Packed_Block0005)  # ptrarg Y of the call at C3:CACA
+C3:CAC8 ^Packed_Block0005  # ptrarg bank of the call at C3:CACA
+C3:CB02 .loword(data_DA56E8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC04 .loword(data_DA56C8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC18 .loword(data_DA56A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC2C .loword(data_DA50A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC40 .loword(data_DA5688)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC54 .loword(data_DA5088)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC68 .loword(data_DA5068)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CC7D .loword(Packed_Block0035)  # ptrarg Y of the call at C3:CC82
+C3:CC80 ^Packed_Block0035  # ptrarg bank of the call at C3:CC82
+C3:CCBD .loword(Packed_Block1185)  # ptrarg Y of the call at C3:CCC2
+C3:CCC0 ^Packed_Block1185  # ptrarg bank of the call at C3:CCC2
+C3:CDE5 .loword(Packed_Block0044)  # ptrarg Y of the call at C3:CDEA
+C3:CDE8 ^Packed_Block0044  # ptrarg bank of the call at C3:CDEA
+C3:CE25 .loword(Packed_Block0008)  # ptrarg Y of the call at C3:CE2A
+C3:CE28 ^Packed_Block0008  # ptrarg bank of the call at C3:CE2A
+C3:CE38 .loword(data_DA50C8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:CF5F .loword(Packed_Block0049)  # ptrarg Y of the call at C3:CF64
+C3:CF62 ^Packed_Block0049  # ptrarg bank of the call at C3:CF64
+C3:CF9F .loword(Packed_Block1184)  # ptrarg Y of the call at C3:CFA4
+C3:CFA2 ^Packed_Block1184  # ptrarg bank of the call at C3:CFA4
+C3:CFB2 .loword(data_DA50E8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D034 .loword(data_DA5128)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D048 .loword(data_DA5168)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D05C .loword(data_DA51A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D070 .loword(data_DA5268)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D084 .loword(data_DA5228)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D098 .loword(data_DA51E8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D0AD .loword(Packed_Block0041)  # ptrarg Y of the call at C3:D0B2
+C3:D0B0 ^Packed_Block0041  # ptrarg bank of the call at C3:D0B2
+C3:D0ED .loword(Packed_Block0013)  # ptrarg Y of the call at C3:D0F2
+C3:D0F0 ^Packed_Block0013  # ptrarg bank of the call at C3:D0F2
+C3:D12D .loword(Packed_Block0016)  # ptrarg Y of the call at C3:D132
+C3:D130 ^Packed_Block0016  # ptrarg bank of the call at C3:D132
+C3:D145 .loword(data_C3E3A6)  # ptr24 low word to C3:D145, used by [$4302]
+C3:D14B ^data_C3E3A6  # ptr24 bank byte of the pointer at C3:D145
+C3:D268 .loword(data_C3E3A6)  # ptr24 low word to C3:D268, used by [$4302]
+C3:D26E ^data_C3E3A6  # ptr24 bank byte of the pointer at C3:D268
+C3:D290 .loword(Packed_Block0028)  # ptrarg Y of the call at C3:D295
+C3:D293 ^Packed_Block0028  # ptrarg bank of the call at C3:D295
+C3:D2D0 .loword(Packed_Block0037)  # ptrarg Y of the call at C3:D2D5
+C3:D2D3 ^Packed_Block0037  # ptrarg bank of the call at C3:D2D5
+C3:D30D .loword(data_DA52A8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D492 .loword(data_DA5588)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D4A6 .loword(data_DA5528)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D4BA .loword(data_DA54C8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D4CE .loword(data_DA5468)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D4E3 .loword(Packed_Block0033)  # ptrarg Y of the call at C3:D4E8
+C3:D4E6 ^Packed_Block0033  # ptrarg bank of the call at C3:D4E8
+C3:D523 .loword(Packed_Block0001)  # ptrarg Y of the call at C3:D528
+C3:D526 ^Packed_Block0001  # ptrarg bank of the call at C3:D528
+C3:D539 .loword(Packed_Block0304)  # ptrarg Y of the call at C3:D53E
+C3:D53C ^Packed_Block0304  # ptrarg bank of the call at C3:D53E
+C3:D5C7 .loword(data_DA5428)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D5DC .loword(Packed_Block0075)  # ptrarg Y of the call at C3:D5E1
+C3:D5DF ^Packed_Block0075  # ptrarg bank of the call at C3:D5E1
+C3:D61C .loword(Packed_Block0045)  # ptrarg Y of the call at C3:D621
+C3:D61F ^Packed_Block0045  # ptrarg bank of the call at C3:D621
+C3:D65E .loword(data_C3E3A6)  # ptr24 low word to C3:D65E, used by [$4302]
+C3:D664 ^data_C3E3A6  # ptr24 bank byte of the pointer at C3:D65E
+C3:D75A .loword(data_C3E3A6)  # ptr24 low word to C3:D75A, used by [$4302]
+C3:D760 ^data_C3E3A6  # ptr24 bank byte of the pointer at C3:D75A
+C3:D77F .loword(data_DA55E8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D791 .loword(data_DA5648)  # xptr X holds the address, used as the index of C9:CF0B
+C3:D7A6 .loword(Packed_Block0020)  # ptrarg Y of the call at C3:D7AB
+C3:D7A9 ^Packed_Block0020  # ptrarg bank of the call at C3:D7AB
+C3:D7BC .loword(Packed_Block0305)  # ptrarg Y of the call at C3:D7C1
+C3:D7BF ^Packed_Block0305  # ptrarg bank of the call at C3:D7C1
+C3:D807 .loword(Packed_Block0024)  # ptrarg Y of the call at C3:D80C
+C3:D80A ^Packed_Block0024  # ptrarg bank of the call at C3:D80C
+C3:D81D .loword(Packed_Block0073)  # ptrarg Y of the call at C3:D822
+C3:D820 ^Packed_Block0073  # ptrarg bank of the call at C3:D822
+C3:D8A2 .loword(Packed_Block0036)  # ptrarg Y of the call at C3:D8A7
+C3:D8A5 ^Packed_Block0036  # ptrarg bank of the call at C3:D8A7
+C3:D8E2 .loword(Packed_Block0025)  # ptrarg Y of the call at C3:D8E7
+C3:D8E5 ^Packed_Block0025  # ptrarg bank of the call at C3:D8E7
+C3:D91F .loword(data_DA5748)  # xptr X holds the address, used as the index of C9:CF0B
+C3:DA29 .loword(Packed_Block0018)  # ptrarg Y of the call at C3:DA2E
+C3:DA2C ^Packed_Block0018  # ptrarg bank of the call at C3:DA2E
+C3:DA66 .loword(data_DA5788)  # xptr X holds the address, used as the index of C9:CF0B
+C3:DA79 .loword(data_C3E3A6)  # ptr24 low word to C3:DA79, used by [$4302]
+C3:DA7F ^data_C3E3A6  # ptr24 bank byte of the pointer at C3:DA79
+C3:DA9D .loword(Packed_Block0017)  # ptrarg Y of the call at C3:DAA2
+C3:DAA0 ^Packed_Block0017  # ptrarg bank of the call at C3:DAA2
+C3:DC1F .loword(Packed_Block0053)  # ptrarg Y of the call at C3:DC24
+C3:DC22 ^Packed_Block0053  # ptrarg bank of the call at C3:DC24
+C3:DC5F .loword(Packed_Block0004)  # ptrarg Y of the call at C3:DC64
+C3:DC62 ^Packed_Block0004  # ptrarg bank of the call at C3:DC64
+C3:DC9F .loword(Packed_Block0026)  # ptrarg Y of the call at C3:DCA4
+C3:DCA2 ^Packed_Block0026  # ptrarg bank of the call at C3:DCA4
+C3:DCB2 .loword(data_DA57C8)  # xptr X holds the address, used as the index of C9:CF0B
+C3:DDBC .loword(data_DA5868)  # xptr X holds the address, used as the index of C9:CF0B
+C3:DDD1 .loword(Packed_Block0019)  # ptrarg Y of the call at C3:DDD6
+C3:DDD4 ^Packed_Block0019  # ptrarg bank of the call at C3:DDD6
+C3:DE11 .loword(Packed_Block0055)  # ptrarg Y of the call at C3:DE16
+C3:DE14 ^Packed_Block0055  # ptrarg bank of the call at C3:DE16
+C3:DE53 .loword(data_C3E3A6)  # ptr24 low word to C3:DE53, used by [$4302]
+C3:DE59 ^data_C3E3A6  # ptr24 bank byte of the pointer at C3:DE53
+C3:E19B .loword(Packed_Block0014)  # ptrarg Y of the call at C3:E1A0
+C3:E19E ^Packed_Block0014  # ptrarg bank of the call at C3:E1A0
+C3:E1B2 .loword(Packed_Block0006)  # ptrarg Y of the call at C3:E1B7
+C3:E1B5 ^Packed_Block0006  # ptrarg bank of the call at C3:E1B7
+C3:E1C9 .loword(Packed_Block0009)  # ptrarg Y of the call at C3:E1CE
+C3:E1CC ^Packed_Block0009  # ptrarg bank of the call at C3:E1CE
+C3:E1E0 .loword(Packed_Block0002)  # ptrarg Y of the call at C3:E1E5
+C3:E1E3 ^Packed_Block0002  # ptrarg bank of the call at C3:E1E5
+C3:E1F7 .loword(Packed_Block0007)  # ptrarg Y of the call at C3:E1FC
+C3:E1FA ^Packed_Block0007  # ptrarg bank of the call at C3:E1FC
+C3:E20E .loword(Packed_Block1185)  # ptrarg Y of the call at C3:E213
+C3:E211 ^Packed_Block1185  # ptrarg bank of the call at C3:E213
+C3:E225 .loword(Packed_Block0008)  # ptrarg Y of the call at C3:E22A
+C3:E228 ^Packed_Block0008  # ptrarg bank of the call at C3:E22A
+C3:E23C .loword(Packed_Block1184)  # ptrarg Y of the call at C3:E241
+C3:E23F ^Packed_Block1184  # ptrarg bank of the call at C3:E241
+C3:E253 .loword(Packed_Block0001)  # ptrarg Y of the call at C3:E258
+C3:E256 ^Packed_Block0001  # ptrarg bank of the call at C3:E258
+C3:E26A .loword(Packed_Block0025)  # ptrarg Y of the call at C3:E26F
+C3:E26D ^Packed_Block0025  # ptrarg bank of the call at C3:E26F
+C3:E281 .loword(Packed_Block0004)  # ptrarg Y of the call at C3:E286
+C3:E284 ^Packed_Block0004  # ptrarg bank of the call at C3:E286
+C3:E298 .loword(Packed_Block0024)  # ptrarg Y of the call at C3:E29D
+C3:E29B ^Packed_Block0024  # ptrarg bank of the call at C3:E29D
+C4:55E6 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:55F8
+C4:55EA .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:55F8
+C4:5AFA ^Packed_Block0199  # ptrarg bank (DMA source bank register) of the call at C4:5B0C
+C4:5AFE .loword(Packed_Block0199)  # ptrarg $F1 of the call at C4:5B0C
+C4:6F09 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:6F1B
+C4:6F0D .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:6F1B
+C4:75F3 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call at C4:7605
+C4:75F7 .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7605
+C4:7666 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call at C4:7678
+C4:766A .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7678
+C4:7F4B ^Packed_Block0193  # ptrarg bank (DMA source bank register) of the call at C4:7F5D
+C4:7F4F .loword(Packed_Block0193)  # ptrarg $F1 of the call at C4:7F5D
+C4:81BE ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C4:81D0
+C4:81C2 .loword(Packed_Block0211)  # ptrarg $F1 of the call at C4:81D0
+C4:827E ^Packed_Block0200  # ptrarg bank (DMA source bank register) of the call at C4:8290
+C4:8282 .loword(Packed_Block0200)  # ptrarg $F1 of the call at C4:8290
+C4:8456 ^Packed_Block0209  # ptrarg bank (DMA source bank register) of the call at C4:8468
+C4:845A .loword(Packed_Block0209)  # ptrarg $F1 of the call at C4:8468
+C4:8508 ^Packed_Block0205  # ptrarg bank (DMA source bank register) of the call at C4:851A
+C4:850C .loword(Packed_Block0205)  # ptrarg $F1 of the call at C4:851A
+C4:852C ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:853E
+C4:8530 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:853E
+C4:8D3A ^Packed_Block0326  # ptrarg bank (DMA source bank register) of the call at C4:8D4C
+C4:8D3E .loword(Packed_Block0326)  # ptrarg $F1 of the call at C4:8D4C
+C4:8F0A ^Packed_Block0309  # ptrarg bank (DMA source bank register) of the call at C4:8F1C
+C4:8F0E .loword(Packed_Block0309)  # ptrarg $F1 of the call at C4:8F1C
+C4:9025 ^Packed_Block0361  # ptrarg bank (DMA source bank register) of the call at C4:9037
+C4:9029 .loword(Packed_Block0361)  # ptrarg $F1 of the call at C4:9037
+C4:9049 ^Packed_Block0308  # ptrarg bank (DMA source bank register) of the call at C4:905B
+C4:904D .loword(Packed_Block0308)  # ptrarg $F1 of the call at C4:905B
+C4:949A ^Packed_Block0198  # ptrarg bank (DMA source bank register) of the call at C4:94AC
+C4:949E .loword(Packed_Block0198)  # ptrarg $F1 of the call at C4:94AC
+C4:9501 ^Packed_Block0045  # ptrarg bank (DMA source bank register) of the call at C4:9513
+C4:9505 .loword(Packed_Block0045)  # ptrarg $F1 of the call at C4:9513
+C4:9980 ^Packed_Block0206  # ptrarg bank (DMA source bank register) of the call at C4:9992
+C4:9984 .loword(Packed_Block0206)  # ptrarg $F1 of the call at C4:9992
+C4:99BB ^Packed_Block0349  # ptrarg bank (DMA source bank register) of the call at C4:99CD
+C4:99BF .loword(Packed_Block0349)  # ptrarg $F1 of the call at C4:99CD
+C4:99E2 ^Packed_Block0344  # ptrarg bank (DMA source bank register) of the call at C4:99F4
+C4:99E6 .loword(Packed_Block0344)  # ptrarg $F1 of the call at C4:99F4
+C4:9A09 ^Packed_Block0343  # ptrarg bank (DMA source bank register) of the call at C4:9A1B
+C4:9A0D .loword(Packed_Block0343)  # ptrarg $F1 of the call at C4:9A1B
+C4:9E09 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:9E1B
+C4:9E0D .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:9E1B
+C4:AA03 ^Packed_Block0187  # ptrarg bank (DMA source bank register) of the call at C4:AA15
+C4:AA07 .loword(Packed_Block0187)  # ptrarg $F1 of the call at C4:AA15
+C4:AD03 ^Packed_Block0190  # ptrarg bank (DMA source bank register) of the call at C4:AD15
+C4:AD07 .loword(Packed_Block0190)  # ptrarg $F1 of the call at C4:AD15
+C4:AD86 ^Packed_Block0204  # ptrarg bank (DMA source bank register) of the call at C4:AD98
+C4:AD8A .loword(Packed_Block0204)  # ptrarg $F1 of the call at C4:AD98
+C4:ADAA ^data_44C500  # ptr24 bank byte of the pointer at C4:ADB2
+C4:ADB2 .loword(data_44C500)  # ptr24 low word to C4:ADB2, used by [$4302]
+C4:ADCA .loword(data_44C580)  # ptr24 low word to C4:ADCA, used by [$4302]
+C4:ADE9 .loword(data_44C540)  # ptr24 low word to C4:ADE9, used by [$4302]
+C4:AE01 .loword(data_44C5C0)  # ptr24 low word to C4:AE01, used by [$4302]
+C4:B212 ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:B224
+C4:B216 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:B224
+C4:B53B ^Packed_Block0350  # ptrarg bank (DMA source bank register) of the call at C4:B54D
+C4:B53F .loword(Packed_Block0350)  # ptrarg $F1 of the call at C4:B54D
+C4:BCB9 ^Packed_Block0341  # ptrarg bank (DMA source bank register) of the call at C4:BCCB
+C4:BCBD .loword(Packed_Block0341)  # ptrarg $F1 of the call at C4:BCCB
+C4:BE9C ^Packed_Block0307  # ptrarg bank (DMA source bank register) of the call at C4:BEAE
+C4:BEA0 .loword(Packed_Block0307)  # ptrarg $F1 of the call at C4:BEAE
+C4:C6B6 ^Packed_Block0208  # ptrarg bank (DMA source bank register) of the call at C4:C6C8
+C4:C6BA .loword(Packed_Block0208)  # ptrarg $F1 of the call at C4:C6C8
+C4:C6CC ^Packed_Block0207  # ptrarg bank (DMA source bank register) of the call at C4:C6DE
+C4:C6D0 .loword(Packed_Block0207)  # ptrarg $F1 of the call at C4:C6DE
+C4:D243 ^Packed_Block0353  # ptrarg bank (DMA source bank register) of the call at C4:D255
+C4:D247 .loword(Packed_Block0353)  # ptrarg $F1 of the call at C4:D255
+C4:D288 ^Packed_Block0069  # ptrarg bank (DMA source bank register) of the call at C4:D29A
+C4:D28C .loword(Packed_Block0069)  # ptrarg $F1 of the call at C4:D29A
+C4:D61D ^Packed_Block0296  # ptrarg bank (DMA source bank register) of the call at C4:D62F
+C4:D621 .loword(Packed_Block0296)  # ptrarg $F1 of the call at C4:D62F
+C4:EFC2 ^Packed_Block0349  # ptrarg bank (DMA source bank register) of the call at C4:EFD4
+C4:EFC6 .loword(Packed_Block0349)  # ptrarg $F1 of the call at C4:EFD4
+C4:F0DB ^Packed_Block0209  # ptrarg bank (DMA source bank register) of the call at C4:F0ED
+C4:F0DF .loword(Packed_Block0209)  # ptrarg $F1 of the call at C4:F0ED
+C4:F205 ^Packed_Block0346  # ptrarg bank (DMA source bank register) of the call at C4:F217
+C4:F209 .loword(Packed_Block0346)  # ptrarg $F1 of the call at C4:F217
+C4:F588 ^Packed_Block0323  # ptrarg bank (DMA source bank register) of the call at C4:F59A
+C4:F58C .loword(Packed_Block0323)  # ptrarg $F1 of the call at C4:F59A
+C4:F5E2 ^Packed_Block0316  # ptrarg bank (DMA source bank register) of the call at C4:F5F4
+C4:F5E6 .loword(Packed_Block0316)  # ptrarg $F1 of the call at C4:F5F4
+C4:F92C ^Packed_Block0348  # ptrarg bank (DMA source bank register) of the call at C4:F93E
+C4:F930 .loword(Packed_Block0348)  # ptrarg $F1 of the call at C4:F93E
+C4:FE01 ^Packed_Block0329  # ptrarg bank (DMA source bank register) of the call at C4:FE13
+C4:FE05 .loword(Packed_Block0329)  # ptrarg $F1 of the call at C4:FE13
+C5:396A .loword(Packed_Block0300)  # ptrarg Y of the call at C5:396F
+C5:396D ^Packed_Block0300  # ptrarg bank of the call at C5:396F
+C5:4A32 .loword(Packed_Block0074)  # ptrarg Y of the call at C5:4A37
+C5:4A35 ^Packed_Block0074  # ptrarg bank of the call at C5:4A37
+C5:4A48 .loword(data_DA4A18)  # xptr X holds the address, used as the index of C9:CF0B
+C5:4D37 .loword(Packed_Block0076)  # ptrarg Y of the call at C5:4D3C
+C5:4D3A ^Packed_Block0076  # ptrarg bank of the call at C5:4D3C
+C5:4D4D .loword(data_DA4A20)  # xptr X holds the address, used as the index of C9:CF0B
+C5:5444 .loword(Packed_Block0059)  # ptrarg Y of the call at C5:5449
+C5:5447 ^Packed_Block0059  # ptrarg bank of the call at C5:5449
+C5:545A .loword(data_DA4A30)  # xptr X holds the address, used as the index of C9:CF0B
+C5:647F .loword(Packed_Block0301)  # ptrarg Y of the call at C5:6484
+C5:6482 ^Packed_Block0301  # ptrarg bank of the call at C5:6484
+C5:649C .loword(data_DA4A40)  # xptr X holds the address, used as the index of C9:CF0B
+C5:69B3 .loword(data_C569E9)  # ptr24 low word to C5:69B3, used by [$4342]
+C5:69B9 ^data_C569E9  # ptr24 bank byte of the pointer at C5:69B3
+C5:8EB9 .loword(Packed_Block0302)  # ptrarg Y of the call at C5:8EBE
+C5:8EBC ^Packed_Block0302  # ptrarg bank of the call at C5:8EBE
+C5:8F3C .loword(data_C58E74)  # ptr24 low word to C5:8F3C, used by [$4322]
+C5:8F42 ^data_C58E74  # ptr24 bank byte of the pointer at C5:8F3C
+C5:8FD7 .loword(data_DA4B60)  # xptr X holds the address, used as the index of C9:CF0B
+C5:8FE9 .loword(data_DA4B80)  # xptr X holds the address, used as the index of C9:CF0B
+C5:B9F3 .loword(Packed_Block0296)  # ptrarg Y of the call at C5:B9F8
+C5:B9F6 ^Packed_Block0296  # ptrarg bank of the call at C5:B9F8
+C5:BA0D .loword(data_DA5948)  # xptr X holds the address, used as the index of C9:CF0B
+C5:CBBC .loword(Packed_Block0064)  # ptrarg Y of the call at C5:CBC1
+C5:CBBF ^Packed_Block0064  # ptrarg bank of the call at C5:CBC1
+C5:CBD6 .loword(data_DA4BD8)  # xptr X holds the address, used as the index of C9:CF0B
+C5:CEDD .loword(Packed_Block0064)  # ptrarg Y of the call at C5:CEE2
+C5:CEE0 ^Packed_Block0064  # ptrarg bank of the call at C5:CEE2
+C5:CEF7 .loword(data_DA4BD8)  # xptr X holds the address, used as the index of C9:CF0B
+C6:3103 ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C6:3115
+C6:3107 .loword(Packed_Block0211)  # ptrarg $F1 of the call at C6:3115
+C6:50DF ^Packed_Block0186  # ptrarg bank (DMA source bank register) of the call at C6:50F1
+C6:50E3 .loword(Packed_Block0186)  # ptrarg $F1 of the call at C6:50F1
+C6:541A ^Packed_Block0351  # ptrarg bank (DMA source bank register) of the call at C6:542C
+C6:541E .loword(Packed_Block0351)  # ptrarg $F1 of the call at C6:542C
+C6:54DD ^Packed_Block0319  # ptrarg bank (DMA source bank register) of the call at C6:54EF
+C6:54E1 .loword(Packed_Block0319)  # ptrarg $F1 of the call at C6:54EF
+C6:55DF ^Packed_Block0352  # ptrarg bank (DMA source bank register) of the call at C6:55F1
+C6:55E3 .loword(Packed_Block0352)  # ptrarg $F1 of the call at C6:55F1
+C6:5A83 ^Packed_Block0315  # ptrarg bank (DMA source bank register) of the call at C6:5A95
+C6:5A87 .loword(Packed_Block0315)  # ptrarg $F1 of the call at C6:5A95
+C6:5C36 ^Packed_Block0189  # ptrarg bank (DMA source bank register) of the call at C6:5C48
+C6:5C3A .loword(Packed_Block0189)  # ptrarg $F1 of the call at C6:5C48
+C6:5C64 ^Packed_Block0189  # ptrarg bank (DMA source bank register) of the call at C6:5C76
+C6:5C68 .loword(Packed_Block0189)  # ptrarg $F1 of the call at C6:5C76
+C6:5FF6 ^Packed_Block0342  # ptrarg bank (DMA source bank register) of the call at C6:6008
+C6:5FFA .loword(Packed_Block0342)  # ptrarg $F1 of the call at C6:6008
+C6:6569 ^Packed_Block0364  # ptrarg bank (DMA source bank register) of the call at C6:657B
+C6:656D .loword(Packed_Block0364)  # ptrarg $F1 of the call at C6:657B
+C6:6A37 ^Packed_Block0340  # ptrarg bank (DMA source bank register) of the call at C6:6A49
+C6:6A3B .loword(Packed_Block0340)  # ptrarg $F1 of the call at C6:6A49
 C6:6F1A ^data_420040  # ptr24 bank byte of the pointer at C6:6F1F
 C6:6F1F .loword(data_420040)  # ptr24 low word to C6:6F1F, used by [$4302]
 C6:6F35 .loword(data_420040)  # ptr24 low word to C6:6F35, used by [$4302]
-C6:6F46 ^data_498972  # ptr24 bank byte of the pointer at C6:6F4A
-C6:6F4A .loword(data_498972)  # ptr24 low word to C6:6F4A, used by [$00F1]
-C6:6F82 ^data_EE9FC4  # ptr24 bank byte of the pointer at C6:6F86
-C6:6F86 .loword(data_EE9FC4)  # ptr24 low word to C6:6F86, used by [$00F1]
-C6:704F ^data_EF3800  # ptr24 bank byte of the pointer at C6:7053
-C6:7053 .loword(data_EF3800)  # ptr24 low word to C6:7053, used by [$00F1]
+C6:6F46 ^Packed_Block0320  # ptrarg bank (DMA source bank register) of the call at C6:6F58
+C6:6F4A .loword(Packed_Block0320)  # ptrarg $F1 of the call at C6:6F58
+C6:6F82 ^Packed_Block0195  # ptrarg bank (DMA source bank register) of the call at C6:6F94
+C6:6F86 .loword(Packed_Block0195)  # ptrarg $F1 of the call at C6:6F94
 C6:70EE ^data_C67087  # ptr24 bank byte of the pointer at C6:70F3
 C6:70F3 .loword(data_C67087)  # ptr24 low word to C6:70F3, used by [$4302]
+C6:F29F ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F2B1
+C6:F2A3 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F2B1
+C6:F77E ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F790
+C6:F782 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F790
+C6:F8B5 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F8C7
+C6:F8B9 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F8C7
 C7:FC61 .loword(data_C7F722)  # ptr24 low word to C7:FC61, used by [$4302]
 C7:FC67 ^data_C7F722  # ptr24 bank byte of the pointer at C7:FC61
-C8:EE03 .loword(data_EF997C)  # ptr24 low word to C8:EE03, used by [$0088]
-C8:EE0A ^data_EF997C  # ptr24 bank byte of the pointer at C8:EE03
+C8:0010 .loword(Packed_Block0306)  # ptrarg Y of the call at C8:0015
+C8:0013 ^Packed_Block0306  # ptrarg bank of the call at C8:0015
+C8:0022 .loword(Packed_Block0000)  # ptrarg Y of the call at C8:0027
+C8:0025 ^Packed_Block0000  # ptrarg bank of the call at C8:0027
+C8:C782 .loword(Packed_Block0067)  # ptrarg Y of the call at C8:C787
+C8:C785 ^Packed_Block0067  # ptrarg bank of the call at C8:C787
+C8:C791 .loword(data_DA4968)  # xptr X holds the address, used as the index of C9:CF0B
+C8:C7AA .loword(data_C8C73E)  # ptr24 low word to C8:C7AA, used by [$4302]
+C8:C7B0 ^data_C8C73E  # ptr24 bank byte of the pointer at C8:C7AA
+C9:D31F .loword(data_C9D3B1)  # xptr Y holds the address, used as the index of C9:D330
+CA:7557 ^data_CA74BC  # ptr24 bank byte of the pointer at CA:755C
+CA:755C .loword(data_CA74BC)  # ptr24 low word to CA:755C, used by [$4302]
+CA:7577 ^Packed_Block0197  # ptrarg bank (DMA source bank register) of the call at CA:7589
+CA:757B .loword(Packed_Block0197)  # ptrarg $F1 of the call at CA:7589
+CA:75B3 ^Packed_Block0212  # ptrarg bank (DMA source bank register) of the call at CA:75C5
+CA:75B7 .loword(Packed_Block0212)  # ptrarg $F1 of the call at CA:75C5
+CA:75EF ^Packed_Block0203  # ptrarg bank (DMA source bank register) of the call at CA:7601
+CA:75F3 .loword(Packed_Block0203)  # ptrarg $F1 of the call at CA:7601
+CA:762B ^Packed_Block0210  # ptrarg bank (DMA source bank register) of the call at CA:763D
+CA:762F .loword(Packed_Block0210)  # ptrarg $F1 of the call at CA:763D
+CA:769D .loword(data_CA74BA)  # ptr24 low word to CA:769D, used by [$4302]
+CA:76A3 ^data_CA74BA  # ptr24 bank byte of the pointer at CA:769D
+CA:76C8 .loword(data_CA74BB)  # ptr24 low word to CA:76C8, used by [$4302]
+CA:79C7 .loword(Packed_Block0185)  # ptrimm, trace.txt:38
+CA:79CC ^Packed_Block0185  # ptrimm bank, trace.txt:38
+CA:79D2 .loword(Packed_Block0191)  # ptrarg $F1 of the call at CA:79DB
+CA:79D7 ^Packed_Block0191  # ptrarg bank (DMA source bank register) of the call at CA:79DB
+CA:7AFE ^Packed_Block0192  # ptrarg bank (DMA source bank register) of the call at CA:7B10
+CA:7B02 .loword(Packed_Block0192)  # ptrarg $F1 of the call at CA:7B10
+CA:7C14 .loword(data_420C90)  # mvn source of CA:7C1D
+CA:7C1D data_420C90,$7F0000  # mvn bank of CA:7C1D
+CA:8893 ^Packed_Block0194  # ptrarg bank (DMA source bank register) of the call at CA:88A5
+CA:8897 .loword(Packed_Block0194)  # ptrarg $F1 of the call at CA:88A5

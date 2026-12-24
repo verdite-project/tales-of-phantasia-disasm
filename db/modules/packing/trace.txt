@@ -1,0 +1,237 @@
+# What the trace and the relocation must be told about the packed data (docs/database.md of the toolkit).
+
+# The directory of the maps is a packed block. Its source is linked at an address that nothing on the cartridge has (db/modules.txt).
+overlay 60:0000 block EF:3800
+
+# The unpackers. All of them set M8 themselves; the index registers are 16 bits wide at every caller (`ldx #`, `ldy #` with two bytes).
+seed C7:F4CF m8 x16 t1        # Packing_Unpack: jsl from 100 places, for example C0:7AA2 and C6:6E42
+seed C7:F6D4 m8 x16 t1        # jsl at C0:C600, behind sep #$20 at C0:C5F4
+seed C9:D974 m8 x16 t1        # jsl at C6:7AF7
+seed C6:6E32 m8 x16 t1        # jsl from 95 places, for example C2:290B
+seed C6:7ADC m8 x16 t1        # jsl at C6:722C and C6:7245
+seed C6:79C1 m16 x16 t1       # jsl at C6:7159, behind sta $13CD with M16
+seed C6:7049 m8 x16 t1        # jsr at C6:713B
+seed C6:77F5 m16 x16 t1       # jsr at C6:71B0, behind lda #$0000 with M16
+seed C6:7836 m8 x16 t1        # jsr at C6:7208
+seed CA:9BAC m16 x16 t1       # jsr at CA:777F and CA:8011
+
+# Where a block is named: a routine takes the low word in Y or $F1, the bank in A or $F3.
+ptrarg C7:F4CF Y bank=A.lo
+ptrarg C6:6E32 $F1 bank=$F3
+ptrarg C6:7ADC $F1 bank=$F3
+
+# The world maps: every record has a block of attributes (+$11), so this branch, which would reach code for M8 with M16, is never taken.
+nobranch CA:7724
+
+# Tables of blocks (tools/formats/packed_list.py, TABLES) and the other addresses in the records of the worlds.
+ptrfield C0:2ABE ptr24 stride=5 count=80        # sound blocks 1-80, read at C0:1FF9
+ptrfield C1:EB3E ptr24 stride=3 count=86        # read by the routine in front of it, A = 1-86; 0: none
+ptrfield C2:8D57 ptr24 stride=3 count=8         # read at C2:8CBD
+ptrfield C6:6BEF ptr24 stride=3 count=12        # read at C6:6BC6
+ptrfield E8:0000 ptr24 stride=3 count=100       # two blocks for each script of maps, read at C6:79D6
+ptrfield CB:0002 ptr24 stride=24 count=4        # worlds: the block of tiles
+ptrfield CB:0005 ptr24 stride=24 count=4        # metatiles, not packed
+ptrfield CB:0008 ptr24 stride=24 count=4        # colours, not packed
+ptrfield CB:000B ptr24 stride=24 count=4        # rows
+ptrfield CB:000E ptr24 stride=24 count=4        # a block for 7E:E000
+ptrfield CB:0011 ptr24 stride=24 count=4        # the block of attributes
+ptrimm CA:79C7 bank=@CA:79CC                    # two ways lead to the call; `ptrarg` gives this one the bank of the other
+ptrimm CA:9BBA bank=@CA:9BC6                    # the rows at ED:0000, which other worlds take over
+
+# The loaders with constants. Each line starts at the `sep` or `rep` in front of the constants, so the width of A is certain; the index
+# registers are 16 bits wide because the constants for them have two bytes.
+seed C0:2018 m8 x16 t1 entry
+seed C0:7A93 m8 x16 t1 entry
+seed C0:7AD3 m8 x16 t1 entry
+seed C0:7B13 m8 x16 t1 entry
+seed C0:7B53 m8 x16 t1 entry
+seed C0:7B93 m8 x16 t1 entry
+seed C0:7BD3 m8 x16 t1 entry
+seed C0:7C13 m8 x16 t1 entry
+seed C0:7F65 m8 x16 t1 entry
+seed C0:86E7 m8 x16 t1 entry
+seed C0:8BC6 m8 x16 t1 entry
+seed C0:C3FE m8 x16 t1 entry
+seed C0:C5F4 m8 x16 t1 entry
+seed C0:F0F1 m8 x16 t1 entry
+seed C1:CE0D m8 x16 t1 entry
+seed C1:E7DF m8 x16 t1 entry
+seed C1:EB1E m8 x16 t1 entry
+seed C2:28F7 m8 x16 t1 entry
+seed C2:70F7 m8 x16 t1 entry
+seed C2:713B m8 x16 t1 entry
+seed C2:73C8 m8 x16 t1 entry
+seed C2:754F m8 x16 t1 entry
+seed C2:7A08 m8 x16 t1 entry
+seed C2:7E1C m8 x16 t1 entry
+seed C2:81D6 m8 x16 t1 entry
+seed C2:8863 m8 x16 t1 entry
+seed C2:8CC3 m8 x16 t1 entry
+seed C2:9241 m8 x16 t1 entry
+seed C2:96BD m8 x16 t1 entry
+seed C2:96E7 m8 x16 t1 entry
+seed C2:9D96 m8 x16 t1 entry
+seed C2:A033 m8 x16 t1 entry
+seed C2:A927 m8 x16 t1 entry
+seed C2:AF0A m8 x16 t1 entry
+seed C2:AF2B m8 x16 t1 entry
+seed C2:B211 m8 x16 t1 entry
+seed C3:AE31 m8 x16 t1 entry
+seed C3:AE71 m8 x16 t1 entry
+seed C3:BE6D m8 x16 t1 entry
+seed C3:BEAD m8 x16 t1 entry
+seed C3:C0D5 m8 x16 t1 entry
+seed C3:C115 m8 x16 t1 entry
+seed C3:C12B m8 x16 t1 entry
+seed C3:C259 m8 x16 t1 entry
+seed C3:C299 m8 x16 t1 entry
+seed C3:C3EB m8 x16 t1 entry
+seed C3:C42B m8 x16 t1 entry
+seed C3:C441 m8 x16 t1 entry
+seed C3:C5FC m8 x16 t1 entry
+seed C3:C63C m8 x16 t1 entry
+seed C3:C652 m8 x16 t1 entry
+seed C3:C904 m8 x16 t1 entry
+seed C3:C944 m8 x16 t1 entry
+seed C3:CA65 m8 x16 t1 entry
+seed C3:CAA5 m8 x16 t1 entry
+seed C3:CABB m8 x16 t1 entry
+seed C3:CC73 m8 x16 t1 entry
+seed C3:CCB3 m8 x16 t1 entry
+seed C3:CDDB m8 x16 t1 entry
+seed C3:CE1B m8 x16 t1 entry
+seed C3:CF55 m8 x16 t1 entry
+seed C3:CF95 m8 x16 t1 entry
+seed C3:D0A3 m8 x16 t1 entry
+seed C3:D0E3 m8 x16 t1 entry
+seed C3:D123 m8 x16 t1 entry
+seed C3:D286 m8 x16 t1 entry
+seed C3:D2C6 m8 x16 t1 entry
+seed C3:D4D9 m8 x16 t1 entry
+seed C3:D519 m8 x16 t1 entry
+seed C3:D52F m8 x16 t1 entry
+seed C3:D5D2 m8 x16 t1 entry
+seed C3:D612 m8 x16 t1 entry
+seed C3:D79C m8 x16 t1 entry
+seed C3:D7B2 m8 x16 t1 entry
+seed C3:D7FD m8 x16 t1 entry
+seed C3:D813 m8 x16 t1 entry
+seed C3:D898 m8 x16 t1 entry
+seed C3:D8D8 m8 x16 t1 entry
+seed C3:DA1F m8 x16 t1 entry
+seed C3:DA5F m8 x16 t1 entry
+seed C3:DC15 m8 x16 t1 entry
+seed C3:DC55 m8 x16 t1 entry
+seed C3:DC95 m8 x16 t1 entry
+seed C3:DDC7 m8 x16 t1 entry
+seed C3:DE07 m8 x16 t1 entry
+seed C3:E191 m8 x16 t1 entry
+seed C3:E1A8 m8 x16 t1 entry
+seed C3:E1BF m8 x16 t1 entry
+seed C3:E1D6 m8 x16 t1 entry
+seed C3:E1ED m8 x16 t1 entry
+seed C3:E204 m8 x16 t1 entry
+seed C3:E21B m8 x16 t1 entry
+seed C3:E232 m8 x16 t1 entry
+seed C3:E249 m8 x16 t1 entry
+seed C3:E260 m8 x16 t1 entry
+seed C3:E277 m8 x16 t1 entry
+seed C3:E28E m8 x16 t1 entry
+seed C4:55E4 m8 x16 t1 entry
+seed C4:5AF8 m8 x16 t1 entry
+seed C4:6F07 m8 x16 t1 entry
+seed C4:75F1 m8 x16 t1 entry
+seed C4:7664 m8 x16 t1 entry
+seed C4:7F49 m8 x16 t1 entry
+seed C4:81BC m8 x16 t1 entry
+seed C4:827C m8 x16 t1 entry
+seed C4:8454 m8 x16 t1 entry
+seed C4:8506 m8 x16 t1 entry
+seed C4:852A m8 x16 t1 entry
+seed C4:8D38 m8 x16 t1 entry
+seed C4:8F08 m8 x16 t1 entry
+seed C4:9023 m8 x16 t1 entry
+seed C4:9047 m8 x16 t1 entry
+seed C4:9498 m8 x16 t1 entry
+seed C4:94F6 m8 x16 t1 entry
+seed C4:997E m8 x16 t1 entry
+seed C4:99B9 m8 x16 t1 entry
+seed C4:99E0 m8 x16 t1 entry
+seed C4:9A07 m8 x16 t1 entry
+seed C4:9E07 m8 x16 t1 entry
+seed C4:AA01 m8 x16 t1 entry
+seed C4:AD01 m8 x16 t1 entry
+seed C4:AD84 m8 x16 t1 entry
+seed C4:B207 m8 x16 t1 entry
+seed C4:B539 m8 x16 t1 entry
+seed C4:BCB7 m8 x16 t1 entry
+seed C4:BE9A m8 x16 t1 entry
+seed C4:C6AA m8 x16 t1 entry
+seed C4:D241 m8 x16 t1 entry
+seed C4:D27D m8 x16 t1 entry
+seed C4:D61B m8 x16 t1 entry
+seed C4:EFAF m8 x16 t1 entry
+seed C4:F0D9 m8 x16 t1 entry
+seed C4:F203 m8 x16 t1 entry
+seed C4:F586 m8 x16 t1 entry
+seed C4:F5E0 m8 x16 t1 entry
+seed C4:F92A m8 x16 t1 entry
+seed C4:FDFF m8 x16 t1 entry
+seed C5:3960 m8 x16 t1 entry
+seed C5:4A28 m8 x16 t1 entry
+seed C5:4D2A m8 x16 t1 entry
+seed C5:543A m8 x16 t1 entry
+seed C5:6475 m8 x16 t1 entry
+seed C5:8EAF m8 x16 t1 entry
+seed C5:B9E9 m8 x16 t1 entry
+seed C5:CBB2 m8 x16 t1 entry
+seed C5:CED3 m8 x16 t1 entry
+seed C6:3101 m8 x16 t1 entry
+seed C6:50DD m8 x16 t1 entry
+seed C6:5418 m8 x16 t1 entry
+seed C6:54DB m8 x16 t1 entry
+seed C6:55DD m8 x16 t1 entry
+seed C6:5A81 m8 x16 t1 entry
+seed C6:5C34 m8 x16 t1 entry
+seed C6:5C62 m8 x16 t1 entry
+seed C6:5FF4 m8 x16 t1 entry
+seed C6:6567 m8 x16 t1 entry
+seed C6:6A35 m8 x16 t1 entry
+seed C6:6BB7 m8 x16 t1 entry
+seed C6:6E36 m8 x16 t1 entry
+seed C6:704D m8 x16 t1 entry
+seed C6:7220 m8 x16 t1 entry
+seed C6:723D m8 x16 t1 entry
+seed C6:7519 m8 x16 t1 entry
+seed C6:7537 m8 x16 t1 entry
+seed C6:759E m8 x16 t1 entry
+seed C6:77FB m8 x16 t1 entry
+seed C6:784D m8 x16 t1 entry
+seed C6:79E2 m8 x16 t1 entry
+seed C6:7A7D m8 x16 t1 entry
+seed C6:7ADF m8 x16 t1 entry
+seed C6:7C0A m8 x16 t1 entry
+seed C6:7C27 m8 x16 t1 entry
+seed C6:7D59 m8 x16 t1 entry
+seed C6:7D78 m8 x16 t1 entry
+seed C6:7DC7 m8 x16 t1 entry
+seed C6:8052 m8 x16 t1 entry
+seed C6:81C8 m8 x16 t1 entry
+seed C6:81E5 m8 x16 t1 entry
+seed C6:84A4 m8 x16 t1 entry
+seed C6:84BD m8 x16 t1 entry
+seed C6:853F m8 x16 t1 entry
+seed C6:F29D m8 x16 t1 entry
+seed C6:F76F m8 x16 t1 entry
+seed C6:F8B3 m8 x16 t1 entry
+seed C8:0002 m8 x16 t1 entry
+seed C8:C77E m8 x16 t1 entry
+seed CA:7545 m8 x16 t1 entry
+seed CA:76E5 m8 x16 t1 entry
+seed CA:772D m8 x16 t1 entry
+seed CA:7AFE m8 x16 t1 entry
+seed CA:7BBC m8 x16 t1 entry
+seed CA:7EE6 m8 x16 t1 entry
+seed CA:7F5D m8 x16 t1 entry
+seed CA:8891 m8 x16 t1 entry
+seed 00:F0F1 m8 x16 t1 entry

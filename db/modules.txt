@@ -6,11 +6,27 @@ C2:0000-C3:0000  unsorted  unsorted/bank_c2.s
 C3:0000-C4:0000  unsorted  unsorted/bank_c3.s
 C4:0000-C5:0000  unsorted  unsorted/bank_c4.s
 C5:0000-C6:0000  unsorted  unsorted/bank_c5.s
-C6:0000-C7:0000  unsorted  unsorted/bank_c6.s
-C7:0000-C8:0000  unsorted  unsorted/bank_c7.s
+C6:0000-C6:6E32  unsorted  unsorted/bank_c6.s
+C6:6E32-C6:6E4A  packing  packing/load_block.s
+C6:6E4A-C6:7049  unsorted  unsorted/bank_c6_6e4a.s
+C6:7049-C6:7087  packing  packing/map_record.s
+C6:7087-C6:77F5  unsorted  unsorted/bank_c6_7087.s
+C6:77F5-C6:7947  packing  packing/map_layout.s
+C6:7947-C6:79C1  unsorted  unsorted/bank_c6_7947.s
+C6:79C1-C6:7A3E  packing  packing/map_script.s
+C6:7A3E-C6:7ADC  unsorted  unsorted/bank_c6_7a3e.s
+C6:7ADC-C6:7AFF  packing  packing/load_tile_words.s
+C6:7AFF-C7:0000  unsorted  unsorted/bank_c6_7aff.s
+C7:0000-C7:F4CF  unsorted  unsorted/bank_c7.s
+C7:F4CF-C7:F724  packing  packing/unpack.s
+C7:F724-C8:0000  unsorted  unsorted/bank_c7_f724.s
 C8:0000-C9:0000  unsorted  unsorted/bank_c8.s
-C9:0000-CA:0000  unsorted  unsorted/bank_c9.s
-CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
+C9:0000-C9:D974  unsorted  unsorted/bank_c9.s
+C9:D974-C9:DA44  packing  packing/tile_words.s
+C9:DA44-CA:0000  unsorted  unsorted/bank_c9_da44.s
+CA:0000-CA:9BAC  unsorted  unsorted/bank_ca.s
+CA:9BAC-CA:9C41  packing  packing/world_rows.s
+CA:9C41-CB:0000  unsorted  unsorted/bank_ca_9c41.s
 CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
 CC:0000-CD:0000  unsorted  unsorted/bank_cc.s
 CD:0000-CE:0000  unsorted  unsorted/bank_cd.s
@@ -64,8 +80,8 @@ FC:0000-FD:0000  unsorted  unsorted/bank_fc.s
 FD:0000-FE:0000  unsorted  unsorted/bank_fd.s
 FE:0000-FF:0000  unsorted  unsorted/bank_fe.s
 FF:0000-100:0000  unsorted  unsorted/bank_ff.s
-40:0000-40:8000  unsorted  unsorted/bank_40_lo.s
-40:8000-40:FFB0  system  system/bank_40_hi.s  run=00
+40:0000-40:F000  unsorted  unsorted/bank_40_lo.s
+40:F000-40:FFB0  system  system/bank_40_hi.s  run=00
 40:FFB0-41:0000  system  system/header.s  run=00  fixed
 41:0000-42:0000  unsorted  unsorted/bank_41.s
 42:0000-43:0000  unsorted  unsorted/bank_42.s
@@ -98,3 +114,8 @@ FF:0000-100:0000  unsorted  unsorted/bank_ff.s
 5D:0000-5E:0000  unsorted  unsorted/bank_5d.s
 5E:0000-5F:0000  unsorted  unsorted/bank_5e.s
 5F:0000-60:0000  unsorted  unsorted/bank_5f.s
+
+# The directory of the maps is packed too (block EF:3800). It is written as source and packed by the build (toolkit/snesdis/build/overlays.py). The
+# game unpacks it to 7F:0000, where many other things are at other times; its place here is an address that nothing on the cartridge has.
+60:0000-60:B800  packing  packing/map_directory.s  image=mapdirectory
+extra packing map_directory/data.txt
