@@ -49,5 +49,6 @@ callers, or every use of a RAM address.
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
-| Code found | 46,430 bytes, a small part of it | `python tools/dis/trace.py` |
-| Names | not begun | `python tools/lint.py` |
+| Code found | 96,931 bytes, not complete | `python tools/dis/trace.py` |
+| Packed data | 1,186 blocks as files, rebuilt byte-identical | `python tools/formats/packing.py verify` |
+| Names | begun | `python tools/lint.py` |

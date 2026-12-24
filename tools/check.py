@@ -26,7 +26,10 @@ def parts(build):
     yield "trace", [py, "tools/dis/trace.py", "--check"]
     yield "lint", [py, "tools/lint.py"]
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
-    yield "build", [py, "tools/build.py", "--build-dir", build]
+    yield "build", [py, "tools/build.py", "--build-dir", build, "--strict-assets"]
+    yield "packing", [py, "tools/formats/packing.py", "verify"]
+    yield "packing-forms", [py, "tools/formats/packing_forms.py", "verify"]
+    yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 

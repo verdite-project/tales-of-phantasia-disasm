@@ -182,3 +182,6 @@ and all addresses follow, also those in the directory of the maps. `python tools
 what each bank can gain: in the archive of the maps 350 to 1,500 bytes, in many others 200 to 800. When it is not enough the build stops and says how many bytes are missing.
 
 When a changed directory or one of a moved ROM packs to more than its place holds, it is packed as short as possible too.
+
+`python tools/formats/packed/packedtest.py mod` changes four blocks, builds that game and reads it: every block must unpack to its file at its new
+address, and every pointer in the directory of the maps must lead to the block it led to before.
