@@ -104,8 +104,8 @@ C2:8865 ^Packed_Block0359  # ptrarg bank (DMA source bank register) of the call 
 C2:8869 .loword(Packed_Block0359)  # ptrarg $F1 of the call at C2:8877
 C2:89ED .loword(data_C28ACE)  # ptr24 low word to C2:89ED, used by [$4342]
 C2:89F6 ^data_C28ACE  # ptr24 bank byte of the pointer at C2:89ED
-C2:8CDA .loword(data_42D100)  # ptr24 low word to C2:8CDA, used by [$0000]
-C2:8CF2 ^(data_42D100) & $3F  # ptr24 bank byte of the pointer at C2:8CDA
+C2:8CDA .loword(Gfx_Actors427100+24576)  # ptr24 low word to C2:8CDA, used by [$0000]
+C2:8CF2 ^(Gfx_Actors427100+24576) & $3F  # ptr24 bank byte of the pointer at C2:8CDA
 C2:9243 ^Packed_Block0354  # ptrarg bank (DMA source bank register) of the call at C2:9255
 C2:9247 .loword(Packed_Block0354)  # ptrarg $F1 of the call at C2:9255
 C2:96BD ^Packed_Block0314  # ptrarg bank (DMA source bank register) of the call at C2:96CF
@@ -371,11 +371,11 @@ C4:AD03 ^Packed_Block0190  # ptrarg bank (DMA source bank register) of the call 
 C4:AD07 .loword(Packed_Block0190)  # ptrarg $F1 of the call at C4:AD15
 C4:AD86 ^Packed_Block0204  # ptrarg bank (DMA source bank register) of the call at C4:AD98
 C4:AD8A .loword(Packed_Block0204)  # ptrarg $F1 of the call at C4:AD98
-C4:ADAA ^data_44C500  # ptr24 bank byte of the pointer at C4:ADB2
-C4:ADB2 .loword(data_44C500)  # ptr24 low word to C4:ADB2, used by [$4302]
-C4:ADCA .loword(data_44C580)  # ptr24 low word to C4:ADCA, used by [$4302]
-C4:ADE9 .loword(data_44C540)  # ptr24 low word to C4:ADE9, used by [$4302]
-C4:AE01 .loword(data_44C5C0)  # ptr24 low word to C4:AE01, used by [$4302]
+C4:ADAA ^(Gfx_Actors440000+50432)  # ptr24 bank byte of the pointer at C4:ADB2
+C4:ADB2 .loword(Gfx_Actors440000+50432)  # ptr24 low word to C4:ADB2, used by [$4302]
+C4:ADCA .loword(Gfx_Actors440000+50560)  # ptr24 low word to C4:ADCA, used by [$4302]
+C4:ADE9 .loword(Gfx_Actors440000+50496)  # ptr24 low word to C4:ADE9, used by [$4302]
+C4:AE01 .loword(Gfx_Actors440000+50624)  # ptr24 low word to C4:AE01, used by [$4302]
 C4:B212 ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:B224
 C4:B216 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:B224
 C4:B53B ^Packed_Block0350  # ptrarg bank (DMA source bank register) of the call at C4:B54D
@@ -473,8 +473,8 @@ C5:9D64 .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index
 C5:9DD3 .loword(Map_ColoursDA+392)  # xptr X holds the address, used as the index of C9:CF0B
 C5:A026 .loword(Map_ColoursDA+416)  # xptr X holds the address, used as the index of C9:CF0B
 C5:A3C1 .loword(Map_ColoursDA+432)  # xptr X holds the address, used as the index of C9:CF0B
-C5:A3D4 .loword(data_FF60C1)  # ptr24 low word to C5:A3D4, used by [$4302]
-C5:A3DA ^data_FF60C1  # ptr24 bank byte of the pointer at C5:A3D4
+C5:A3D4 .loword(Gfx_FightersFF57C1+2304)  # ptr24 low word to C5:A3D4, used by [$4302]
+C5:A3DA ^(Gfx_FightersFF57C1+2304)  # ptr24 bank byte of the pointer at C5:A3D4
 C5:A6AE .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
 C5:A727 .loword(Map_ColoursDA+456)  # xptr X holds the address, used as the index of C9:CF0B
 C5:A972 .loword(Map_ColoursDA+472)  # xptr X holds the address, used as the index of C9:CF0B
