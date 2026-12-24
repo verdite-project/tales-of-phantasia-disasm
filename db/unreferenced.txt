@@ -1,0 +1,5 @@
+# Labels that nothing refers to although all is well
+# <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
+# module packing: two packed blocks whose address stands nowhere in the ROM (docs/formats/packing.md)
+56:FEEA codec Packed_Unused0720
+5B:E027 codec Packed_Unused1010

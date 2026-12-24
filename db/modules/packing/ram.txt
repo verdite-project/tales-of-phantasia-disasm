@@ -1,0 +1,44 @@
+# Parameters of Packing_LoadBlock and Packing_LoadTileWords; every load of a block outside the two unpackers' direct callers goes through them
+7E:00F1 3 packedSource            note=address of the packed block
+7E:00F4 3 unpackDest              note=where it goes: 7E or 7F
+
+# Cells of the unpackers. Other code uses the same cells for other things.
+7E:0068 2 packedEnd        in=C7:F4CF-C7:F6D4   note=value of Y behind the last packed byte
+7E:006A 1 packedFlags      in=C7:F4CF-C7:F6D4   note=flag bits not used yet, with a 1 above them
+7E:006B 1 copyLengthLow    in=C7:F4CF-C7:F6D4   note=0
+7E:006C 2 copyLength       in=C7:F4CF-C7:F6D4   note=length nibble in bits 4-7; for a stored block the value of Y behind its last byte
+7E:007B 3 packedByte       in=C7:F4CF-C7:F6D4   note=bank of the block, and the length of the header, so that Y counts from the block
+7E:007E 3 packedNextByte   in=C7:F4CF-C7:F6D4   note=the same, one byte farther
+
+7E:0068 2 wordsLeft        in=C9:D974-C9:DA44
+7E:006A 1 patternBits      in=C9:D974-C9:DA44   note=bits not used yet, with a 1 behind them
+7E:006C 2 groupsLeft       in=C9:D974-C9:DA44   note=groups of four words; in the second part the length of a run
+7E:0079 1 highByte         in=C9:D974-C9:DA44
+7E:007B 3 tileBytes        in=C9:D974-C9:DA44   note=bank, and the distance from the start to the low bytes, counted by Y
+7E:007E 3 patternByte      in=C9:D974-C9:DA44   note=address of the next byte of pattern bits
+
+7E:0088 3 differenceBase   in=C7:F6D4-C7:F724,C0:C5E9-C0:C604   note=address of the next byte of the picture the difference is from
+
+7E:0000 2 squareWidth      in=C6:7836-C6:7947
+7E:0002 1 squareHeight     in=C6:7836-C6:7947
+7E:0004 2 layerWidth       in=C6:7836-C6:7947
+7E:0006 1 rowsLeft         in=C6:7836-C6:7947   note=rows of metatiles of this layer that are not written yet
+7E:0008 1 squareColumns    in=C6:7836-C6:7947   note=metatiles left in this row of the square
+7E:0009 1 squareRows       in=C6:7836-C6:7947   note=rows left in this square
+7E:000A 1 columnsLeft      in=C6:7836-C6:7947   note=columns of the layer that are not written yet
+7E:0010 2 layoutPlace      in=C6:7884-C6:7940   note=where the next square goes in bank 7F
+7E:0012 2 skipRows         in=C6:7836-C6:7947   note=(squareHeight - 1) * layerWidth
+
+7E:0000 1 rowRun           in=CA:9BE2-CA:9C41   note=words of this run minus 1
+7E:0001 1 rowWordsLeft     in=CA:9BE2-CA:9C41
+7E:0004 1 rowCount         in=CA:9BE2-CA:9C41
+7E:0010 3 worldRows        in=CA:9BAC-CA:9BE2   note=address of the table of rows of this world map
+
+# Work of the map loader that these routines read or set
+7E:1380 2 mapNumber
+7E:13CD 2 mapScriptNumber  note=the script that is in memory
+7E:1434 2 mapTextLength    note=bytes of the unpacked texts of the script, 0 without texts
+7E:133E 2 worldHeight      note=rows of the world map
+7E:6180 256 mapRecord      note=copy of the record of the map
+7E:BFA0 2 mapScript        note=start of the unpacked events; the texts follow
+7E:00D7 3 mapTexts         note=address of the unpacked texts
