@@ -61,7 +61,7 @@ made on the spot and not tracked.
 `python tools/emu/joblists/make.py` writes the lists; its first lines say what each is.
 
     python tools/emu/mkstate.py --rom baserom.sfc --states build/cmp/states/base
-    python tools/emu/jobcmp.py run tools/emu/joblists/LIST.jsonl build/cmp/LIST --states build/cmp/states --workers 6
+    python tools/emu/jobcmp.py run tools/emu/joblists/LIST.jsonl build/cmp/LIST --states build/cmp/states --workers 4
 
 This plays the original alone; `--b NAME=ROM` adds other ROMs to compare with. Every job has a requirement that shows it did what it is for; the last lines of the run count them. A
 requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/example.srm`.
@@ -78,7 +78,7 @@ requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/ex
 | `shops.jsonl` | 56 | 42,560 | 56 windows of the scripts: the keys for buying and selling, and control again behind it |
 | `menu.jsonl` | 24 | 21,600 | the eight entries of the menu, three ways each |
 
-1,718 jobs, 1,348,540 frames; about 35 minutes with 6 workers for all, none of the lists more than about four.
+1,718 jobs, 1,348,540 frames; `jobcmp.py run` prints the time of each list.
 
 Some requirements prove less than others: `shops`, `menu` ask that the window was opened and, for shops, that the player had control again, not that something was bought or
 changed. A battle counts when the group was there and somebody lost life. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.
@@ -91,7 +91,8 @@ What the jobs met:
 - The skills 22 and 27 can only be chosen for a member with bit 0 of the state set, 2F with bit 1 or 3 (C1:55C6).
 - On map 010F the hero can sit; his direction is then $12, and A before the first step stops the game: C6:DC16 takes the way from a table of four with the direction as its index and
   jumps into data. Seen after the way out of 0110, 0114 and 0119 with a story that was not there yet, not shown to happen in a game played from the start.
-- The skills 67 and 75 on the hero's button stop the game (a jump into bank C7) when he begins one in the first 160 frames of a battle; from about 190 frames on they work. The cause was not looked for.
+- The skills 67 and 75 on the hero's button stop the game when he begins one in the first 160 frames of a battle: the unpacker (C9:D569, C9:D610) writes over the records of the monsters
+  (7E:8169 on), and the program jumps into data (BRK at C7:9907). From about 190 frames on they work. Why it takes this place was not looked for.
 
 ## Which code runs
 
