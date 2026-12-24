@@ -47,7 +47,7 @@
 7E:010D 2 scriptVolumeStep
 7F:D100 $1E80 songBuffer           note=unpacked song; its length is the word at $20
 30:7F01 9 soundVelocityCurve       note=settings kept in save RAM; for the places 0, 4 ... 32 of the curve
-30:7F0A 1 soundOutputMode          note=0: surround, 1: mono, else stereo
+30:7F0A 1 soundOutputMode          note=0: stereo, 1: mono, 2: stereo with the turned phases of the event surround
 30:7F0B 1 soundSongVolume          note=0-63
 30:7F0C 1 soundEffectVolume        note=0-63
 # Cells of the direct page that other code uses for other things.

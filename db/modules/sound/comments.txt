@@ -1,4 +1,4 @@
-C0:0508 head Once a frame, from the vertical interrupt: sends one waiting effect ($58, else $59), then does the frame's
+C0:0508 head Once a frame, from the timer interrupt (C0:0166): sends one waiting effect ($58, else $59), then does the frame's
 C0:0508 head part of the running stream: waits as its script says, begins the next sample, or sends 30 to 150 bytes of
 C0:0508 head samples. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: the same. Clobbers A, X, $34, $3A-$57. While bytes
 C0:0508 head are sent, the main CPU waits for the sound CPU after every three.
@@ -43,7 +43,7 @@ C0:1BDA eol $FA: end of a loop
 C0:1BE0 eol never taken: no script has $FA; it would read the $FA as a slot
 C0:1C1D eol the blocks begin behind the 9 bytes of the head
 C0:1C37 eol length in groups of three bytes
-C0:1C68 head Once a frame, from the vertical interrupt, behind Sound_Update: moves pitch, pan and volume of the effect
+C0:1C68 head Once a frame, from the timer interrupt, behind Sound_Update: moves pitch, pan and volume of the effect
 C0:1C68 head that a script plays, sends them, and runs the script until a command waits. In: 16-bit index, D = 0. Out:
 C0:1C68 head 8-bit A, 16-bit index, DB = 0 when a script runs, else unchanged. Clobbers A, X, Y, $34, $5E-$67,
 C0:1C68 head $0100-$010E.

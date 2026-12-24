@@ -9,6 +9,7 @@ EFFECT_TABLE = 0xC0283D                                     # words, up to the t
 SONG_TABLE, SONG_ENTRY = 0xC02AB9, 5                        # packed song (3 bytes), list of samples
 SAMPLE_TABLE, SAMPLES = 0xC02C4E, 0xFF
 LISTS, RECORDS, RECORDS_END = 0xC02F4B, 0xC0360E, 0xC0458E
+CUT = {0xE9: 2, 0xFD: 2}                                    # the last bytes of two samples, which their length does not count
 NO_SONG = 0                                                 # the song that only loads the common samples
 BANK = 0x10000
 LAST_BANK, LAST_BANK_END = 0xFF, 0x42D1                     # other data follows there
@@ -43,15 +44,20 @@ def sample_starts(rom):
     return {i: a for i, a in all_.items() if a}
 
 
-def sample_record(rom, address):
-    return block(rom, address, address + 3 * number(rom, address, 2))
+def sample_end(rom, n, address):
+    return address + 3 * number(rom, address, 2) + CUT.get(n, 0)
+
+
+def sample_records(rom):
+    """{sample: head and blocks}"""
+    return {n: block(rom, a, sample_end(rom, n, a)) for n, a in sample_starts(rom).items()}
 
 
 def objects(rom):
     """[(name, address, end)] of the driver, the songs and the samples, by address."""
     out = [("driver", DRIVER, DRIVER + packing.unpack(rom, to_off(DRIVER))[1])]
     out += [("song_%02X" % i, a, a + packing.unpack(rom, to_off(a))[1]) for i, a in song_starts(rom).items()]
-    out += [("sample_%02X" % i, a, a + 3 * number(rom, a, 2)) for i, a in sample_starts(rom).items()]
+    out += [("sample_%02X" % i, a, sample_end(rom, i, a)) for i, a in sample_starts(rom).items()]
     return sorted(out, key=lambda x: x[1])
 
 

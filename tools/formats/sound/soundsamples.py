@@ -10,7 +10,7 @@ What the WAV cannot hold stands beside it in NN.blocks:
     loop 23                 block of 16 values at which the sample goes on (no line: it ends; nothing reads it of a stream)
     ring 100                blocks of the ring buffer, when it is another than that of the rate of the stream
     flags 103 3             bits "end" (1) and "loop" (2) of a block, when they are others than these rules give
-    tail 8B EC              bytes behind the last block
+    tail 8B EC 21           bytes behind the last block: three samples end in the middle of one
     12.0 11.2 ...           for each block its shift and filter
 
 A sample that an effect streams (docs/formats/sound.md, "Streams") plays in a ring buffer: its blocks have the loop bit, the
@@ -164,7 +164,7 @@ def write_files(path, record, rate=None, ring=None):
     count = (len(record) - HEAD) // BLOCK
     body, rest = record[HEAD:HEAD + BLOCK * count], record[HEAD + BLOCK * count:]
     loop = struct.unpack_from("<H", record, 7)[0]
-    if struct.unpack_from("<H", record)[0] * GROUP != len(record) or not record[3] & 0x80 or not count or loop % BLOCK or loop > len(body) and not ring:
+    if struct.unpack_from("<H", record)[0] != len(record) // GROUP or not record[3] & 0x80 or not count or loop % BLOCK or loop > len(body) and not ring:
         raise SoundError("length, envelope or loop are not as expected")
     loop = None if loop == len(body) else loop // BLOCK
     pcm, bits, heads = decode(body)
@@ -255,8 +255,8 @@ def read_files(path, rate=None, ring=None):
     loop = values["loop"][0] if "loop" in values else None
     if loop is not None and loop >= count and not ring:
         raise SoundError("%s.blocks: loop %d: the sample has %d blocks" % (path, loop, count))
-    if len(rest) % GROUP:
-        raise SoundError("%s.blocks: want a multiple of three bytes behind `tail`" % path)
+    if len(rest) >= BLOCK:
+        raise SoundError("%s.blocks: `tail` is less than a block" % path)
     if HEAD + BLOCK * count + len(rest) > 0xFFFF:
         raise SoundError("%s.wav is too long: a sample must fit into a bank of the ROM" % path)
     if "ring" in values and not ring:

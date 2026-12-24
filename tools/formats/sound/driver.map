@@ -177,8 +177,8 @@ var B0 effectF 1 number of the effect; NO_EFFECT: stop
 var B1 effectE 1
 var B2 unused_B2 1 only written
 var B3 unused_B3 1 only written
-var B4 hostTracksLow 4 tracks that get the value: volume, pan, transposition, bend
-var B8 hostTracksHigh 4
+var B4 hostTracksHigh 4 tracks that get the value, 8 to 15: volume, pan, transposition, bend
+var B8 hostTracksLow 4 tracks 0 to 7
 var BC hostValue 4
 var C0 keyOn 1
 var C1 unused_C1 1 only written
@@ -654,7 +654,7 @@ local 13EF loop
 local 1412 loop
 local 141D nextVoice
 local 1426 done
-local 1427 none
+local 1427 other
 local 1434 loop2
 local 143C skip
 local 144A nextVoice2
@@ -665,7 +665,7 @@ local 1469 skip5
 local 146E skip6
 local 1487 skip7
 local 148A skip8
-local 1495 none2
+local 1495 none
 local 1498 skip9
 local 14AE done2
 local 14AF skip10
@@ -697,12 +697,12 @@ local 1710 skip3
 local 173F skip
 local 1746 skip2
 local 1769 skip3
-local 176E most
+local 176E freeLevel1
 local 177D skip4
 local 178B skip5
 local 1792 skip6
 local 17B7 skip7
-local 17BC most2
+local 17BC freeLevel2
 local 1817 skip
 local 1891 skip
 local 189A skip2
@@ -728,7 +728,7 @@ local 1D03 skip3
 local 1D11 skip
 local 1D19 skip2
 local 1D21 skip3
-local 1D6B nextVoice
+local 1D6B above
 local 1D77 done
 local 1D90 loop
 local 1D9B skip
@@ -1099,6 +1099,7 @@ imm 1E35 <tracks
 imm 1E38 >tracks
 imm 1E46 TRK_LOOP2_PATTERN
 imm 1E4E TRK_LOOP1_PATTERN
+imm 1E56 TRK_LOOP1_COUNT
 imm 1E5B TRK_LOOP2_COUNT
 imm 1E62 TRACK_SIZE
 imm 1F47 SAMPLE_GROUP

@@ -292,6 +292,10 @@ def read_lists(text, sizes, songs, name="sample_lists.txt"):
             if n not in sizes:
                 raise SoundError("%s: there is no sample %02X" % (where, n))
             place = int(m[2], 16) if m[2] else after
+            if place > 0xFFFF:
+                if numbers:
+                    raise SoundError("%s: the samples go over the end of sound memory, behind their room ($%04X)" % (where, SAMPLE_TOP))
+                place = 0               # in a list that nothing uses
             out += bytes([n]) + place.to_bytes(2, "little")
             if place >= SAMPLE_BASE or common:
                 after = place + sizes[n]
@@ -305,7 +309,7 @@ def read_lists(text, sizes, songs, name="sample_lists.txt"):
         if not marks and not common and numbers:
             raise SoundError("%s: want `start`: nothing else starts the song" % where)
         for a in marks:
-            out[a:a + 2] = after.to_bytes(2, "little")
+            out[a:a + 2] = (after & 0xFFFF).to_bytes(2, "little")
         for n in numbers:
             ends[n] = low
         out.append(LIST_END)

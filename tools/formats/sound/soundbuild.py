@@ -37,6 +37,11 @@ def _side_by_side(function, jobs):
         return list(pool.map(function, *zip(*jobs), chunksize=4))
 
 
+def sizes(data):
+    """{sample: bytes in sound memory}, a whole number of the groups in which they are sent"""
+    return {n: len(d) // samples.GROUP * samples.GROUP for n, d in data.items()}
+
+
 def streams(used, sizes):
     """{sample: (Hz, blocks of the ring buffer)} from what the effects play (read_effects)."""
     out = {}
@@ -59,13 +64,12 @@ def unpacked_song(rom, address):
 
 
 def extract(rom, top):
-    starts = L.sample_starts(rom)
     texts = {}
     unpacked = packing.unpack(rom, to_off(L.DRIVER))[0]
     texts["program_effects.txt"] = driver.extract(unpacked, os.path.join(top, "program"))
     texts["effects.txt"] = records.write_effects(L.block(rom, L.RECORDS, L.RECORDS_END), L.effect_starts(rom))
-    data = {n: L.sample_record(rom, a) for n, a in starts.items()}
-    texts["sample_lists.txt"] = records.write_lists(L.block(rom, L.LISTS, L.RECORDS), L.list_starts(rom), {n: len(d) for n, d in data.items()})
+    data = L.sample_records(rom)
+    texts["sample_lists.txt"] = records.write_lists(L.block(rom, L.LISTS, L.RECORDS), L.list_starts(rom), sizes(data))
     for n, a in L.song_starts(rom).items():
         texts["songs/%02X.txt" % n] = at_place("song %02X" % n, song.decode, unpacked_song(rom, a), "song %02X" % n)
     for name, text in texts.items():
@@ -117,14 +121,20 @@ def read_samples(rom, top, sent):
 
 
 def pack_songs(rom, songs, others):
-    """{song: packed bytes}; in a bank that would get too full, packed as short as possible. others: {name: bytes}."""
-    out = {n: packing.pack(d) for n, d in songs.items()}
+    """{song: packed bytes}. In a bank that would get too full songs are packed as short as possible, edited ones first, then those
+    that gain most, until all fits. others: {name: bytes}."""
+    out = dict(zip(songs, _side_by_side(packing.pack, [(d,) for d in songs.values()])))
+    starts = L.song_starts(rom)
     for bank, names in L.banks(rom).items():
         inside = [int(n[5:], 16) for n in names if n.startswith("song_")]
-        room = L.room(bank)
-        size = sum(len(others[n]) for n in names if n in others) + sum(len(out[n]) for n in inside)
-        if size > room:
-            out.update({n: packing.pack_tight(songs[n]) for n in inside})
+        over = sum(len(others[n]) for n in names if n in others) + sum(len(out[n]) for n in inside) - L.room(bank)
+        if over <= 0:
+            continue
+        tight = {n: packing.pack_tight(songs[n]) for n in inside}
+        for n in sorted(inside, key=lambda n: (songs[n] == unpacked_song(rom, starts[n]), len(tight[n]) - len(out[n]))):
+            if over > 0:
+                over -= len(out[n]) - len(tight[n])
+                out[n] = tight[n]
     return out
 
 
@@ -134,7 +144,7 @@ def build(rom, top):
     effects, effect_starts, used = records.read_effects(_read(os.path.join(top, "effects.txt")))
     sent = streams(used, L.sample_starts(rom))
     songs, data = read_songs(rom, top), read_samples(rom, top, sent)
-    lists, list_starts = records.read_lists(_read(os.path.join(top, "sample_lists.txt")), {n: len(d) for n, d in data.items()},
+    lists, list_starts = records.read_lists(_read(os.path.join(top, "sample_lists.txt")), sizes(data),
                                             {n: len(d) - len(song.LEFT_OVER) for n, d in songs.items()})
     out = {"sample_%02X" % n: d for n, d in data.items()}
     out["driver"] = packing.pack(driver.build(os.path.join(top, "program"), _read(os.path.join(top, "program_effects.txt"))))
