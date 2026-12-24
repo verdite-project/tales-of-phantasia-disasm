@@ -149,7 +149,8 @@ def build(rom, top):
     out = {"sample_%02X" % n: d for n, d in data.items()}
     out["driver"] = packing.pack(driver.build(os.path.join(top, "program"), _read(os.path.join(top, "program_effects.txt"))))
     out.update({"song_%02X" % n: d for n, d in pack_songs(rom, songs, out).items()})
-    out["effects"], out["sample_lists"] = effects, lists
+    # as long together as in the ROM, if they fit: then nothing behind them moves
+    out["effects"], out["sample_lists"] = effects.ljust(L.RECORDS_END - L.LISTS - len(lists), b"\xff"), lists
     out["effect_table"] = b"".join(((L.RECORDS & 0xFFFF) + s).to_bytes(2, "little") for s in effect_starts)
     starts, sample_starts = L.song_starts(rom), L.sample_starts(rom)
     out["song_table"] = b"".join((starts[n].to_bytes(3, "little") if n in starts else NO_SONG) + ((L.LISTS & 0xFFFF) + s).to_bytes(2, "little")

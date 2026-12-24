@@ -6,8 +6,8 @@ notcode C0:283D-C0:458E      # tables, lists and records of the songs and effect
 
 ptrimm 40:F0FB bank=@40:F0FE
 
-# Behind the last object of each bank: no pointer leads there, and no object reaches so far. (The transfer of a sample also sends the
-# two bytes behind it, for its length counts the two bytes of the length itself, which stay behind. Nothing plays them.)
+# Behind the last object of each bank: no pointer leads there, and no object reaches so far. (The transfer of a sample also
+# sends up to 79 bytes behind it, for it goes in blocks of 78. Nothing plays them.)
 filler E1:FFFA-E2:0000
 filler E2:FFF7-E3:0000
 filler E3:FFE0-E4:0000

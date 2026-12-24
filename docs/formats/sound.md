@@ -81,8 +81,8 @@ note is released (names and lengths: `SCRIPT_WORDS` in `tools/formats/sound/soun
 **Who calls.** The machine code of the whole game holds the call `jsl Sound_PlayEffect` 780 times and `jsl Sound_PlaySong` 24 times (search for `22 28 28 C0` and `22 B7 1F C0`).
 The effects come mostly from the banks C7 (180), C1 (150), C5 (115), CA (113) and C4 (100). The scripts of the maps (table of commands C4:2E5E) have command 17 for a song (song, page, options),
 18 for a fade, 19 for any command of the sound CPU, 38 for an effect (number, pan). The song with voice is started by such a script: song 02 at frame 502 and
-effect 127 at frame 2,502 of a run from power-on without a button. The sound test (C0:D0FD and C0:D941) starts both together and then sends `SND_LEAVE_LOOPS`, so that
-the song does not wait for the pictures.
+effect 127 at frame 2,502 of a run from power-on without a button. The sound test (C0:D0FD and C0:D941) starts both together and then sends `SND_LEAVE_LOOPS` for
+all tracks.
 
 ## Commands
 
@@ -113,13 +113,13 @@ What the main CPU reads: port 0: bit 7 the answer, bit 6 and 5 an effect sounds 
 | 1A | `REPORTS` | sources for ports 1 to 3 |
 | 1B | `RESET` | back to the boot ROM |
 | 1D | `VELOCITY_CURVE` | place 0, 4 ... 32, level; what lies between is filled |
-| 1E, 2C | `TRACK_ACTIVE`, `TRACK_SURROUND` | tracks as bits, on or off; phases |
+| 1E, 2C | `TRACK_ACTIVE`, `TRACK_SURROUND` | tracks as bits, on or off; the same: left side with turned phase |
 | 1F | `VOICE_MIX` | bend and track, volume, pan |
 | 21, 25, 26, 2B, 2E | `STREAM_150`, `_102`, `_78`, `_60`, `_30` | that many bytes for the ring buffer |
 | 22 | `LEAVE_LOOPS` | tracks as bits: their loops end with this round |
 | 27 | `READ_POSITION` | -> port 1: the pattern in the list of track 0 |
 | 29, 2A | `VOLUMES`, `READ_LEVELS` | volume of songs, of effects; -> the levels for the sound test |
-| 2D | `EFFECT_CHANGE` | value, what (1 bend, 2 volume, 3 pan), track in bit 7 of port 3 |
+| 2D | `EFFECT_CHANGE` | bend, or with bit 7 transposition; volume; pan, with bit 7 for track $0F instead of $0E |
 
 The names in the source begin with `SND_`. While a song is started, the sound CPU takes only the commands that `Host_AllowedWhilePlaying` permits; the others wait.
 
@@ -155,7 +155,9 @@ a second and the main CPU sends that many. The delay is the reserve.
 The last block has the end bit alone. The voice stops there, whatever lies behind it in the buffer.
 
 **The title song** is effect $127: 24 pieces at rate 2, 22 different samples in the banks E1-E6 and F1-F3, 54.2 seconds and 488,465 bytes with the two that come twice. Each piece waits for a
-pattern of song 02 (positions 2 to 25 of track 0), so voice and song stay together although no clock connects them. An event is looked at when the piece before is over: a piece that is too long makes the next one late.
+pattern of song 02 (positions 2 to 25 of track 0), so voice and song stay together although no clock connects them. The effect starts no note. Track 0 of the song does that itself: each of these patterns waits two or three ticks
+and plays slot 0 or 1 (`instrument=4D`: from $48 on bit 0 of the number is the slot), tuned a little lower than the rate of the bytes, for each piece by a value of its own. An event is looked at when the piece before is over: a piece that is too long makes the next one late.
+The record begins with sample 00, which does not exist: for two frames the first 300 bytes from 00:0009 on, work RAM, go into a ring buffer that nothing plays.
 
 **The other streams** are the effects 0A-10, 62-71, 76 and A3-126, at rates 0, 1 and 3. The code of a battle calls them by number as any other effect; a stream takes the place of one that is not more important.
 
@@ -197,7 +199,7 @@ A `wait` behind the value (`volume=100,6`) is the byte tt.
 patterns, each up to $FFFF, then the patterns. All 80 songs are laid out in that order without a gap, and tracks share patterns.
 
 **A sample** starts with its length in groups of three bytes, transposition, two bytes of envelope, tuning + $40, volume, loop point in bytes; then come the blocks of the sound chip. Its length counts the two bytes of the length itself, but the transfer
-begins behind them. So it also sends the two bytes that follow in the ROM; the next sample lies over them.
+begins behind them. So it also sends the two bytes that follow in the ROM. A whole sample goes in blocks of 78 bytes, so up to 77 bytes more of what lies behind it are sent. The next sample lies over all that.
 
 **Lists of samples** (three bytes: number, address in sound memory). FE marks the place where the song starts; its address is the end of the samples, which nothing reads. FF ends the list. Seven songs have an address of their own for one sample, mostly in free memory before $6000.
 
@@ -227,6 +229,9 @@ python tools/build.py --mod --expand 0x700000 --move sound/samples_e1b.s=60
 ```
 
 for the line `E1:0000-E2:0000` cut at E1:8000. That was tried with a stream (62) that got 1,000 blocks more: it played from bank 60 in the title song.
+
+The records and lists of bank C0 keep their place as long as both together are no longer than in the ROM; what is `unused` in them can go, that gives 90 bytes. Beyond that the code behind them moves, and the game only runs
+when the code map of bank C0 and all calls into it is complete.
 
 ## Limits
 
