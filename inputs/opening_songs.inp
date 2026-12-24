@@ -1,0 +1,9 @@
+# Power-on with an empty save RAM, a new game with the name that is offered, the opening battle with its spoken lines and what
+# follows; plays the songs 00, 01, 2F, 03, 04, 05 and 06, the last from about frame 5,975 on.
+wait 100
+press Start 4 200
+press Start 4 30
+press A 4 60
+press A 4 26
+press A 4 20
+mash A 6600 8

@@ -3,7 +3,7 @@
     python tools/formats/packed/packedtest.py mod [--build-dir build/packed-mod]
 
 Changes 64 bytes in the middle of one block of the background pictures (D6:0000) and of three blocks of the map archive, so that these no longer pack as
-well as before, builds with --mod, and reads the new ROM: every packed block, at the address the linker gave it, must unpack to its
+well as before, builds with --mod, and reads the new ROM: every block of this codec, at the address the linker gave it, must unpack to its
 file, and every pointer in the directory of the maps must lead to the block it led to before. Without the emulator.
 """
 import argparse
@@ -43,7 +43,7 @@ def change(tree, blocks):
 def mod(build):
     game = profile.current()
     old, tree = game.read_rom(), build + "-assets"
-    blocks = L.blocks(old)
+    blocks = T.own_blocks(old)
     maps = map_directory.load(old).pointers()
     used = {to_off(a) for _at, kind, a in maps if kind == "MapLayout"}
     chosen = [b for b in blocks if b.address == 0xD60000]
