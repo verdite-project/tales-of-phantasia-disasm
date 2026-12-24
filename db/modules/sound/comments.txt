@@ -96,8 +96,9 @@ C0:1FB7 head Loads a song with its samples and starts it. The list of samples ma
 C0:1FB7 head samples are sent. In: A = song (low byte), $02 = page in the song memory of the sound CPU, counted from
 C0:1FB7 head $4000, $04 = bits: 0: the song is there already, 1: no samples, 2: do not start it, 3: leave stream,
 C0:1FB7 head script, effects and the old song alone; D = 0, 16-bit index, any width of A. Out: widths and DB as
-C0:1FB7 head before. Clobbers A, X, Y, $00, $1E, $34-$38, $3A, $4E, $51, $57-$59, $5E, $65, $68-$6D, $7B-$80, $86,
-C0:1FB7 head $87 and the buffer 7F:D100. With bit 0 set and bit 1 clear, X is no song entry: nothing calls it so.
+C0:1FB7 head before. Clobbers A, X, Y, $00-$01, $1E-$1F, $34-$38, $3A, $4E, $51, $57-$59, $5E, $65, $68-$6D, $7B-$80,
+C0:1FB7 head $86, $87 and the buffer 7F:D100. With bit 0 set and bit 1 clear, X is no song entry: nothing calls it
+C0:1FB7 head so.
 C0:1FE8 eol bit 0: a song plays
 C0:200E eol number 0 has no song
 C0:202D eol length of the song
