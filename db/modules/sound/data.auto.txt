@@ -1,0 +1,246 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C0:283D +$27C ptr16 bank=C0  # sound: effect_table
+C0:2ABC +$2 ptr16 bank=C0  # sound: song_table
+C0:2ABE +$3 ptr24  # ptrfield, trace.txt:27
+C0:2ABE +$3 ptr24  # sound: song_table
+C0:2AC1 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AC3 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AC3 +$3 ptr24  # sound: song_table
+C0:2AC6 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AC8 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AC8 +$3 ptr24  # sound: song_table
+C0:2ACB +$2 ptr16 bank=C0  # sound: song_table
+C0:2ACD +$3 ptr24  # ptrfield, trace.txt:27
+C0:2ACD +$3 ptr24  # sound: song_table
+C0:2AD0 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AD2 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AD2 +$3 ptr24  # sound: song_table
+C0:2AD5 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AD7 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AD7 +$3 ptr24  # sound: song_table
+C0:2ADA +$2 ptr16 bank=C0  # sound: song_table
+C0:2ADC +$3 ptr24  # ptrfield, trace.txt:27
+C0:2ADC +$3 ptr24  # sound: song_table
+C0:2ADF +$2 ptr16 bank=C0  # sound: song_table
+C0:2AE1 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AE1 +$3 ptr24  # sound: song_table
+C0:2AE4 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AE6 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AE6 +$3 ptr24  # sound: song_table
+C0:2AE9 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AEB +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AEB +$3 ptr24  # sound: song_table
+C0:2AEE +$2 ptr16 bank=C0  # sound: song_table
+C0:2AF0 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AF0 +$3 ptr24  # sound: song_table
+C0:2AF3 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AF5 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AF5 +$3 ptr24  # sound: song_table
+C0:2AF8 +$2 ptr16 bank=C0  # sound: song_table
+C0:2AFA +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AFA +$3 ptr24  # sound: song_table
+C0:2AFD +$2 ptr16 bank=C0  # sound: song_table
+C0:2AFF +$3 ptr24  # ptrfield, trace.txt:27
+C0:2AFF +$3 ptr24  # sound: song_table
+C0:2B02 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B04 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B04 +$3 ptr24  # sound: song_table
+C0:2B07 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B09 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B09 +$3 ptr24  # sound: song_table
+C0:2B0C +$2 ptr16 bank=C0  # sound: song_table
+C0:2B0E +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B0E +$3 ptr24  # sound: song_table
+C0:2B11 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B13 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B13 +$3 ptr24  # sound: song_table
+C0:2B16 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B18 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B18 +$3 ptr24  # sound: song_table
+C0:2B1B +$2 ptr16 bank=C0  # sound: song_table
+C0:2B1D +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B1D +$3 ptr24  # sound: song_table
+C0:2B20 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B22 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B22 +$3 ptr24  # sound: song_table
+C0:2B25 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B27 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B27 +$3 ptr24  # sound: song_table
+C0:2B2A +$2 ptr16 bank=C0  # sound: song_table
+C0:2B2C +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B2C +$3 ptr24  # sound: song_table
+C0:2B2F +$2 ptr16 bank=C0  # sound: song_table
+C0:2B31 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B31 +$3 ptr24  # sound: song_table
+C0:2B34 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B36 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B36 +$3 ptr24  # sound: song_table
+C0:2B39 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B3B +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B3B +$3 ptr24  # sound: song_table
+C0:2B3E +$2 ptr16 bank=C0  # sound: song_table
+C0:2B40 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B40 +$3 ptr24  # sound: song_table
+C0:2B43 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B45 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B45 +$3 ptr24  # sound: song_table
+C0:2B48 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B4A +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B4A +$3 ptr24  # sound: song_table
+C0:2B4D +$2 ptr16 bank=C0  # sound: song_table
+C0:2B4F +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B4F +$3 ptr24  # sound: song_table
+C0:2B52 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B54 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B54 +$3 ptr24  # sound: song_table
+C0:2B57 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B59 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B59 +$3 ptr24  # sound: song_table
+C0:2B5C +$2 ptr16 bank=C0  # sound: song_table
+C0:2B5E +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B5E +$3 ptr24  # sound: song_table
+C0:2B61 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B63 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B63 +$3 ptr24  # sound: song_table
+C0:2B66 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B68 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B68 +$3 ptr24  # sound: song_table
+C0:2B6B +$2 ptr16 bank=C0  # sound: song_table
+C0:2B6D +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B6D +$3 ptr24  # sound: song_table
+C0:2B70 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B72 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B72 +$3 ptr24  # sound: song_table
+C0:2B75 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B77 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B77 +$3 ptr24  # sound: song_table
+C0:2B7A +$2 ptr16 bank=C0  # sound: song_table
+C0:2B7C +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B7C +$3 ptr24  # sound: song_table
+C0:2B7F +$2 ptr16 bank=C0  # sound: song_table
+C0:2B81 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B81 +$3 ptr24  # sound: song_table
+C0:2B84 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B86 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B86 +$3 ptr24  # sound: song_table
+C0:2B89 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B8B +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B8B +$3 ptr24  # sound: song_table
+C0:2B8E +$2 ptr16 bank=C0  # sound: song_table
+C0:2B90 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B90 +$3 ptr24  # sound: song_table
+C0:2B93 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B95 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B95 +$3 ptr24  # sound: song_table
+C0:2B98 +$2 ptr16 bank=C0  # sound: song_table
+C0:2B9A +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B9A +$3 ptr24  # sound: song_table
+C0:2B9D +$2 ptr16 bank=C0  # sound: song_table
+C0:2B9F +$3 ptr24  # ptrfield, trace.txt:27
+C0:2B9F +$3 ptr24  # sound: song_table
+C0:2BA2 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BA4 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BA4 +$3 ptr24  # sound: song_table
+C0:2BA7 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BA9 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BA9 +$3 ptr24  # sound: song_table
+C0:2BAC +$2 ptr16 bank=C0  # sound: song_table
+C0:2BAE +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BAE +$3 ptr24  # sound: song_table
+C0:2BB1 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BB3 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BB3 +$3 ptr24  # sound: song_table
+C0:2BB6 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BB8 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BB8 +$3 ptr24  # sound: song_table
+C0:2BBB +$2 ptr16 bank=C0  # sound: song_table
+C0:2BBD +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BBD +$3 ptr24  # sound: song_table
+C0:2BC0 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BC2 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BC2 +$3 ptr24  # sound: song_table
+C0:2BC5 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BC7 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BC7 +$3 ptr24  # sound: song_table
+C0:2BCA +$2 ptr16 bank=C0  # sound: song_table
+C0:2BCC +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BCC +$3 ptr24  # sound: song_table
+C0:2BCF +$2 ptr16 bank=C0  # sound: song_table
+C0:2BD1 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BD1 +$3 ptr24  # sound: song_table
+C0:2BD4 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BD6 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BD6 +$3 ptr24  # sound: song_table
+C0:2BD9 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BDB +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BDB +$3 ptr24  # sound: song_table
+C0:2BDE +$2 ptr16 bank=C0  # sound: song_table
+C0:2BE0 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BE0 +$3 ptr24  # sound: song_table
+C0:2BE3 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BE5 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BE5 +$3 ptr24  # sound: song_table
+C0:2BE8 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BEA +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BEA +$3 ptr24  # sound: song_table
+C0:2BED +$2 ptr16 bank=C0  # sound: song_table
+C0:2BEF +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BEF +$3 ptr24  # sound: song_table
+C0:2BF2 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BF4 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BF4 +$3 ptr24  # sound: song_table
+C0:2BF7 +$2 ptr16 bank=C0  # sound: song_table
+C0:2BF9 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BF9 +$3 ptr24  # sound: song_table
+C0:2BFC +$2 ptr16 bank=C0  # sound: song_table
+C0:2BFE +$3 ptr24  # ptrfield, trace.txt:27
+C0:2BFE +$3 ptr24  # sound: song_table
+C0:2C01 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C03 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C03 +$3 ptr24  # sound: song_table
+C0:2C06 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C08 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C08 +$3 ptr24  # sound: song_table
+C0:2C0B +$2 ptr16 bank=C0  # sound: song_table
+C0:2C0D +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C0D +$3 ptr24  # sound: song_table
+C0:2C10 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C12 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C12 +$3 ptr24  # sound: song_table
+C0:2C15 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C17 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C17 +$3 ptr24  # sound: song_table
+C0:2C1A +$2 ptr16 bank=C0  # sound: song_table
+C0:2C1C +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C1C +$3 ptr24  # sound: song_table
+C0:2C1F +$2 ptr16 bank=C0  # sound: song_table
+C0:2C21 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C21 +$3 ptr24  # sound: song_table
+C0:2C24 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C26 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C26 +$3 ptr24  # sound: song_table
+C0:2C29 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C2B +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C2B +$3 ptr24  # sound: song_table
+C0:2C2E +$2 ptr16 bank=C0  # sound: song_table
+C0:2C30 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C30 +$3 ptr24  # sound: song_table
+C0:2C33 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C35 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C35 +$3 ptr24  # sound: song_table
+C0:2C38 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C3A +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C3A +$3 ptr24  # sound: song_table
+C0:2C3D +$2 ptr16 bank=C0  # sound: song_table
+C0:2C3F +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C3F +$3 ptr24  # sound: song_table
+C0:2C42 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C44 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C44 +$3 ptr24  # sound: song_table
+C0:2C47 +$2 ptr16 bank=C0  # sound: song_table
+C0:2C49 +$3 ptr24  # ptrfield, trace.txt:27
+C0:2C49 +$3 ptr24  # sound: song_table
+C0:2C4C +$2 ptr16 bank=C0  # sound: song_table
+C0:2C5A +$A8 ptr24  # sound: sample_table
+C0:2D08 +$243 ptr24  # sound: sample_table

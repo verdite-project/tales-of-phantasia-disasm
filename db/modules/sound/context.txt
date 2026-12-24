@@ -1,0 +1,8 @@
+# X is an address in a data bank: the samples, the records and lists of the effects and songs.
+C0:063D-C0:1C18 X=ptr
+C0:1C28-C0:1C68 X=ptr
+C0:1FB7-C0:20FB X=ptr
+C0:2181-C0:2733 X=ptr
+C0:2743-C0:2828 X=ptr
+C0:1F26-C0:1F54 D=$0000 DB=$00
+C0:214E-C0:2181 D=$0000 X=ptr

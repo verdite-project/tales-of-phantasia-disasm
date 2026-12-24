@@ -4,12 +4,15 @@
     assets/packed/directory.bin     the directory of the maps, which is written as source and packed by the build itself
     assets/packed/world_XXXX.bin    a world map: 256 rows of 128 words, XXXX its place in the ROM
 
+Blocks that another codec rebuilds itself (the songs, sounds and the program of the sound CPU) have no file here.
 A block that did not change keeps the bytes it has in the ROM. A changed one is packed as the packer of the original does it. When it then is
 longer than before, blocks that lie in one piece with it are packed as short as possible until the piece has its old length; so
 what is behind the piece stays where it is. When that is not enough, the other blocks of the bank are packed shorter as well, for the banks
 have no free space: then the linker moves what lies between them.
 """
+import glob
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,6 +50,16 @@ def world_name(address):
     return "world_%06x.bin" % address
 
 
+def own_blocks(rom):
+    """[Block] without those that another codec rebuilds itself: a line of its manifest in db/assets/ names their place."""
+    taken = set()
+    for path in glob.glob(os.path.join(os.path.dirname(MANIFEST), "*.txt")):
+        if os.path.basename(path) != os.path.basename(MANIFEST):
+            with open(path, encoding="utf-8") as f:
+                taken.update(int(m[1] + m[2], 16) for m in re.finditer(r"^([0-9A-F]{2}):([0-9A-F]{4})\b", f.read(), re.M))
+    return [b for b in L.blocks(rom) if b.address not in taken]
+
+
 def given(top):
     """{number: bytes} of the blocks that other codecs have as files of their own (hook packed_blocks)."""
     import plugin               # it loads this file while it starts
@@ -75,7 +88,7 @@ def extract(top):
     rom = profile.current().read_rom()
     os.makedirs(top, exist_ok=True)
     others = given(os.path.join(top, "none", "none"))       # only the numbers: the other codecs may be writing their files just now
-    for b in L.blocks(rom):
+    for b in own_blocks(rom):
         if b.number not in others:
             _write(os.path.join(top, file_name(b)), P.unpack(rom, b.off)[0])
     for address, data, _used in W.maps(rom):
@@ -117,7 +130,7 @@ def fit(blocks, packed, contents, changed):
 def build(top, out):
     """Write a file for each range of the manifest. -> notes"""
     rom, others = profile.current().read_rom(), given(top)
-    lst = L.blocks(rom)
+    lst = own_blocks(rom)
     packed, new, notes = {}, {}, []
     for b in lst:
         path = os.path.join(top, file_name(b))
@@ -185,7 +198,7 @@ def _emit(out, name, data):
 def ranges():
     """[(address, length, name of the built file, label)]"""
     rom = profile.current().read_rom()
-    out = [(b.address, b.size, "%04d" % b.number, b.name) for b in L.blocks(rom)]
+    out = [(b.address, b.size, "%04d" % b.number, b.name) for b in own_blocks(rom)]
     out += [(a, used, world_name(a)[:-4], "Packed_WorldRows%d" % i) for i, (a, _d, used) in enumerate(W.maps(rom))]
     out.sort(key=lambda r: to_off(r[0]))
     return out

@@ -1,7 +1,5 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:200A .loword(data_C02AB9)  # xptr adc base, then the index of C0:200E
-C0:20B3 .loword(data_C02C4E)  # xptr adc base, then the index of C0:20BA
 C0:7A9D .loword(Packed_Block0027)  # ptrarg Y of the call at C0:7AA2
 C0:7AA0 ^Packed_Block0027  # ptrarg bank of the call at C0:7AA2
 C0:7ADD .loword(Packed_Block0034)  # ptrarg Y of the call at C0:7AE2
@@ -72,8 +70,8 @@ C0:C670 .loword(data_DA4940)  # xptr X holds the address, used as the index of C
 C0:C67E .loword(data_DA4938)  # xptr X holds the address, used as the index of C9:CF0B
 C0:C68C .loword(data_DA4D28)  # xptr X holds the address, used as the index of C9:CF0B
 C0:E1CE .loword(data_C0E25D)  # xptr Y holds the address, used as the index of C0:E1DF
-C0:F0FB .loword(Packed_Block0215)  # ptrarg Y of the call at C0:F100
-C0:F0FE ^Packed_Block0215  # ptrarg bank of the call at C0:F100
+C0:F0FB .loword(Sound_DriverPacked)  # ptrarg Y of the call at C0:F100
+C0:F0FE ^Sound_DriverPacked  # ptrarg bank of the call at C0:F100
 C2:28F9 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C2:290B
 C2:28FD .loword(Packed_Block0367)  # ptrarg $F1 of the call at C2:290B
 C2:70F9 ^Packed_Block0312  # ptrarg bank (DMA source bank register) of the call at C2:710B

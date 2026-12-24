@@ -1,5 +1,11 @@
-# Labels that nothing refers to although all is well
+# Labels in movable files that nothing in the database references (tools/unrefcheck.py;
+# written by its --write-allow). tools/lint.py warns about an unreferenced label that is not
+# listed here and prints a note for a listed label that is referenced now. A label belongs
+# here only when it is dead or its readers use an address no database form can hold
+# (docs/relocation.md); otherwise give it the reference.
 # <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
+C0:1F26  code   Sound_SendCommandLocked
+C0:214E  code   Sample_SendTriples
 # module packing: two packed blocks whose address stands nowhere in the ROM (docs/formats/packing.md)
 56:FEEA codec Packed_Unused0720
 5B:E027 codec Packed_Unused1010

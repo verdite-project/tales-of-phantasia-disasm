@@ -1,0 +1,30 @@
+# Nothing calls these two: no jsr, jsl or table has their addresses. Each is a whole routine like its neighbours, with their
+# widths on entry, and ends with rts.
+seed C0:1F26 m8 x16 t2
+seed C0:214E m8 x16 t2
+notcode C0:283D-C0:458E      # tables, lists and records of the songs and effects. Their pointers: tools/formats/sound/hooks.py
+
+ptrimm 40:F0FB bank=@40:F0FE
+
+# Behind the last object of each bank: no pointer leads there, and no object reaches so far. (The transfer of a sample also
+# sends up to 79 bytes behind it, for it goes in blocks of 78. Nothing plays them.)
+filler E1:FFFA-E2:0000
+filler E2:FFF7-E3:0000
+filler E3:FFE0-E4:0000
+filler E4:FFE9-E5:0000
+filler E5:FFF2-E6:0000
+filler E6:FFD7-E7:0000
+filler E7:FFE8-E8:0000
+filler F1:FFE0-F2:0000
+filler F2:FFE0-F3:0000
+filler F3:FFFD-F4:0000
+filler F4:FFD7-F5:0000
+filler F5:FFE9-F6:0000
+filler F6:FFBD-F7:0000
+filler F7:FFFB-F8:0000
+filler F8:FFF7-F9:0000
+filler F9:FFF7-FA:0000
+filler FB:FFE8-FC:0000
+filler FC:FFFF-FD:0000
+filler FD:FFE2-FE:0000
+filler FE:FFFB-FF:0000
