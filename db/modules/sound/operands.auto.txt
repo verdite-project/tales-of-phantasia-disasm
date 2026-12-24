@@ -1,0 +1,6 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:200A .loword(Sound_SongTable)  # xptr adc base, then the index of C0:200E
+C0:20B3 .loword(Sound_SampleTable)  # xptr adc base, then the index of C0:20BA
+40:F0FB .loword(Sound_DriverPacked)  # ptrimm, trace.txt:12
+40:F0FE ^Sound_DriverPacked  # ptrimm bank, trace.txt:12

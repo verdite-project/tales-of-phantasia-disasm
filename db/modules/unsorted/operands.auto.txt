@@ -1,7 +1,5 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:200A .loword(data_C02AB9)  # xptr adc base, then the index of C0:200E
-C0:20B3 .loword(data_C02C4E)  # xptr adc base, then the index of C0:20BA
 C0:7C30 .loword(data_DA4C28)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C42 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
 C0:7C54 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B

@@ -1,0 +1,2 @@
+# <range> <type>
+C0:2AB7-C0:2AB9 words        # end of the table of effects
