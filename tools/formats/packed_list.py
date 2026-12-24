@@ -158,5 +158,59 @@ def show():
     print("roles: " + ", ".join("%s %d" % n for n in Counter(b.role for b in lst).most_common()))
 
 
+# Pieces of older versions of blocks, which nothing names: (start, end, where the longest piece stands again)
+LEFTOVERS = ((0x4BC000, 0x4C0000, 0x4C4000), (0x56F676, 0x56FEEA, 0x598125), (0x5ED5C0, 0x5F0000, 0x5FEFF7))
+
+
+def banks():
+    """What the packed blocks and the rows of the world maps leave of each bank."""
+    import world_rows
+    rom, lst = profile.current().read_rom(), blocks()
+    taken = sorted([(b.off, b.end, b.role) for b in lst] + [(to_off(a), to_off(a) + n, "WorldRows") for a, _d, n in world_rows.maps(rom)])
+    for start in range(0, len(rom), 0x10000):
+        mine = [t for t in taken if t[0] >> 16 == start >> 16]
+        roles, rest, at = {}, [], start
+        for a, b, role in mine + [(start + 0x10000, 0, "")]:
+            if a > at:
+                rest.append("%s-%s" % (fa(canon(at))[3:], fa(canon(a - 1))[3:]) if a - at > 1 else fa(canon(at))[3:])
+            at = b
+            if role:
+                roles[role] = roles.get(role, 0) + 1
+        print("%s  %5d packed: %-60s other: %s" % (fa(canon(start))[:2], sum(b - a for a, b, _r in mine),
+                                                 ", ".join("%s %d" % r for r in roles.items()) or "-", " ".join(rest) or "-"))
+
+
+def search():
+    """Every place of the ROM whose bytes could be a block: a kind, two lengths, and pairs that end where the lengths say. Then the leftovers."""
+    import packing
+    rom, lst = profile.current().read_rom(), blocks()
+    inside = bytearray(len(rom))
+    for b in lst:
+        inside[b.off:b.end] = bytes([1]) * b.size
+    found, stored = [], []
+    for o in range(len(rom) - 9):
+        if inside[o] or rom[o] not in (0x80, 0x81, 0x83) or rom[o + 3] or rom[o + 4] or rom[o + 7] or rom[o + 8]:
+            continue
+        size, length = (int.from_bytes(rom[o + k:o + k + 2], "little") for k in (1, 5))
+        if rom[o] == 0x80:
+            if size == length and length >= 8:
+                stored.append(o)
+            continue
+        try:
+            if size > 3 and len(packing.unpack(rom, o)[0]) == length:
+                found.append(o)
+        except packing.PackError:
+            pass
+    print("%d blocks of kind $81 or $83 outside the list%s" % (len(found), "".join(" " + fa(canon(o)) for o in found)))
+    print("%d places with $80 and two equal lengths: %s" % (len(stored), " ".join(fa(canon(o)) for o in stored)))
+    for a, b, other in LEFTOVERS:
+        a, b, other = to_off(a), to_off(b - 1) + 1, to_off(other)
+        at = rom.find(rom[other:other + 200], a, b)
+        n = 0
+        while at >= 0 and at + n < b and rom[at + n] == rom[other + n]:
+            n += 1
+        print("leftover %s-%s: %d bytes from %s on are those at %s" % (fa(canon(a)), fa(canon(b - 1)), n, fa(canon(at)), fa(canon(other))))
+
+
 if __name__ == "__main__":
-    show()
+    {"banks": banks, "search": search}.get(sys.argv[1] if len(sys.argv) > 1 else "", show)()

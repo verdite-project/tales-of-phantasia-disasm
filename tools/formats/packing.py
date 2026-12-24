@@ -14,6 +14,7 @@ unpacked bytes, both in four bytes, the low one first. The kinds are
     python tools/formats/packing.py verify              every block of the ROM: unpacked, packed again, compared
     python tools/formats/packing.py list                every block: address, sizes, kind, and who loads it
     python tools/formats/packing.py unpack ADDRESS FILE
+    python tools/formats/packing.py tight               the bytes each bank gains when all blocks are packed as short as possible
 """
 import os
 import sys
@@ -363,12 +364,38 @@ def verify():
     return other
 
 
+def _tight(job):
+    from snesdis import profile
+    rom = profile.current().read_rom()
+    out = []
+    for off in job:
+        data, size = unpack(rom, off)
+        short = pack_tight(data)
+        if unpack(short)[0] != data:
+            raise PackError("pack_tight: the block at $%06X in the file does not unpack to what it was" % off)
+        out.append((off, size - len(short)))
+    return out
+
+
+def tight():
+    from snesdis.c816 import canon, fa
+    import packed_list
+    gain = {}
+    for off, n in deal(_tight, sorted((b.off for b in packed_list.blocks()), key=lambda o: o % 7)):
+        bank = fa(canon(off))[:2]
+        gain[bank] = gain.get(bank, 0) + n
+    print("%d bytes: %s" % (sum(gain.values()), ", ".join("%s %d" % g for g in sorted(gain.items(), key=lambda g: -g[1]))))
+
+
 def main(args):
     from snesdis import profile
     from snesdis.c816 import parse_addr, to_off
     import packed_list
     if args == ["verify"]:
         return int(len(verify()) != len(packed_list.EXCEPTIONS))
+    if args == ["tight"]:
+        tight()
+        return 0
     if args == ["list"]:
         packed_list.show()
         return 0

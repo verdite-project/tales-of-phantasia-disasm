@@ -138,8 +138,9 @@ def build(top, out):
         packed.update(pack_all([(n, d, False) for n, d in new.items()]))
     except P.PackError as e:
         raise TreeError(str(e))
+
     def contents(b):
-        return new.get(b.number) or P.unpack(rom, b.off)[0]
+        return new[b.number] if b.number in new else P.unpack(rom, b.off)[0]
     changed = set(new)
     for piece in L.runs(lst):
         mine = [b for b in piece if b.number in changed]
@@ -147,8 +148,7 @@ def build(top, out):
             continue
         shorter, more = fit(piece, packed, contents, changed)
         if more > 0:
-            others = [b for b in lst if b.off >> 16 == piece[0].off >> 16 and b not in piece]
-            for part in L.runs(others):
+            for part in L.runs([b for b in lst if b.off >> 16 == piece[0].off >> 16 and b not in piece]):
                 if more > 0:
                     before = sum(len(packed[b.number]) for b in part)
                     for b in part:
