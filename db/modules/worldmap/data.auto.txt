@@ -1,9 +1,7 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
 CB:0002 +$3 ptr24  # ptrfield, trace.txt:32
-CB:0002 +$6 ptr24  # loaded at CA:7F55/CA:7F63 as address and bank
 CB:0005 +$3 ptr24  # ptrfield, trace.txt:33
-CB:0008 +$3 ptr24  # loaded at CA:7AA9/CA:7AB1 as address and bank
 CB:0008 +$3 ptr24  # ptrfield, trace.txt:34
 CB:000B +$3 ptr24  # ptrfield, trace.txt:35
 CB:000E +$3 ptr24  # ptrfield, trace.txt:36
@@ -26,4 +24,4 @@ CB:0050 +$3 ptr24  # ptrfield, trace.txt:34
 CB:0053 +$3 ptr24  # ptrfield, trace.txt:35
 CB:0056 +$3 ptr24  # ptrfield, trace.txt:36
 CB:0059 +$3 ptr24  # ptrfield, trace.txt:37
-CB:0060 +$8 ptr16 bank=CB  # loaded at CA:7A95, used as the index of CA:7A9C
+CB:0060 +$8 ptr16 bank=CB  # loaded at C4:6DC1, used as the index of C4:6DC6

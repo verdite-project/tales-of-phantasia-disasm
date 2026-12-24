@@ -1,4 +1,2 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-40:F0FB .loword(Packed_Block0215)  # ptrarg Y of the call at 40:F100
-40:F0FE ^Packed_Block0215  # ptrarg bank of the call at 40:F100

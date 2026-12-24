@@ -1,0 +1,160 @@
+C0:0508 head Once a frame, from the timer interrupt (C0:0166): sends one waiting effect ($58, else $59), then does
+C0:0508 head the frame's part of the running stream: waits as its script says, begins the next sample, or sends 30 to
+C0:0508 head 150 bytes of samples. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: the same, but DB = $C0 when events
+C0:0508 head of a stream were read and no sample began. Clobbers A, X, $34, $3A-$59. While bytes are sent, the main
+C0:0508 head CPU waits for the sound CPU after every three.
+C0:0508 eol effect waiting for track $0E
+C0:0536 eol effect waiting for track $0F
+C0:0567 eol 0: send, 1: start the note, 2: the sample is over
+C0:0575 eol 0: no wait, 1: frames, 2: position of the song
+C0:05A7 eol a second command, whose answer brings the position
+C0:05AA eol number of the pattern that track 0 plays
+C0:05CE eol the rates differ in the bytes for each frame
+C0:05E1 eol the last three bytes of this frame go first
+C0:06DE eol only the answer bit: ends the transfer
+C0:06EB eol three bytes for each group
+C0:0708 eol 0: the note has been started
+C0:070A eol frames sent so far
+C0:0742 head Sends the first 75 of the 78 bytes of a frame, from the last to the first; the command itself has taken the
+C0:0742 head last three. Each group of three waits until bit 7 of port 0 has turned: here first until it is set, in the
+C0:0742 head twin routine until it is clear. In: X = address of the 78 bytes in the bank DB, D = $2100, 8-bit A, 16-bit
+C0:0742 head index. Out: the same. Clobbers A.
+C0:091E head Like Stream_SendTail78Set, but waits first until bit 7 of port 0 is clear.
+C0:0AFA head Like Stream_SendTail78Set, for 57 of 60 bytes.
+C0:0C64 head Like Stream_SendTail78Clear, for 57 of 60 bytes.
+C0:0DCE head Like Stream_SendTail78Set, for 27 of 30 bytes.
+C0:0E7A head Like Stream_SendTail78Clear, for 27 of 30 bytes.
+C0:0F26 head Like Stream_SendTail78Set, for 99 of 102 bytes.
+C0:119A head Like Stream_SendTail78Clear, for 99 of 102 bytes.
+C0:140E head Like Stream_SendTail78Set, for 147 of 150 bytes.
+C0:17B2 head Like Stream_SendTail78Clear, for 147 of 150 bytes.
+C0:1B56 head The sample is sent: goes on with the script of the stream. A stream that is asked to end ($3A = 2, which
+C0:1B56 head nothing sets) would send command 3 first. In: 16-bit index, D = 0, DB = 0. Out: 8-bit A, 16-bit index, DB =
+C0:1B56 head 0 after a new sample, else the bank of the script. Clobbers A, X, $34, $3A-$57.
+C0:1B77 head Reads the script of the stream up to the next wait, sample or end, and begins that sample: the sound CPU
+C0:1B77 head gets its slot and the address of one of two ring buffers, in turn. In: 8-bit A, 16-bit index, D = 0. Out,
+C0:1B77 head clobbers: as Stream_EndSample.
+C0:1B7D eol rate, when this is a sample
+C0:1B87 eol the end of the script
+C0:1B90 eol $FE: wait n frames
+C0:1BA2 eol $FD: wait for pattern n of the song
+C0:1BB4 eol $FC: play an effect after n frames
+C0:1BCA eol $FB: start of a loop
+C0:1BDA eol $FA: end of a loop
+C0:1BE0 eol never taken: no script has $FA; it would read the $FA as a slot
+C0:1C1D eol the blocks begin behind the 9 bytes of the head
+C0:1C37 eol length in groups of three bytes
+C0:1C68 head Once a frame, from the timer interrupt, behind Sound_Update: moves pitch, pan and volume of the effect
+C0:1C68 head that a script plays, sends them, and runs the script until a command waits. In: 16-bit index, D = 0. Out:
+C0:1C68 head 8-bit A, 16-bit index, DB = 0 when a script runs, else unchanged. Clobbers A, X, Y, $34, $5E-$67,
+C0:1C68 head $0100-$010E.
+C0:1C84 eol goal reached?
+C0:1CE3 eol track $0E or $0F
+C0:1D16 eol bit 7: track $0F
+C0:1D29 eol frames to wait
+C0:1D45 eol carry set: go on with the next command
+C0:1D65 head Command 0, n: starts effect n of the sound CPU with the next frame. In: 8-bit A, 16-bit index, D = 0, DB
+C0:1D65 head = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, Y, $5F-$60, $67.
+C0:1D76 head Command 1, from, to, step (2 bytes): moves the pitch by step / 256 each frame. $40 is the pitch of the
+C0:1D76 head effect; without bit 7 a step is 3/16 of a semitone, with bit 7 a semitone. In: 8-bit A, 16-bit index, D
+C0:1D76 head = 0, DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, Y, $5F-$60, $0100-$0104.
+C0:1D99 head Command 2, from, to, step (2 bytes): moves the pan; $40 is the middle. In: 8-bit A, 16-bit index, D = 0,
+C0:1D99 head DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, Y, $5F-$60, $0105-$0109.
+C0:1DBC head Command 3, from, to, step (2 bytes): moves the volume; $FF is all of it. In: 8-bit A, 16-bit index, D =
+C0:1DBC head 0, DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, Y, $5F-$60, $010A-$010E.
+C0:1DDF head Command 4, mask: waits until the pitch (bit 0), the pan (bit 1) and the volume (bit 2) have reached
+C0:1DDF head their goals. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: 16-bit A, 16-bit index; carry clear: wait,
+C0:1DDF head set: go on. Clobbers A, Y, $5F-$60.
+C0:1E16 head Command 5, n: waits n frames. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: 16-bit A, 16-bit index;
+C0:1E16 head carry clear: wait. Clobbers A, Y, $5F-$60, $66.
+C0:1E27 head Command 6, n: turns the phase of one side of the effect's voices (n not 0), or not (0). In: 8-bit A,
+C0:1E27 head 16-bit index, D = 0, DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, Y, $34, $5F-$60.
+C0:1E3F eol $40 is track $0E, $80 track $0F
+C0:1E64 head Command 7: waits until something else has set $5E to 2. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out:
+C0:1E64 head 8-bit A when it waits, else 16-bit A, 16-bit index; carry clear: wait, set: go on. Clobbers A, $5E,
+C0:1E64 head $5F-$60.
+C0:1E76 head Command 8, n: the commands up to the next command 9 run n times, with $FF for ever. In: 8-bit A, 16-bit
+C0:1E76 head index, D = 0, DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, Y, $5F-$60, $62-$64.
+C0:1E89 head Command 9: back to the last command 8, while its count is not used up. In: 8-bit A, 16-bit index, D = 0,
+C0:1E89 head DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, $5F-$60, $64.
+C0:1EA2 head Command 10: when $5E is 2, sets it to 1 and skips the byte behind this command, a command of one byte.
+C0:1EA2 head In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A,
+C0:1EA2 head $5E, $5F-$60.
+C0:1EBC head Command 11: stops the effect and gives its track the volume of the settings back. In: 8-bit A, 16-bit
+C0:1EBC head index, D = 0, DB = 0. Out: 16-bit A, 16-bit index; carry set: go on. Clobbers A, $34, $5F-$60.
+C0:1ECA eol $FF stops the effect
+C0:1F0A eol the setting has 6 bits
+C0:1F26 head Not used: Sound_SendCommand without a pause for interrupts, and with the data bank for the ports. In: A =
+C0:1F26 head command, $36-$38 = its values, D = 0, DB = 0. Keeps the widths; clobbers A, $34, $35.
+C0:1F54 head Sound_SendCommand for code in other banks.
+C0:1F58 head Sends a command with its three values as soon as the sound CPU has taken the last one. Interrupts are off
+C0:1F58 head while it writes, and let in between two looks at the port. In: A = command (low byte), $36-$38 = values, D
+C0:1F58 head = 0; any widths. Out: widths and flags as before. Clobbers the low byte of A, $34, $35.
+C0:1F92 head Forgets the effects that wait, and stops the stream and the script. In: D = 0, 16-bit index, any width of
+C0:1F92 head A. Out: widths and DB as before. Clobbers A, $34, $3A, $4E, $51, $57-$59, $5E, $65.
+C0:1FB7 head Loads a song with its samples and starts it. The list of samples may start the song before its last
+C0:1FB7 head samples are sent. In: A = song (low byte), $02 = page in the song memory of the sound CPU, counted from
+C0:1FB7 head $4000, $04 = bits: 0: the song is there already, 1: no samples, 2: do not start it, 3: leave stream,
+C0:1FB7 head script, effects and the old song alone; D = 0, 16-bit index, any width of A. Out: widths and DB as
+C0:1FB7 head before. Clobbers A, X, Y, $00-$01, $1E-$1F, $34-$38, $3A, $4E, $51, $57-$59, $5E, $65, $68-$6D, $7B-$80,
+C0:1FB7 head $86, $87 and the buffer 7F:D100. With bit 0 set and bit 1 clear, X is no song entry: nothing calls it
+C0:1FB7 head so.
+C0:1FE8 eol bit 0: a song plays
+C0:200E eol number 0 has no song
+C0:202D eol length of the song
+C0:2059 eol three bytes for each command
+C0:2092 eol $FE: start the song now
+C0:2099 eol $FF: the end
+C0:20C5 eol length in groups of three bytes
+C0:20FB head Starts the song that is loaded, unless bit 2 of $04 forbids it, and sends the volumes of the settings. In:
+C0:20FB head 8-bit A, D = 0, $02 = page of the song. Out: the same widths. Clobbers A, $34-$37, $86.
+C0:2118 head Sound_SendVolumes for code in other banks.
+C0:2126 head Sends the volumes of songs and effects from the settings; a setting v above 0 becomes 4 * v + 3. In: D = 0,
+C0:2126 head any widths. Out: widths as before. Clobbers the low byte of A, $34-$37.
+C0:214E head Not used: sends Y groups of three bytes, each with a command of its own. In: X = address in the bank DB, Y
+C0:214E head = groups, 8-bit A, 16-bit index, D = 0. Out: the same widths; X behind the bytes, Y = 0. Clobbers A, $34.
+C0:2181 head Sends a whole sample, 78 bytes with each command. The last command sends what lies behind the sample, too.
+C0:2181 head In: X = address in the bank DB, Y = length in groups of three bytes, D = 0, 16-bit index, any width of A.
+C0:2181 head Out: 8-bit A, 16-bit index; X behind the bytes that were sent. Clobbers A, Y, $34.
+C0:21EE head Sends the last 75 of 78 bytes, from the first to the last; the command has taken the first three. Each
+C0:21EE head group of three waits until bit 7 of port 0 has turned: here first until it is set, in the twin routine
+C0:21EE head until it is clear. In: X = address of the 78 bytes in the bank DB, D = $2100, 8-bit A, 16-bit index. Out:
+C0:21EE head the same. Clobbers A.
+C0:23CA head Like Sample_SendTail78Set, but waits first until bit 7 of port 0 is clear.
+C0:25A6 head Plays an effect from its record: an effect of the sound CPU, a script or a stream. Takes the track that
+C0:25A6 head is free ($0E first), or the one whose effect is not more important; a stream or a script takes the place
+C0:25A6 head of the one that runs, when it is not less important. In: A = bank and X = address of the record, $00 =
+C0:25A6 head pan ($40 is the middle), D = 0, 16-bit index, any width of A. Out: widths, DB and Y as before; low byte
+C0:25A6 head of A = 0 or 1, the track, or $FF: not played. Clobbers A, X, $34-$4F, $51, $56-$67, $E7-$EC,
+C0:25A6 head $0100-$010E.
+C0:25BB eol $FF: an effect of the sound CPU
+C0:25BF eol $FE: a script
+C0:2621 eol track $0E plays an effect
+C0:2631 eol track $0F plays an effect
+C0:26B1 head Stops the stream and its note. In: 8-bit A, D = 0. Out: the same; interrupts are on. Clobbers A, $34, $3A,
+C0:26B1 head $4E, $51, $57.
+C0:26E5 head Starts a stream: sends the slot and the ring buffer of the first sample; the interrupt sends the samples.
+C0:26E5 head In: X = record in the bank DB, Y = track 0 or 1, $E7 = effect of the sound CPU, $00 = pan, 8-bit A, 16-bit
+C0:26E5 head index, D = 0. Out: 8-bit A, DB = bank of the sample, or unchanged when $3A is 2. Clobbers A, X, $34-$4F,
+C0:26E5 head $51, $56, $57, $E7-$EC.
+C0:26ED eol never taken: nothing sets $3A to 2
+C0:2738 eol the blocks begin behind the 9 bytes of the head
+C0:276F head Stops the script and its effect, and gives the track the volume of the settings back. In: 8-bit A, D = 0.
+C0:276F head Out: the same; interrupts are on. Clobbers A, $34, $5E, $65.
+C0:27DF head Starts a script. In: X = record in the bank DB, Y = track 0 or 1, $E7 = effect of the sound CPU, $00 = pan,
+C0:27DF head 8-bit A, 16-bit index, D = 0. Out: the same widths. Clobbers A, $5E-$67, $E7, $0100-$010E.
+C0:2828 head Plays an effect by its number. In: A = 0-$13D (16 bits), $00 = pan ($40 is the middle), D = 0, 16-bit
+C0:2828 head index, any width of A. Out: widths, DB, X and Y as before; low byte of A = 0 or 1, the track, or $FF:
+C0:2828 head not played. Clobbers A, $34-$4F, $51, $56-$67, $E7-$EC, $0100-$010E.
+C0:283D head Records of the effects 0-$13D, all in this bank.
+C0:2AB9 head Songs 0-$50: address of the packed song (none for number 0), address of its list of samples in this bank.
+C0:2C4E head Samples 0-$FE; six numbers have none.
+C0:2F4B head Samples of the songs: number (it is also the slot) and address in sound memory; $FE and a word: start the
+C0:2F4B head song now; $FF: the end.
+C0:360E head Records of the effects: effect of the sound CPU, kind, priority, and for scripts and streams what follows.
+F3:BA66 head The program of the sound CPU, packed.
+40:F0F0 head Unpacks the program of the sound CPU to 7F:0000, sends it to the IPL ROM, which starts it, and waits a
+40:F0F0 head moment. In: 16-bit index, D = 0, DB = 0. Out: widths and DB as before. Clobbers A, X, Y, $00-$02, $34,
+40:F0F0 head $68-$6D, $7B-$80 and 7F:0000-7F:38D6.
+40:F120 head Sends blocks to the IPL ROM: length, address, bytes; length 0 is the end and the address is the start. In:
+40:F120 head $00-$02 = address of the blocks, D = 0, DB = 0; any widths. Out: the widths as before. Clobbers A, X, Y.

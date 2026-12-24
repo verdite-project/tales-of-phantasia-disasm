@@ -44,11 +44,14 @@ make check                                     # everything that has to stay tru
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
 callers, or every use of a RAM address.
 
+What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/formats/README.md](docs/formats/README.md).
+
 ## Where it stands
 
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
-| Code found | 96,931 bytes, not complete | `python tools/dis/trace.py` |
-| Packed data | 1,186 blocks as files, rebuilt byte-identical | `python tools/formats/packing.py verify` |
+| Code found | 481,759 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
+| Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
+| Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Names | begun | `python tools/lint.py` |

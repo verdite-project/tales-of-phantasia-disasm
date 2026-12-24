@@ -74,8 +74,5 @@ CA:9C13 local newWords
 CA:9C1A local newWord
 CA:9C2E local count
 
-# Tables of pointers to packed blocks, and the unpacked directory
-C1:EB1E routine Packing_GetNumberedBlock
-C1:EB3E table Packing_NumberedBlocks
-E8:0000 table Map_ScriptBlocks
+# The unpacked directory of the maps
 60:0000 table MapDirectory

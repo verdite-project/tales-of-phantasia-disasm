@@ -35,7 +35,7 @@ code C6:819E-C6:86D3 m16 x16 t1
 code C6:86D3-C6:8764 m8 x16 t1
 code C6:8764-C6:8C4F m16 x16 t1
 code C6:8C4F-C6:8C8C m16 x16 t1
-code C6:9ACD-C6:9B21 m16 x16 t1
+code C6:9ACD-C6:9B21 m8 x16 t1
 code C6:9B21-C6:9B81 m16 x16 t1
 code C6:9B81-C6:9BC8 m8 x16 t1
 code C6:9BC8-C6:9C68 m16 x16 t1
@@ -48,22 +48,21 @@ code C6:9EEA-C6:9F15 m8 x16 t1
 code C6:9F15-C6:9FA5 m8 x16 t1
 code C6:9FA5-C6:9FD0 m8 x16 t1
 code C6:9FD0-C6:A192 m8 x16 t1
+code C6:A192-C6:A1F0 m16 x16 t2
 code C6:A1F0-C6:A6C8 m16 x16 t1
 code C6:A6C8-C6:A765 m8 x16 t1
-code C6:A864-C6:A98E m16 x16 t1
-code C6:A98E-C6:ACAC m8 x16 t1
+code C6:A864-C6:A98D m8 x16 t1
+code C6:A98D-C6:ACAC m8 x16 t1
 code C6:ACAC-C6:ACAD m8 x16 t1
 code C6:CC4F-C6:CD85 m8 x16 t1
-jumptable C6:CD85-C6:CDAF site=C6:CCEF bank=C6 m16 x16
+jumptable C6:CD85-C6:CDAF site=C6:CCEF,C6:CD77 bank=C6 m16 x16
 code C6:CDAF-C6:CE7F m16 x16 t1
 code C6:CE87-C6:CEAC m16 x16 t1
 code C6:CEAC-C6:CED8 m16 x16 t1
 code C6:CED8-C6:CF1E m16 x16 t1
 code C6:CF1E-C6:CF81 m16 x16 t1
 code C6:CF81-C6:D018 m16 x16 t1
-code C6:D018-C6:D148 m16 x16 t1
-code C6:D148-C6:D149 m16 x16 t1
-code C6:D149-C6:D1C3 m8 x16 t1
+code C6:D018-C6:D1C3 m16 x16 t1
 code C6:D1C3-C6:D232 m16 x16 t1
 code C6:D232-C6:D275 m16 x16 t1
 code C6:D275-C6:D2B6 m16 x16 t1
@@ -97,6 +96,7 @@ code C6:DB1E-C6:DB4B m16 x16 t1
 code C6:DB4B-C6:DBB4 m8 x16 t1
 code C6:DBB4-C6:DBDE m16 x16 t1
 code C6:DBDE-C6:DBFD m8 x16 t1
+code C6:DBFD-C6:DBFE m16 x16 t2
 code C6:DBFE-C6:DC6E m8 x16 t1
 code C6:DC6E-C6:DCA7 m8 x16 t1
 code C6:DCA7-C6:DCCB m16 x16 t1

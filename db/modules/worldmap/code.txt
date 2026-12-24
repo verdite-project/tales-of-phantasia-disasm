@@ -6,11 +6,8 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
-code CA:74BE-CA:79E1 m16 x16 t1
-code CA:79E1-CA:7C04 m16 x16 t1
-code CA:7C04-CA:7CF8 m16 x16 t1
-code CA:7CF8-CA:7CF9 m16 x16 t1
-code CA:7CF9-CA:7E04 m16 x16 t1
+code CA:74BE-CA:7CF9 m16 x16 t1
+code CA:7CF9-CA:7E04 m8 x16 t1
 code CA:7E04-CA:8204 m8 x16 t1
 code CA:8204-CA:830A m16 x16 t1
 code CA:830A-CA:83BC m8 x16 t1

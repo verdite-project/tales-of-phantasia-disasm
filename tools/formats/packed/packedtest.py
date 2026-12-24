@@ -3,7 +3,7 @@
     python tools/formats/packed/packedtest.py mod [--build-dir build/packed-mod]
 
 Changes 64 bytes in the middle of one block of the background pictures (D6:0000), of the layouts of three maps and of the tiles of a map, so that these no longer
-pack as well as before, builds with --mod, and reads the new ROM: every packed block, at the address the linker gave it, must unpack to its
+pack as well as before, builds with --mod, and reads the new ROM: every block that no other codec has as a range, at the address the linker gave it, must unpack to its
 file (a block that another codec has as a file of its own is changed by the hook change_block of that codec), and every pointer in the directory of the maps must lead to the block it led to before. Without the emulator.
 """
 import argparse
@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-for _p in (ROOT, os.path.join(ROOT, "toolkit"), os.path.dirname(HERE), HERE):
+for _p in (ROOT, os.path.join(ROOT, "tools"), os.path.dirname(HERE), HERE):
     if _p not in sys.path:
         sys.path.append(_p)
 
@@ -61,7 +61,7 @@ def change(tree, blocks):
 def mod(build):
     game = profile.current()
     old, tree = game.read_rom(), build + "-assets"
-    blocks = L.blocks(old)
+    blocks = T.own_blocks(old)
     maps = map_directory.load(old).pointers()
     used = {to_off(a) for _at, kind, a in maps if kind == "MapLayout"}
     chosen = [b for b in blocks if b.address == 0xD60000]

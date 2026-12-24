@@ -1,107 +1,22 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-C0:2ABE +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AC3 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AC8 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2ACD +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AD2 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AD7 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2ADC +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AE1 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AE6 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AEB +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AF0 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AF5 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AFA +$3 ptr24  # ptrfield, trace.txt:27
-C0:2AFF +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B04 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B09 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B0E +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B13 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B18 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B1D +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B22 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B27 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B2C +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B31 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B36 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B3B +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B40 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B45 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B4A +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B4F +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B54 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B59 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B5E +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B63 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B68 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B6D +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B72 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B77 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B7C +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B81 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B86 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B8B +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B90 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B95 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B9A +$3 ptr24  # ptrfield, trace.txt:27
-C0:2B9F +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BA4 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BA9 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BAE +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BB3 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BB8 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BBD +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BC2 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BC7 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BCC +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BD1 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BD6 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BDB +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BE0 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BE5 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BEA +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BEF +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BF4 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BF9 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2BFE +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C03 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C08 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C0D +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C12 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C17 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C1C +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C21 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C26 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C2B +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C30 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C35 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C3A +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C3F +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C44 +$3 ptr24  # ptrfield, trace.txt:27
-C0:2C49 +$3 ptr24  # ptrfield, trace.txt:27
 C1:CED8 +$9 ptr24  # loaded at C1:CCB9/C1:CCC2 as address and bank
 C1:EB3E +$102 ptr24  # ptrfield, trace.txt:28
-C1:FE12 +$1C5 ptr24  # loaded at C1:FDBB/C1:FDC3 as address and bank
-C2:15E8 +$6B8 ptr16 bank=C2  # loaded at C2:BB76 into pointer $0088
-C2:15EA +$6B6 ptr16 bank=C2  # loaded at C2:BB83 into pointer $0088
-C2:15EC +$6B4 ptr16 bank=C2  # loaded at C2:BB8F into pointer $0088
-C2:15EE +$6B2 ptr16 bank=C2  # loaded at C2:BB9B into pointer $0088
-C2:15F0 +$6B0 ptr16 bank=C2  # loaded at C2:BBBA into pointer $0088
-C2:15F2 +$6AE ptr16 bank=C2  # loaded at C2:BBC6 into pointer $0088
-C2:15F4 +$6AC ptr16 bank=C2  # loaded at C2:BBD3 into pointer $0088
-C2:15F6 +$6AA ptr16 bank=C2  # loaded at C2:BBE0 into pointer $0088
-C2:15F8 +$6A8 ptr16 bank=C2  # loaded at C2:BBED into pointer $0088
-C2:15FA +$6A6 ptr16 bank=C2  # loaded at C2:BBFA into pointer $0088
 C2:8D57 +$18 ptr24  # loaded at C2:8CBD/C2:8CC9 as address and bank
 C2:8D57 +$18 ptr24  # ptrfield, trace.txt:29
-C2:B8C7 +$3 ptr24  # loaded at C8:DE77/C8:DE7F as address and bank
-C2:BC36 +$18 ptr16 bank=C2  # loaded at C2:BC25 into pointer $0088
-C4:2E5E +$BE ptr16 bank=C4  # loaded at C4:0052 into pointer $0088
-C4:38FF +$38 ptr16 bank=C4  # loaded at C4:38F1 into pointer $0088
+C2:BF0F +$F ptr24  # loaded at C2:BE14/C2:BE1C as address and bank
+C6:5CD7 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
+C6:5CDA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
+C6:5CDD +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
+C6:5CE0 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
+C6:5DB4 +$8 ptr16 bank=C6  # loaded at C6:5DA3 into pointer $0010
+C6:603C +$8 ptr16 bank=C6  # loaded at C6:602C into pointer $0010
+C6:6463 +$6 ptr16 bank=C6  # loaded at C6:6442 into pointer $0010
+C6:689E +$2 ptr16 bank=C6  # ptrfield, seeds.txt:269
+C6:68A4 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:269
+C6:68AA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:269
 C6:6BEF +$24 ptr24  # loaded at C6:6BC6/C6:6BD3 as address and bank
 C6:6BEF +$24 ptr24  # ptrfield, trace.txt:30
-C7:FA43 +$A ptr16 bank=C7  # loaded at C7:FA10 into pointer $0088
-C8:023B +$3 ptr24  # loaded at C8:045C/C8:0465 as address and bank
+C6:6D12 +$C ptr16 bank=C6  # loaded at C6:6CFD into pointer $0010
 E8:0000 +$12C ptr24  # loaded at C6:79D6/C6:79E4 as address and bank
 E8:0000 +$12C ptr24  # ptrfield, trace.txt:31
