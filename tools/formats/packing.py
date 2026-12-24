@@ -22,7 +22,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-for _p in (ROOT, os.path.join(ROOT, "toolkit"), HERE):
+for _p in (ROOT, os.path.join(ROOT, "tools"), HERE):
     if _p not in sys.path:
         sys.path.append(_p)
 

@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-for _p in (ROOT, os.path.join(ROOT, "toolkit"), os.path.dirname(HERE), HERE):
+for _p in (ROOT, os.path.join(ROOT, "tools"), os.path.dirname(HERE), HERE):
     if _p not in sys.path:
         sys.path.append(_p)
 

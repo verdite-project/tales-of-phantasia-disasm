@@ -13,7 +13,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path[:0] = [_ROOT, os.path.join(_ROOT, "toolkit"), HERE]
+sys.path[:0] = [_ROOT, os.path.join(_ROOT, "tools"), HERE]
 
 from snesdis import profile             # noqa: E402
 from snesdis.c816 import canon, fa, to_off      # noqa: E402
