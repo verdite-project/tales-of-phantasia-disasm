@@ -1,0 +1,85 @@
+C7:F4CF head Unpacks a block into work RAM (docs/formats/packing.md). Called with jsl. In: A (low byte) = bank of the block, Y = its
+C7:F4CF head address, X = where to, DB = $7E or $7F and with X the place; D = 0; 16-bit index registers, any width of A. Out: X = address
+C7:F4CF head behind the last byte written. Clobbers A, Y, $68, $69, $6A-$6D, $7B-$80; keeps DB and all flags. The block has to end in the
+C7:F4CF head bank it starts in: Y does not carry into the bank.
+C7:F4CF head The packed length decides where $81 and $83 end, not the unpacked one: the packer's end mark can leave one byte more in RAM.
+C7:F4E0 pre The first byte of the block is its kind: $81 copies, $83 copies and runs, any other value: stored.
+C7:F4F0 pre Kind $81. Y counts from here on; packedByte adds the eight other bytes of the header.
+C7:F4F5 eol packed length, low word; the high word is not read
+C7:F504 eol which of the two copies of the loop: the operands of mvn hold the bank
+C7:F50B pre Eight flags, bit 0 first. The 1 that sec shifts in above them shows when they are used up.
+C7:F519 eol flag 1: a byte as it is
+C7:F526 pre Flag 0: a pair. First byte and low nibble of the second: distance; high nibble: length less 3.
+C7:F533 eol X + length nibble * $1000 - pair = X - distance; the carry of adc does not count
+C7:F53F eol goes upwards byte by byte: a distance below the length repeats what was just written
+C7:F54F pre The same for bank $7E.
+C7:F592 pre Any other kind: the bytes follow the header as they are. Y counts from the start of the block.
+C7:F59A eol unpacked length, low word
+C7:F5AD eol tested after the byte: a length of 0 would copy 65,536
+C7:F5B1 pre Kind $83. As $81, but a pair whose second byte is $F0 or more is a run.
+C7:F616 pre Low nibble of the second byte not 0: a run of the first byte, nibble + 3 long. 0: length less 19 in the first byte, and a third
+C7:F616 pre byte with the value.
+C7:F639 pre In: A = the value, on the stack the length less 2. One byte is written, mvn repeats it.
+C7:F652 pre The same for bank $7E.
+C7:F6BC pre In: A = the value, on the stack the length less 2.
+C7:F6D4 head Writes a picture that is stored as its difference from another one to work RAM, through WMDATA (docs/formats/packing.md).
+C7:F6D4 head Called with jsl. In: A (low byte) = bank of the difference, X = its address, differenceBase = address of the other picture,
+C7:F6D4 head WMADD = where to; D = 0; 16-bit index registers. Out: differenceBase behind the bytes that were passed. Clobbers A and
+C7:F6D4 head X; keeps Y, DB and all flags. The only caller has the unpacked block at 7F:0000 as difference and one at 7F:4000 as base.
+C7:F6DB eol D = 0 clears the high byte of A
+C7:F6E3 pre 1-127: so many new bytes follow. They take the place of as many bytes of the base.
+C7:F6FB pre 128-255: the next n - 126 bytes (2-129) are those of the base.
+C9:D974 head Unpacks tile words, the entries of tile maps and metatiles (docs/formats/packing.md). Called with jsl. In: A (low byte) =
+C9:D974 head bank of the packed words, Y = their address, DB and X = where to; D = 0; 16-bit index registers. Clobbers A, X, Y, $68, $69,
+C9:D974 head $6A, $6C, $6D, $79, $7B-$80; keeps DB and all flags. The number of words is taken to be a multiple of 4 and not 0.
+C9:D988 eol length in bytes of what comes out
+C9:D991 pre Two bits of pattern for each group of four words, so a byte for 16 words, lie between the length and the low bytes.
+C9:D9A3 pre The low bytes of four words. Bits 11: four bytes follow.
+C9:D9A9 eol the 1 that was behind the bits goes in from the right again
+C9:D9D2 pre Bits 01: one byte for all four.
+C9:D9E7 pre Bits 10: two bytes n, m for n, n+1, m, m+1.
+C9:D9FD pre Bits 00: one byte n for n, n+1, n+16, n+17: a square of 16 x 16 pixels.
+C9:DA1D pre The high bytes: pairs of a value and a number of words, until all words have one.
+C9:DA20 eol tdc before it has cleared the high byte, which tay copies
+C6:6E32 head Unpacks a block into work RAM. Called with jsl. In: packedSource ($F1-$F3) = address of the block, unpackDest ($F4-$F6) =
+C6:6E32 head where to, in bank $7E or $7F; D = 0; 16-bit index registers, any width of A. Clobbers A and the cells of
+C6:6E32 head Packing_Unpack; keeps X, Y, DB and all flags.
+C6:7ADC head Unpacks a block to 7F:D100 and the tile words in it to bank $7F. Called with jsl. In: packedSource ($F1-$F3) = address of the
+C6:7ADC head block, unpackDest ($F4) = address in bank $7F ($F6 is not read); D = 0; 16-bit index registers, any width of A. Clobbers A,
+C6:7ADC head Y and the cells of Packing_Unpack and Packing_UnpackTileWords; keeps X, DB and all flags.
+C6:7049 head Unpacks the directory of the maps to 7F:0000 and copies the record of a map to mapRecord. Called with jsr. In: mapNumber;
+C6:7049 head D = 0; 16-bit index registers, any width of A. Out: X = 0 and $10 = 0, the place in the record. Clobbers A, Y, packedSource,
+C6:7049 head unpackDest and the cells of Packing_Unpack; keeps DB and all flags. Always 256 bytes are copied, whatever the record's length.
+C6:706C eol first word: where the records start; then a word for each map, counted from there
+C6:77F5 head Unpacks the tiles of a map to 7F:0000 and prepares DMA channel 0 to send them to VRAM; the caller starts it. Called with jsr.
+C6:77F5 head In: A (16 bits) = VRAM address in words, X = place of the block's pointer in mapRecord, $F1 = low word of that pointer, $12 =
+C6:77F5 head the same + 5, the place of the unpacked length; D = 0; DB shows the registers; 16-bit index registers. Out: $1384 and $14 =
+C6:77F5 head bank of the block. Clobbers A, $F3, unpackDest and the cells of Packing_Unpack; keeps X, Y, DB and all flags.
+C6:7836 head Unpacks the layout of a map, its layers as numbers of metatiles, to 7F:0000. Called with jsr. In: $10 = place in mapRecord of the
+C6:7836 head pointer in front of that of the layout; D = 0; 16-bit index registers. Out: $10 = place of the pointer of the layout. Clobbers
+C6:7836 head A, X, Y, packedSource, unpackDest, the cells of Packing_Unpack and, for a layout in squares, $00-$02, $04-$06, $08-$0A, $12, $13,
+C6:7836 head WMADD and 7F:4000-7F:6FFF; keeps DB and all flags. A layout whose first byte is not 0 is cut into squares and is put together here (docs/formats/packing.md).
+C6:7866 pre The block goes to 7F:4000, and from there through WMDATA to where it was.
+C6:7889 pre A layer: the size of the squares ($22: 2 x 2, $44: 4 x 4 metatiles), width and height of the layer. $FF: the last one was before.
+C6:78A3 eol (height of a square - 1) * width: from the end of a row of squares to the next
+C6:78CF pre The head of a layer as the other code wants it: words with width and height in their high bytes, and two that are 0.
+C6:79C1 head Unpacks the script of a map, its events and behind them its texts, to mapScript (7E:BFA0). Called with jsl. In: mapScriptNumber;
+C6:79C1 head D = 0; DB shows the low cells; 16-bit index registers, any width of A. Out: mapTexts = address of the texts, mapTextLength,
+C6:79C1 head $13C0 = 0. Clobbers A, $00, $01, $12-$14, $16-$18, packedSource, unpackDest and the cells of Packing_Unpack; keeps X, Y, DB and all
+C6:79C1 head flags.
+C6:79C9 eol six bytes for each script: two addresses
+C6:79DD eol the place of the unpacked length in the head of the block
+C6:7A0C eol no block starts so
+C6:7A1E pre The texts go right behind the events.
+CA:9BAC head Writes a row of a world map, 128 words, to work RAM through WMDATA. Called with jsr. In: Y = row * 2, worldRows ($10-$12) =
+CA:9BAC head address of the table of rows of this map, WMADD = where to; D = 0; DB shows the low cells; 16-bit A and index registers.
+CA:9BAC head Clobbers A and Y; keeps X and DB. A word of the table is counted from its end, worldHeight * 2 bytes behind its start; $FFFF: the row
+CA:9BAC head is that of the map at ED:0000.
+CA:9BE2 head Writes a packed row of 128 words through WMDATA (docs/formats/packing.md). Called with jsl. In: A (low byte) = bank of the row, Y =
+CA:9BE2 head its address, WMADD = where to; D = 0; 16-bit index registers, any width of A. Clobbers A and Y; keeps X, DB, $00, $01, $04, $05 and all flags.
+CA:9BF9 pre Bit 7 clear: a word that is written n + 1 times.
+CA:9C13 pre Bit 7 set: n + 1 words follow.
+CA:9C38 eol $04 and $00 as they were
+C1:EB1E head Address of a block by its number in Packing_NumberedBlocks. Called with jsl. In: A (low byte) = number, 1-86; D = 0; 16-bit
+C1:EB1E head index registers, any width of A. Out: $BE-$C0 = address, with bank 0 when the number has no block. Clobbers A, $00, $01;
+C1:EB1E head keeps X, Y, DB and all flags.

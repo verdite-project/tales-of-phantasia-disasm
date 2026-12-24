@@ -10,4 +10,3 @@ code 40:F000-40:F002 m8 x16 t1
 code 40:F002-40:F012 m16 x16 t1
 code 40:F012-40:F01A m16 x16 t1
 code 40:F01A-40:F0F0 m8 x8 t1
-code 40:F0F0-40:F186 m8 x16 t1

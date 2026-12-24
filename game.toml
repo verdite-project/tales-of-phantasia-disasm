@@ -21,3 +21,9 @@ trap = []
 
 [plugins]
 emulator = "tools/game/emu.py"
+codecs = "tools/formats/plugin.py"              # docs/formats/README.md
+overlays = "tools/formats/packed/overlay.py"    # the directory of the maps, a packed block that is written as source
+
+[pointers]
+# The routines pass their arguments in these: an address for some, a place on the screen or lengths for others.
+number_cells = [0x00, 0x1A, 0x20]

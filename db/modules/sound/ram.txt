@@ -1,0 +1,63 @@
+# RAM of module sound.
+7E:0034 1 soundHandshake           note=bit 7 turns with each command; the sound CPU has taken it when bit 7 of port 0 is the other way round
+7E:0035 1 soundCommand
+7E:0036 1 soundValue1              note=for ports 1 to 3
+7E:0037 1 soundValue2
+7E:0038 1 soundValue3
+7E:003A 1 streamState              note=0: no stream, 1: a stream runs; 2 is asked for but never set
+7E:003B 3 streamSource             note=next bytes of the sample, and their bank
+7E:003E 2 streamGroupsLeft         note=groups of three bytes; below 1: the sample is over
+7E:0040 3 streamScript
+7E:0043 1 streamFrames             note=frames sent since the start or the last $FC
+7E:0044 2 streamSample
+7E:0046 2 streamGroups             note=groups of three bytes for each frame
+7E:0048 1 streamCommand
+7E:004A 1 streamRate               note=0-4: 78, 102, 150, 60, 30 bytes for each frame
+7E:004B 1 streamDelay              note=frames to send before the note starts; 0: it has started
+7E:004C 1 streamEffect             note=effect of the sound CPU that plays the ring buffer
+7E:004D 1 streamPan
+7E:004E 1 streamPhase              note=0: send, 1: start the note, 2: the sample is over
+7E:004F 2 streamBuffer             note=address in sound memory, $CFA8 or $D354
+7E:0051 1 streamWait               note=0: none, 1: frames, 2: position of the song
+7E:0052 1 streamWaitValue
+7E:0053 1 streamLoopCount
+7E:0054 2 streamLoop
+7E:0056 1 streamOtherBuffer        note=turns with each sample; 0: $D354
+7E:0057 1 streamTrack              note=1: track $0E, 2: track $0F, 0: none
+7E:0058 2 waitingEffects           note=for the tracks $0E and $0F, sent by the interrupt; 0: none
+7E:005A 2 waitingPans
+7E:005C 2 effectPriorities         note=of the effects last played on the tracks $0E and $0F
+7E:005E 1 effectScriptState        note=0: no script, 1: a script runs, 2: other code asks it to end
+7E:005F 3 effectScript
+7E:0062 2 effectScriptLoop
+7E:0064 1 effectScriptLoopCount
+7E:0065 1 effectScriptTrack        note=as streamTrack
+7E:0066 1 effectScriptWait
+7E:0067 1 effectScriptEffect       note=to be started with the next frame; 0: none
+7E:0086 1 playingSong
+7E:0087 1 loadedSong
+7E:0100 2 scriptPitch              note=fraction and value; the same for pan and volume
+7E:0102 1 scriptPitchGoal
+7E:0103 2 scriptPitchStep          note=0: it stands still
+7E:0105 2 scriptPan
+7E:0107 1 scriptPanGoal
+7E:0108 2 scriptPanStep
+7E:010A 2 scriptVolume
+7E:010C 1 scriptVolumeGoal
+7E:010D 2 scriptVolumeStep
+7F:D100 $1E80 songBuffer           note=unpacked song; its length is the word at $20
+30:7F01 9 soundVelocityCurve       note=settings kept in save RAM; for the places 0, 4 ... 32 of the curve
+30:7F0A 1 soundOutputMode          note=0: stereo, 1: mono, 2: stereo with the turned phases of the event surround
+30:7F0B 1 soundSongVolume          note=0-63
+30:7F0C 1 soundEffectVolume        note=0-63
+# Cells of the direct page that other code uses for other things.
+7E:0000 2 songLength               in=C0:1FB7-C0:20FB
+7E:0000 1 effectPan                in=C0:25A6-C0:283D
+7E:0002 1 songPage                 in=C0:1FB7-C0:2118
+7E:0004 1 songOptions              in=C0:1FB7-C0:2118
+7E:001E 2 timesThree               in=C0:1FB7-C0:20FB note=for a product with 3 or 5
+7E:00E7 1 effectNumber             in=C0:25A6-C0:283D note=of the sound CPU
+7E:00E9 1 effectPriority           in=C0:25A6-C0:283D
+7E:00EB 2 effectTemp               in=C0:25A6-C0:283D note=port 0; number of a sample
+7E:0000 3 programPointer           in=40:F0F0-40:F186
+7F:0000 $38D7 programBuffer        in=40:F0F0-40:F186

@@ -1,0 +1,6 @@
+# Tables at the start of a bank: the index register holds only the distance.
+C6:79D6 Map_ScriptBlocks
+C6:79E4 Map_ScriptBlocks+2
+C6:79F4 Map_ScriptBlocks+5
+C6:79FE Map_ScriptBlocks+3
+CA:9BB5 Packed_WorldRows0
