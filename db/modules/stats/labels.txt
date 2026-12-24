@@ -1,0 +1,22 @@
+# Values of the members, things and what they do (docs/battle.md, docs/formats/stats.md)
+C8:8929 routine Stats_ClearParty
+C8:898F routine Stats_SetUpMember
+C8:89AF table Stats_StartRoutines
+C8:89C5 routine Stats_FindBattlePlace
+C8:90C6 routine Stats_ReckonMember
+C8:931D routine Stats_CollectPowers
+C8:9357 routine Stats_SetPower
+C8:9383 table Stats_PowerRoutines
+C8:94F4 routine Stats_ApplyPowers
+C8:969A routine Thing_GetOffset
+C8:96DF routine Thing_GetField
+C8:977D routine Stats_AddThings
+C8:985A routine Stats_JoinThings
+C8:98DE routine Stats_AddSignedThings
+C8:997E routine Stats_AddSigned
+C8:99AF routine Stats_FindHighest
+C8:9A4F routine Stats_ResetMember
+C8:9ABB routine Stats_CountAble
+C8:9B06 routine Stats_CountMembers
+C8:9B2E routine Stats_CheckDefeat
+C8:9B8B routine Stats_TakePercent

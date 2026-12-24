@@ -1,0 +1,75 @@
+# RAM of a battle (docs/battle.md). Names with scope=battle hold in the ranges of context.txt: other code uses the cells for other things.
+7E:6A91 $600 members           of=Fighter   note=six; those in the places 0 to 3 fight, the first is the hero
+7E:8169 $800 enemies           of=Fighter   note=eight
+7E:BFA0 $800 sprites           of=Sprite  scope=battle   note=64 small pictures that move by themselves
+7E:C7A0 $C00 missiles          of=Missile scope=battle   note=64
+7E:2F00 $280 numbers           of=Number  scope=battle   note=eight numbers above the fighters
+7F:8000 $2940 monsters         of=Monster scope=battle   note=packed block 306, only while a battle is set up
+7F:C000 $1000 groups           scope=battle   note=packed block 0, only while a battle is set up
+
+# Which battle, and how it ends
+7E:03BA 1 battleMode           note=0 a common one, 1 the opening battle, 2 the show before the title
+7E:03BF 1 battleBackground
+7E:03C0 2 battleGroup          note=number of the group of enemies
+7E:03C2 1 battleResult         note=0 won, 1 lost, 2 fled
+7E:03C8 1 battleSurprise       note=bit 1 of the flags of the group: the enemies are nearer
+7E:0663 1 ableMembers          scope=battle   note=members who are not petrified, paralysed or dead
+7E:0664 1 enemiesLeft          scope=battle
+7E:0667 1 battleEnd            scope=battle   note=0 it goes on, 1 won or lost, 3 fled, 2 leave
+7E:0668 1 battleOutcome        scope=battle   note=0 won, 1 lost, 2 fled
+7E:0669 1 endStep              scope=battle   note=step of the victory, the defeat or the escape
+
+# The frame
+7E:00C5 1 battlePause          scope=battle   note=bits, any of them stops something; bit 7 a spell with a picture of its own
+7E:00C7 1 battleFrame          scope=battle
+7E:03C7 1 effectsOff           scope=battle   note=no sound effects
+7E:08C3 2 timeStop             scope=battle   note=frames in which the enemies stand still
+7E:08C5 1 thingRest            scope=battle   note=frames until the next thing can be used
+
+# The party
+7E:064F 8 battlePlaces         scope=battle   note=x of each place, a word
+7E:0691 2 partyLevels          scope=battle   note=a quarter of the sum of the levels
+7E:08C2 1 partyPowers          scope=battle   note=bits: 0 experience and money +20 %, 1 flee in half the time, 4 +10 %, 5 flee in 70 % of the time
+7E:0670 1 askedPlace           scope=battle   note=place of the member whom the player asks for a spell
+7E:0671 1 askedSpell           scope=battle
+7E:0672 2 bagPlace             scope=battle   note=twice the place of the thing in the bag
+7E:08CD 1 thingTargetKind      scope=battle
+7E:08CE 1 thingUse             scope=battle
+7E:08CF 2 thingTarget          scope=battle   note=record of the one who gets it
+7E:08D1 16 lensQueue           scope=battle   note=enemies whose values are to be shown
+7E:0946 1 enemiesDoubled       scope=battle   note=not 0: the enemies attack twice as hard
+
+# Blows
+7E:05FA 1 enemyChosen          scope=battle   note=number of the enemy that the hero goes for
+7E:0604 1 blowType             scope=battle   note=0 slash, 1 thrust, 2 the value in $28
+7E:060E 20 hitList             scope=battle   note=records of those who are touched, 0 behind the last
+7E:0622 20 hitX                scope=battle   note=a word for each in hitList
+7E:0636 20 hitY                scope=battle
+7E:08F1 1 greatBlows           scope=battle   note=bit 0 the party was struck hard, bit 1 it struck hard: more than 1/16 of the greatest HP
+7E:0941 2 damageCount          scope=battle   note=what the monsters $1F, $97 and $98 have taken
+
+# Escape
+7E:068C 1 fleeMarks            scope=battle   note=full marks, seven are needed
+7E:068D 1 fleeCount            scope=battle
+7E:068E 1 fleeNeeded           scope=battle   note=what a mark needs; $FF: no escape
+7E:0690 1 fleeSide             scope=battle   note=1 or $FF
+
+# Levels, experience, loot
+7E:08C8 2 levelMember          scope=battle   note=whose level is looked at
+7E:08CB 2 lootEnemy            scope=battle   note=whose loot is looked at
+
+# What the computer reckons
+7E:1800 $2C0 knownElements     scope=battle   note=four bytes for each kind of monster, two bits for each element: 1 half, 2 nothing, 3 double
+7E:1C00 48 spellValues         scope=battle   note=a word for each spell that member 3 or 6 can choose
+
+# What stays between the battles
+7E:0728 4 artButtons           note=arts of the hero: near, far, near with "Up", far with "Up"
+7E:14B3 3 gold
+7E:1484 2 foodBag1             note=food values, 200 at most
+7E:1486 2 foodBag2             note=2000 at most
+7E:1488 2 foodBag3             note=20000 at most
+7E:7091 37 knownArts           note=hero: bit 0 knows the art, bit 7 has mastered it
+7E:70B6 $A0 knownSkills        note=32 bytes for each place from 1 on, the spells from $1F on, for member 6 from $37 on: 0 not known, bit 7 switched off by the player
+7E:7156 37 artUses             note=how often the hero has used an art, 101 at most
+7E:8969 320 bagThings          note=low byte of the number of the thing
+7E:8AA9 320 bagCounts          note=bits 0 to 3 how many, bit 7: bit 8 of the number of the thing

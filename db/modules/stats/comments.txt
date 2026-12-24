@@ -1,0 +1,46 @@
+C8:8929 head A new game: the names that the members begin with (texts $F234 to $F23A), and nothing in the first 19
+C8:8929 head fields of artUses. A 8-bit, index 16-bit. Clobbers A, X, $20-$21, $88-$8A; keeps Y.
+C8:898F head Makes a member with the values it joins with. In: X = record, $20 = person from 1 (Stats_StartRoutines: 1
+C8:898F head to 7 the members, 8 to 11 the four of the opening battle). Then its place in the battle. A 8-bit, index
+C8:898F head 16-bit. Clobbers A, $00-$03; keeps X, Y. What it calls by a table is not counted.
+C8:89AF head Routine that fills a record with the values of a person, by the number of the person less 1. The values
+C8:89AF head stand in the code.
+C8:89C5 head Gives the member X a place in the battle: $20 pixels to the left of the leftmost one, and moves the others
+C8:89C5 head when it would come nearer than $20 to the edge; $90 when it is the first. A 16-bit, index 16-bit. Clobbers
+C8:89C5 head A, Y, $00-$03; keeps X.
+C8:90C6 head Reckons what a member has from its own values and the seven things that it wears: reach, attack, thrust,
+C8:90C6 head blow rests, criticalChance, defence, agility, luck, pushPower, evade, accuracy, resistances, elements,
+C8:90C6 head states of the blow, kind of the weapon. In: X = record. The powers of what is worn come after it
+C8:90C6 head (Stats_CollectPowers, Stats_ApplyPowers). A 8-bit, index 16-bit. Clobbers A, Y, $00-$05, $20-$21; keeps X.
+C8:931D head Sets the bits of powers1 to powers7 and partyPowers for the seven things that a member wears. In: X =
+C8:931D head record. A 8-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y. What it calls by a table is not
+C8:931D head counted.
+C8:9357 head The bit for one thing. In: A = thing, Y = record. A power is a use of $80 or more. A 16-bit, index 16-bit.
+C8:9357 head Clobbers A, Y, $00-$03, $20-$21; keeps X. What it calls by a table is not counted.
+C8:9383 head Routine of each power, from $80 on, 52 of them. Each sets one bit.
+C8:94F4 head What the powers change in the values of a member (docs/battle.md). In: X = record. A 8-bit, index 16-bit.
+C8:94F4 head Clobbers A, $00-$03, $20-$25; keeps X, Y.
+C8:969A head Out: Y = place of the thing A in Things. A = 0 changes nothing. In: A = number of a thing. A 16-bit, index
+C8:969A head 16-bit. Clobbers A, Y; keeps X.
+C8:96DF head A field of a thing. In: A = its offset in the record, Y = place of the record. Out: A = the value: words
+C8:96DF head for 3, 7, 9 and $21, a nibble for $16, $17, $1B and $1C, their upper nibbles with $80 to $83, else a byte.
+C8:96DF head With 0: $00-$02 = price. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y.
+C8:977D head Adds a field of all that a member wears to $00, up to $04. In: X = record, $02 = field, $00, $04. Out:
+C8:977D head $00. A 16-bit, index 16-bit. Clobbers A, Y, $00-$03, $20-$21; keeps X.
+C8:985A head Sets the bits of a field of all that a member wears in $00. In: X = record, $02 = field, $00. Out: $00. A
+C8:985A head 16-bit, index 16-bit. Clobbers A, Y, $00-$03, $20-$21; keeps X.
+C8:98DE head Adds a field with a sign, -127 to 127. The things from $100 on count as those $100 less. In: X = record,
+C8:98DE head $02 = field, $00. Out: $00. A 16-bit, index 16-bit. Clobbers A, Y, $00-$03, $20-$21; keeps X.
+C8:997E head Adds the byte A with its sign to $00, -127 to 127. A 16-bit, index 16-bit. Clobbers A, $00-$01; keeps X,
+C8:997E head Y.
+C8:99AF head $00 = the highest value of a field in all that a member wears, or $00 when that is higher. In: X = record,
+C8:99AF head $02 = field, $00. A 16-bit, index 16-bit. Clobbers A, Y, $00-$03, $20-$21; keeps X.
+C8:9A4F head Before the values are reckoned: no action, no effects, no powers, and the values without what changed them
+C8:9A4F head in a battle. In: X = record. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C8:9ABB head Counts the members who can fight (ableMembers) and adds the levels of all (partyLevels: a quarter of the
+C8:9ABB head sum). A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
+C8:9B06 head Out: A = $00 = members that are there, 0 to 4. A 16-bit, index 16-bit. Clobbers A, X, $00; keeps Y.
+C8:9B2E head Counts who can fight. When nobody can in four calls one after the other the battle is lost: battleOutcome
+C8:9B2E head 1, battleEnd 3. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
+C8:9B8B head Out: A = A * $20 / 100. In: A = number, $20 = per cent. A 16-bit, index 16-bit. Clobbers A, $00-$03,
+C8:9B8B head $20-$25; keeps X, Y.

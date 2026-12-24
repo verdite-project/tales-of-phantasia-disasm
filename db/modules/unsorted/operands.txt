@@ -23,5 +23,3 @@ CA:7FDF World_Records+13
 CA:7FEA World_Records+11
 CA:771D World_Records+17
 CA:7733 World_Records+19
-C1:EB2D Packing_NumberedBlocks
-C1:EB35 Packing_NumberedBlocks+2

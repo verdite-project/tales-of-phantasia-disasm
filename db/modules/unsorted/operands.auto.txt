@@ -1,7 +1,5 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:5AA2 .loword(data_C078A9)  # ptr24 low word to C0:5AA2, used by [$0088]
-C0:5AA9 ^data_C078A9  # ptr24 bank byte of the pointer at C0:5AA2
 C0:7A9D .loword(Packed_Block0027)  # ptrarg Y of the call at C0:7AA2
 C0:7AA0 ^Packed_Block0027  # ptrarg bank of the call at C0:7AA2
 C0:7ADD .loword(Packed_Block0034)  # ptrarg Y of the call at C0:7AE2
@@ -97,13 +95,6 @@ C0:E75C ^data_C0E979  # ptr24 bank byte of the pointer at C0:E763
 C0:E763 .loword(data_C0E979)  # ptr24 low word to C0:E763, used by [$0010]
 C0:F0FB .loword(Sound_DriverPacked)  # ptrarg Y of the call at C0:F100
 C0:F0FE ^Sound_DriverPacked  # ptrarg bank of the call at C0:F100
-C1:1E27 .loword(data_CA73D0)  # ptr24 low word to C1:1E27, used by [$0010]
-C1:1E3C .loword(data_CA7406)  # ptr24 low word to C1:1E3C, used by [$0010]
-C1:1E43 .loword(data_CA73EE)  # ptr24 low word to C1:1E43, used by [$0010]
-C1:1E48 ^data_CA73D0  # ptr24 bank byte of the pointer at C1:1E27
-C1:4866 .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
-C1:CC90 .loword(data_C1CB9C)  # ptr24 low word to C1:CC90, used by [$4322]
-C1:CC96 ^data_C1CB9C  # ptr24 bank byte of the pointer at C1:CC90
 C2:045C .loword(sub_C20DC6)  # ptrimm, seeds.txt:173
 C2:0473 .loword(sub_C20D66)  # ptrimm, seeds.txt:174
 C2:28F9 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C2:290B
@@ -689,17 +680,13 @@ C6:F8B5 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call 
 C6:F8B9 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F8C7
 C7:FC61 .loword(data_C7F722)  # ptr24 low word to C7:FC61, used by [$4302]
 C7:FC67 ^data_C7F722  # ptr24 bank byte of the pointer at C7:FC61
-C8:0010 .loword(Packed_Block0306)  # ptrarg Y of the call at C8:0015
-C8:0013 ^Packed_Block0306  # ptrarg bank of the call at C8:0015
-C8:0022 .loword(Packed_Block0000)  # ptrarg Y of the call at C8:0027
-C8:0025 ^Packed_Block0000  # ptrarg bank of the call at C8:0027
 C8:C782 .loword(Packed_Block0067)  # ptrarg Y of the call at C8:C787
 C8:C785 ^Packed_Block0067  # ptrarg bank of the call at C8:C787
 C8:C791 .loword(data_DA4968)  # xptr X holds the address, used as the index of C9:CF0B
 C8:C7AA .loword(data_C8C73E)  # ptr24 low word to C8:C7AA, used by [$4302]
 C8:C7B0 ^data_C8C73E  # ptr24 bank byte of the pointer at C8:C7AA
-C8:C7D4 .loword(sub_C80000)  # ptr24 low word to C8:C7D4, used by [$0088]
-C8:C7D9 ^sub_C80000  # ptr24 bank byte of the pointer at C8:C7D4
+C8:C7D4 .loword(Battle_SetUpEnemies)  # ptr24 low word to C8:C7D4, used by [$0088]
+C8:C7D9 ^Battle_SetUpEnemies  # ptr24 bank byte of the pointer at C8:C7D4
 C8:EE03 .loword(data_EF997C)  # ptr24 low word to C8:EE03, used by [$0088]
 C8:EE0A ^data_EF997C  # ptr24 bank byte of the pointer at C8:EE03
 C9:D26F .loword(data_C9D39D)  # xptr Y holds the address, used as the index of C9:D280

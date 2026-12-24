@@ -1,0 +1,5 @@
+# Names of module RAM (ram.txt) that other modules use for something else hold in these ranges only.
+C8:8929-C8:C73E scope=battle
+CB:16B5-CB:29E9 scope=battle
+# X and Y: records of a battle (structs.txt), or ptr: the address of something else.
+C8:8A4F-C8:9B52 X=Fighter:member Y=Fighter:member
