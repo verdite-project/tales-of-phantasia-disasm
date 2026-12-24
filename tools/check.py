@@ -3,8 +3,8 @@
     python tools/check.py [--build-dir build/x] [--jobs N]
 
 Each part is a process of its own with its own log in <build-dir>/check/. The toolkit's unit tests are
-split by test class; their number is compared with what the loader finds in the whole package. The parts that
-took longest the last time start first. No part is skipped: the exit status is 0 only when every one passed.
+split by test class; their number is compared with what the loader finds in the whole package. The build starts first,
+then the parts that took longest the last time. No part is skipped: the exit status is 0 only when every one passed.
 """
 import argparse
 import json
@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -34,6 +35,10 @@ def parts(build):
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
+
+
+# These copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
+AFTER_BUILD = {"packed-mod", "sound-errors"}
 
 
 def test_classes():
@@ -66,11 +71,17 @@ def main():
     logs = ROOT / a.build_dir / "check"
     logs.mkdir(parents=True, exist_ok=True)
 
+    built = threading.Event()
+
     def run(part):
         name, cmd = part
+        if name in AFTER_BUILD:
+            built.wait()
         start = time.time()
         with open(logs / (name + ".log"), "w", encoding="utf-8") as f:
             code = subprocess.run(cmd, cwd=ROOT / "tools" if name.startswith("unit-") else ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
+        if name == "build":
+            built.set()
         return name, code, time.time() - start
 
     times_file = ROOT / "build" / "check-times.json"
@@ -78,7 +89,7 @@ def main():
         times = json.loads(times_file.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         times = {}
-    todo = sorted(parts(a.build_dir), key=lambda part: -times.get(part[0], 1e9))
+    todo = sorted(parts(a.build_dir), key=lambda part: (part[0] != "build", -times.get(part[0], 1e9)))
     start, failed, ran = time.time(), [], 0
     with ThreadPoolExecutor(a.jobs) as pool:
         for name, code, took in pool.map(run, todo):

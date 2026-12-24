@@ -252,7 +252,7 @@ def verify():
 
 
 if __name__ == "__main__":
-    for _p in (os.path.dirname(os.path.dirname(HERE)), os.path.join(os.path.dirname(os.path.dirname(HERE)), "toolkit")):
+    for _p in (os.path.dirname(os.path.dirname(HERE)), os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools")):
         if _p not in sys.path:
             sys.path.append(_p)
     if sys.argv[1:] != ["verify"]:

@@ -6,3 +6,278 @@ seed 00:F002 m16 x16 t1      # Cop, Brk, EmulationCop
 seed 00:F012 m16 x16 t1      # Nmi, EmulationNmi
 seed 00:F016 m16 x16 t1      # Irq, EmulationIrq
 seed 00:F01A m8 x8 t1      # Reset
+
+# --- tables of code addresses, each reached by a jump through $88 with a return address pushed by `per next-1`
+
+# kinds of effect objects ($7E:2000,x, a byte, 0 = none): 151 far addresses, tight up to C4:FDA7; behind them the filler of the bank
+codetable C1:FE12-C1:FFD7 m16 x16 ptr24 site=C1:FD80,C1:FDD2
+
+# what each kind of person does (object field $11, a byte, * 20): ten handlers a kind, for the button bits tested one after
+# the other at C2:BB70-C2:BBFE; 86 kinds, tight up to C2:1CA0, the first handler
+codetable C2:15E8-C2:1CA0 m16 x16 site=C2:BC07
+# object field $3D * 2 of an object whose first byte is 9; tight up to C2:BC4E, its first target
+codetable C2:BC36-C2:BC4E m16 x16 site=C2:BC2F
+
+# commands of the scripts at $7E:BFA0, a byte each: all 256 words are there, $0000 = no such command; the last one is $FF, the end
+codetable C4:2E5E-C4:305E m16 x16 site=C4:005D
+
+# $7E:13D3 (0-12) * 4: 13 pairs of handlers; behind them is code (`jsr C4:3937 : rtl`). The second word is read by C4:3900
+codetable C4:38FF-C4:3933 m16 x16 site=C4:38FA,C4:38DA
+
+# $7E:1417 - 1: five handlers, tight up to C7:FA4D, the last of them
+codetable C7:FA43-C7:FA4D m8 x16 site=C7:FA2F,C7:FA3F
+
+# commands of the title and map scripts read through [$10]: 0-3
+codetable C0:E485-C0:E48D m16 x16 site=C0:E352,C0:E40D
+codetable C0:E7F9-C0:E801 m16 x16 site=C0:E64E,C0:E7AF
+
+# C2:3247, by $2D of the object: ten times the same "allowed" (C2:3541); tight up to the code at C2:34CC
+codetable C2:34B8-C2:34CC m16 x16 site=C2:3286
+# C2:613B, by the kind of the item (C8:9BBF, a byte, records of C2:2DA0): 0-11
+codetable C2:6206-C2:621E m16 x16 site=C2:614B
+# C2:84AD, by A of the caller: tight up to its first target
+codetable C2:86D7-C2:86E5 m16 x16 site=C2:8534
+# C2:BFB6, by the value less 3 (0-2 go elsewhere): 3-8, tight up to its first target
+codetable C2:CD2C-C2:CD38 m16 x16 site=C2:BFFD
+# C2:E4F4 and C2:C656, by the kind of the item, compared with 12 in front of both
+codetable C2:E6F0-C2:E708 m16 x16 site=C2:E501,C2:C663
+
+# arithmetic of the scripts, by the size of the variable (C4:00BD): byte, word, and two of three bytes. Each kind has the
+# operators between two operands (from the code of the operator less 4) and those that go with the assignment (bits 3-5 of
+# the first byte); the jumps for bytes come behind `sep #$20`. The tables stand one behind the other
+codetable C4:2D71-C4:2D7F m16 x16 site=C4:08A8               # C4:0899: seven comparisons
+codetable C4:2D7F-C4:2D91 m8 x16 site=C4:00F8                # C4:00ED: nine, bytes
+codetable C4:2D91-C4:2DA3 m16 x16 site=C4:01E4               # C4:01DB: nine, words
+codetable C4:2DA3-C4:2DB5 m16 x16 site=C4:02FA,C4:05E1       # C4:02F1, C4:05D8: nine, three bytes
+codetable C4:2DB5-C4:2DC3 m8 x16 site=C4:011E                # C4:0113: seven, bytes
+codetable C4:2DC3-C4:2DD1 m16 x16 site=C4:020C               # C4:0203: seven, words
+codetable C4:2DD1-C4:2DDF m16 x16 site=C4:032A,C4:0611       # C4:0321, C4:0608: seven, three bytes
+codetable C4:2DDF-C4:2DE7 m16 x16 site=C4:00C6
+# C4:0B89, by $01 of the caller: four
+codetable C4:2DE7-C4:2DEF m16 x16 site=C4:0B9E
+# C4:3DA9, by $00 of the caller: who starts an effect; 142, tight up to C4:9B69, one of its targets
+codetable C4:9A4D-C4:9B69 m16 x16 site=C4:3DB2
+# C4:78E2 and C4:7AE5, by $14 of the object, a direction 0-3; tight
+codetable C4:7B5C-C4:7B64 m16 x16 site=C4:78EC,C4:7AEF
+
+# C6:A776, by $13 of the object, 0-2; tight. C6:BAD5, by $14, 0-3; tight
+codetable C6:A784-C6:A78A m16 x16 site=C6:A780
+codetable C6:BBA0-C6:BBA8 m16 x16 site=C6:BADF
+# C6:C616, C6:C7B1 and C6:C8D6, by $17 of the object: how it walks; 8, tight
+codetable C6:DFEF-C6:DFFF m16 x16 site=C6:C620,C6:C7BB,C6:C8E0
+# two words a kind of object ($18): C6:6165 is run each frame (C6:C7D8, C6:C875, C6:C8BD, C6:C8F9), C6:6167 once by C6:01D1,
+# with the address from C4:11EF. 97 kinds, tight up to C6:62E9, a target
+codetable C6:6165-C6:62E9 m16 x16 site=C6:C7D8,C6:C875,C6:C8BD,C6:C8F9,C6:01D1
+# four directions each ($14 of the object); the tables stand one behind the other
+codetable C6:E8DB-C6:E8E3 m16 x16 site=C6:CA58,C6:CB5C,C6:DC1F
+codetable C6:E8E3-C6:E8EB m16 x16 site=C6:DE4A
+codetable C6:E8EB-C6:E8F3 m16 x16 site=C6:DF8F
+codetable C6:E8F3-C6:E8FB m16 x16 site=C6:C9FF
+# C6:CCE4 and C6:CD6C, by the kind of ground (compared with $1F); 21, tight up to the last of them
+codetable C6:CD85-C6:CDAF m16 x16 site=C6:CCEF,C6:CD77
+# C6:DE28, by the kind of ground 5-10
+codetable C6:DEE3-C6:DEEF m8 x16 site=C6:DE34
+# pairs of a number and an address up to the number $FFFF; C6:E921 looks the number up
+codetable C6:F7FF-C6:F871 m16 x16 stride=4 site=C6:E946
+codetable C6:F875-C6:F893 m16 x16 stride=4 site=C6:E969
+
+# C8:DDD3 and C8:E2CF, by the command of a text or menu script: 0-4, $4001 and $4006
+codetable C8:EF1C-C8:EF2A m16 x16 site=C8:DDDD,C8:E2D9
+
+# --- places the game reaches with the wrong width of A (faults of the original; the bytes are those of the other width)
+
+setmx C1:1039 m8      # C1:102D comes with 16 bits, but only when $0667 is not 0, and then C1:1037 leaves
+setmx C1:4BDC m16     # C1:4B8B comes with 8 bits: `lda #$40 : brk`. Written for 16 (C1:4BBE)
+setmx C0:48C1 m8      # C0:48B9 comes with 16 bits; the bytes `cmp #$03 : bne` are for 8 (C0:48AC)
+setmx C6:B119 m16     # `lda #$00FF`, with 8 bits from C6:B0E3: a BRK
+setmx C6:B6B1 m16     # the same in the copy at C6:B67B
+setmx C1:49FB m16     # C1:49AA, the same as C1:4B8B
+setmx C0:5973 m8      # C0:596B, the same as C0:48B9
+# the routines that look for a free object or effect (CA:134F, C1:FDE8) are called with 8 bits; when there is none, `bcs`
+# goes to code for 16
+setmx C5:5BEC m16     # C5:5BBC
+setmx C5:5DD7 m16     # C5:5DAE
+setmx C5:9511 m16     # C5:94E8
+setmx C5:CB16 m16     # C5:CAE6
+setmx C5:DB6E m16     # C5:DB5D
+setmx C5:DFF7 m16     # C5:DFE6
+setmx C4:51C5 m16     # C4:5199
+setmx C4:ABB3 m16     # C4:AB5F, C4:AB79
+setmx C4:F0B5 m16
+nobranch C5:4F8B      # `bmi` behind `cmp #$00`, with A between 0 and $1F (C5:4F83): never taken, and the widths would be wrong
+# nine copies of one routine, called with 8 bits and once (`rep #$20` in front of the call) with 16: the CPU then reads
+# `cmp #$F058 : ora ($60,x)`, and goes on at the `sep #$20` behind it
+setmx C7:3198 m8
+setmx C7:5961 m8
+setmx C7:5EC1 m8
+setmx C7:63AB m8
+setmx C7:8CC5 m8
+setmx C7:A1A4 m8
+setmx C7:ABCF m8
+setmx CA:01DB m8
+setmx CA:07EF m8
+
+# --- tables of `jmp (t,x)` and `jsr (t,x)` whose end the tracer does not see
+
+# steps of the scenes in bank C5 ($06EC): each table ends where its first step begins
+tablelen C5:00A2 14      # behind the 14 stand bytes that are no addresses of this bank's code (`80 FE 10 FF`)
+tablelen C5:4D10 7
+tablelen C5:5974 8
+tablelen C5:5B27 7
+tablelen C5:5D66 7
+tablelen C5:94A0 7
+tablelen C5:CA3F 6
+tablelen C5:DB84 5
+# steps of an opponent (field $02): the tables end at the routine behind them
+tablelen C7:273D 7       # C7:26F7
+tablelen C7:57FD 7       # C7:57C0
+tablelen C7:5D45 7       # C7:5D08
+tablelen C7:821E 6       # C7:81E1
+tablelen C1:2F41 37      # then bytes such as `AF AF A6 A7`
+tablelen C3:B186 45      # then `10 00 00 FF`: values, the first is no code
+# steps the tracer cannot judge before it knows with which widths C7:F0E4 and C7:06EE come back (16 bits, from `rep #$20`)
+seed C7:2BA4 m16 x16 t1 entry      # C7:26E9, entry 4
+seed C7:5C3B m16 x16 t1 entry      # C7:57B2, entry 3
+seed C7:6127 m16 x16 t1 entry      # C7:5CFA, entry 3
+seed C7:8526 m16 x16 t1 entry      # C7:81D5, entry 5
+
+# --- more tables read into $88
+
+# C6:0838, by the direction of the object ($14)
+codetable C6:08A2-C6:08AA m8 x16 site=C6:0844
+# C6:0CC8, by the direction; tight
+codetable C6:0CD7-C6:0CDF m16 x16 site=C6:0CD2
+# C6:0E07 and C6:0EC6, by $1F of the object, 0-18: where the thing is put and how it moves; the first ends at C6:0E3D, a target,
+# the second at the code C6:128F (`sep #$20`)
+codetable C6:0E17-C6:0E3D m8 x16 site=C6:0E13
+codetable C6:1269-C6:128F m16 x16 site=C6:0ED0
+# C6:1AE5, by the low byte of $2154 and C6:1B5F, by $4B of the object; both tight
+codetable C6:1C71-C6:1C79 m16 x16 site=C6:1AEF
+codetable C6:1C2D-C6:1C35 m16 x16 site=C6:1B69
+# C6:1DCC, an angle (C3:E3DB) of 36 steps; tight
+codetable C6:1E14-C6:1E5C m16 x16 site=C6:1DDB
+# C6:3FCA, by $25 of the object, and C6:4392, by the direction; tight
+codetable C6:3FDB-C6:3FE1 m16 x16 site=C6:3FD4
+codetable C6:43FB-C6:4403 m16 x16 site=C6:439C
+# C6:514D: four, then the lists of sprites that C6:513B passes on (C6:5267)
+codetable C6:525F-C6:5267 m16 x16 site=C6:5157
+# C6:E069 and C6:E145, by the direction ($14), C6:E0C8, by $21; in front of the tables at C6:E8DB
+codetable C6:E8CB-C6:E8D3 m16 x16 site=C6:E073,C6:E14F
+codetable C6:E8D3-C6:E8DB m16 x16 site=C6:E0D2
+# C4:8C63, by $14C1; tight
+codetable C4:8CF6-C4:8D0A m8 x16 site=C4:8CF2
+
+# C2:045C and C2:0473: which of two routines copies the tiles of a person
+seed C2:0D66 m8 x16 t1
+seed C2:0DC6 m8 x16 t1
+ptrimm C2:045C bank=C2
+ptrimm C2:0473 bank=C2
+ijump C2:0659 C2:0D66 C2:0DC6
+ijump C2:078C C2:0D66 C2:0DC6
+ijump C2:0906 C2:0D66 C2:0DC6
+ijump C2:0B7C C2:0D66 C2:0DC6
+
+setmx C7:8585 m16     # C7:8536 comes with 8 bits, but is never reached: A was 0 and is $FF behind the `dec` (C7:8530)
+setmx C7:5C8D m16     # C7:5C62 comes with 8 bits when field $2F is not 0; the constant is for 16 (C7:5C8B)
+setmx C7:619F m16     # C7:6174, the same
+
+# --- addresses of code kept in RAM
+
+# C8:044E: by the kind of the actor ($01) less 1, kept in its fields $96-$98: how it is drawn. 176 kinds, up to the code C8:044B
+codetable C8:023B-C8:044B m16 x16 ptr24 site=C7:EB9E,C7:EC41,C7:ED6A,C7:EE14,C7:F1F2,C7:F21D,C7:F2AE,C7:F2D9,C7:F3E5
+
+# field $27 of a balloon over a person's head (C2:742D, C4:8B93, CA:84F5): six, up to the sprites at C6:C4A0
+codetable C6:C494-C6:C4A0 m8 x16 site=C6:C2A4
+
+# fields $2D and $4C: what a person does by itself, and when it is spoken to; set by the routines of the tables at C6:F7FF and C6:F875
+immslot C6:EB41-C6:EBAF $002D m16 x16
+immslot C6:F378-C6:F396 $002D m16 x16
+immslot C6:F92F-C6:F98D $004C m16 x16
+ijump C6:E956 slot=$002D C6:EBDB
+ijump C6:E979 slot=$004C C6:F996
+
+# field $2F of an effect: C4:6EB6 and C4:72F3
+immslot C4:6EB6-C4:6EBC $002F m16 x16
+immslot C4:72F3-C4:72F9 $002F m16 x16
+ijump C4:718E slot=$002F C4:71E5
+
+# C4:3DBA keeps an address ($10) in the first free one of $149C and $149E: work for the blank between two pictures (C4:3DE1)
+ptrarg C4:3DBA $10 bank=C4
+seed C4:823C m16 x16 t1      # C4:822B, C4:8234
+seed C4:8452 m16 x16 t1      # C4:8478
+seed C4:997C m16 x16 t1      # C4:99A2
+seed C4:ACFE m16 x16 t1      # C4:AD25
+seed C4:AD42 m16 x16 t1      # C4:AD65
+seed C4:B536 m16 x16 t1      # C4:B55D
+seed C4:F0D9 m16 x16 t1      # C4:F0C4
+seed C4:FDFD m16 x16 t1      # C4:FE23
+ijump C4:3DF5 C4:823C C4:8452 C4:997C C4:ACFE C4:AD42 C4:B536 C4:F0D9 C4:FDFD
+ijump C4:3E04 C4:823C C4:8452 C4:997C C4:ACFE C4:AD42 C4:B536 C4:F0D9 C4:FDFD
+
+# the handlers these lines find, as seeds of their own, so that they count as proved and not as found by discover.py
+seed C4:71E5 m16 x16 t1      # C4:6EB6
+seed C4:72FA m16 x16 t1      # C4:72F3
+seed C6:EBDB m16 x16 t1      # C6:EB41
+seed C6:EC4F m16 x16 t1      # C6:EB49
+seed C6:ECBF m16 x16 t1      # C6:EB51
+seed C6:ECF5 m16 x16 t1      # C6:EB59
+seed C6:ED98 m16 x16 t1      # C6:EB61
+seed C6:EE28 m16 x16 t1      # C6:EB69
+seed C6:EE59 m16 x16 t1      # C6:EB71
+seed C6:EE84 m16 x16 t1      # C6:EB79
+seed C6:EEEB m16 x16 t1      # C6:EB81
+seed C6:EF5D m16 x16 t1      # C6:EB89
+seed C6:EF87 m16 x16 t1      # C6:EB91
+seed C6:EF93 m16 x16 t1      # C6:EB99
+seed C6:EF9F m16 x16 t1      # C6:EBA1
+seed C6:EFE8 m16 x16 t1      # C6:EBA9
+seed C6:F3C2 m16 x16 t1      # C6:F378
+seed C6:F3FC m16 x16 t1      # C6:F380
+seed C6:F430 m16 x16 t1      # C6:F388
+seed C6:F45A m16 x16 t1      # C6:F390
+seed C6:F996 m16 x16 t1      # C6:F932
+seed C6:FA22 m16 x16 t1      # C6:F93D
+seed C6:FBEB m16 x16 t1      # C6:F948
+seed C6:FA82 m16 x16 t1      # C6:F953
+seed C6:FC34 m16 x16 t1      # C6:F95E
+seed C6:FB4D m16 x16 t1      # C6:F96C
+seed C6:FC7D m16 x16 t1      # C6:F985
+seed C6:FB9B m16 x16 t1      # C6:F97A
+
+# --- code nothing refers to: no jump, call or branch of the traced code, no table, and no such word behind a JSR, JMP, JSL or JML
+# opcode in the ROM. It is whole routines of the game that are not used. discover.py finds most of these (db/modules/*/seeds.auto.txt); these it leaves
+
+seed C0:C36B m8 x16 t2       # a test of the picture: four HDMA tables in front of it (C0:C277, C2C1, C2E7, C329), then an endless loop; X 16 bits: `ldx #$C277`
+seed C0:C3FD m8 x16 t2       # behind an endless loop (C0:C3FB): shows a picture that the pad moves, until A is pressed
+seed C2:34CC m8 x16 t2       # the first of the tests that the table C2:34B8 does not name: all ten words are C2:3541, "yes"
+seed C6:4E31 m16 x16 t2      # draws a person's sprites; behind the list C6:4E0B, up to a RTS
+seed C5:119A m16 x16 t2      # a counter, $05F7, behind a `bra` over it (C5:1198)
+seed C5:11DD m16 x16 t2      # the same behind C5:11DB
+
+notcode C0:C277-C0:C36B      # the tables of that test: a count, `$A0`, and 32 bytes or words
+notcode C5:FF80-C5:FFE3      # words of a level that falls: `bra` by chance
+notcode D9:9768-D9:9782      # bytes of a picture or a sound
+
+# --- numbers that look like far addresses to reloc.py, because a word and the byte behind it are loaded
+notptr C2:B8C7-C2:B8CA       # powers of ten, three bytes each: $989680, $0F4240 ... (C8:DE77)
+notptr C4:FDE1-C4:FDE4       # speeds of an object: added in at C4:FDC3-C4:FDD8
+notptr C6:283D-C6:2840       # a place, added to that of the object (C6:27B1), and a tile number
+notptr C6:28CD-C6:28D0       # the same (C6:27E8)
+notptr CB:02D4-CB:02D7       # an offset, to which $10 is added (C4:18A3), and a byte for the object
+
+# --- records of an address and other words: the index is the number of the record times its length
+ptrfield C6:689E ptr16 bank=C6 stride=6 count=3      # x = 6 * +$1D of the object (C6:686C): an address of sprites, and a place that is added
+ptrfield C6:5CD7 ptr16 bank=C6 stride=3 count=4      # x = 3 * +$1D of the object (C6:5CAD): an address of sprites and a byte
+
+# --- constants that are addresses, and no rule follows them
+ptrimm C0:8F30 bank=C0       # $10 holds an address in the lists of the opening; is it this one? (audit.py: the values that are compared come from the ROM)
+ptrimm C0:98DC bank=C0       # the same
+ptrimm C2:AA33 bank=C2       # to $4362; the bank for it is loaded behind it (C2:AA3C)
+ptrimm C3:BBA4 bank=C3       # five ways lead to the `mvn` at C3:BBCD, each with its palette
+ptrimm C3:BBAC bank=C3
+ptrimm C3:BBB4 bank=C3
+ptrimm C3:BBBC bank=C3
+ptrimm C3:BBC4 bank=C3
+ptrimm C0:C3CD bank=C0       # the test at C0:C36B: to $4322, $4332, $4342; one bank for all four, C0:C3DF
+ptrimm C0:C3D3 bank=C0
+ptrimm C0:C3D9 bank=C0
