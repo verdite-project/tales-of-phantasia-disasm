@@ -1,0 +1,1202 @@
+# Map of the program of the sound CPU of Tales of Phantasia (Japan): $0180-$4167, sent by the main CPU from F3:BA66
+# (packed) in three blocks: $0180-$01E0, $0840-$3F3D and $4000-$4167. The gaps between them are not sent.
+# Input of sounddriver.py (syntax: toolkit/snesdis/spc700/gensrc.py). Names say what the code shows.
+
+org 0180
+top driver.s
+inc spc700.inc
+
+ext F0 TEST
+ext F1 CONTROL
+ext F2 DSPADDR
+ext F3 DSPDATA
+ext F4 CPUIO0
+ext F5 CPUIO1
+ext F6 CPUIO2
+ext F7 CPUIO3
+ext FA T0DIV
+ext FB T1DIV
+ext FC T2DIV
+ext FD T0OUT
+ext FE T1OUT
+ext FF T2OUT
+
+const - Sizes and places. Tracks 0-13 belong to the song, 14 and 15 to the effects.
+const SONG_TRACKS 14
+const EFFECT_TRACK_E 14
+const EFFECT_TRACK_F 15
+const TRACKS 16
+const TRACK_SIZE $20
+const VOICE_SIZE $10              ; also the distance of two voices in the DSP
+const VOICES 8
+const COMMANDS 47
+const SONG_MEMORY $40             ; page: first song, over the code that starts the program
+const SONG_LENGTH $20             ; offsets in a song
+const SONG_TEMPO $22
+const SONG_HEADERS $23
+const SAMPLE_DIRECTORY $FF00      ; 72 entries of start and loop point
+const SAMPLE_INFO $0400           ; 4 bytes for each slot: transposition, two envelope bytes, tuning
+const RING_SLOTS $40              ; from this slot on two slots share a place
+const STREAM_SLOTS $48            ; from this slot on: the two ring buffers, slots 0 and 1
+const RING_SIZE $384              ; 100 blocks of 9 bytes
+const SAMPLE_GROUP 78             ; bytes for one command SAMPLE_78
+const ECHO_PAGE $D7               ; echo buffer $D700-$FEFF
+const ECHO_DELAY 5
+const EFFECT_TIMER 125            ; 64 times a second
+const LOOP_FREE $FF
+const NO_EFFECT $FF
+const -
+const - Fields of a track, 32 bytes from $0200 + 32 * track.
+const TRK_FLAGS $00
+const TRK_ORDER $01               ; word: address of the list of patterns
+const TRK_EVENT $03               ; word: next event
+const TRK_PATTERN $05             ; number of the pattern in the list
+const TRK_TICKS $06               ; ticks until the next event
+const TRK_INSTRUMENT $07
+const TRK_ADSR1 $08
+const TRK_ADSR2 $09
+const TRK_LOOP1_PATTERN $0A       ; $FF: the level is free
+const TRK_LOOP2_PATTERN $0B
+const TRK_LOOP1_COUNT $0C
+const TRK_LOOP2_COUNT $0D
+const TRK_NOTE $0E
+const TRK_SAMPLE_NOTE $0F         ; transposition of the instrument, in semitones
+const TRK_RANDOM_NOTE $10
+const TRK_HOST_NOTE $11           ; transposition from the main CPU
+const TRK_SAMPLE_TUNING $12       ; tuning: 64 is a semitone
+const TRK_TUNING $13
+const TRK_BEND $14                ; bend: 16 is three semitones
+const TRK_HOST_BEND $15
+const TRK_VOLUME $16
+const TRK_EXPRESSION $17          ; second volume of the events
+const TRK_HOST_VOLUME $18
+const TRK_FADE_VOLUME $19
+const TRK_PAN $1A
+const TRK_HOST_PAN $1B
+const TRK_VIBRATO_DELAY $1C
+const TRK_VIBRATO_DEPTH $1D
+const TRK_VIBRATO_RATE $1E
+const TRK_CHANGED $1F
+const -
+const - Bits of TRK_CHANGED
+const CHANGED_PITCH $80
+const CHANGED_VOLUME $40
+const CHANGED_ENVELOPE $20
+const CHANGED_VIBRATO $10
+const -
+const - Bits of TRK_FLAGS and voiceFlags
+const PLAYS $80
+const INVERT_LEFT $40
+const INVERT_RIGHT $20
+const RANDOM_BY_HOST $10
+const RANDOM_TIMING $08
+const RANDOM_VELOCITY $04
+const ECHO_ON $02
+const VIBRATO_ON $01
+const -
+const - Bits of state
+const SONG_PLAYS 0
+const MONO 1
+const RANDOM_PITCH 2
+const PLAIN_STEREO 3
+const EFFECT_F_PLAYS 5
+const EFFECT_E_PLAYS 6
+const -
+const - Bits of fadeState
+const FADE_MASTER 1
+const MEASURE_LEVELS 2
+const SONG_PAUSED 3
+const FADE_IN 4
+const FADE_OUT 5
+const FADES_SONG 6
+const FADES_EFFECTS 7
+const -
+const - Bits of flags
+const ECHO_READY 0
+const RESUME_NOTES 2
+const RESTORE_MASTER 3
+const EFFECT_PASS 7
+const -
+const - Bits of effectFlags
+const START_F 0
+const START_E 1
+const RUNS_F 6
+const RUNS_E 7
+
+rcmt ---- direct page: voices, 16 bytes each
+var 00 voiceFlags 1 bit 7: the voice sounds; the rest is TRK_FLAGS
+var 01 voiceTrack 1
+var 02 voiceGate 1 ticks until the note is released
+var 03 voiceGainLeft 1
+var 04 voiceGainRight 1
+var 05 voiceVelocity 1
+var 06 voiceRandomLevel 1
+var 07 voiceNote 1
+var 08 voiceKey 1 note with all transpositions
+var 09 voiceTuning 1
+var 0A voiceBend 1
+var 0B voiceVolumeLeft 1
+var 0C voiceVolumeRight 1
+var 0D voiceLevel 1
+var 0E voicePitch 2
+rcmt ---- direct page: the rest
+var 80 state 1 bit 7: the answer to the main CPU; see the constants
+var 81 fadeState 1
+var 82 masterDelay 1
+var 83 hostTurn 1 bit 7 of the last command taken
+var 84 track 1
+var 85 voice 1
+var 86 trackPtr 2
+var 88 voiceBits 8
+var 90 tempoScale 1 $40 = the tempo of the song
+var 91 tempo 1
+var 92 echoFeedback 1
+var 93 echoFilter 1
+var 94 echoTurn 1
+var 95 reportSource1 1 what the ports 1 to 3 show
+var 96 reportSource2 1
+var 97 reportSource3 1
+var 98 trackVoices 1 voices that play the track, one bit each
+var 99 songPage 1 counted from SONG_MEMORY
+var 9A fadeLevel 1
+var 9B fadeStep 1 16 is one step of the volume
+var 9C fadeFraction 1
+var 9D songRounds 1 how often track 0 has gone back
+var 9E patternTicks 1 ticks since track 0 began its pattern
+var 9F echoVolume 1
+var A0 flags 1
+var A1 effectFlags 1
+var A2 eventPtr 2
+var A4 random 4
+var A8 unused_A8 1 only written
+var A9 songPtr 2
+var AB sampleSlot 1
+var AC uploadPtr 2
+var AE sampleStart 2
+var B0 effectF 1 number of the effect; NO_EFFECT: stop
+var B1 effectE 1
+var B2 unused_B2 1 only written
+var B3 unused_B3 1 only written
+var B4 hostTracksLow 4 tracks that get the value: volume, pan, transposition, bend
+var B8 hostTracksHigh 4
+var BC hostValue 4
+var C0 keyOn 1
+var C1 unused_C1 1 only written
+var C2 keyOff 1
+var C3 effectKeyOn 1
+var C4 unused_C4 1 only written
+var C5 effectKeyOff 1
+var C6 resumedVoices 1
+var C7 loop1Ticks 1
+var C8 loop2Ticks 1
+var C9 randomAmount 1
+var CA ringEnd 2
+var CC songTracks 2 bits of the tracks the song allows for transposition
+var CE beatTicks 1
+var CF effectLevel 1
+var D0 savedState 15
+var E0 tmp0 1
+var E1 tmp1 1
+var E2 tmp2 1
+var E3 tmp3 1
+var E4 tmp4 1
+var E5 tmp5 1
+var E6 tmp6 1
+var E7 tmp7 1
+var E8 cmd0 1 E8 to EF: the commands and reports
+var E9 cmd1 1
+var EA cmd2 1
+var EB cmd3 1
+var EC cmd4 1
+var ED cmd5 1
+var EE cmd6 1
+var EF cmd7 1
+rcmt ---- page 1: voices, 8 bytes each
+var 0100 voiceHostNote 1
+var 0101 voiceInstrument 1
+var 0102 vibratoDelay 1
+var 0103 vibratoDepth 1 bit 7: it goes down
+var 0104 vibratoRate 1
+var 0105 vibratoLevel 1
+var 0106 vibratoPhase 1 $80-$9F: place in Vibrato_Wave
+var 0140 sampleVolume 64 for each slot
+rcmt ---- pages 2 to 8
+var 0200 tracks 448
+var 03C0 effectTracks 64
+var 0500 savedVoices 128 a song that was put aside: voices, page 1, tracks, places of the loops
+var 0580 savedPage1 64
+var 05C0 savedTracks 512
+var 07C0 savedLoops 64
+var 0800 loopEvents 56 for each track the events its two loops go back to
+
+bit 80 0 SONG_PLAYS
+bit 80 1 MONO
+bit 80 2 RANDOM_PITCH
+bit 80 3 PLAIN_STEREO
+bit 80 5 EFFECT_F_PLAYS
+bit 80 6 EFFECT_E_PLAYS
+bit 81 1 FADE_MASTER
+bit 81 2 MEASURE_LEVELS
+bit 81 3 SONG_PAUSED
+bit 81 4 FADE_IN
+bit 81 5 FADE_OUT
+bit 81 6 FADES_SONG
+bit 81 7 FADES_EFFECTS
+bit A0 0 ECHO_READY
+bit A0 2 RESUME_NOTES
+bit A0 3 RESTORE_MASTER
+bit A0 7 EFFECT_PASS
+bit A1 0 START_F
+bit A1 1 START_E
+bit A1 6 RUNS_F
+bit A1 7 RUNS_E
+
+file 0180 tables.s Vibrato, start values of a track, velocities; then memory that is not sent.
+file 0840 main.s Start, main loop, ticks of the song.
+file 0A3A song.s Songs: start, header, patterns, fading, end.
+file 0DC8 voice.s Pitch, volume, pan and vibrato of the voices; echo.
+file 1408 events.s The events of a track.
+file 199F commands.s Commands of the main CPU.
+file 2160 save.s The song that is put aside; velocities; what the ports show.
+file 2480 effects.s Effects, 64 times a second.
+file 4000 start.s Start values of the sound chip. The first song is loaded over this part.
+
+bytes 0180 32 Vibrato_Wave 16
+eol 0180 strength of the vibrato in the 32 steps of half a wave
+bytes 01A0 32 Track_StartValues 16
+bytes 01C0 33 Velocity_Curve 16
+eol 01C0 level of a note by its height: one value for three semitones, from $18 on
+bytes 01E1 1631 Memory_Low 1631
+row 01E1 .org $0840
+cmt 01E1 Not sent: the variables of ram.inc.
+
+label 0840 Driver_Start
+cmt 0840 Clears the ports, prepares the sound chip, answers, and stays in the main loop.
+label 085C Driver_MainLoop
+label 0958 Song_Update
+cmt 0958 Timer 0: one tick of the song. Nothing happens while no tick is due or no song plays.
+label 09C9 Effect_CheckTimer
+cmt 09C9 Timer 1, 64 times a second: the echo that turns, the main volume after a fade, the effects.
+label 09EC Track_FindVoices
+cmt 09EC -> trackVoices: the voices that sound for `track`.
+label 0A3A Song_AnyTrackPlays
+cmt 0A3A -> carry set: a track of the song still plays.
+label 0A57 Random_Next
+cmt 0A57 -> A = random byte. X stays.
+label 0A6F Track_Advance
+cmt 0A6F The next event of the track is A bytes farther.
+label 0A7F Song_Begin
+cmt 0A7F Sets up the song in songPage: tracks, tempo, first events, volumes of the sound chip.
+label 0AC1 Song_ResetTracks
+cmt 0AC1 Start values for tempo, echo and all tracks.
+label 0B26 Song_ReadHeader
+label 0B7C Song_SetTempo
+cmt 0B7C Timer 0 from the tempo of the song, tempo and tempoScale: 10000 / (product + 1), rounded.
+label 0BB2 Track_NextPattern
+cmt 0BB2 Takes the pattern TRK_PATTERN from the list of the track. $FFFF ends the track, and with the last one the song.
+label 0C08 Voices_Release
+cmt 0C08 Releases all voices of the song, or of the effects when EFFECT_PASS is set.
+label 0C5F Voices_CountGates
+cmt 0C5F Releases the notes whose time is over.
+label 0CA1 Tracks_CountTicks
+label 0CD3 Fade_Update
+label 0CE9 Fade_MasterOut
+cmt 0CE9 Fades the main volume and the echo, then stops song and effects.
+label 0D38 Fade_Out
+label 0D89 Fade_In
+label 0DC8 Host_ApplyValues
+cmt 0DC8 Puts the values of the commands TRACK_VOLUME, TRACK_PAN, TRACK_TRANSPOSE and TRACK_BEND into the tracks they name.
+label 0E27 Host_SetField
+cmt 0E27 X = 0 to 3, the command. The offset of the field and the bit for TRK_CHANGED have been written into the two operands below.
+label 0E2D Host_NextTrack
+label 0E3A Host_FieldOffset
+label 0E42 Host_ChangedBit
+label 0E46 Host_TrackDone
+label 0E50 Host_HighTracks
+label 0E57 Tracks_ApplyChanges
+cmt 0E57 Gives the voices of each track what has changed in it.
+label 0EBB Track_UpdatePitch
+label 0F14 Track_UpdateVolume
+cmt 0F14 Volume = TRK_VOLUME * TRK_EXPRESSION * TRK_FADE_VOLUME * TRK_HOST_VOLUME * volume of the sample.
+label 0F95 Track_UpdateEnvelope
+label 0FE2 Track_UpdateVibrato
+label 1019 Voice_SetPitch
+cmt 1019 Pitch of the voice X from voiceKey, voiceTuning and voiceBend.
+label 1167 Track_GetPan
+cmt 1167 Y = volume -> A, Y = left and right, from TRK_PAN and TRK_HOST_PAN. In mono both are half of it.
+label 11DE Voice_SetVolume
+cmt 11DE Writes the volume of the voice X: gain, velocity, Velocity_Curve (not for effects), random level, turned phase.
+label 1252 Voices_StepVibrato
+label 1304 Echo_SetVoices
+label 131D Echo_Turn
+cmt 131D With echoVolume above 4 the echo goes from side to side, 64 steps a second.
+label 1368 Echo_SetVolume
+label 139A Echo_SetFilter
+label 13D7 Tracks_SetFadeVolume
+cmt 13D7 A = TRK_FADE_VOLUME for all tracks of the song, or of the effects when EFFECT_PASS is set.
+label 1408 Voice_Allocate
+cmt 1408 -> X = voice for a note of `track`, or $FF: none. The tracks 0 to 11 take the first free voice, else the last one of
+cmt 1408 the song. Track 12 gets only a free voice, and none while both effects sound; track 13 none while one sounds. An effect
+cmt 1408 takes the voice it has, else that of track 13 or 12, else a free one, else voice 7 or 6.
+label 14C6 Track_ReadEvent
+cmt 14C6 Reads the next event of the track. A note takes a voice; a note that still sounds on the track is only made longer.
+label 1649 Note_HoldEffect
+cmt 1649 Nothing jumps here: the code before it goes past it, so that effectKeyOn keeps the voice of a longer note.
+label 1650 Note_HoldSong
+label 1654 Note_Held
+label 1659 Track_RunEvent
+label 1665 Event_Wait
+label 1672 Event_PatternEnd
+cmt 1672 Ends an effect; a song goes on with the next pattern.
+label 16A5 Event_LoopStart
+label 1715 Event_LoopEnd
+label 17CB Event_Bend
+label 17EB Event_Tempo
+label 1801 Event_Instrument
+label 184E Event_Volume
+label 1854 Event_Expression
+label 1857 Event_SetValue
+label 1874 Event_Pan
+label 187A Event_Nothing
+label 187F Event_Vibrato
+label 1882 Event_SetFlag
+label 18A1 Event_VibratoShape
+label 18BE Event_Tuning
+label 18D6 Event_Echo
+label 18DC Event_EchoFeedback
+label 18F9 Event_Surround
+label 1920 Event_RandomVelocity
+label 1926 Event_Envelope
+label 1945 Event_EchoVolume
+label 1953 Event_RandomTiming
+label 199F Host_Poll
+cmt 199F Takes a command when there is one. Bit 7 of port 0 turns with every command; the answer turns bit 7 of port 0 the other way.
+label 19AE Command_SampleBytes
+cmt 19AE Commands 0, 1 and 2 are told apart without the table. 0: three bytes of a sample.
+label 19D3 Command_SongBytes
+label 19F5 Host_OtherCommand
+label 19F9 Command_SampleBegin
+cmt 19F9 Slot and address of the bytes that follow. Start and loop point of the slot become this address, as a ring buffer
+cmt 19F9 needs it, with a plain envelope and volume; for a sample that is sent as a whole Command_SampleEnd puts in its own.
+label 1A5C Command_SongPage
+label 1A6F Command_SampleEnd
+cmt 1A6F Puts envelope, tuning and volume of the sample into the tables, and its true start and loop into the directory.
+label 1ADB Command_SongEnd
+label 1AE2 Command_PlaySong
+label 1AFD Command_StopSong
+label 1B08 Command_FadeOut
+label 1B36 Command_PlayFadeIn
+label 1B5F Command_ResumeFadeIn
+label 1B85 Command_OutputMode
+label 1BC2 Command_PlayEffect
+label 1C0E Command_TrackVolume
+label 1C1E Command_TrackPan
+label 1C2E Command_TrackTranspose
+label 1C44 Command_TrackBend
+label 1C58 Command_Tempo
+label 1C64 Command_Pause
+label 1C8D Command_Resume
+label 1C9E Command_CutVolume
+label 1CB0 Command_FullVolume
+label 1CBD Command_RandomPitch
+label 1CCD Command_SaveSong
+label 1CD6 Command_RestoreSong
+label 1CE4 Command_Echo
+label 1D09 Command_Reports
+label 1D2B Command_Reset
+cmt 1D2B Goes back to the IPL ROM.
+label 1D3A Command_EchoFilter
+label 1D4E Command_VelocityCurve
+cmt 1D4E One of the nine places 0, 4 ... 32 of the curve; the places between it and its neighbours are filled.
+label 1D78 Command_TrackActive
+label 1D8A Host_SetFlag
+cmt 1D8A Sets or clears (cmd2 = 0) the bits cmd4 of the flags of the tracks cmd1, cmd0.
+label 1DD2 Command_VoiceMix
+cmt 1DD2 Volume, pan and bend of one track.
+label 1E11 Command_RandomNotes
+label 1E29 Command_LeaveLoops
+label 1E70 Command_ReadSaved
+label 1EC0 Command_WriteSaved
+label 1F10 Command_Stream30
+label 1F15 Command_Stream150
+label 1F1A Command_Stream102
+label 1F1F Command_Stream78
+label 1F24 Command_Stream60
+label 1F26 Stream_Receive
+cmt 1F26 Y = number of bytes. They come from the last to the first, three with each turn of bit 7. The number is written into the
+cmt 1F26 operand of the addition behind the loop. At the end of the ring buffer goes on at its start.
+label 1F5D Command_ReadPosition
+label 1F86 Command_Sample78
+label 1FB0 Command_Volumes
+label 1FEF Command_ReadLevels
+label 2023 Command_TrackSurround
+label 206D Command_EffectChange
+cmt 206D Value 1: bend, with bit 7 transposition; value 2: volume; value 3: pan, bit 7 = track 14 (clear) or 15 (set).
+label 2115 Host_PollWhilePlaying
+cmt 2115 Host_Poll for the long routines: takes only the commands that do not disturb them. The others wait.
+label 2160 Song_Save
+label 21D4 Song_Restore
+label 2260 Song_ResumeNotes
+cmt 2260 -> resumedVoices: voices to start again after a pause: those whose sample has a loop and whose note does not fade.
+label 22B7 Velocity_Fill
+label 230D Report_Update
+label 2326 Report_Get
+cmt 2326 A = source -> A = value: a cell for 1 to 15, 3 the pattern of track 0, 4 the beat in it, $10 to $3F the start values of
+cmt 2326 the tracks and the curve, $40 to $4F the instrument of a track, above it the number itself.
+label 239F Level_Measure
+label 2480 Effect_Update
+label 2580 Effect_Start
+label 25E9 Effect_ResetTrack
+label 4000 Driver_Init
+label 410E Echo_Init
+cmt 410E Clears the echo buffer, and waits until the sound chip uses its new length.
+
+nums 0868 120 Pitch_Table 12
+cmt 0868 Pitch of the DSP for the notes 0 to 119, 12 in a row.
+bytes 1356 18 Echo_TurnVolumes 2
+cmt 1356 Echo volume left and right, in turn; $7F: from the start.
+bytes 138E 12 Echo_Volumes 2
+cmt 138E Left and right for echoVolume 0-5: off, both, left turned, right turned, both turned, first of the turning ones.
+bytes 13B7 32 Echo_Filters 8
+ptrs 1959 35 Event_Handlers 4
+cmt 1959 Events $90 to $B2; 0: no such event. The songs have none of those.
+ptrs 20B7 47 Command_Handlers 4
+bytes 2131 47 Host_AllowedWhilePlaying 16
+cmt 2131 1: the command may come while the song is worked on.
+bytes 238F 16 Report_Cells 16
+cmt 238F Cells for the sources 0 to 15; 0: none, or calculated.
+bytes 245F 33 levels 16
+cmt 245F Levels of the 16 tracks, notes and levels of the 8 voices, beat. Written by Level_Measure.
+nums 2610 227 Effect_Offsets 8
+cmt 2610 Places of the effects 0 to $E2, counted from Effect_Data.
+bytes 27D6 5992 Effect_Data 16
+cmt 27D6 Effects: the same events as in a song, up to the end of the pattern.
+bytes 3F3E 194 Memory_High 194
+row 3F3E .org $4000
+cmt 3F3E Not sent. The effects may grow up to here.
+entry 0840
+entry 4000
+entry 1649
+entry 1650
+entry 1654
+opnd 1E94 0 savedVoices
+opnd 1E99 0 savedTracks+64
+opnd 1E9E 0 savedTracks+320
+opnd 1EE6 0 savedVoices
+opnd 1EEB 0 savedTracks+64
+opnd 1EF0 0 savedTracks+320
+opnd 2168 0 savedVoices-1
+opnd 216E 0 savedVoices-1
+opnd 217B 0 loopEvents
+opnd 217E 0 savedLoops
+opnd 2182 0 savedPage1-1
+opnd 2188 0 tracks
+opnd 218B 0 savedTracks
+opnd 218E 0 tracks+256
+opnd 2191 0 savedTracks+256
+opnd 2196 0 savedTracks+448
+opnd 219B 0 savedTracks+448
+opnd 219E 0 savedTracks+480
+opnd 21A3 0 savedTracks+480
+opnd 21D8 0 savedVoices
+opnd 21E3 0 savedLoops
+opnd 21E6 0 loopEvents
+opnd 21E9 0 savedPage1
+opnd 21F0 0 savedTracks
+opnd 21F3 0 tracks
+opnd 21F6 0 savedTracks+256
+opnd 21F9 0 tracks+256
+local 1F47 add
+local 0965 done
+local 0966 skip
+local 097F loop
+local 0988 loop2
+local 0994 nextTrack
+local 09C6 skip2
+local 09E4 skip
+local 09E8 done
+local 09E9 skip2
+local 09FA skip
+local 0A03 skip2
+local 0A0C skip3
+local 0A15 skip4
+local 0A1E skip5
+local 0A27 skip6
+local 0A30 skip7
+local 0A39 done
+local 0A45 loop
+local 0A55 skip
+local 0A91 loop
+local 0AE5 loop
+local 0AEA loop2
+local 0B17 skip
+local 0B42 skip
+local 0B50 loop
+local 0BA9 skip
+local 0BE4 skip
+local 0C07 done
+local 0C32 skip
+local 0C3B skip2
+local 0C41 loop
+local 0C47 nextVoice
+local 0C4F skip3
+local 0C55 skip4
+local 0C61 loop
+local 0C70 skip
+local 0C74 nextVoice
+local 0C7E skip2
+local 0C9A skip3
+local 0CA9 loop
+local 0CB9 skip
+local 0CBD skip2
+local 0CC6 nextTrack
+local 0CDC skip
+local 0CE2 skip2
+local 0CE8 done
+local 0D06 skip
+local 0D22 skip2
+local 0D55 skip
+local 0D64 skip2
+local 0D6E skip3
+local 0D72 skip4
+local 0D7D skip5
+local 0D85 skip6
+local 0DA4 skip
+local 0DB3 skip2
+local 0DBD skip3
+local 0DC1 skip4
+local 0DD0 skip
+local 0DDF skip2
+local 0DE7 skip3
+local 0DF6 skip4
+local 0DFE skip5
+local 0E0D skip6
+local 0E15 skip7
+local 0E24 done
+local 0E38 skip
+local 0E6E skip
+local 0E73 skip2
+local 0E7E loop
+local 0E95 skip3
+local 0E9E skip4
+local 0EA4 skip5
+local 0EAA nextTrack
+local 0EC0 loop
+local 0EC6 nextVoice
+local 0ECE skip
+local 0EE1 loop2
+local 0EE9 loop3
+local 0EF3 skip2
+local 0F11 done
+local 0F19 loop
+local 0F27 skip
+local 0F5B skip2
+local 0F76 most
+local 0F78 skip3
+local 0F7E loop2
+local 0F87 nextVoice
+local 0F92 done
+local 0F9A loop
+local 0FA0 nextVoice
+local 0FA8 skip
+local 0FBF skip2
+local 0FDF done
+local 0FE7 loop
+local 0FED nextVoice
+local 0FF5 skip
+local 1016 done
+local 102D skip
+local 103B loop
+local 1049 loop2
+local 1053 skip2
+local 1076 skip3
+local 107C loop3
+local 108B loop4
+local 1093 skip4
+local 10B9 skip5
+local 10C9 skip6
+local 1105 skip7
+local 1143 loop5
+local 1150 skip8
+local 116E skip
+local 1190 skip2
+local 1198 skip3
+local 11B4 skip4
+local 11C4 skip5
+local 11D0 skip6
+local 11E9 skip
+local 11FE skip2
+local 1201 skip3
+local 121F skip4
+local 1235 skip5
+local 1254 loop
+local 1257 nextVoice
+local 1261 skip
+local 1270 skip2
+local 1274 skip3
+local 128C skip4
+local 12A5 skip5
+local 12AA skip6
+local 12C7 skip7
+local 12CA skip8
+local 12E2 skip9
+local 12EB skip10
+local 1306 loop
+local 130D skip
+local 1332 loop
+local 134A skip
+local 1355 done
+local 1379 skip
+local 137B skip2
+local 13A6 loop
+local 13E7 skip
+local 13EF loop
+local 1412 loop
+local 141D nextVoice
+local 1426 done
+local 1427 none
+local 1434 loop2
+local 143C skip
+local 144A nextVoice2
+local 1454 skip2
+local 145C skip3
+local 1464 skip4
+local 1469 skip5
+local 146E skip6
+local 1487 skip7
+local 148A skip8
+local 1495 none2
+local 1498 skip9
+local 14AE done2
+local 14AF skip10
+local 14C5 done3
+local 14DB skip
+local 14E6 loop
+local 14F3 nextVoice
+local 14FA skip2
+local 151E skip3
+local 152A skip4
+local 1549 skip5
+local 1577 skip6
+local 1592 skip7
+local 1594 skip8
+local 15A3 skip9
+local 15C5 skip10
+local 15D8 skip11
+local 15E0 skip12
+local 160E skip13
+local 1612 skip14
+local 1617 skip15
+local 1685 skip
+local 168C skip2
+local 1693 skip3
+local 16A2 skip4
+local 16E0 skip
+local 16E5 skip2
+local 1710 skip3
+local 173F skip
+local 1746 skip2
+local 1769 skip3
+local 176E most
+local 177D skip4
+local 178B skip5
+local 1792 skip6
+local 17B7 skip7
+local 17BC most2
+local 1817 skip
+local 1891 skip
+local 189A skip2
+local 1912 skip
+local 1915 skip2
+local 19AA skip
+local 19CF skip
+local 1A20 skip
+local 1A8B skip
+local 1B2F skip
+local 1B9A skip
+local 1B9F skip2
+local 1BA3 skip3
+local 1BB1 loop
+local 1BE8 skip
+local 1BEF skip2
+local 1C07 skip3
+local 1C9D done
+local 1CCA skip
+local 1CEA skip
+local 1CF0 skip2
+local 1D03 skip3
+local 1D11 skip
+local 1D19 skip2
+local 1D21 skip3
+local 1D6B nextVoice
+local 1D77 done
+local 1D90 loop
+local 1D9B skip
+local 1DAB skip2
+local 1DB9 skip3
+local 1DC1 skip4
+local 1DC3 nextTrack
+local 1DCD skip5
+local 1DFE skip
+local 1E04 skip2
+local 1E3B loop
+local 1E46 skip
+local 1E5B skip2
+local 1E5D skip3
+local 1E61 nextTrack
+local 1E6B skip4
+local 1E74 loop
+local 1E83 wait
+local 1E94 loop2
+local 1EAA wait2
+local 1EC4 loop
+local 1ED3 wait
+local 1EE4 loop2
+local 1EFA wait2
+local 1F2B loop
+local 1F52 skip
+local 1F5C done
+local 1F6F wait
+local 1F88 loop
+local 1FAF done
+local 1FC8 loop
+local 1FD2 skip
+local 1FD4 skip2
+local 1FF3 loop
+local 200B wait
+local 2038 loop
+local 2043 skip
+local 2058 skip2
+local 205C skip3
+local 205E nextTrack
+local 2068 skip4
+local 208B skip
+local 20A0 skip2
+local 20AC skip3
+local 211F done
+local 2120 skip
+local 2165 loop
+local 216D loop2
+local 217B loop3
+local 2188 loop4
+local 21D8 loop
+local 21E3 loop2
+local 21F0 loop3
+local 2206 loop4
+local 2262 loop
+local 2288 skip
+local 22AA skip2
+local 22AB skip3
+local 22C3 skip
+local 22EB skip2
+local 230A skip3
+local 2337 skip
+local 2347 skip2
+local 2357 done
+local 2358 skip3
+local 2360 skip4
+local 2367 done2
+local 2368 skip5
+local 2373 skip6
+local 238E done3
+local 23A3 skip
+local 23A5 loop
+local 23AF loop2
+local 23BD skip2
+local 23CA skip3
+local 23D4 loop3
+local 23DD skip4
+local 23E6 skip5
+local 23F7 loop4
+local 2400 skip6
+local 2414 skip7
+local 242F most
+local 2431 skip8
+local 243F skip9
+local 2459 skip10
+local 24A7 skip
+local 24D1 loop
+local 24DB skip2
+local 24E0 skip3
+local 24FC skip4
+local 2526 loop2
+local 2530 skip5
+local 2535 skip6
+local 2541 loop3
+local 2556 nextTrack
+local 259A skip
+local 25AD skip2
+local 25E8 done
+local 403C loop
+local 4046 loop2
+local 4050 loop3
+local 40BD loop4
+local 40C2 loop5
+local 4119 loop
+local 4137 skip
+local 4138 loop2
+local 4152 loop3
+local 4161 loop4
+
+imm 0976 <tracks
+imm 0979 >tracks
+imm 0982 TRK_FLAGS
+imm 0988 TRK_TICKS
+imm 0995 TRACK_SIZE
+imm 099D SONG_TRACKS
+imm 09B4 DSP_KOF
+imm 09BA DSP_KON
+imm 09D8 DSP_MVOLL
+imm 09DE DSP_MVOLR
+imm 0A3A <tracks
+imm 0A3D >tracks
+imm 0A4A TRACK_SIZE
+imm 0A6F TRK_EVENT
+imm 0A76 TRK_EVENT+1
+imm 0A88 <tracks
+imm 0A8B >tracks
+imm 0A96 TRK_TICKS
+imm 0A9B TRACK_SIZE
+imm 0AA3 SONG_TRACKS
+imm 0AA8 DSP_MVOLL
+imm 0AAE DSP_MVOLR
+imm 0AB4 DSP_EVOLL
+imm 0ABA DSP_EVOLR
+imm 0AD0 DSP_EFB
+imm 0AD6 SONG_TRACKS
+imm 0AD9 <Track_StartValues
+imm 0ADC >Track_StartValues
+imm 0ADF <tracks
+imm 0AE2 >tracks
+imm 0AF3 TRACK_SIZE
+imm 0AFC TRK_FADE_VOLUME
+imm 0B11 DSP_FLG
+imm 0B26 <tracks
+imm 0B29 >tracks
+imm 0B33 SONG_MEMORY
+imm 0B4B SONG_TRACKS
+imm 0B4E SONG_HEADERS
+imm 0B54 TRK_FLAGS
+imm 0B5D TRK_ORDER
+imm 0B69 SONG_MEMORY
+imm 0B6C TRK_ORDER+1
+imm 0B72 TRACK_SIZE
+imm 0B80 SONG_MEMORY
+imm 0B83 SONG_TEMPO
+imm 0BB2 TRK_ORDER
+imm 0BB8 TRK_ORDER+1
+imm 0BBE TRK_PATTERN
+imm 0BD2 TRK_EVENT
+imm 0BE2 SONG_MEMORY
+imm 0BE4 TRK_EVENT+1
+imm 0BEC TRK_EVENT
+imm 0BF7 TRK_TICKS
+imm 0C0B EFFECT_TRACK_E
+imm 0C14 EFFECT_TRACK_F
+imm 0C49 VOICE_SIZE
+imm 0C55 DSP_KOF
+imm 0C69 SONG_TRACKS
+imm 0C70 SONG_TRACKS
+imm 0C76 VOICE_SIZE
+imm 0CA1 <tracks
+imm 0CA4 >tracks
+imm 0CA9 TRK_FLAGS
+imm 0CBD TRK_TICKS
+imm 0CC7 TRACK_SIZE
+imm 0D0A DSP_MVOLL
+imm 0D0F DSP_MVOLR
+imm 0D17 DSP_EVOLL
+imm 0D1C DSP_EVOLR
+imm 0E27 <tracks
+imm 0E2A >tracks
+imm 0E3A TRK_HOST_VOLUME
+imm 0E3E TRK_CHANGED
+imm 0E47 TRACK_SIZE
+imm 0E5A <tracks
+imm 0E5D >tracks
+imm 0E73 <effectTracks
+imm 0E76 >effectTracks
+imm 0E79 EFFECT_TRACK_E
+imm 0E7F TRK_CHANGED
+imm 0EAB TRACK_SIZE
+imm 0EC8 VOICE_SIZE
+imm 0ED0 TRK_SAMPLE_NOTE
+imm 0ED5 TRK_RANDOM_NOTE
+imm 0EDA TRK_HOST_NOTE
+imm 0EF5 TRK_SAMPLE_TUNING
+imm 0EF9 TRK_TUNING
+imm 0F00 TRK_BEND
+imm 0F04 TRK_HOST_BEND
+imm 0F21 VOICE_SIZE
+imm 0F27 TRK_HOST_VOLUME
+imm 0F2D TRK_FADE_VOLUME
+imm 0F33 TRK_EXPRESSION
+imm 0F39 TRK_VOLUME
+imm 0F49 TRK_INSTRUMENT
+imm 0F4D RING_SLOTS
+imm 0F51 STREAM_SLOTS
+imm 0F89 VOICE_SIZE
+imm 0FA2 VOICE_SIZE
+imm 0FAD TRK_INSTRUMENT
+imm 0FB1 RING_SLOTS
+imm 0FB5 STREAM_SLOTS
+imm 0FC4 TRK_ADSR1
+imm 0FCD TRK_ADSR2
+imm 0FF5 TRK_VIBRATO_DELAY
+imm 0FFC TRK_VIBRATO_DEPTH
+imm 1003 TRK_VIBRATO_RATE
+imm 1175 TRK_PAN
+imm 117B TRK_HOST_PAN
+imm 11E0 SONG_TRACKS
+imm 1259 VOICE_SIZE
+imm 1269 SONG_TRACKS
+imm 1270 SONG_TRACKS
+imm 1311 VOICE_SIZE
+imm 1316 DSP_EON
+imm 134A DSP_EVOLL
+imm 1350 DSP_EVOLR
+imm 1380 DSP_EVOLL
+imm 1388 DSP_EVOLR
+imm 13DC <tracks
+imm 13DF >tracks
+imm 13E7 <effectTracks
+imm 13EA >effectTracks
+imm 13F1 TRK_FADE_VOLUME
+imm 13F5 TRK_CHANGED
+imm 13FE TRACK_SIZE
+imm 1417 SONG_TRACKS
+imm 141F VOICE_SIZE
+imm 143E SONG_TRACKS
+imm 144C VOICE_SIZE
+imm 1456 EFFECT_TRACK_F
+imm 145E EFFECT_TRACK_E
+imm 1474 EFFECT_TRACK_E
+imm 1478 EFFECT_TRACK_F
+imm 14A6 EFFECT_TRACK_E
+imm 14BD EFFECT_TRACK_F
+imm 14C6 TRK_EVENT
+imm 14CC TRK_EVENT+1
+imm 14F5 VOICE_SIZE
+imm 14FA TRK_CHANGED
+imm 1506 TRK_NOTE
+imm 150E TRK_TICKS
+imm 151E TRK_RANDOM_NOTE
+imm 1537 TRK_FLAGS
+imm 154F TRK_FLAGS
+imm 1566 TRK_TICKS
+imm 157C TRK_TICKS
+imm 159F TRK_RANDOM_NOTE
+imm 15A3 TRK_FLAGS
+imm 15B2 TRK_CHANGED
+imm 15B9 TRK_TICKS
+imm 15CB TRK_TICKS
+imm 15D8 TRK_CHANGED
+imm 15E4 TRK_NOTE
+imm 15EF TRK_HOST_NOTE
+imm 15F6 TRK_INSTRUMENT
+imm 1617 TRK_CHANGED
+imm 1623 TRK_NOTE
+imm 162B TRK_TICKS
+imm 1669 TRK_TICKS
+imm 1677 EFFECT_TRACK_E
+imm 168E TRK_FLAGS
+imm 1693 TRK_PATTERN
+imm 16AB <loopEvents
+imm 16AE >loopEvents
+imm 16B1 TRK_LOOP1_PATTERN
+imm 16B9 TRK_PATTERN
+imm 16BD TRK_LOOP1_PATTERN
+imm 16C3 TRK_LOOP1_COUNT
+imm 16C7 TRK_EVENT
+imm 16CF TRK_EVENT+1
+imm 16E5 TRK_PATTERN
+imm 16E9 TRK_LOOP2_PATTERN
+imm 16EF TRK_LOOP2_COUNT
+imm 16F3 TRK_EVENT
+imm 16FD TRK_EVENT+1
+imm 171B <loopEvents
+imm 171E >loopEvents
+imm 1721 TRK_LOOP2_PATTERN
+imm 1729 TRK_LOOP1_PATTERN
+imm 1731 TRK_LOOP1_COUNT
+imm 1742 TRK_LOOP1_COUNT
+imm 1746 TRK_LOOP1_PATTERN
+imm 174A TRK_PATTERN
+imm 1752 TRK_EVENT
+imm 175B TRK_EVENT+1
+imm 1770 TRK_LOOP1_PATTERN
+imm 1774 TRK_LOOP1_COUNT
+imm 177D TRK_LOOP2_COUNT
+imm 178E TRK_LOOP2_COUNT
+imm 1792 TRK_LOOP2_PATTERN
+imm 1796 TRK_PATTERN
+imm 17A0 TRK_EVENT
+imm 17AB TRK_EVENT+1
+imm 17BE TRK_LOOP2_PATTERN
+imm 17C2 TRK_LOOP2_COUNT
+imm 17CF TRK_TICKS
+imm 17DA TRK_BEND
+imm 17DE TRK_CHANGED
+imm 17EF TRK_TICKS
+imm 1805 TRK_INSTRUMENT
+imm 1809 RING_SLOTS
+imm 180D STREAM_SLOTS
+imm 1817 >SAMPLE_INFO
+imm 1822 TRK_SAMPLE_NOTE
+imm 182A TRK_ADSR1
+imm 1832 TRK_ADSR2
+imm 183D TRK_SAMPLE_TUNING
+imm 1841 TRK_CHANGED
+imm 185B TRK_TICKS
+imm 1867 TRK_CHANGED
+imm 1888 TRK_FLAGS
+imm 1894 TRK_FLAGS
+imm 18A5 TRK_VIBRATO_DELAY
+imm 18AD TRK_VIBRATO_DEPTH
+imm 18B5 TRK_VIBRATO_RATE
+imm 18C5 TRK_TUNING
+imm 18C9 TRK_CHANGED
+imm 18E6 DSP_EFB
+imm 18F9 TRK_FLAGS
+imm 1917 TRK_FLAGS
+imm 192C TRK_ADSR1
+imm 1934 TRK_ADSR2
+imm 1938 TRK_CHANGED
+imm 1A0A >SAMPLE_DIRECTORY
+imm 1A0D >SAMPLE_INFO
+imm 1A12 RING_SLOTS
+imm 1A16 STREAM_SLOTS
+imm 1A4B <RING_SIZE
+imm 1A57 >RING_SIZE
+imm 1A65 SONG_MEMORY
+imm 1A75 >SAMPLE_DIRECTORY
+imm 1A78 >SAMPLE_INFO
+imm 1A7D RING_SLOTS
+imm 1A81 STREAM_SLOTS
+imm 1BA6 TRK_CHANGED
+imm 1BAB <tracks
+imm 1BAE >tracks
+imm 1BB8 TRACK_SIZE
+imm 1BD0 <(effectTracks+TRACK_SIZE)
+imm 1BD3 >(effectTracks+TRACK_SIZE)
+imm 1BD8 TRK_HOST_PAN
+imm 1BEF <effectTracks
+imm 1BF2 >effectTracks
+imm 1BF7 TRK_HOST_PAN
+imm 1C6A EFFECT_TRACK_E
+imm 1C73 EFFECT_TRACK_F
+imm 1C7F DSP_KOF
+imm 1CFE DSP_EFB
+imm 1D2B DSP_KOF
+imm 1D8A <tracks
+imm 1D8D >tracks
+imm 1D9B TRK_EVENT+1
+imm 1DA3 TRK_EVENT
+imm 1DB0 TRK_FLAGS
+imm 1DBD TRK_FLAGS
+imm 1DC4 TRACK_SIZE
+imm 1E35 <tracks
+imm 1E38 >tracks
+imm 1E46 TRK_LOOP2_PATTERN
+imm 1E4E TRK_LOOP1_PATTERN
+imm 1E5B TRK_LOOP2_COUNT
+imm 1E62 TRACK_SIZE
+imm 1F47 SAMPLE_GROUP
+imm 1F5D <tracks
+imm 1F60 >tracks
+imm 1F63 TRK_PATTERN
+imm 1F9E SAMPLE_GROUP
+imm 1FBF <tracks
+imm 1FC2 >tracks
+imm 1FD4 TRK_HOST_VOLUME
+imm 1FD8 TRK_CHANGED
+imm 1FE1 TRACK_SIZE
+imm 2032 <tracks
+imm 2035 >tracks
+imm 2043 TRK_CHANGED
+imm 204B TRK_FLAGS
+imm 205F TRACK_SIZE
+imm 21FE <tracks
+imm 2201 >tracks
+imm 2204 TRK_CHANGED
+imm 220D TRACK_SIZE
+imm 2259 DSP_EFB
+imm 2268 SONG_TRACKS
+imm 2276 TRK_INSTRUMENT
+imm 227A RING_SLOTS
+imm 227E STREAM_SLOTS
+imm 22A2 TRK_ADSR2
+imm 22AF VOICE_SIZE
+imm 233C <tracks
+imm 233F >tracks
+imm 2342 TRK_PATTERN
+imm 2389 TRK_INSTRUMENT
+imm 23B7 VOICE_SIZE
+imm 23F0 VOICE_SIZE
+imm 2406 RING_SLOTS
+imm 240A STREAM_SLOTS
+imm 2449 VOICE_SIZE
+imm 248E <(effectTracks+TRACK_SIZE)
+imm 2491 >(effectTracks+TRACK_SIZE)
+imm 2494 EFFECT_TRACK_F
+imm 24AD TRK_FLAGS
+imm 24B1 TRK_TICKS
+imm 24C9 DSP_EON
+imm 24E3 <effectTracks
+imm 24E6 >effectTracks
+imm 24E9 EFFECT_TRACK_E
+imm 2502 TRK_FLAGS
+imm 2506 TRK_TICKS
+imm 251E DSP_EON
+imm 2538 <effectTracks
+imm 253B >effectTracks
+imm 253E EFFECT_TRACK_E
+imm 2544 TRK_FLAGS
+imm 254A TRK_TICKS
+imm 2557 TRACK_SIZE
+imm 2573 DSP_KOF
+imm 2579 DSP_KON
+imm 258A TRK_EVENT
+imm 2593 TRK_EVENT+1
+imm 25A0 TRK_EVENT
+imm 25A9 TRK_EVENT+1
+imm 25AF TRK_FLAGS
+imm 25B5 TRK_TICKS
+imm 25DF DSP_EON
+imm 25EB TRK_TUNING
+imm 25EF TRK_BEND
+imm 25F3 TRK_HOST_BEND
+imm 25F7 TRK_HOST_NOTE
+imm 25FD TRK_VOLUME
+imm 2601 TRK_EXPRESSION
+imm 2605 TRK_FADE_VOLUME
+imm 260B TRK_PAN
+imm 4004 DSP_EON
+imm 4009 DSP_EVOLL
+imm 400E DSP_EVOLR
+imm 4013 DSP_MVOLL
+imm 4018 DSP_MVOLR
+imm 401D DSP_KON
+imm 4022 DSP_KOF
+imm 402A DSP_DIR
+imm 402D >SAMPLE_DIRECTORY
+imm 4030 DSP_EFB
+imm 40B1 <Track_StartValues
+imm 40B4 >Track_StartValues
+imm 40B7 <tracks
+imm 40BA >tracks
+imm 40CB TRACK_SIZE
+imm 40D6 DSP_KOF
+imm 40DC DSP_PMON
+imm 40E1 DSP_NON
+imm 40F2 DSP_MVOLL
+imm 40F8 DSP_MVOLR
+imm 4104 EFFECT_TIMER
+imm 4111 ECHO_PAGE
+imm 412C DSP_EDL
+imm 413E DSP_FLG
+imm 4144 DSP_ESA
+imm 4147 ECHO_PAGE
+imm 414A DSP_EDL
+imm 414D ECHO_DELAY
+imm 4158 DSP_FLG

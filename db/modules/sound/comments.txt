@@ -138,10 +138,10 @@ C0:276F head Stops the script and its effect, and gives the track the volume of 
 C0:276F head Out: the same; interrupts are on. Clobbers A, $34, $5E, $65.
 C0:27DF head Starts a script. In: X = record in the bank DB, Y = track 0 or 1, $E7 = effect of the sound CPU, $00 = pan,
 C0:27DF head 8-bit A, 16-bit index, D = 0. Out: the same widths. Clobbers A, $5E-$67, $E7, $0100-$010E.
-C0:2828 head Plays an effect by its number. In: A = 0-$13C (16 bits), $00 = pan ($40 is the middle), D = 0, any widths.
+C0:2828 head Plays an effect by its number. In: A = 0-$13D (16 bits), $00 = pan ($40 is the middle), D = 0, any widths.
 C0:2828 head Out: widths and DB as before, X unchanged when it is 16 bits wide; low byte of A = 0 or 1, the track, or
 C0:2828 head $FF: not played. Clobbers A, $34-$4F, $51, $56-$67, $E7-$EC, $0100-$010E.
-C0:283D head Records of the effects 0-$13C, all in this bank. The word $FFFF behind them is not read.
+C0:283D head Records of the effects 0-$13D, all in this bank.
 C0:2AB9 head Songs 0-$50: address of the packed song (none for number 0), address of its list of samples in this bank.
 C0:2C4E head Samples 0-$FE; six numbers have none.
 C0:2F4B head Samples of the songs: number (it is also the slot) and address in sound memory; $FE and a word: start the
