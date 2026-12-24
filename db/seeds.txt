@@ -1,0 +1,8 @@
+# Where the trace starts (docs/database.md of the toolkit, "Tracing"): the interrupt vectors.
+# seed <address in the bank it runs in> <A width> <index width> <tier>
+# An interrupt keeps the register widths of the code it interrupts, so those of the handlers other
+# than Reset are a guess until their first instructions set them; check before you rely on it.
+seed 00:F002 m16 x16 t1      # Cop, Brk, EmulationCop
+seed 00:F012 m16 x16 t1      # Nmi, EmulationNmi
+seed 00:F016 m16 x16 t1      # Irq, EmulationIrq
+seed 00:F01A m8 x8 t1      # Reset

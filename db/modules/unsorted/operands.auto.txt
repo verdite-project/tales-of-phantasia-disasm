@@ -1,0 +1,62 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:200A .loword(data_C02AB9)  # xptr adc base, then the index of C0:200E
+C0:20B3 .loword(data_C02C4E)  # xptr adc base, then the index of C0:20BA
+C0:7C30 .loword(data_DA4C28)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C42 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C54 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C66 .loword(data_DA4C48)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C78 .loword(data_DA4C68)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C8A .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
+C0:80E1 .loword(data_DA4C08)  # xptr Y holds the address, used as the index of C0:8626
+C0:8295 .loword(data_C082F0)  # xptr Y holds the address, used as the index of C0:82D4
+C0:82AC .loword(data_C082FA)  # xptr Y holds the address, used as the index of C0:82D4
+C0:82C3 .loword(data_C08304)  # xptr Y holds the address, used as the index of C0:82D4
+C0:8739 .loword(data_DA4C08)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8747 .loword(data_DA4BE0)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C00E .loword(data_C0BF72)  # ptr24 low word to C0:C00E, used by [$4302]
+C0:C014 ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C00E
+C0:C0DB .loword(data_C0BF72)  # ptr24 low word to C0:C0DB, used by [$4302]
+C0:C0E1 ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C0DB
+C0:C1F4 .loword(data_C0BF72)  # ptr24 low word to C0:C1F4, used by [$4302]
+C0:C1FA ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C1F4
+C0:C229 .loword(data_C0BF72)  # ptr24 low word to C0:C229, used by [$4302]
+C0:C22F ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C229
+C0:C254 .loword(data_C0BF72)  # ptr24 low word to C0:C254, used by [$4302]
+C0:C25A ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C254
+C0:C662 .loword(data_DA4920)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C670 .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C67E .loword(data_DA4938)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C68C .loword(data_DA4D28)  # xptr X holds the address, used as the index of C9:CF0B
+C0:E1CE .loword(data_C0E25D)  # xptr Y holds the address, used as the index of C0:E1DF
+C2:70F9 ^data_46A000  # ptr24 bank byte of the pointer at C2:70FD
+C2:70FD .loword(data_46A000)  # ptr24 low word to C2:70FD, used by [$00F1]
+C2:713D ^data_4B35FB  # ptr24 bank byte of the pointer at C2:7141
+C2:7141 .loword(data_4B35FB)  # ptr24 low word to C2:7141, used by [$00F1]
+C2:8CDA .loword(data_42D100)  # ptr24 low word to C2:8CDA, used by [$0000]
+C2:8CF2 ^(data_42D100) & $3F  # ptr24 bank byte of the pointer at C2:8CDA
+C2:A035 ^data_4B84D1  # ptr24 bank byte of the pointer at C2:A039
+C2:A039 .loword(data_4B84D1)  # ptr24 low word to C2:A039, used by [$00F1]
+C2:A4C8 ^data_C2A656  # ptr24 bank byte of the pointer at C2:A4CE
+C2:A4CE .loword(data_C2A656)  # ptr24 low word to C2:A4CE, used by [$0088]
+C2:A929 ^data_4B9D92  # ptr24 bank byte of the pointer at C2:A92D
+C2:A92D .loword(data_4B9D92)  # ptr24 low word to C2:A92D, used by [$00F1]
+C2:A968 ^data_C2AAD4  # ptr24 bank byte of the pointer at C2:A96C
+C2:A96C .loword(data_C2AAD4)  # ptr24 low word to C2:A96C, used by [$0088]
+C2:AA1B .loword(data_C2AAE4)  # ptr24 low word to C2:AA1B, used by [$4352]
+C2:AA24 ^data_C2AAE4  # ptr24 bank byte of the pointer at C2:AA1B
+C6:6F1A ^data_420040  # ptr24 bank byte of the pointer at C6:6F1F
+C6:6F1F .loword(data_420040)  # ptr24 low word to C6:6F1F, used by [$4302]
+C6:6F35 .loword(data_420040)  # ptr24 low word to C6:6F35, used by [$4302]
+C6:6F46 ^data_498972  # ptr24 bank byte of the pointer at C6:6F4A
+C6:6F4A .loword(data_498972)  # ptr24 low word to C6:6F4A, used by [$00F1]
+C6:6F82 ^data_EE9FC4  # ptr24 bank byte of the pointer at C6:6F86
+C6:6F86 .loword(data_EE9FC4)  # ptr24 low word to C6:6F86, used by [$00F1]
+C6:704F ^data_EF3800  # ptr24 bank byte of the pointer at C6:7053
+C6:7053 .loword(data_EF3800)  # ptr24 low word to C6:7053, used by [$00F1]
+C6:70EE ^data_C67087  # ptr24 bank byte of the pointer at C6:70F3
+C6:70F3 .loword(data_C67087)  # ptr24 low word to C6:70F3, used by [$4302]
+C7:FC61 .loword(data_C7F722)  # ptr24 low word to C7:FC61, used by [$4302]
+C7:FC67 ^data_C7F722  # ptr24 bank byte of the pointer at C7:FC61
+C8:EE03 .loword(data_EF997C)  # ptr24 low word to C8:EE03, used by [$0088]
+C8:EE0A ^data_EF997C  # ptr24 bank byte of the pointer at C8:EE03

@@ -1,0 +1,20 @@
+# What the tools must be told about this cartridge (docs/profile.md of the toolkit).
+[rom]
+name = "phantasia"
+title = "Tales of Phantasia (Japan)"
+file = "baserom.sfc"
+sha1 = "fdecb234f416eb1cc1924e4f3d52c080c5bcd8d0"
+size = 0x600000
+map = "exhirom"
+canonical = 0xC0
+
+[run]
+# banks in which the same ROM is also seen; FastROM: code normally runs in $80 and up
+mirrors = [0x80, 0x00]
+
+[sram]
+size = 0x2000
+
+[trace]
+# opcodes that only stop the game, if unused table entries turn out to point at them
+trap = []

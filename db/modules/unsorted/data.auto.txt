@@ -1,0 +1,21 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C1:FE12 +$1C5 ptr24  # loaded at C1:FDBB/C1:FDC3 as address and bank
+C2:15E8 +$6B8 ptr16 bank=C2  # loaded at C2:BB76 into pointer $0088
+C2:15EA +$6B6 ptr16 bank=C2  # loaded at C2:BB83 into pointer $0088
+C2:15EC +$6B4 ptr16 bank=C2  # loaded at C2:BB8F into pointer $0088
+C2:15EE +$6B2 ptr16 bank=C2  # loaded at C2:BB9B into pointer $0088
+C2:15F0 +$6B0 ptr16 bank=C2  # loaded at C2:BBBA into pointer $0088
+C2:15F2 +$6AE ptr16 bank=C2  # loaded at C2:BBC6 into pointer $0088
+C2:15F4 +$6AC ptr16 bank=C2  # loaded at C2:BBD3 into pointer $0088
+C2:15F6 +$6AA ptr16 bank=C2  # loaded at C2:BBE0 into pointer $0088
+C2:15F8 +$6A8 ptr16 bank=C2  # loaded at C2:BBED into pointer $0088
+C2:15FA +$6A6 ptr16 bank=C2  # loaded at C2:BBFA into pointer $0088
+C2:8D57 +$18 ptr24  # loaded at C2:8CBD/C2:8CC9 as address and bank
+C2:B8C7 +$3 ptr24  # loaded at C8:DE77/C8:DE7F as address and bank
+C2:BC36 +$18 ptr16 bank=C2  # loaded at C2:BC25 into pointer $0088
+C4:2E5E +$BE ptr16 bank=C4  # loaded at C4:0052 into pointer $0088
+C4:38FF +$38 ptr16 bank=C4  # loaded at C4:38F1 into pointer $0088
+C7:FA43 +$A ptr16 bank=C7  # loaded at C7:FA10 into pointer $0088
+CB:02D4 +$3 ptr24  # loaded at C4:18A3/C4:18AD as address and bank
+E8:0000 +$12C ptr24  # loaded at C6:79D6/C6:79E4 as address and bank

@@ -1,0 +1,5 @@
+# <address> <kind> <name>
+40:F002 routine Vector_Cop
+40:F012 routine Vector_Nmi
+40:F016 routine Vector_Irq
+40:F01A routine Vector_Reset
