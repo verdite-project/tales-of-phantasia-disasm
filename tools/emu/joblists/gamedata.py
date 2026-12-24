@@ -3,8 +3,7 @@
     python tools/emu/joblists/gamedata.py                      what there is, in numbers
     python tools/emu/joblists/gamedata.py MAP [ROM]            the commands of the script of one map (hexadecimal), only shown
 
-Packed data (unpacker C7:F4CF): byte 0 kind ($81 LZ with 12-bit distance, $83 the same with runs, else copied), word +1 packed size, word +5 size unpacked, from
-+9 on the data. Maps (C6:7049): EF:3800 unpacked is a word B, then one word per map; the record of map m stands at B + that word, its first word is the
+Packed data: unpack() of tools/game/emu.py. Maps (C6:7049): EF:3800 unpacked is a word B, then one word per map; the record of map m stands at B + that word, its first word is the
 number s of the script. Script s (C6:79C1): E8:0000 + 6 * s has a 3-byte pointer to the packed script and one to the packed texts.
 
 A script (work RAM 7E:BFA0): word B, word start (both to be added), then the entries: kind (0 person, 2 floor), number, word offset; FF ends them.
@@ -16,6 +15,9 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path[:0] = [os.path.join(ROOT, "toolkit"), ROOT]
+
+from tools.game.emu import unpack
 
 # how many operands each command has; - : one of the special forms in Script.command()
 OPERANDS = {0x08: 7, 0x0A: 5, 0x0F: 1, 0x10: 4, 0x11: 4, 0x12: 2, 0x14: 1, 0x15: 2, 0x16: 0, 0x17: 3, 0x18: 1, 0x19: 4, 0x1D: 3, 0x1E: 2, 0x1F: 4, 0x20: 6, 0x21: 3,
@@ -41,33 +43,7 @@ class Rom:
         return int.from_bytes(self.bytes(a, n), "little")
 
     def unpack(self, a):
-        o = self.at(a)
-        kind, packed, size = self.d[o], self.num(a + 1), self.num(a + 5)
-        if kind not in (0x81, 0x83):
-            return self.d[o + 9:o + 9 + size]
-        y, end, out, bits = o + 9, o + 9 + packed, bytearray(), 1
-        while y < end:
-            if bits == 1:
-                bits = self.d[y] | 0x100
-                y += 1
-            flag, bits = bits & 1, bits >> 1
-            if flag:
-                out.append(self.d[y])
-                y += 1
-                continue
-            lo, hi = self.d[y], self.d[y + 1]
-            y += 2
-            if kind == 0x83 and hi >= 0xF0:
-                if hi & 0x0F:
-                    out += bytes([lo]) * ((hi & 0x0F) + 3)
-                else:
-                    out += bytes([self.d[y]]) * (lo + 0x13)
-                    y += 1
-                continue
-            back = lo | (hi & 0x0F) << 8
-            for _ in range((hi >> 4) + 3):
-                out.append(out[-back])
-        return bytes(out)
+        return unpack(self.d, self.at(a))
 
 
 class Script:
@@ -78,7 +54,8 @@ class Script:
         while data[p] != 0xFF:
             self.entries.append((data[p], data[p + 1], self.w(p + 2) + self.base))
             p += 4
-        self.at = {}
+        self.at = {}                    # {place: (command, operands)}
+        self.next = {}                  # {place: places the script can go to from there}
         self.bad = []
         todo = [self.base + self.main] + [e[2] for e in self.entries]
         while todo:
@@ -91,6 +68,7 @@ class Script:
                     for _ in range(times):
                         ops, nxt, jumps, ends = self.command(c, q)
                         self.at[p] = (c, ops)
+                        self.next[p] = jumps + ([] if ends else [nxt])
                         todo += jumps
                         p = q = nxt
                 except (IndexError, KeyError) as e:
@@ -101,6 +79,16 @@ class Script:
 
     def w(self, p):
         return self.d[p] | self.d[p + 1] << 8
+
+    def kinds(self, p):
+        """The kinds of commands that can come from place p on"""
+        seen, todo = set(), [p]
+        while todo:
+            p = todo.pop()
+            if p in self.at and p not in seen:
+                seen.add(p)
+                todo += self.next[p]
+        return {self.at[p][0] for p in seen}
 
     def variable(self, p):
         """-> (("var" or "cell", number), next place)"""
