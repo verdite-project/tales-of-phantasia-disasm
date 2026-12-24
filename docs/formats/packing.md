@@ -10,7 +10,7 @@ python tools/formats/packing.py list              number, address, sizes, kind, 
 python tools/formats/packing.py unpack ADDRESS FILE
 python tools/formats/packing_forms.py verify      the same proof for the other four forms
 python tools/formats/packing_emu.py all           the game's own unpacker on all blocks, to 7F and to 7E, compared with packing.py
-python tools/formats/packing_emu.py play --list   the same for the blocks that a recorded play loads
+python tools/formats/packing_emu.py play --list   the same for the blocks, tile words and layouts that a recorded play loads
 python tools/formats/packed_list.py banks         what is packed in each bank, and what is left
 python tools/formats/packed_list.py search        is there a block that the list does not have?
 python tools/formats/map_directory.py             the parts of the directory of the maps
@@ -80,7 +80,7 @@ count as consecutive, `$FF, $00` do.
 many new bytes follow. 128-255: `n` - 126 bytes stay.
 
 **Rows of the world maps** (`World_UnpackRow`, `CA:9BAC`; `World_UnpackRowWords`, `CA:9BE2`): 256 rows of 128 words. In front a word for each row,
-its distance from the end of these words; `$FFFF`: the row is the same as in the first map. A row is a chain of bytes: bit 7 clear, a word
+its distance from the end of these words; `$FFFF`: the row is the same as in the map at `ED:0000`. A row is a chain of bytes: bit 7 clear, a word
 that comes `n` + 1 times; bit 7 set, `n` + 1 words.
 
 ## Who loads which block

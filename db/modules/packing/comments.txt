@@ -1,7 +1,7 @@
 C7:F4CF head Unpacks a block into work RAM (docs/formats/packing.md). Called with jsl. In: A (low byte) = bank of the block, Y = its
 C7:F4CF head address, X = where to, DB = $7E or $7F and with X the place; D = 0; 16-bit index registers, any width of A. Out: X = address
 C7:F4CF head behind the last byte written. Clobbers A, Y, $68, $69, $6A-$6D, $7B-$80; keeps DB and all flags. The block has to end in the
-C7:F4CF head bank it starts in, nine bytes before its end at the latest; Y does not carry into the bank.
+C7:F4CF head bank it starts in: Y does not carry into the bank.
 C7:F4CF head The packed length decides where $81 and $83 end, not the unpacked one: the packer's end mark can leave one byte more in RAM.
 C7:F4E0 pre The first byte of the block is its kind: $81 copies, $83 copies and runs, any other value: stored.
 C7:F4F0 pre Kind $81. Y counts from here on; packedByte adds the eight other bytes of the header.
@@ -57,8 +57,8 @@ C6:77F5 head the same + 5, the place of the unpacked length; D = 0; DB shows the
 C6:77F5 head bank of the block. Clobbers A, $F3, unpackDest and the cells of Packing_Unpack; keeps X, Y, DB and all flags.
 C6:7836 head Unpacks the layout of a map, its layers as numbers of metatiles, to 7F:0000. Called with jsr. In: $10 = place in mapRecord of the
 C6:7836 head pointer in front of that of the layout; D = 0; 16-bit index registers. Out: $10 = place of the pointer of the layout. Clobbers
-C6:7836 head A, X, Y, $00-$0A, $12, $13, packedSource, unpackDest, the cells of Packing_Unpack and, for a layout in squares, 7F:4000-7F:6FFF; keeps DB
-C6:7836 head and all flags. A layout whose first byte is not 0 is cut into squares and is put together here (docs/formats/packing.md).
+C6:7836 head A, X, Y, packedSource, unpackDest, the cells of Packing_Unpack and, for a layout in squares, $00-$02, $04-$06, $08-$0A, $12, $13,
+C6:7836 head WMADD and 7F:4000-7F:6FFF; keeps DB and all flags. A layout whose first byte is not 0 is cut into squares and is put together here (docs/formats/packing.md).
 C6:7866 pre The block goes to 7F:4000, and from there through WMDATA to where it was.
 C6:7889 pre A layer: the size of the squares ($22: 2 x 2, $44: 4 x 4 metatiles), width and height of the layer. $FF: the last one was before.
 C6:78A3 eol (height of a square - 1) * width: from the end of a row of squares to the next
@@ -74,7 +74,7 @@ C6:7A1E pre The texts go right behind the events.
 CA:9BAC head Writes a row of a world map, 128 words, to work RAM through WMDATA. Called with jsr. In: Y = row * 2, worldRows ($10-$12) =
 CA:9BAC head address of the table of rows of this map, WMADD = where to; D = 0; DB shows the low cells; 16-bit A and index registers.
 CA:9BAC head Clobbers A and Y; keeps X and DB. A word of the table is counted from its end, worldHeight * 2 bytes behind its start; $FFFF: the row
-CA:9BAC head is the one of the first map, in bank $ED.
+CA:9BAC head is that of the map at ED:0000.
 CA:9BE2 head Writes a packed row of 128 words through WMDATA (docs/formats/packing.md). Called with jsl. In: A (low byte) = bank of the row, Y =
 CA:9BE2 head its address, WMADD = where to; D = 0; 16-bit index registers, any width of A. Clobbers A and Y; keeps X, DB, $00, $01, $04, $05 and all flags.
 CA:9BF9 pre Bit 7 clear: a word that is written n + 1 times.

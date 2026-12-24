@@ -1,7 +1,7 @@
 """Compare the unpacker of packing.py with the game's own, in the emulator.
 
     python tools/formats/packing_emu.py play [--inputs inputs/power_on.inp] [--rom ROM] [--list]
-        play a ROM and look at work RAM each time the game has unpacked a block
+        play a ROM and look at work RAM each time the game has unpacked a block, or tile words or a layout from one (packing_forms.py)
     python tools/formats/packing_emu.py all
         every block, once to bank $7F and once to $7E: a copy of the ROM in which Reset jumps to a loop over all of them, put over the
         code of bank C1; the unpacker and the blocks are the original's
@@ -19,10 +19,13 @@ from snesdis import profile             # noqa: E402
 from snesdis.c816 import canon, fa, to_off      # noqa: E402
 import packed_list                      # noqa: E402
 import packing                          # noqa: E402
+import packing_forms                    # noqa: E402
 
 ROOT = profile.current().root
 UNPACK = packed_list.UNPACK             # A: bank of the block, Y: its address, data bank and X: where it goes
 EXITS = (0xC7F54C, 0xC7F590, 0xC7F5AF, 0xC7F614, 0xC7F697)      # `plp : rtl`, with X behind the last byte
+WORDS, WORDS_END = 0xC9D974, 0xC9DA42       # Packing_UnpackTileWords
+LAYOUT_END = 0xC67945                       # Map_LoadLayout, its result at 7F:0000
 RESET, LOOP = 0x40F01A, 0xC10000
 DESTINATIONS = ((0x7F, 0x0000), (0x7E, 0x1000))
 
@@ -46,8 +49,24 @@ for _, at in ipairs({%s}) do
     block = nil
   end, emu.callbackType.exec, at)
 end
+-- the other forms: the block is the one whose address is still at $F1; bit 24 or 25 marks them
+local function form(mark, at, size)
+  local a = emu.read(0xF1, mem) | emu.read(0xF2, mem) << 8 | emu.read(0xF3, mem) << 16
+  local t = {}
+  for i = 0, size - 1 do t[#t + 1] = string.char(emu.read(at + i, mem)) end
+  out:write(string.pack("<I4I4I4", a | mark << 24, at, size), table.concat(t))
+end
+local words, words_size
+emu.addMemoryCallback(function()
+  local s = emu.getState()
+  local from = 0x10000 | s["cpu.y"]
+  words = (s["cpu.dbr"] & 1) << 16 | s["cpu.x"]
+  words_size = emu.read(from, mem) | emu.read(from + 1, mem) << 8
+end, emu.callbackType.exec, %d)
+emu.addMemoryCallback(function() form(1, words, words_size) end, emu.callbackType.exec, %d)
+emu.addMemoryCallback(function() form(2, 0x10000, 0x3000) end, emu.callbackType.exec, %d)
 emu.addEventCallback(function() out:close() end, emu.eventType.scriptEnded)
-""" % (UNPACK, ", ".join(str(a) for a in EXITS))
+""" % (UNPACK, ", ".join(str(a) for a in EXITS), WORDS, WORDS_END, LAYOUT_END)
 
 
 def loop_program(addresses):
@@ -131,10 +150,25 @@ def main(argv=None):
             rom = f.read()
         data, frames = run(path, home, os.path.join(ROOT, args.inputs), args.frames)
     seen, bad, calls, longer, p = {}, 0, 0, 0, 0
+    forms = {1: 0, 2: 0}
     while p < len(data):
         address, dest, size = (int.from_bytes(data[p + k:p + k + 4], "little") for k in (0, 4, 8))
         got = data[p + 12:p + 12 + size]
         p += 12 + size
+        if address >> 24:
+            mark, address = address >> 24, address & 0xFFFFFF
+            data1 = packing.unpack(rom, to_off(address))[0]
+            if mark == 1:
+                want = packing_forms.unpack_tile_words(data1)[0]
+            else:
+                want = packing_forms.write_layers(0, packing_forms.read_layers(data1)[1])
+                got = got[:len(want)]
+            forms[mark] += 1
+            bad += got != want
+            if args.list or got != want:
+                print("%s %s %s, %s, %d bytes" % ("ok  " if got == want else "BAD ", fa(address), known[address].name if address in known else "-",
+                                                  "tile words" if mark == 1 else "layout", len(want)))
+            continue
         calls += 1
         seen.setdefault(address, set()).add(dest >> 16)
         want = packing.unpack(rom, to_off(address))[0]
@@ -144,8 +178,8 @@ def main(argv=None):
         if args.list or not good:
             print("%s %s %s to %02X:%04X, %d bytes" % ("ok  " if good else "BAD ", fa(address), known[address].name if address in known else "-",
                                                        0x7E + (dest >> 16), dest & 0xFFFF, size))
-    print("packing_emu %s: %d frames, %d calls, %d different blocks; %d call(s) left other bytes in RAM than packing.py gives; %d wrote the one byte more" % (
-        args.mode, frames, calls, len(seen), bad, longer))
+    print("packing_emu %s: %d frames, %d calls, %d different blocks; %d call(s) left other bytes in RAM than packing.py gives; %d wrote the one byte more; "
+          "%d times tile words, %d layouts" % (args.mode, frames, calls, len(seen), bad, longer, forms[1], forms[2]))
     wanted = args.mode == "play" or (set(seen) == set(known) and all(len(b) == 2 for b in seen.values()))
     return 0 if calls and not bad and wanted else 1
 
