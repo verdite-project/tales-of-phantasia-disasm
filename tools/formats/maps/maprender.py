@@ -44,39 +44,63 @@ class Painter:
         return self.cache[n]
 
 
-def decode(form, data, first):
-    size = tiles.TILE_BYTES[form]
-    return {first + i: tiles.decode_tile(form, data, i * size) for i in range(len(data) // size)}
+class Pixels(dict):
+    """{number: 64 pixels} of the tiles in a piece of the video memory; a tile is decoded when it is asked for."""
+
+    def __init__(self, form, memory):
+        super().__init__()
+        self.form, self.memory, self.size = form, memory, tiles.TILE_BYTES[form]
+
+    def get(self, n, default=None):
+        if n not in self:
+            at = n * self.size
+            if at + self.size > len(self.memory):
+                return default
+            self[n] = tiles.decode_tile(self.form, self.memory, at)
+        return self[n]
+
+
+def memory(t, v, shown):
+    """The first 40 KB of the video memory, as the loader and the moving tiles leave them. A set of moving tiles may end in the middle of a tile, and may lie among those of the
+    third layer. `keep`: the tiles of the map before stay; here they are empty."""
+    out = bytearray(0xA000)
+
+    def put(word, data):
+        out[2 * word:2 * word + len(data)] = data
+    put(0, t.tiles[v["tilesLow"]])
+    if v["tilesHigh"] != "keep":
+        put(0x2000, t.tiles[v["tilesHigh"]])
+    if v.get("tilesThird"):
+        put(number(v["thirdTo"], 0xFFFF, "thirdTo"), t.tiles[v["tilesThird"]][number(v.get("thirdFrom", "0"), 0xFFFF, "thirdFrom"):])
+    for n in range(1, maprecord.SETS + 1):
+        name, *rest = v.get("moving%d" % n, "-").split()
+        if name != "-":
+            p = {k: number(x, 0xFFFF, k) for k, x in (r.split("=") for r in rest)}
+            put(p["to"], t.tiles[name][shown[n - 1] * p["bytes"]:][:p["bytes"]])
+    return bytes(out[:0xA000])
 
 
 def scene_key(t, m):
     """What the pictures of the metatiles of a map depend on: for front and ground, and for the third layer."""
     v = t.map(m).values
     moving = tuple(v.get("moving%d" % n, "-") for n in range(1, maprecord.SETS + 1))
-    return (v["tilesLow"], v["tilesHigh"], v["colours"], moving), (v.get("tilesThird"), v.get("thirdTo"), v.get("thirdFrom"), v["colours"])
+    return (v["tilesLow"], v["tilesHigh"], v["colours"], moving), (v.get("tilesThird"), v.get("thirdTo"), v.get("thirdFrom"), v["colours"], moving)
 
 
 class Scene:
-    """What a map draws with: painters and layers for BG1 to BG3. The moving tiles show their first picture."""
+    """What a map draws with: painters and layers for BG1 to BG3. shown: the picture that each of the four sets of moving tiles shows."""
 
-    def __init__(self, t, m):
+    def __init__(self, t, m, shown=(0, 0, 0, 0)):
         v = t.map(m).values
-        near = decode("4", t.tiles[v["tilesLow"]], 0)
-        if v["tilesHigh"] != "keep":
-            near.update(decode("4", t.tiles[v["tilesHigh"]], 512))
-        for n in range(1, maprecord.SETS + 1):
-            name, *rest = v.get("moving%d" % n, "-").split()
-            if name != "-":
-                p = {k: number(x, 0xFFFF, k) for k, x in (r.split("=") for r in rest)}
-                near.update(decode("4", t.tiles[name][:p["bytes"] // 32 * 32], p["to"] // 16))
+        vram = memory(t, v, shown)
+        near = Pixels("4", vram[:0xC000])
         self.words = t.words(m)
         front, ground, third = t.layers(m)
         self.layers = {FRONT: front, GROUND: ground}
         self.painters = {FRONT: Painter(t.metatiles[v["metatilesFront"]], near, 16), GROUND: Painter(t.metatiles[v["metatilesGround"]], near, 16, maptiles.GROUND_BASE)}
         if third:
-            to, skip = number(v["thirdTo"], 0xFFFF, "thirdTo"), number(v.get("thirdFrom", "0"), 0xFFFF, "thirdFrom")
             self.layers[THIRD] = third
-            self.painters[THIRD] = Painter(t.metatiles[v["metatilesThird"]], decode("2", t.tiles[v["tilesThird"]][skip:], (to - 0x4000) // 8), 4)
+            self.painters[THIRD] = Painter(t.metatiles[v["metatilesThird"]], Pixels("2", vram[0x8000:]), 4)
         flags = v["flags"].split()
         self.math = number(v["colourMath"], 255, "colourMath") if third and "thirdAdded" in flags else 0
         self.around = {k: "%sRepeats" % n in flags for k, n in ((FRONT, "front"), (GROUND, "ground"), (THIRD, "third"))}
@@ -128,9 +152,9 @@ def picture(t, m):
     return 16 * width, 16 * height, bytes(out)
 
 
-def screen(t, m, places, width=256, height=224):
-    """The words of the colours of a screen. places: {background: (x, y)}, the point of each layer in the upper left corner."""
-    s, found = Scene(t, m), {}
+def screen(s, places, width=256, height=224):
+    """The words of the colours of a screen of a Scene. places: {background: (x, y)}, the point of each layer in the upper left corner."""
+    found = {}
     for bg, layer in s.layers.items():
         left, top = places[bg]
         out = bytearray()

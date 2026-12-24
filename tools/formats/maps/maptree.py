@@ -29,6 +29,8 @@ TILES = (("MapTiles", "4", 512), ("MapTilesUpper", "4", 1024), ("MapThirdTiles",
 METATILES = ("MapMetatiles", "MapMetatilesUpper", "MapThirdMetatiles")
 # colours 0 to 15 while a map is shown: those of the texts, DA:4940 (C6:6E75). The third layer can use them
 TEXT_COLOURS = 0xDA4940
+# colours 8 to 15, constants of the program (Map_LoadCommon); colour 0 is black
+FIXED_COLOURS = [0x0000, 0xFFFF, 0x0000, 0xFFFF, 0x0000, 0x77FA, 0x04A0, 0x77FA]
 
 
 def assets_dir():
@@ -72,7 +74,7 @@ class Tree:
     def words(self, m):
         """The 128 colours of the backgrounds of map m as words."""
         a = self.names.find("colours", self.map(m).values["colours"])
-        return mapcolours.at(self.colours, TEXT_COLOURS, 16) + mapcolours.at(self.colours, a, 112)
+        return [0] + mapcolours.at(self.colours, TEXT_COLOURS, 8)[1:] + FIXED_COLOURS + mapcolours.at(self.colours, a, 112)
 
 
 def from_rom(rom):
