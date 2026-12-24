@@ -6,6 +6,7 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | Codec | Files in `assets/` | Page |
 |---|---|---|
 | `packed` | all packed blocks, unpacked; the directory of the maps; the rows of the world maps | [packing.md](packing.md) |
+| `sound` | songs and effects as text, samples and voices as WAV, the program of the sound CPU as assembly | [sound.md](sound.md) |
 
 ```
 python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/
@@ -44,3 +45,4 @@ was edited.
 - A codec for what is **inside** packed blocks (maps, tiles, scripts, texts) returns them from `packed_blocks`; `packed` then writes no files
   for these numbers, takes the bytes from the hook, packs them and finds the room. Such a codec needs ranges in `db/assets/` only for data
   that is not packed. The numbers: `python tools/formats/packing.py list`.
+- A codec may also have whole blocks as ranges of its own, as `sound` does: `packed` leaves out every block whose address stands in another manifest in `db/assets/`.
