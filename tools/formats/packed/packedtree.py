@@ -3,6 +3,7 @@
     assets/packed/NNNN.bin          the unpacked bytes of block NNNN (packed_list.py counts them in the order of the ROM)
     assets/packed/directory.bin     the directory of the maps, which is written as source and packed by the build itself
     assets/packed/world_XXXX.bin    a world map: 256 rows of 128 words, XXXX its place in the ROM
+A block or a world that another codec has among its own files has none here (hook packed_blocks).
 
 A block that did not change keeps the bytes it has in the ROM. A changed one is packed as the packer of the original does it. When it then is
 longer than before, blocks that lie in one piece with it are packed as short as possible until the piece has its old length; so
@@ -48,7 +49,7 @@ def world_name(address):
 
 
 def given(top):
-    """{number: bytes} of the blocks that other codecs have as files of their own (hook packed_blocks)."""
+    """{number: bytes} of the blocks that other codecs have as files of their own (hook packed_blocks); of a world map {its address: bytes}."""
     import plugin               # it loads this file while it starts
     out = {}
     for codec in plugin.CODEC_NAMES:
@@ -79,7 +80,8 @@ def extract(top):
         if b.number not in others:
             _write(os.path.join(top, file_name(b)), P.unpack(rom, b.off)[0])
     for address, data, _used in W.maps(rom):
-        _write(os.path.join(top, world_name(address)), data)
+        if address not in others:
+            _write(os.path.join(top, world_name(address)), data)
 
 
 def _pack_some(job):
@@ -168,7 +170,10 @@ def build(top, out):
         _emit(out, "%04d" % b.number, packed[b.number])
     first = None
     for address, data, used in W.maps(rom):
-        mine = _read(os.path.join(top, world_name(address)))
+        path = os.path.join(top, world_name(address))
+        if address in others and os.path.exists(path) and _read(path) != data:
+            raise TreeError("%s: this world map comes from the files of another codec; remove it" % path)
+        mine = others[address] if address in others else _read(path)
         try:
             _emit(out, world_name(address)[:-4], W.pack(mine, first))
         except P.PackError as e:

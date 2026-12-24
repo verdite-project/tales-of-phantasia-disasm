@@ -78,5 +78,4 @@ CA:9C2E local count
 C1:EB1E routine Packing_GetNumberedBlock
 C1:EB3E table Packing_NumberedBlocks
 E8:0000 table Map_ScriptBlocks
-CB:0000 table World_Records
 60:0000 table MapDirectory

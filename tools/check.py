@@ -30,6 +30,8 @@ def parts(build):
     yield "packing", [py, "tools/formats/packing.py", "verify"]
     yield "packing-forms", [py, "tools/formats/packing_forms.py", "verify"]
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
+    yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
+    yield "maps-errors", [py, "tools/formats/maps/cli.py", "errors"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 

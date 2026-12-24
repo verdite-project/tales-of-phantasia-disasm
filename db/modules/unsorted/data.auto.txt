@@ -80,6 +80,7 @@ C0:2C3A +$3 ptr24  # ptrfield, trace.txt:27
 C0:2C3F +$3 ptr24  # ptrfield, trace.txt:27
 C0:2C44 +$3 ptr24  # ptrfield, trace.txt:27
 C0:2C49 +$3 ptr24  # ptrfield, trace.txt:27
+C1:CED8 +$9 ptr24  # loaded at C1:CCB9/C1:CCC2 as address and bank
 C1:EB3E +$102 ptr24  # ptrfield, trace.txt:28
 C1:FE12 +$1C5 ptr24  # loaded at C1:FDBB/C1:FDC3 as address and bank
 C2:15E8 +$6B8 ptr16 bank=C2  # loaded at C2:BB76 into pointer $0088
@@ -102,31 +103,5 @@ C6:6BEF +$24 ptr24  # loaded at C6:6BC6/C6:6BD3 as address and bank
 C6:6BEF +$24 ptr24  # ptrfield, trace.txt:30
 C7:FA43 +$A ptr16 bank=C7  # loaded at C7:FA10 into pointer $0088
 C8:023B +$3 ptr24  # loaded at C8:045C/C8:0465 as address and bank
-CB:0002 +$3 ptr24  # ptrfield, trace.txt:32
-CB:0002 +$6 ptr24  # loaded at CA:7F55/CA:7F63 as address and bank
-CB:0005 +$3 ptr24  # ptrfield, trace.txt:33
-CB:0008 +$3 ptr24  # ptrfield, trace.txt:34
-CB:000B +$3 ptr24  # ptrfield, trace.txt:35
-CB:000E +$3 ptr24  # ptrfield, trace.txt:36
-CB:0011 +$3 ptr24  # ptrfield, trace.txt:37
-CB:001A +$3 ptr24  # ptrfield, trace.txt:32
-CB:001D +$3 ptr24  # ptrfield, trace.txt:33
-CB:0020 +$3 ptr24  # ptrfield, trace.txt:34
-CB:0023 +$3 ptr24  # ptrfield, trace.txt:35
-CB:0026 +$3 ptr24  # ptrfield, trace.txt:36
-CB:0029 +$3 ptr24  # ptrfield, trace.txt:37
-CB:0032 +$3 ptr24  # ptrfield, trace.txt:32
-CB:0035 +$3 ptr24  # ptrfield, trace.txt:33
-CB:0038 +$3 ptr24  # ptrfield, trace.txt:34
-CB:003B +$3 ptr24  # ptrfield, trace.txt:35
-CB:003E +$3 ptr24  # ptrfield, trace.txt:36
-CB:0041 +$3 ptr24  # ptrfield, trace.txt:37
-CB:004A +$3 ptr24  # ptrfield, trace.txt:32
-CB:004D +$3 ptr24  # ptrfield, trace.txt:33
-CB:0050 +$3 ptr24  # ptrfield, trace.txt:34
-CB:0053 +$3 ptr24  # ptrfield, trace.txt:35
-CB:0056 +$3 ptr24  # ptrfield, trace.txt:36
-CB:0059 +$3 ptr24  # ptrfield, trace.txt:37
-CB:02D4 +$3 ptr24  # loaded at C4:18A3/C4:18AD as address and bank
 E8:0000 +$12C ptr24  # loaded at C6:79D6/C6:79E4 as address and bank
 E8:0000 +$12C ptr24  # ptrfield, trace.txt:31

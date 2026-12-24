@@ -1,0 +1,74 @@
+# Entry points of the maps (docs/map.md) that are reached through tables or from code which is not in the code map (docs/database.md of the toolkit).
+# M and X at the entry are those of the caller that the comment names; the index registers are 16 bits wide at all of them.
+
+# Loading
+seed C6:6E4B m8 x16 t1        # jsl at C0:E455, C2:47BB, C4:9304
+seed C6:7089 m16 x16 t1       # jsl at C0:E476, C2:47C4, C4:9308, and in C6:A78A
+seed C6:7AFF m8 x16 t1        # jsl at C6:AE14, after a fight
+seed C6:7FF6 m16 x16 t1       # jsl at C4:0F9C, command of the map scripts
+
+# Commands of the map scripts, by the table C4:2E5E: `jmp ($0088)` at C4:005D with M16
+seed C4:0D76 m16 x16 t1       # word 33
+seed C4:0DE2 m16 x16 t1       # word 34
+seed C4:154F m16 x16 t1       # word 35
+seed C4:1A8F m16 x16 t1       # word 31
+seed C4:1B07 m16 x16 t1       # word 32
+seed C4:1EB2 m16 x16 t1       # word 54
+seed C4:1EEE m16 x16 t1       # word 55
+
+# Every frame
+seed C6:9ACD m16 x16 t1       # jsl at C6:9112 and C6:9ABE
+seed C6:9D67 m16 x16 t1       # jsl at C6:8D13 and C6:9193
+seed C6:A6C8 m8 x16 t1        # jsl at C7:F779
+seed C6:A864 m16 x16 t1       # jsl at C7:F79E
+seed C6:A98E m8 x16 t1        # jsl at C7:F7BF, in the NMI
+
+# Ground
+seed C6:CC4F m8 x16 t1        # jsl at C6:8DA6 and C6:90FE
+seed C6:CCFD m8 x16 t1        # jsl at C6:C657 and C6:C7C0
+seed C6:CE87 m16 x16 t1       # entry 80 of C1:FE12, the kinds of moving objects: `jml [$0088]` at C1:FD44
+seed C6:D1C3 m16 x16 t1       # entry 58 of the same table
+seed C6:D0F7 m16 x16 t1       # jsl at C4:9D33, C6:30C7, C6:4812
+seed C6:DBFE m8 x16 t1        # jsl at C6:8E96
+seed C6:DC22 m8 x16 t1        # behind the handlers of the table C6:E8DB, which stand behind it
+seed C6:DCA7 m16 x16 t1       # C6:E8DB, by the direction an object looks in: `jmp ($0088)` at C6:CA58, C6:CB5C, C6:DC1F
+seed C6:DCB0 m16 x16 t1
+seed C6:DCB9 m16 x16 t1
+seed C6:DCC2 m16 x16 t1
+seed C6:DCCB m8 x16 t1        # jsl at C6:BB88
+seed C6:DD11 m8 x16 t1        # jsl at CA:858F and CA:8CB2
+seed C6:DD7C m8 x16 t1        # jsl at C6:4FF1, C6:BD7E, C6:C754
+codetable C6:CD85-C6:CDAF m16 x16 site=C6:CCEF     # by the kind of ground under the party, compared with $1F in front of it; also C6:CD77
+
+# Places far from the maps that the trace reaches through the lines above, with the wrong width of A: the bytes are those of the other width.
+setmx C1:1039 m8              # C1:102D comes with 16 bits, but only when $0667 is not 0, and then C1:1037 leaves
+setmx C1:4BDC m16             # C1:4B8B comes with 8 bits; written for 16 (C1:4BBE)
+setmx C1:49FB m16             # C1:49AA, the same
+setmx C0:48C1 m8              # C0:48B9 comes with 16 bits; the bytes are for 8 (C0:48AC)
+setmx C0:5973 m8              # C0:596B, the same
+setmx C6:B119 m16             # C6:B0E3 comes with 8 bits: a BRK
+setmx C6:B6B1 m16             # C6:B67B, the same
+setmx C5:DB6E m16             # C5:DB5D comes with 8 bits when there is no free object
+setmx C5:5BEC m16             # C5:5BBC, the same
+setmx C5:5DD7 m16             # C5:5DAE
+setmx C5:9511 m16             # C5:94E8
+setmx C5:CB16 m16             # C5:CAE6
+setmx C5:DFF7 m16             # C5:DFE6
+setmx C7:3198 m8              # nine copies of one routine, called with 8 bits and once with 16
+setmx C7:5961 m8
+setmx C7:5EC1 m8
+setmx C7:63AB m8
+setmx C7:8CC5 m8
+setmx C7:A1A4 m8
+setmx C7:ABCF m8
+setmx CA:01DB m8
+setmx CA:07EF m8
+nobranch C5:4F8B              # `bmi` behind `cmp #$00`, with A between 0 and $1F: never taken, and the widths would be wrong
+tablelen C5:00A2 14           # steps of scenes in bank C5: each table ends where its first step begins
+tablelen C5:4D10 7
+tablelen C5:5974 8
+tablelen C5:5B27 7
+tablelen C5:5D66 7
+tablelen C5:94A0 7
+tablelen C5:CA3F 6
+tablelen C5:DB84 5
