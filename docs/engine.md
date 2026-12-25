@@ -46,12 +46,12 @@ There is no table of modes. Two loops share the game, and the lower one is calle
 | - map | in `Game_Run`, `C7:F779` | neither of the two bits below | |
 | - menu | in `Game_Run`, `C7:F7C6` | bit 3 of `windowFlags` | the bit falls in `Menu_Close` |
 | - world map | in `Game_Run`, `C7:F7EE` | bit 5 of `scriptFlags` | the bit falls when the party goes into a place |
-| battle | `Battle_Run` `C1:0000` | `C3:ABE2`, from an encounter or a script (`C6:AD15`) and from the title (its show and the first fight) | returns; `battleResult` 0 won, 1 lost, 2 fled |
-| flight before the title | `Title_RunFlight` `C0:8AAA` | `Title_Restart` | returns |
+| battle | `Battle_Run` `C1:0000` | `Battle_Play` `C3:ABE2`, from an encounter or a script (`C6:AD15`), from scene 53 (`Title_RunShow`) and from the opening of a new game (`Title_RunOpening`) | returns; `battleResult` 0 won, 1 lost, 2 fled |
+| flight over the land | `Title_Fly` `C0:8AEB` | scene 127 (`Title_RunFlight`) and, with the names, the opening of a new game (`Title_FlyNames`), so inside of `Game_Run` | returns; its last picture stands while the next map is loaded |
 | sound test | `SoundTest_Run` `C0:C4FF` | `Title_Restart` | returns |
 | scene in code | none of its own | the script command `$0F` | see below |
 
-- **A battle stands inside a frame.** The object of the player, the zone or the script calls it, and hundreds of frames later the same turn of `Game_Run` goes on. The video memory and much of the work RAM are used up then: `C6:AD15` loads the map again (`Map_Reload`) and calls
+- **A battle stands inside a frame.** The object of the player, the zone or the script calls it, and hundreds of frames later the same turn of `Game_Run` goes on. The video memory and much of the work RAM are used up then: `C6:AD15` loads the map again (`Map_Reload`, `World_LoadParts` for a world map) and calls
   what a scene has left with `Blank_Ask` (`C4:3DBA`) for this purpose. The menu keeps what it uses of the video memory and puts it back.
 - **When all have fallen** the persons of the map come and stand round the player, and `C6:97A1` waits for a button. With a saved game it calls `Game_Start` with `$00` = 1, still inside `Game_Run`: the page for loading opens. Without one it jumps to `Title_Restart`, which takes the stack back.
 - **A scene** is a routine that makes objects (records in `mapObjects`) and returns. Its objects then run in every frame with all the others. The script goes on at once and waits, if it wants to, for a variable that the object sets.
@@ -61,20 +61,20 @@ There is no table of modes. Two loops share the game, and the lower one is calle
 
 ## Interrupts
 
-**The IRQ is the clock, not the NMI.** `NMITIMEN` is `$21` (line counter and pad) in all of the game but two places. `Irq_Run` (`C0:0166`) saves the registers, sets D and DB to 0 and jumps by `irqMode` (`$B0`):
+**The IRQ is the clock, not the NMI.** `NMITIMEN` is `$21` (line counter and pad) while the game runs; `$A1`, with the NMI, only in the flight over the land and in scene 23; `$01` (pad alone) or 0 while something is loaded: at the start, before and after a battle. `Irq_Run` (`C0:0166`) saves the registers, sets D and DB to 0 and jumps by `irqMode` (`$B0`):
 
 | `irqMode` | Routine | When | Does |
 |---|---|---|---|
-| 0 | `Irq_Return` | loading, end of `Game_Run` | nothing; then the sound stands still |
+| 0 | `Irq_Return` | `Title_Restart`, behind `Game_Run` | nothing; then the sound stands still |
 | 1 | `Irq_RunBattle` `C0:01A1` | battle, twice a frame | line `$D0`: picture off, the other set of HDMA tables; line `$0F`: picture on with `battleBrightness`, clock, sound |
 | 2 | `Irq_RunSoundTest` `C0:0287` | sound test | two clocks, sound |
 | 3 | `Irq_RunMap` `C0:02D8` | maps, menu, world map, line 0 | clock, sound |
-| 4 | `Irq_DriftClouds` `C0:02EB` | the title is being loaded behind the last picture of the flight | 16 large sprites drift; every eighth frame a step of the colours, clock and sound |
-| 5 | `Irq_TurnRiver` `C0:03B2` | scene 23 | 64 sprites with the next picture of the water every eighth frame, clock, sound |
+| 4 | `Irq_DriftClouds` `C0:02EB` | the next map is being loaded behind the last picture of the flight | 16 large sprites drift; every eighth frame a step of the colours, clock and sound |
+| 5 | `Irq_TurnRiver` `C0:03B2` | the end of scene 23 | 64 sprites with the next picture of the water every eighth frame, clock, sound |
 
 "Clock" is `framesPassed` (`$C1`) one up and the time played (`Clock_Count`, hours stop at 254); "sound" is `Sound_Update` and `Sound_UpdateScript`. A loop that is too slow for one frame loses pictures but no beat of the music, because the sound has its turn here.
 
-**The NMI** (`Nmi_Run`, `C0:0000`) works by `nmiMode` (`$E6`): 0 nothing, 1 sprites and ten bytes of colours, 2 sprites, 3 sprites and a fixed colour that goes through the rainbow. Only the flight before the title and scene 23 switch it on (`NMITIMEN` = `$A1`).
+**The NMI** (`Nmi_Run`, `C0:0000`) works by `nmiMode` (`$E6`): 0 nothing, 1 sprites and ten bytes of colours, 2 sprites, 3 sprites and a fixed colour that goes through the rainbow. Scene 28 sets 2, scene 23 sets `$FF` (nothing) and then 3. `$FF` in `irqMode` (scene 58) does nothing either.
 All others look at bit 7 of `HVBJOY`: `Game_WaitBlank` (`C7:F84D`), `Video_WaitBlank` (`C9:D952`), `Video_WaitFrame` (`C9:D967`).
 
 ## A frame on a map
@@ -89,7 +89,7 @@ All others look at bit 7 of `HVBJOY`: `Game_WaitBlank` (`C7:F84D`), `Video_WaitB
 | 238 | `Map_MoveTiles` | the next picture of moving tiles |
 | 239 | `Objects_Run` `C1:FD44` | every record of `mapObjects`: player, persons, scenes, script of a person. If one of them has opened the menu, the turn ends here |
 | 0 | IRQ | clock, sound |
-| 28 | `Sprites_BuildList` `C2:0000` | the sprites asked for, by depth, to `spriteList` |
+| 28 | `Sprites_BuildList` `C2:0187` | the sprites asked for, by depth, to `spriteList` |
 | 51 | `Wind_Turn` `C7:FC00`, `Ambience_Update` | flags and noises |
 | 52 | `Script_Run` | the event of the map goes on; writes texts and windows |
 | 53 | `Map_PrepareCopies` `C6:A864` | what is to be copied, and how many bytes of pictures still fit |
@@ -115,7 +115,7 @@ One step of the battle takes two pictures. The picture has 193 lines, 15 to 207:
 | 2 | 15 | IRQ: picture on, clock, sound |
 | | 175 | done; `Video_WaitFrame` |
 | | 208 | IRQ: picture off. The tiles go to VRAM `$6000` (here 4,992 bytes), HDMA on, sprites to OAM, colours and pieces of the background |
-| | 246 | `C1:05E0`: waits until `framesPassed` is 2, takes it back, reads the pad into `$8C` |
+| | 246 | waits until `framesPassed` is 2, takes it back, reads the pad into `$8C` (`C1:04AF-04DD`); `C1:05E0`, the flash of the picture |
 | | 247 | the hero, timers, members, enemies (`C7:0000`), missiles (`CA:13E0`), the picture of a spell (`C5:0000`) |
 
 What else goes in the blank of a battle, its backgrounds and its HDMA channels: [backdrop.md](backdrop.md). The figures are not kept in the video memory: all that is seen is sent anew every second frame. A step that needs more than two pictures takes them, and the battle goes slower; nothing is left out.
@@ -164,7 +164,7 @@ Two flags say which channels get their address from there; they fall in the same
 ## Objects and sprites
 
 `mapObjects` (7E:2000) holds 48 records of `$50` bytes, the struct `MapObject`: `kind`, place, direction, picture. `Objects_Run` calls the routine of each kind from `Object_Routines` (`C1:FE12`, 151 kinds, three bytes each); `Objects_RunWorld` does the same with the
-first 18 records. The first is the player (or `menuObject` in the menu). `Object_Find` (`C1:FDE8`) looks for a free one and answers with the carry: **set means that there is none**, and many scenes do not look. A record ends itself by `kind` = 0.
+first 18 records. A routine must give X back as it was. The first record is the camera and what the buttons do (or `menuObject` in the menu), the fifth, at 7E:2140, the player. `Object_Find` (`C1:FDE8`) looks for a free one and answers with the carry: **set means that there is none**, and many scenes do not look. A record ends itself by `kind` = 0.
 
 A routine that wants to be seen asks, it does not write to the sprite list: `Object_Draw` (`C2:03B4`) for a picture of a person or thing, `Sprite_Ask` (`C2:1019`) for one small sprite. `Sprites_BuildList` sorts by depth, 128 levels (`spriteLevels`), and writes the 544 bytes. The tiles of large pictures are
 copied from the ROM to 7F:E000 in each frame, so a picture has no fixed place in the video memory. What does not fit in this frame (`spriteCopyLimit`) is sent in the next one.
@@ -185,7 +185,7 @@ copied from the ROM to 7F:E000 in each frame, so a picture has no fixed place in
 | `Math_Angle` `C3:E3DB` | direction from one point to another in steps of 10 degrees: 0 right, 9 down, 18 left, 27 up |
 | `Math_CosineSine`, `Math_CosineSineFine` | of 10 or 2.5 degrees, 256 = 1 |
 | `Math_TurnTo` `C3:E4AA` | turns a direction by one step to a point |
-| `Sine_Table` `C7:FD5E` | sine of 128 steps for a circle, 256 = 1; + 64 steps for the cosine |
+| `Sine_Table` `C7:FD5E` | sine of 128 steps for a circle, 256 = 1, a word each; the cosine is the entry 32 steps on (+ 64 bytes) |
 
 Most have two entries: `jsr` within the bank (`...Near`) and `jsl` for the others.
 
@@ -228,12 +228,12 @@ The RAM files of the modules (`db/modules/*/ram.txt`) name the cells. `in=` ther
 | 7E:8169-8968 | the eight enemies; the colours of scenes and of the title |
 | **7E:8969-8BE8** | **the bag**, 320 kinds and 320 numbers |
 | 7E:8C4B-9C4A | HDMA tables |
-| 7E:9C4B-9D4A | levels of the sprites |
+| 7E:9C4B-9D4A | levels of the sprites; while the objects run, which of them stand in the way |
 | **7E:9D4B-9E4A** | **variables of the scripts**, the first 96 saved |
 | 7E:9E4B-AE4A, AE4B-BE4A | kinds of the ground, zones |
-| 7E:BFA0-FF00 | the script of the map; the menu keeps video memory here, a battle its sprites. It is unpacked again afterwards |
-| 7F:0000-7FFF | where blocks are unpacked for loading |
-| 7F:8200-9AFF, 9B00-CAFF | metatiles, moving tiles; on the world map its cells |
+| 7E:BFA0-FF00 | the script of the map; the menu keeps video memory here (to 7E:F79F), a battle its sprites, missiles and the colours of the background (to 7E:D57F). It is unpacked again afterwards |
+| 7F:0000-7FFF | the three layers of the map, a byte for each cell ([map.md](map.md)); where blocks are unpacked for loading |
+| 7F:8200-9AFF, 9B00-CAFF | metatiles, moving tiles; on the world map its cells; in a battle the kinds of enemies (7F:8000-A93F) and groups (7F:C000-EBE5) |
 | 7F:CB00, CD00 | colours that are shown, colours that are meant |
 | 7F:CF00 | the object of each person |
 | 7F:D100-DFFF (to EF7F for a song) | one block that is being unpacked |
@@ -305,7 +305,13 @@ Those of the scenes are in [scene.md](scene.md#faults-of-the-original).
 |---|---|---|
 | `Pad_Read` `C7:F919`, `C7:F9E2` | For X and B `pad1Fresh` is tested where the others test `pad1Pressed`: they repeat at once instead of after 20 frames | `frame.py pad`, above |
 | a picture of a spell, `C5:C184` | Nine arrows on an arc at the angles 80, 88, ... 144 of 144: the last one reads four bytes behind `Math_CircleFine`, which ends at `C3:EB78`. Eight arrows are to be seen, the ninth starts far outside | skill 36 of the job list `skills`: with the target at 248, 64 the first eight start 80 pixels round it, the ninth at 739, -7425 |
-| `Shape_CutStart` `C0:A8FA`, `Window_CutStart` `C8:F460` | For a level side that leaves the picture the tests look at the second end and change the first; the copy for the second end is right | read in the code |
+| `Shape_CutStart` `C0:A8E4`, `Window_CutStart` `C8:F44A` | A level side that leaves the picture to the left or right is not cut in x: in its line only the low byte of the outer end counts. An upright side that leaves it above or below is not cut in y: it is drawn in front of the table or behind it | both routines called in the emulator with shapes of our own: the triangle (-50, 50), (100, 50), (100, 80) has 206 for 100 as right edge of line 50; the rectangle 100 to 140 from y -30 on writes 30 bytes in front of the table, down to y 260 it writes 133 behind that of `Shape_Polygon` |
 | `randomSeed` `$83` | Nothing counts it: it is what the work RAM holds at power-on, and `Title_Restart` keeps it. After each loading the chain of chance begins at the same place | in the emulator, with empty RAM, `Random_Fill` gets `$9631` at each start; the cell is 0 after 5,000 frames |
-| `Math_TurnTo` `C3:E4AE` | Counting up goes from 34 to 0: direction 35 is left out | read in the code |
+| `Shape_Polygon` `C0:A75B`, `Window_Polygon` `C8:F2C1` | X and Y come back exchanged | the same calls |
+| `Math_TurnTo` `C3:E4AE` | Counting up goes from 34 to 0: direction 35 is left out | called again and again: 31, 32, 33, 34, 0, 1; downwards 1, 0, 35, 34 |
+| `Math_Angle` `C3:E3DB` | The difference in y is taken one too small (`sbc` behind a `cmp` that clears the carry) | called: a point straight to the right gives 35, not 0, one straight to the left 19, not 18; 3 to the right and 3 down gives 3; the same point gives 27 |
+| `Math_Multiply` `C3:E4EC`, `Shape_Multiply` `C0:A309` | A carry between the two middle products is lost: the product is `$1000000` too small for large factors | called: `$FFFF * $FFFF` gives `$FEFE0001`. No call of the game lost one in the jobs of 151 scenes, 91 skills, 21 battles, 24 maps and the menu |
+| `Object_DrawWide` `C2:0C69`, `Object_DrawStretched` `C2:0E7F` | When 128 small sprites are reached in the mirror picture of a wide object, or in the middle of a column of a stretched one, a word stays on the stack | called with a list that is nearly full: the first stops the game; the second goes on in the code at `C2` + the address of the record + 1, which stops it for 27 of 44 records. In play the most were 58 of 128 (scenes 76 and 86; on maps 44) |
+| `Fade_Run` `C7:FA01` | The last of the 32 steps of the fades from white and to white is made in `shownColours`, but its bit of `frameCopies` is not set | in the emulator, map 0032, `fade 3, 1`: 50 of 256 colours stay one step short of white; from white 49 stay one step too bright |
+| `Figure_HideAll` `C1:F54E` | It clears 512 bytes at 7E:0E5C; the table there has 482: the first 15 `randomNumbers` become 0 at each battle | seen in the emulator in the frame in which a battle begins; the next mixing of the numbers fills them again |
 | `Irq_DriftClouds` `C0:02EB` | Clock and sound have their turn only in every eighth frame | the time played falls behind before the title; nobody sees it, the game starts it at 0 |

@@ -242,10 +242,10 @@ and a scene that only loads pictures (43, 46, 62, 66, 78, 84, 89, 125, 126, 129,
 
 | Where | What happens | How to see it |
 |---|---|---|
-| `SignGlow_Run` `C4:6CEE` | With r4 = 10 the object should become a fade (`lda #$19`), but `stz` clears its kind. The colours of the sign stay dark until something else changes them | scene 27 to its end, job `scene_027` |
-| `FlyingStones_Run` `C4:6C7C` | A value is loaded, masked and loaded again; the second should be a store. The stones do not change their priority on the way up | scene 27, r4 = 1 |
-| `PoisonAir_Run` `C4:D8C4` | The loop ends at 7E:6F91: the sixth place is never hurt | six members in scene 105 |
-| `Scene_HealFighters` `C4:8248` | Heals the first four places only, and also who is away | scene 42 with five members |
-| `FrontJolts_Run` `C4:FDA7` | The table has five entries and no end. 255 frames after the last one the code behind the table is read as drift | job `scene_140`: the front layer drifts on after the jolts |
-| 92 of 175 calls of `Object_Find` in this module | The carry is not looked at. With all 48 records in use the scene is written behind the last one, into `smallSprites` (7E:2F00), and does not run; a script that waits for r4 then waits for ever | read in the code; not seen in a job |
+| `SignGlow_Run` `C4:6CEE` | With r4 = 10 the object should become a fade (`lda #$19`), but `stz` clears its kind. The dark colours of the last frame stay until something else changes them | seen in job `scene_027`: kind 0 in the frame of r4 = 10, and the colours come back 7 and 9 frames later only because the weak blink of the same scene (`Blink_Run`) copies all of them |
+| `FlyingStones_Run` `C4:6C7C` | A value is loaded, masked and loaded again; the second should be a store. The stones do not change their priority on the way up | read in the code: nothing is written between `C4:6C78` and `C4:6C83` |
+| `PoisonAir_Run` `C4:D8C4` | The loop ends at 7E:6F91: the sixth place is never hurt | seen in job `scene_105` with six members of 800 HP set by a script: five fall to 0 in eight steps, the sixth keeps 800 |
+| `Scene_HealFighters` `C4:8248` | Heals the first four places only, and also who is away | seen in job `scene_042` with six members of 1 HP, the fourth away: the first four get 800, the others keep 1 |
+| `FrontJolts_Run` `C4:FDA7` | The table has five entries and no end. 255 frames after the last one the code behind the table is read as drift | seen in job `scene_140` with 2,600 frames: five entries in 132 frames, then 16 more out of the code, such as `$20C2`, `$20E2` |
+| 92 of 175 calls of `Object_Find` in this module | The carry is not looked at. When no record is free, `Object_Find` answers with X = 7E:2EB0, so the scene takes the last record away from the object that has it, and that one is gone; the scene itself runs | seen in job `scene_004` with all records filled by a script: carry set, X = `$2EB0`, the scene goes to its end |
 | scenes 12, 21, 60 and others | clear the bank of `mapColours`; no code tests it | no effect |

@@ -45,10 +45,10 @@ The order counts: `Player_Control` runs first, so all others see the new camera;
 | 08 | `picture` | row of `Picture_Records` | who makes it, cell 8 of `set_person` | `Object_Draw` |
 | 09-0B | `palette`, `shadowWidth`, `depth` | from the head of the picture | `Object_CreatePerson` and the like | `Object_Draw` |
 | 0C | `pose` | row in the picture | `Person_Run`, behaviours | `Object_Draw` |
-| 0D | `drawFlags` | 0-1 priority over the layers, 2 outside of the screen, 3 not covered, 4 shadow, 5 stands still, 6 was pushed, 7 steps aside | `Map_CheckCovered`, steps | drawing, steps |
+| 0D | `drawFlags` | 0-1 priority over the layers, 2 outside of the screen, 3 covered, 4 shadow, 5 stands still, 6 was pushed, 7 steps aside | `Map_CheckCovered`, steps | drawing, steps |
 | 0E | `stepFlags` | 0 made a step in this frame, 1 goes to a place, 2 has a mirror picture, 3 and 4 (player) stands in the middle along x, y, 6 (player) half speed, 7 drawn with `scale` | steps, ground | drawing, steps |
 | 0F | `moveFlags` | 0 upper level, 1 does not move, 2 hidden, 3 every other frame, 4 goes through walls, 5 pose set from outside, 6 floats, 7 an animation runs | ground `$0C`, `$0D`, scripts | drawing, steps |
-| 10 | `coverFlags` | 0 never covered, 1 no walls, 2 looks at the other foot, 3 lets those with steps 3 through, 5 keeps the priority in all rows | scripts, behaviours | `Map_CheckCovered`, `Person_CheckGround`, drawing |
+| 10 | `coverFlags` | 0 never covered, 1 no walls, 2 looks at the other foot, 3 lets those with steps 3 through, 4 always covered, 5 keeps the priority in all rows | scripts, behaviours | `Map_CheckCovered`, `Person_CheckGround`, drawing |
 | 11 | `number` | what scripts call it; `$FF` none, `$FE` a chest | `create_...` | `Zone_RunByNumber` |
 | 12, 13 | `pictureWidth`, `pictureHeight` | in pixels | from the head of the picture | `C6:DF79`, but nothing uses it |
 | 14 | `direction` | 0 up, 1 right, 2 down, 3 left | steps, scripts | all |
@@ -112,7 +112,7 @@ The others belong to scenes that are written in code (`C4`).
 - A direction can change only where x (for left and right) or y divides by 8. All tests are made there, for the next 8 pixels.
 - **Persons in the way** (`Person_FindInWay`): all of kind `$0C` to `$12` on the ground, as squares of 16 pixels, 8 pixels ahead. The list is made once in a frame. Two that stand on the same place do not stop each other.
 - **Ground** (`Person_CheckGround`): the cell ahead, and the one beside it if the person stands between two. Closed are the kinds from `$1F`, for steps 2 and 3 from `$20`; `$0E` on the lower level and `$0F` on the upper one.
-- **Pushed aside**: the player, or a person with steps 2, who meets one that walks about sets bit 6 of its `drawFlags`. It goes away in that direction, a pixel in each frame, as long as it is pushed.
+- **Pushed aside**: the player who meets a person with steps 1 or 3, and a person with steps 2 who meets one with steps 1, set bit 6 of its `drawFlags`. It goes away to the side (his direction with bit 0 changed: up gives right, right up, down left, left down), a pixel in each frame, as long as it is pushed.
 - The step of the walk stays `Person_StepFrames[speed / 64 - 1]` frames, and one more.
 
 **The player** (`Player_Control`, `Map_MovePlayer`, `Player_Run`). A held direction gives a step of 8 pixels, 2 in each frame, 4 with ring 314 and the button for no, or with `fastWalk`; 1 on slow ground. Up comes before down, left, right: there are no steps
@@ -126,7 +126,7 @@ the next fight. His own rhythm is 6 frames for each step of the walk, 3 when he 
 ## How a picture comes about
 
 1. **Pose.** An animation says it; else floating, `$10 + 2 * direction`; else `(direction + turn) * 4 + walkStep`.
-2. **Covered.** `Map_CheckCovered` looks at the ground kinds and the front layer and sets bit 3 of `drawFlags`. Not set: the palette is 4 less, the darker one.
+2. **Covered.** `Map_CheckCovered` (`C6:DD7C`) sets bit 3 of `drawFlags`: on a map with bit 15 of `mapFlags` always, with bit 11 where the third layer has a tile, with bit 4 of `coverFlags` always; never with bit 0 of it or 32 and more pixels above the ground. Set: the sprite keeps palette 4 to 7, which take part in the colour math with the third layer. Not set: the palette is 4 less, and it stays as it is.
 3. **Sprites.** `Object_Draw` (`C2:03B4`) takes the pose from `Picture_Records` and goes one of four ways: 8 x 8, 16 x 16, a column, a rectangle; `C2:0DD2` for bit 7 of `stepFlags`. The place is that of the lowest row; a wide picture is centred.
    Each sprite is 6 bytes at `7E:2F00`: x, y, tile word, depth, and flags (bit 6: belongs to the one before). A sprite that is above or below the screen is left out, its tiles are not.
 4. **Priority.** Bits 0 and 1 of `drawFlags`, 2 for most. Of a wide picture all rows but the lower two get 3, unless bit 5 of `coverFlags` is set: a tall thing is before the front layer with its head and behind it with its feet.
@@ -150,14 +150,14 @@ makes it; `$05`, `$06`, `$1B` are made by other behaviours.
 | 02 | `CallingBird_Run` | a bird that calls. $24 = frames until it flies off, 0 for never | 21 |
 | 03 | `WindCock_Run` | a weathercock with a propeller | 4 |
 | 04 | `Duck_Run` | a duck. With $24 not 0 it swims: hidden under a ripple until it dives | 25 |
-| 05 | `RippleRing_Run` | ripples that spread, 14 poses. $24 = how often the first six come again, $FF for ever; $26 = priority | none |
+| 05 | `RippleRing_Run` | ripples that spread, 14 poses. $24 = how often pose 7 is reached before it goes on to 8 (each time but the last 5, 6 and 7 come again), $FF for ever; $26 = priority | none |
 | 06 | `Ripple_Run` | a ripple, poses 14 to 21, once. $24 = priority, $26 = frames for each pose | none |
-| 07 | `Drop_Run` | a drop that falls again and again. $24 = height, $26 = frames until it ends, 0 for never; $28 = what it does below: 0 a ripple, 1 a splash; $2A = pause, $2C and $2E = priority of ripple and drop | 11 |
+| 07 | `Drop_Run` | a drop that falls again and again. $24 = height, $26 = how many drops (a splash counts for two), 0 for ever; $28 = what it does below: 0 a ripple, 1 a splash; $2A = pause, $2C and $2E = priority of ripple and drop | 11 |
 | 08 | `Butterfly_Run` | a butterfly in a rectangle of cells. $24, $25 = column and row of the upper left cell, $26, $27 = the lower right one, $28, $2A, $2C, $2E = the metatiles of the ground on which it sits down | 1 |
-| 09 | `Faller_Run` | a thing that falls down and hops to the side; no script uses it. $24 = height, $25 = frames before; the number is kept back until it lies | none |
+| 09 | `Faller_Run` | a thing that falls down and hops to the side; no script uses it. $24 = height; the number is kept back until it lies. It would never fall: nothing sets the frames before the fall, and with 0 there the step does nothing | none |
 | 0A | `Chest_Run` | as script command $2B makes it: something that opens and closes; an event may start it by its state $1F | 23 |
 | 0B | `Dog_Run` | a dog that falls asleep on its way unless $24 is 0 | 9 |
-| 0C | `Held_Run` | a thing that a person holds or wears. $24 = number of the person, $26 = distance before the person, $28 = to the side, $2A = height, $2C = 0 the pose is the direction, else fixed as seen from the front, $2E = added to the depth | 50 |
+| 0C | `Held_Run` | a thing that a person holds or wears. $24 = number of the person, $26 = distance to the left hand of the person, $28 = before it, $2A = height, $2C = 0 the pose is the direction, else fixed as seen from the front, $2E = added to the depth | 50 |
 | 0D | `Balloon_Run` | a balloon over a person. $24 = number of the person, $26 = kind, 0 to 18, $28 = frames that it stays, 0 for ever; $2A and $2C = moved by so much | 436 |
 | 0E | `Leaf_Run` | a leaf or feather that comes down from side to side. $24 = height, $26 = frames before it begins, $28 = what it does below: 0 ends, 1 lies, else floats on water for 120 frames; $2A = 0 the picture of the record, 1 or 2 a small sprite of its own; $2C = the metatile that is water | 4 |
 | 0F | `SwingDoor_Run` | a door that opens. $24 = 1 the narrow one of the map, else the wide one; $26 = 0 it is shut at first and its noise is played at once (C4:3FC1), else it is open at first; $28 not 0: a shut one stays shut. A script that sets $1E to 3 then makes it close | 136 |
@@ -250,10 +250,10 @@ makes it; `$05`, `$06`, `$1B` are made by other behaviours.
 | Where | What | To see it |
 |---|---|---|
 | `C6:DC16`, `CA14`, `CB24`, `DDF4`, `DF3B` | **A direction above 3 is no index.** Tables of four routines are read with `direction * 2`. With `$12` it is the word at `C6:E8FF`, 0 in `Person_StepFrames`, and the program goes on at `C6:0000`, which is no code | warp to one of the maps 0110 to 011D, leave by a way out, press A on map 010F |
-| `C6:173B` | **`Pulsing_Run` leaves X on the stack** when the thing ends (cell `$29` set) while it is off the screen: `phx`, then a branch behind the `plx`. The `rts` goes into the middle of other code | set `$29` of such a thing and walk away within 12 frames. The three scenes that set it have it on the screen |
-| `C2:0C69`, `C2:0E7D` | the same in `Object_Draw`: when 128 sprites are reached in a mirror picture or a stretched one, a word stays on the stack | not in play: the most in any frame of the runs below is 44 |
-| `C6:95A2` | A fallen party closes the cells it lies on, so that those who come stand round it. If it stands between two rows, the cell below is meant, but the one to the right of that is closed (`groundKinds + 1`) | the party falls half a cell off, `y` not divisible by 16: another person can walk over the lower half |
-| `C6:CF11` | A ladder (ground `$13`) halves the speed with `lsr`, reached with 16-bit A between two rows, but with 8-bit A where `y` divides by 16: there only the fraction is halved | climb one: one frame in 16 pixels goes 2 pixels instead of 1 |
+| `C6:173B` | **`Pulsing_Run` leaves X on the stack** when the thing ends (cell `$29` set) while it is off the screen: `phx`, then a branch behind the `plx`. The `rts` goes to the address of the record + 1 in bank `C6`, the middle of other code | made in the emulator with a thing far off the screen in each of 42 records: 23 times the game stood still, 19 times it went on by luck. The three scenes that set `$29` have the thing on the screen |
+| `C2:0C69`, `C2:0E7D` | the same in `Object_Draw`: when 128 sprites are reached in the mirror picture of a wide object or in the middle of a column of a stretched one, a word stays on the stack | called with a nearly full list: [engine.md](engine.md#faults-of-the-original). In the runs below the most in any frame is 44 |
+| `C6:95A2` | A fallen party closes the cells it lies on, so that those who come stand round it. If it stands between two rows, the cell below is meant, but the one to the right of that is closed (`groundKinds + 1`) | seen in the emulator: the party fallen at 160, 232 on open ground (cell 10, 14 and half of 10, 15) closes the cells 10, 14 and 11, 15; at 160, 224 only 10, 14 |
+| `C6:CF11` | A ladder (ground `$13`) halves the speed with `lsr`, reached with 16-bit A between two rows, but with 8-bit A where `y` divides by 16: there only the fraction is halved | seen in the emulator with ladder under the whole of map 0032: 14 frames of 1 pixel, then one of 2, up and down |
 | `C6:E6B4` | The calling bird turns at the right edge of the map by the **height** of the map, not the width | on a map that is wider than high it turns too early |
 | `C6:51D0` | `Machine_DrawPart1` draws four sprites from a list of one: the other three are the first of the next list | part 1 of behaviour `$48` |
 | `C6:69F4`, `C6:6A07` | The pieces of a rock take bit 2 of x instead of bit 8 for the ninth bit of x: that bit is set already, so nothing comes of it, and a piece that hangs over the left edge of the screen is missing there and seen at the right one | a rock (`$5C`) that breaks at the edge |

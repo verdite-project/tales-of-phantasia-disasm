@@ -26,7 +26,7 @@ C0:0287 head The sound test: while testState is not 0 and not 3 it counts two cl
 C0:0287 head began, 7E:0322 and 7E:0325), then the sound works. Needs 8-bit A and 16-bit index.
 C0:02D8 head Maps, menus and the world map: counts framesPassed and the time played, and lets the sound work. NMITIMEN is $21
 C0:02D8 head with VTIME 0, so it comes once a frame at line 0. Needs 8-bit A and 16-bit index.
-C0:02EB head The last picture of the flight before the title goes on while the title is loaded: the 16 large sprites of
+C0:02EB head The last picture of Title_Fly goes on while the next map is loaded: the 16 large sprites of
 C0:02EB head Irq_CloudSprites go to the sprite list at scroll cloudScroll, which falls by one each frame, and every
 C0:02EB head eighth frame flightColours turns by one place. The NMI in mode 1 sends both. The time played and the sound
 C0:02EB head have their turn only in those eighth frames, and none at all while nmiMode is 2 (Scene_WorldBegins): then
@@ -128,9 +128,9 @@ C1:FD44 head $00-$01, $88-$8A; keeps Y, DB. What it calls through a pointer is n
 C1:FD95 head The routine of the kinds 0 and 1. Called with jsl. Any widths. All registers are kept.
 C1:FD96 head The same on the world map, for the first 18 records only. Called with jsl. Needs 16-bit index; returns with
 C1:FD96 head 16-bit A. Clobbers A, X; keeps Y. What it calls through a pointer is not counted.
-C1:FDE8 head Looks for a free record, from the seventh on (7E:21E0). Out: carry clear: X = record; carry set: there is none.
-C1:FDE8 head The kind is not set, so asking twice gives the same record. Called with jsl. Needs 16-bit index. Clobbers A, X;
-C1:FDE8 head keeps Y.
+C1:FDE8 head Looks for a free record, from the seventh on (7E:21E0). Out: carry clear: X = record; carry set: there is
+C1:FDE8 head none, and X = the last record (7E:2EB0), which is in use. The kind is not set, so asking twice gives the
+C1:FDE8 head same record. Called with jsl. Needs 16-bit index. Clobbers A, X; keeps Y.
 C1:FE12 head Routine of each kind of object, a far address each: 151 kinds. In: X = record, A 16 bits wide, DB as the
 C1:FE12 head caller had it. A routine must keep X, with which Objects_Run goes on to the next record, and leave 16-bit
 C1:FE12 head index registers; A, Y and DB may change.
