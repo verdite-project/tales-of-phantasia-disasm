@@ -7,3 +7,10 @@
 40:FFFA-40:FFFC ptr16 to=code      # EmulationNmi
 40:FFFC-40:FFFE ptr16 to=code      # Reset
 40:FFFE-41:0000 ptr16 to=code      # EmulationIrq
+C0:0124-C0:0166 bytes cols=4
+C0:0455-C0:045D bytes
+C0:045D-C0:04DD bytes cols=16
+C2:1100-C2:1106 words cols=1
+C3:E84B-C3:E881 words cols=3
+C3:E881-C3:E8A5 words cols=2
+C3:E8A5-C3:E935 words cols=2

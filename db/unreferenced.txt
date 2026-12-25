@@ -2,16 +2,16 @@
 # <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
 
 # Whole routines of the game that no jump, table or far address in the ROM leads to (tier 2 and 3 in db/seeds.txt and seeds.auto.txt)
-C0:0269  code   sub_C00269
+C0:0269  code   Unused_IrqBottom
 C0:1F26  code   sub_C01F26
 C0:214E  code   sub_C0214E
 C0:4912  code   sub_C04912
 C0:8599  code   sub_C08599
 C0:9A7D  code   sub_C09A7D
-C0:A404  code   sub_C0A404
-C0:A4A4  code   sub_C0A4A4
-C0:AD1E  code   sub_C0AD1E
-C0:AD3C  code   sub_C0AD3C
+C0:A404  code   Unused_MultiplySigned
+C0:A4A4  code   Unused_JoinWindows
+C0:AD1E  code   Unused_SetPoint
+C0:AD3C  code   Unused_WaveEdges
 C0:C36B  code   sub_C0C36B
 C0:C3FD  code   sub_C0C3FD
 C0:DC79  code   sub_C0DC79
@@ -24,7 +24,7 @@ C1:6807  code   sub_C16807
 C1:9D17  code   sub_C19D17
 C1:C7D3  code   sub_C1C7D3
 C1:D256  code   sub_C1D256
-C2:1041  code   sub_C21041
+C2:1041  code   Unused_SpriteTakeFar
 C2:240E  code   sub_C2240E
 C2:34CC  code   sub_C234CC
 C2:34E1  code   sub_C234E1
@@ -51,9 +51,9 @@ C2:B779  code   sub_C2B779
 C2:B838  code   sub_C2B838
 C2:E7AF  code   sub_C2E7AF
 C3:B61A  code   sub_C3B61A
-C3:E54C  code   sub_C3E54C
-C3:E670  code   sub_C3E670
-C3:E6F7  code   sub_C3E6F7
+C3:E54C  code   Unused_MultiplyPpu
+C3:E670  code   Unused_SquareRoot
+C3:E6F7  code   Unused_RandomSimple
 C4:04FD  code   sub_C404FD
 C4:81BC  code   sub_C481BC
 C4:F7FC  code   sub_C4F7FC
@@ -91,7 +91,7 @@ C8:8428  code   sub_C88428
 C8:8510  code   sub_C88510
 C8:8605  code   sub_C88605
 C8:8708  code   sub_C88708
-C8:F88E  code   sub_C8F88E
+C8:F88E  code   Unused_WindowSetPoint
 C9:D23F  code   sub_C9D23F
 C9:D24F  code   sub_C9D24F
 CA:18F4  code   sub_CA18F4
@@ -140,3 +140,8 @@ C6:F891  table  data_C6F891
 # module packing: two packed blocks whose address stands nowhere in the ROM (docs/formats/packing.md)
 56:FEEA  codec  Packed_Unused0720
 5B:E027  codec  Packed_Unused1010
+
+# module system: tables that no operand names (docs/engine.md, "What nothing uses")
+C2:10FC  raw    Unused_SpriteWords
+C3:E84B  typed  Unused_Circle
+C7:FEDE  raw    Sine_Table64
