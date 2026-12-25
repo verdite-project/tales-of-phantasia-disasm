@@ -41,7 +41,7 @@ Each table ends where the next one begins, and every entry is a valid address of
 sample $FE. In the banks the objects lie one behind the other. None crosses a bank: the address of a sample is counted in 16 bits (C0:0508, C0:2181).
 Banks E8 to F0 hold no sound.
 
-`cli.py stats` lists what each bank holds and how many bytes are free at its end. The longest sample has 32 KB (E9). Two (E9, FD) were cut in the middle of a
+`cli.py stats` lists what each bank holds and how many bytes are free at its end. The longest sample has 32 KB (E9). Three (24, E9, FD) end inside a
 block.
 
 ## Start, songs, effects
@@ -76,7 +76,7 @@ note is released (names and lengths: `SCRIPT_WORDS` in `tools/formats/sound/soun
 | `FE nn` | wait nn frames |
 | `FD nn` | wait until track 0 of the song plays pattern nn of its list |
 | `FC nn dd` | start effect nn dd frames after the bytes that follow |
-| `FB nn`, `FA` | repeat; no record has them |
+| `FB nn`, `FA` | repeat; no record has them. FB stores the place of its own nn, not the one behind it (C0:1BD4): the end of the loop would read nn as an event |
 
 **Who calls.** The machine code of the whole game holds the call `jsl Sound_PlayEffect` 780 times and `jsl Sound_PlaySong` 24 times (search for `22 28 28 C0` and `22 B7 1F C0`).
 The effects come mostly from the banks C7 (180), C1 (150), C5 (115), CA (113) and C4 (100). The scripts of the maps (table of commands C4:2E5E) have command 17 for a song (song, page, options),
@@ -98,7 +98,7 @@ What the main CPU reads: port 0: bit 7 the answer, bit 6 and 5 an effect sounds 
 | 04, 02 | `SAMPLE_BEGIN`, `SAMPLE_END` | slot, address; none. BEGIN makes the slot a ring buffer (below), END reads the head of the sample |
 | 05, 01, 03 | `SONG_PAGE`, `SONG_BYTES`, `SONG_END` | page from $4000; 3 bytes; none |
 | 06, 07 | `PLAY_SONG`, `STOP_SONG` | page; none |
-| 08 | `FADE_OUT` | bit 0 the song, bit 1 the effects, bit 2 the main volume; step |
+| 08 | `FADE_OUT` | bit 0 the song, bit 1 the effects, bit 2 the main volume; step. Nothing happens while no song plays or a fade-out of the song or the effects is under way |
 | 09, 0A | `PLAY_FADE_IN`, `RESUME_FADE_IN` | page, what, step; what, step |
 | 0B | `OUTPUT_MODE` | 0 stereo, 1 mono, else stereo with the turned phases of the event `surround` |
 | 0C | `PLAY_EFFECT` | effect ($FF: stop), track $0E or $0F, pan |
@@ -116,7 +116,7 @@ What the main CPU reads: port 0: bit 7 the answer, bit 6 and 5 an effect sounds 
 | 1E, 2C | `TRACK_ACTIVE`, `TRACK_SURROUND` | tracks as bits, on or off; the same: left side with turned phase |
 | 1F | `VOICE_MIX` | bend and track, volume, pan |
 | 21, 25, 26, 2B, 2E | `STREAM_150`, `_102`, `_78`, `_60`, `_30` | that many bytes for the ring buffer |
-| 22 | `LEAVE_LOOPS` | tracks as bits: their loops end with this round |
+| 22 | `LEAVE_LOOPS` | tracks as bits: the innermost loop that is running ends with this round |
 | 27 | `READ_POSITION` | -> port 1: the pattern in the list of track 0 |
 | 29, 2A | `VOLUMES`, `READ_LEVELS` | volume of songs, of effects; -> the levels for the sound test |
 | 2D | `EFFECT_CHANGE` | bend, or with bit 7 transposition; volume; pan, with bit 7 for track $0F instead of $0E |
@@ -154,7 +154,7 @@ a second and the main CPU sends that many. The delay is the reserve.
 
 The last block has the end bit alone. The voice stops there, whatever lies behind it in the buffer.
 
-**The title song** is effect $127: 24 pieces at rate 2, 22 different samples in the banks E1-E6 and F1-F3, 54.2 seconds and 488,465 bytes with the two that come twice. Each piece waits for a
+**The title song** is effect $127: 24 pieces at rate 2, 22 different samples in the banks E1-E6 and F1-F3, 54.2 seconds and 488,465 bytes with their heads and with the two that come twice. Each piece waits for a
 pattern of song 02 (positions 2 to 25 of track 0), so voice and song stay together although no clock connects them. The effect starts no note. Track 0 of the song does that itself: each of these patterns waits two or three ticks
 and plays slot 0 or 1 (`instrument=4D`: from $48 on bit 0 of the number is the slot), tuned a little lower than the rate of the bytes, for each piece by a value of its own. An event is looked at when the piece before is over: a piece that is too long makes the next one late.
 The record begins with sample 00, which does not exist: for two frames the first 300 bytes from 00:0009 on, work RAM, go into a ring buffer that nothing plays.
