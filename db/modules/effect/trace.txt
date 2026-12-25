@@ -1,0 +1,37 @@
+# The pictures out of tiles (docs/formats/effect.md): the four routines that draw one get its address in Y and its bank in A.
+ptrarg C5:13F2 Y bank=A.lo
+ptrarg C5:146F Y bank=A.lo
+ptrarg C5:1552 Y bank=A.lo
+ptrarg C5:15E9 Y bank=A.lo
+# OriginBeam_DrawBeam and the beam of Origin choose between two of them before they load the bank.
+ptrimm C5:CD58 bank=C5
+ptrimm C5:CD64 bank=C5
+ptrimm C5:D0D6 bank=C5
+ptrimm C5:D0E2 bank=C5
+# Lists of such pictures; each word is loaded into Y and followed by the bank $C5.
+ptrfield C5:1B0E ptr16 bank=C5 stride=8 count=9
+ptrfield C5:1B5E ptr16 bank=C5 stride=8 count=9
+ptrfield C5:1BAE ptr16 bank=C5 stride=8 count=9
+ptrfield C5:25D0 ptr16 bank=C5 stride=2 count=8
+ptrfield C5:2CCE ptr16 bank=C5 stride=2 count=10
+ptrfield C5:36E8 ptr16 bank=C5 stride=4 count=9
+ptrfield C5:4CD4 ptr16 bank=C5 stride=2 count=6
+ptrfield C5:51B3 ptr16 bank=C5 stride=6 count=5
+ptrfield C5:51D5 ptr16 bank=C5 stride=6 count=5
+ptrfield C5:51F7 ptr16 bank=C5 stride=6 count=5
+ptrfield C5:5219 ptr16 bank=C5 stride=6 count=5
+ptrfield C5:523B ptr16 bank=C5
+ptrfield C5:5245 ptr16 bank=C5
+ptrfield C5:524F ptr16 bank=C5
+ptrfield C5:5259 ptr16 bank=C5
+ptrfield C5:5263 ptr16 bank=C5 stride=6 count=2
+ptrfield C5:526B ptr16 bank=C5 stride=2 count=4
+ptrfield C5:591E ptr16 bank=C5 stride=6 count=12
+ptrfield C5:641E ptr16 bank=C5 stride=2 count=20
+ptrfield C5:8AE2 ptr16 bank=C5 stride=7 count=5
+ptrfield C5:A890 ptr16 bank=C5 stride=2 count=8
+ptrfield C5:AAF2 ptr16 bank=C5 stride=2 count=4
+ptrfield C5:AD2A ptr16 bank=C5 stride=2 count=4
+ptrfield C5:B452 ptr16 bank=C5 stride=8 count=5
+ptrfield C5:B476 ptr16 bank=C5 stride=4 count=5
+ptrfield C5:B715 ptr16 bank=C5 stride=2 count=6

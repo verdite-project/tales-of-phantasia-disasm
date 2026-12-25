@@ -1,0 +1,6 @@
+# Pictures of the spells out of tiles, rebuilt by tools/formats/effect/cli.py from assets/effect/: docs/formats/effect.md.
+# Written by `python tools/formats/effect/cli.py manifest`.
+!build {python} tools/formats/effect/cli.py build --build-dir {build}
+
+C5:6A38  +$1C96  {build}/assets/effect/blocks1.bin  label=Effect_Blocks1
+C5:F11A  +$EDA  {build}/assets/effect/blocks2.bin  label=Effect_Blocks2

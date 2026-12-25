@@ -1672,3 +1672,63 @@ CA:721C head Clobbers A, X, $00-$01, $0A-$0D, $10-$13, $20-$21 and in what it ca
 CA:72CF head Kind $50. In: Y = missile. Hangs in the air in a wave and strikes every 8 frames for $3C frames and on, until a
 CA:72CF head chance of 1 in 10 ends it; attack, element 4. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01,
 CA:72CF head $10-$13, $20-$21 and in what it calls more of the direct page; keeps Y.
+C5:00C3 head HDMA to WH0 and WH1: the window is shut in lines 0 to 15, as wide as the screen in 16 to 143, and shut
+C5:00C3 head below. An entry is lines, left, right.
+C5:00D0 head HDMA to TS: layers 1 and 2 on the sub screen in lines 16 to 143, nothing above and below. An entry is
+C5:00D0 head lines, layers.
+C5:024A head HDMA to BGMODE: mode 7 in lines 1 to 143, mode 1 above and below.
+C5:0253 head A byte 0: the source of the DMA that clears VRAM for mode 7.
+C5:1B08 head Frames of the pillars, 8 bytes each: how long, highest line of tiles that may be drawn, Y in tiles,
+C5:1B08 head picture out of tiles. How long $FFFF and $FFFE send the second and the first set of tiles; 0 ends the
+C5:1B08 head list.
+C5:20E3 head First tile of the wind in each of its 4 frames, as tile word.
+C5:25D0 head The 3 pictures out of tiles for the rise, then the 5 for the turning.
+C5:25E0 head How far left and up of the middle each of the 5 pictures begins, in tiles, a pair of words each.
+C5:2C07 head Masks for the 8 lines of a tile while the wall falls apart, 8 bytes each; every one keeps fewer pixels
+C5:2C07 head than the one before. The routine takes the first, third, fifth and seventh; nothing reads the rest.
+C5:2C56 head The 10 stones that fall, 4 words each: X from the left edge of the screen, height, and the place where it
+C5:2C56 head falls, from the target.
+C5:2CA6 head Where the picture of each stone on the ground begins, in tiles from the place of the target: X and Y.
+C5:2CCE head Picture out of tiles for each of the 10 stones on the ground.
+C5:318F head First tile of the rain in each of its 3 frames, as tile word.
+C5:36E6 head The light out of the ground, 9 frames: how many tiles right of the middle it begins, and the picture out
+C5:36E6 head of tiles.
+C5:403F head Far address in 7F of the tiles of each of the 4 frames of the fire.
+C5:4538 head Height of the thrown members over the ground, for each frame of the bounce.
+C5:455B head Far address in 7F of the tiles of each of the 3 frames of the beam.
+C5:46E4 head Far address in 7F of the tiles of each of the 5 frames of the wave.
+C5:4CD4 head Pictures out of tiles for the wave to the right, 3 frames; then to the left.
+C5:5187 head Offsets from here of the 8 frames of the bolt, 0 for the end. A frame: address of its tiles in 7F, their
+C5:5187 head length, X and Y in tiles and picture out of tiles; then the pictures left and right of the bolt, and two
+C5:5187 head more for frames with an odd number, which never come.
+C5:525B head Address in 7F and length of the tiles for the rumbling, and two pictures of the clouds with X and Y in
+C5:525B head tiles.
+C5:526B head Pictures out of tiles for the 4 frames of the rumbling.
+C5:5705 head Address in 7F of the tiles of each of the 3 frames of the bolt.
+C5:5902 head Address in 7F of the tiles of each of the 12 frames of the maiden.
+C5:591A head The 12 frames of the maiden, 6 bytes each: X and Y in tiles, picture out of tiles.
+C5:641E head Pictures out of tiles of the beam: 5 frames of two parts to the right, and the same to the left.
+C5:69E9 head HDMA to TS: layer 3 on the sub screen in lines 16 to 143, nothing above and below.
+C5:69F2 head HDMA to WH0 and WH1 for the mist: left and right edge of the window for each group of lines.
+C5:69FF head Brightness that the lines of the mist take after each other, 44 bytes, read in a circle.
+C5:6A2B head HDMA to WH0 and WH1 for the circle: left and right edge of the window for each group of lines.
+C5:8ABF head Address in 7F of the tiles: 4 frames for the burst, and from the second on 6 for the fading, which reads
+C5:8ABF head two words too many (Explode_Fade).
+C5:8ACD head Offset from here of the picture for each 4 frames, 0 for the end; then 7 bytes for each picture: 0 for one
+C5:8ACD head of tile words or 1 for a packed one, X and Y in tiles, picture out of tiles.
+C5:8E74 head HDMA to WH0 and WH1: the window is as wide as the screen in lines 16 to 143, and shut above and below.
+C5:A890 head Pictures out of tiles for the top of the water in its 4 frames.
+C5:A898 head Pictures out of tiles for the water below the top in its 4 frames.
+C5:AAF2 head The 4 pictures of the clock out of tiles, turning back.
+C5:AD2A head The 4 pictures of the clock out of tiles, turning on.
+C5:B450 head Parts of the tornado for each frame, two to a frame: X and Y in tiles as bytes, picture out of tiles; 0
+C5:B450 head for no part. The second is drawn mirrored.
+C5:B715 head For each of 3 frames: the picture out of tiles for the two sides, and the one for the middle.
+C5:B754 head Routine for each frame of the spreading.
+C5:B934 head Address in 7F of the tiles for the 5 frames of the breath.
+C5:BB5C head HDMA to BGMODE: mode 7 in lines 1 to 143, mode 1 above and below.
+C5:BB65 head A byte 0: the source of the DMA that clears VRAM for mode 7.
+C5:EFAE head The 4 HDMA tables in 7E that the light beams of the breaking room are written to; 0 ends the list.
+C5:F0FD head The byte with which the DMA fills the map of the front layer.
+C5:FFF4 head 12 bytes behind the last picture. No operand, table or constant names them.
+CA:2FAB head Routine for each step of the missiles of the kind Silence.

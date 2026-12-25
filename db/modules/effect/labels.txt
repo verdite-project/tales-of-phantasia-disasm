@@ -4,8 +4,12 @@ C5:0026 data Effect_Routines
 C5:009A routine Distortion_Run
 C5:00A5 data Distortion_Steps
 C5:00C1 routine Distortion_Trap
+C5:00C3 data Distortion_FlashLines
+C5:00D0 data Distortion_ScreenLines
 C5:00D9 routine Distortion_Begin
 C5:01C3 routine Distortion_ReadTiles
+C5:024A data Distortion_ModeLines
+C5:0253 data Distortion_ZeroByte
 C5:0254 routine Distortion_SetUpMode7
 C5:0324 routine Distortion_DrawFighters
 C5:0328 routine Distortion_DrawTarget
@@ -58,6 +62,7 @@ C5:19B1 routine Eruption_SendTiles0
 C5:19E0 routine Eruption_RainStones
 C5:1A86 routine Eruption_CloseCrater
 C5:1AF8 routine Eruption_End
+C5:1B08 data Eruption_Pillars
 C5:1BF2 routine Storm_Start
 C5:1BFC routine Storm_Run
 C5:1C07 data Storm_Steps
@@ -71,6 +76,7 @@ C5:1ED1 routine Effect_StrikeMembers
 C5:1F86 routine TractorBeam_StrikeEnemies
 C5:1FE0 routine TractorBeam_StrikeMembers
 C5:2065 routine Effect_GreyColours
+C5:20E3 data Storm_WindTiles
 C5:20EB routine Effect_DarkenBattle
 C5:21AA routine Effect_RestoreColours
 C5:21D3 routine IceTornado_Start
@@ -84,6 +90,8 @@ C5:2434 routine IceTornado_Fade
 C5:24B6 routine IceTornado_End
 C5:24EA routine Effect_StrikeEnemy
 C5:2548 routine Effect_StrikeMember
+C5:25D0 data IceTornado_Pictures
+C5:25E0 data IceTornado_PictureOffsets
 C5:25F4 routine StoneWall_Start
 C5:25FE routine StoneWall_Run
 C5:2609 data StoneWall_Steps
@@ -101,6 +109,10 @@ C5:29A1 routine DeepMist_Begin
 C5:2ACB routine DeepMist_Drift
 C5:2B7B routine DeepMist_AddCloud
 C5:2BB8 routine DeepMist_End
+C5:2C07 data StoneWall_Masks
+C5:2C56 data StoneWall_Stones
+C5:2CA6 data StoneWall_PictureOffsets
+C5:2CCE data StoneWall_Pictures
 C5:2CE2 routine Effect_StateAtEnemies
 C5:2D6F routine Effect_StateAtMembers
 C5:2DFC routine AcidRain_Start
@@ -112,6 +124,7 @@ C5:2EF6 routine AcidRain_DrawRain
 C5:2FB1 routine AcidRain_AddDrops
 C5:30F2 routine AcidRain_Fade
 C5:314E routine AcidRain_End
+C5:318F data AcidRain_RainTiles
 C5:3195 routine RaiseDead_Start
 C5:31D2 routine RaiseDead_Run
 C5:31DD data RaiseDead_Steps
@@ -129,6 +142,7 @@ C5:357D routine Effect_FadeOwnColours
 C5:35B8 routine Effect_BringColoursNear
 C5:362A routine Effect_BringColoursToWhite
 C5:3674 routine Effect_LowerColoursTo
+C5:36E6 data RaiseDead_Pictures
 C5:370A routine Barrier_Start
 C5:3714 routine Barrier_Run
 C5:371F data Barrier_Steps
@@ -157,6 +171,7 @@ C5:3E17 routine FireStorm_Burn
 C5:3EA1 routine FireStorm_DrawFire
 C5:3F57 routine FireStorm_Fade
 C5:3FEA routine FireStorm_End
+C5:403F data FireStorm_FireTiles
 C5:404B routine TractorBeam_Start
 C5:4055 routine TractorBeam_Run
 C5:4060 data TractorBeam_Steps
@@ -174,13 +189,16 @@ C5:43D8 routine TractorBeam_ShowMember4
 C5:43DD routine TractorBeam_ShowMember5
 C5:43E2 routine TractorBeam_Drop
 C5:450E routine TractorBeam_Bounce
+C5:4538 data TractorBeam_BounceHeights
 C5:4554 routine TractorBeam_End
+C5:455B data TractorBeam_BeamTiles
 C5:4564 routine Extension_Start
 C5:456E routine Extension_Run
 C5:4579 data Extension_Steps
 C5:4587 routine Extension_Begin
 C5:4610 routine Extension_Gather
 C5:4672 routine Extension_DrawWave
+C5:46E4 data Extension_WaveTiles
 C5:46F3 routine Extension_Lighten
 C5:4748 routine Extension_Strike
 C5:4798 routine Extension_Darken
@@ -198,6 +216,7 @@ C5:4B17 routine GroundWave_Roll
 C5:4BBF routine GroundWave_DrawWave
 C5:4C13 routine GroundWave_Fade
 C5:4C6F routine GroundWave_End
+C5:4CD4 data GroundWave_Pictures
 C5:4CE0 routine Indignation_Start
 C5:4D08 routine Indignation_Run
 C5:4D13 data Indignation_Steps
@@ -207,6 +226,9 @@ C5:4DA8 routine Indignation_GatherLights
 C5:4E68 routine Indignation_TurnTriangle
 C5:4F44 routine Indignation_Strike
 C5:5095 routine Indignation_Rumble
+C5:5187 data Indignation_Bolts
+C5:525B data Indignation_RumbleTiles
+C5:526B data Indignation_Rumbles
 C5:5273 routine Indignation_Lighten
 C5:52B8 routine Indignation_End
 C5:52E5 routine Volt_BurstEnemy
@@ -219,6 +241,7 @@ C5:54AE routine Charm_MoveCamera
 C5:54DE routine Charm_Strike
 C5:55DF routine Charm_DrawBolt
 C5:56B3 routine Charm_End
+C5:5705 data Charm_BoltTiles
 C5:570B routine Undine_Start
 C5:5715 routine Undine_Run
 C5:5720 data Undine_Steps
@@ -229,6 +252,8 @@ C5:57CB routine Undine_Rise
 C5:587F routine Undine_Wait
 C5:5895 routine Undine_Lighten
 C5:58DA routine Undine_End
+C5:5902 data Undine_TileSources
+C5:591A data Undine_Pictures
 C5:5962 routine Volt_Start
 C5:596C routine Volt_Run
 C5:5977 data Volt_Steps
@@ -267,6 +292,7 @@ C5:6284 routine ManticoreBeam_Shoot
 C5:62D2 routine ManticoreBeam_DrawBeam
 C5:6362 routine ManticoreBeam_Fade
 C5:63C1 routine ManticoreBeam_End
+C5:641E data ManticoreBeam_Pictures
 C5:6446 routine DhaosBeam_Start
 C5:6450 routine DhaosBeam_Run
 C5:645B data DhaosBeam_Steps
@@ -288,6 +314,10 @@ C5:695C routine Effect_CheckTarget
 C5:6981 routine Effect_ClearWindows
 C5:699B routine Effect_SetUpColours
 C5:69C3 routine Effect_StrikeScreen
+C5:69E9 data Effect_ShowLines
+C5:69F2 data DeepMist_ShownLines
+C5:69FF data DeepMist_Waves
+C5:6A2B data Resurrection_ShownLines
 C5:86CE routine Explode_Start
 C5:86D8 routine Explode_Run
 C5:86E3 data Explode_Steps
@@ -296,6 +326,8 @@ C5:8758 routine Explode_SetUpWindow
 C5:87CE routine Explode_GrowLight
 C5:88A2 routine Explode_Burst
 C5:8A24 routine Explode_Fade
+C5:8ABF data Explode_TileSources
+C5:8ACD data Explode_Pictures
 C5:8B00 routine Explode_End
 C5:8B07 routine Nurse_Start
 C5:8B3C routine Nurse_Run
@@ -310,6 +342,7 @@ C5:8D56 routine HellMasterSpell_Run
 C5:8D61 data HellMasterSpell_Steps
 C5:8D7D routine HellMasterSpell_Begin
 C5:8DBB routine HellMasterSpell_ReadTiles
+C5:8E74 data HellMasterSpell_FlashLines
 C5:8E81 routine HellMasterSpell_SetUpPicture
 C5:900C routine HellMasterSpell_WaitCamera
 C5:903E routine HellMasterSpell_OpenEyes
@@ -393,6 +426,8 @@ C5:A789 routine TidalWave_Darken
 C5:A7C6 routine TidalWave_WaitWave
 C5:A7E6 routine TidalWave_Rise
 C5:A80E routine TidalWave_DrawWater
+C5:A890 data TidalWave_TopPictures
+C5:A898 data TidalWave_WaterPictures
 C5:A8A0 routine TidalWave_Fall
 C5:A938 routine TidalWave_End
 C5:A93F routine Delay_Start
@@ -402,6 +437,7 @@ C5:A95E routine Delay_Begin
 C5:A9DA routine Delay_Darken
 C5:AA12 routine Delay_Turn
 C5:AAA1 routine Delay_DrawClock
+C5:AAF2 data Delay_ClockPictures
 C5:AAFA routine Delay_Fade
 C5:AB59 routine Delay_End
 C5:ABA9 routine Haste_Start
@@ -411,6 +447,7 @@ C5:ABC6 routine Haste_Begin
 C5:AC3C routine Haste_Darken
 C5:AC74 routine Haste_Turn
 C5:ACD9 routine Haste_DrawClock
+C5:AD2A data Haste_ClockPictures
 C5:AD32 routine Haste_End
 C5:AD7B routine DeathCloud_Start
 C5:AD85 routine DeathCloud_Run
@@ -435,6 +472,7 @@ C5:B26E routine FlareTornado_Begin
 C5:B2D4 routine FlareTornado_Rise
 C5:B316 routine FlareTornado_Turn
 C5:B3B1 routine FlareTornado_DrawTornado
+C5:B450 data FlareTornado_Pictures
 C5:B488 routine FlareTornado_Lighten
 C5:B4D5 routine FlareTornado_End
 C5:B4FE routine GodBreath_Start
@@ -444,7 +482,9 @@ C5:B523 routine GodBreath_Begin
 C5:B589 routine GodBreath_Darken
 C5:B5BF routine GodBreath_Descend
 C5:B65F routine GodBreath_Touch
+C5:B715 data GodBreath_TouchPictures
 C5:B721 routine GodBreath_Spread
+C5:B754 data GodBreath_SpreadSteps
 C5:B75C routine GodBreath_DrawSpread0
 C5:B79E routine GodBreath_DrawSpread1
 C5:B7E0 routine GodBreath_DrawSpread2
@@ -452,11 +492,14 @@ C5:B822 routine GodBreath_DrawSpread3
 C5:B864 routine GodBreath_Blow
 C5:B8C3 routine GodBreath_Lighten
 C5:B8E1 routine GodBreath_End
+C5:B934 data GodBreath_TileSources
 C5:B93E routine MeteorSwarm_Start
 C5:B984 routine MeteorSwarm_Run
 C5:B98F data MeteorSwarm_Steps
 C5:B9A9 routine MeteorSwarm_Begin
 C5:BAB0 routine MeteorSwarm_ReadTiles
+C5:BB5C data MeteorSwarm_ModeLines
+C5:BB65 data MeteorSwarm_ZeroByte
 C5:BB66 routine MeteorSwarm_SetUpMode7
 C5:BCC4 routine MeteorSwarm_Fly
 C5:BCF2 routine MeteorSwarm_AddMeteor
@@ -620,9 +663,12 @@ C5:EDFF data Collapse_Steps
 C5:EE0B routine Collapse_Begin
 C5:EE21 routine Collapse_SetUpWindow
 C5:EE4D routine Collapse_Break
+C5:EFAE data Collapse_WindowTables
 C5:EFB8 routine Collapse_Clear
+C5:F0FD data Collapse_EmptyByte
 C5:F0FE routine Collapse_FadeFlash
 C5:F117 routine Collapse_End
+C5:FFF4 data Effect_UnusedTail
 C6:0000 routine Distortion_Start
 C6:0047 routine Recover_Start
 C6:0079 routine Dispel_Start
@@ -674,6 +720,7 @@ CA:2C83 routine Missile_RunToadShot
 CA:2DC6 routine Missile_RunEyeScream
 CA:2E5B routine Missile_RunGrimlockStone
 CA:2FA1 routine Missile_RunSilence
+CA:2FAB data Missile_SilenceSteps
 CA:2FB5 routine Missile_SilenceBegin
 CA:2FEB routine Missile_SilenceAim
 CA:3056 routine Missile_SilenceRise

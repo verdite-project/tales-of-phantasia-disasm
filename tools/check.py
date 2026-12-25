@@ -40,6 +40,7 @@ def parts(build):
     yield "maps-errors", [py, "tools/formats/maps/cli.py", "errors"]
     yield "gfx", [py, "tools/formats/gfx/cli.py", "verify", "--build-dir", build + "-gfx"]
     yield "figure", [py, "tools/formats/figure/cli.py", "verify", "--build-dir", build + "-figure"]
+    yield "effect", [py, "tools/formats/effect/cli.py", "verify", "--build-dir", build + "-effect"]
     yield "figure-pictures", [py, "tools/game/figureview.py", "check"]
     yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
     yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]

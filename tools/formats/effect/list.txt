@@ -1,0 +1,214 @@
+# name  words | packed | bytes | lines | flags  address  width,height  of lines: packed | bytes
+# Read by tools/formats/effect/cli.py; the things of a range lie one behind the other (docs/formats/effect.md).
+Eruption1 words C5:6A38 4,16
+Eruption2 words C5:6ABA 4,16
+Eruption3 words C5:6B3C 4,16
+Eruption4 words C5:6BBE 4,16
+Eruption5 words C5:6C40 4,16
+Eruption6 words C5:6CC2 4,2
+Eruption7 words C5:6CD4 4,2
+Eruption8 words C5:6CE6 4,2
+Eruption9 words C5:6CF8 4,2
+IceTornado1 packed C5:6D0A 6,16
+IceTornado2 packed C5:6D10 6,16
+IceTornadoLines1 lines C5:6D16 6,16 packed
+IceTornado3 packed C5:6D5E 6,16
+IceTornadoLines2 lines C5:6D64 6,16 packed
+IceTornado4 packed C5:6DAC 2,2
+IceTornadoLines3 lines C5:6DB2 2,2 packed
+IceTornado5 packed C5:6DB6 5,4
+IceTornadoLines4 lines C5:6DBC 5,4 packed
+IceTornado6 packed C5:6DC4 6,6
+IceTornado7 packed C5:6DCA 8,10
+IceTornadoLines5 lines C5:6DD0 8,10 packed
+IceTornado8 packed C5:6DEB 10,10
+IceTornadoLines6 lines C5:6DF1 10,10 packed
+StoneWall1 packed C5:6E20 4,2
+StoneWallLines1 lines C5:6E26 4,2 packed
+StoneWall2 packed C5:6E2A 6,3
+StoneWall3 packed C5:6E30 7,5
+StoneWall4 packed C5:6E36 7,6
+StoneWall5 packed C5:6E3C 8,7
+StoneWall6 packed C5:6E42 8,8
+StoneWall7 packed C5:6E48 8,8
+StoneWall8 packed C5:6E4E 8,8
+StoneWall9 packed C5:6E54 8,8
+RaiseDead1 words C5:6E5A 1,16
+RaiseDead2 words C5:6E7C 1,16
+RaiseDead3 words C5:6E9E 3,16
+RaiseDead4 words C5:6F00 3,16
+RaiseDead5 words C5:6F62 3,16
+RaiseDead6 words C5:6FC4 5,16
+RaiseDead7 words C5:7066 5,16
+RaiseDead8 words C5:7108 5,16
+RaiseDead9 words C5:71AA 5,16
+FireStorm1 words C5:724C 8,8
+FireStorm2 words C5:72CE 2,8
+TractorBeam1 words C5:72F0 24,2
+TractorBeam2 words C5:7352 24,16
+Extension1 words C5:7654 32,16
+GroundWave1 packed C5:7A56 7,8
+GroundWave2 packed C5:7A5C 7,8
+GroundWave3 packed C5:7A62 7,8
+GroundWave4 packed C5:7A68 7,8
+GroundWaveLines1 lines C5:7A6E 7,8 packed
+GroundWave5 packed C5:7AAE 7,8
+GroundWaveLines2 lines C5:7AB4 7,8 packed
+GroundWave6 packed C5:7AF4 7,8
+GroundWaveLines3 lines C5:7AFA 7,8 packed
+Indignation1 packed C5:7B3A 6,4
+IndignationLines1 lines C5:7B40 6,4 packed
+Indignation2 packed C5:7B52 12,8
+IndignationLines2 lines C5:7B58 12,8 packed
+Indignation3 packed C5:7BC0 12,14
+IndignationLines3 lines C5:7BC6 12,14 packed
+Indignation4 packed C5:7C7C 14,16
+IndignationLines4 lines C5:7C82 14,16 packed
+Indignation5 packed C5:7D72 10,6
+IndignationLines5 lines C5:7D78 10,6 packed
+Indignation6 packed C5:7D84 16,7
+Indignation7 packed C5:7D8A 16,12
+Indignation8 packed C5:7D90 16,14
+Indignation9 packed C5:7D96 6,6
+Indignation10 packed C5:7D9C 6,8
+Indignation11 packed C5:7DA2 6,4
+Indignation12 packed C5:7DA8 6,4
+Indignation13 packed C5:7DAE 6,4
+Indignation14 packed C5:7DB4 4,4
+Indignation15 packed C5:7DBA 2,4
+Indignation16 packed C5:7DC0 4,4
+IndignationLines6 lines C5:7DC6 4,4 packed
+Indignation17 packed C5:7DDA 2,4
+IndignationLines7 lines C5:7DE0 2,4 packed
+Indignation18 packed C5:7DEC 4,8
+IndignationLines8 lines C5:7DF2 4,8 packed
+Indignation19 packed C5:7E1A 6,8
+IndignationLines9 lines C5:7E20 6,8 packed
+Indignation20 packed C5:7E58 4,8
+IndignationLines10 lines C5:7E5E 4,8 packed
+Indignation21 packed C5:7E86 6,8
+IndignationLines11 lines C5:7E8C 6,8 packed
+Indignation22 packed C5:7EC4 6,14
+IndignationLines12 lines C5:7ECA 6,14 packed
+Indignation23 packed C5:7F2C 8,12
+IndignationLines13 lines C5:7F32 8,12 packed
+Indignation24 packed C5:7F9E 6,14
+IndignationLines14 lines C5:7FA4 6,14 packed
+Indignation25 packed C5:8006 8,12
+IndignationLines15 lines C5:800C 8,12 packed
+Indignation26 packed C5:8078 6,16
+IndignationLines16 lines C5:807E 6,16 packed
+Indignation27 packed C5:80EE 10,16
+IndignationLines17 lines C5:80F4 10,16 packed
+Indignation28 packed C5:81A4 6,16
+IndignationLines18 lines C5:81AA 6,16 packed
+Indignation29 packed C5:821A 10,16
+IndignationLines19 lines C5:8220 10,16 packed
+Unused1 packed C5:82D0 16,16
+Steps lines C5:82D6 6,16 packed
+Charm1 packed C5:82F6 8,16
+CharmLines1 lines C5:82FC 8,16 packed
+Undine1 words C5:831C 4,4
+Undine2 words C5:833E 8,6
+Undine3 words C5:83A0 8,8
+Undine4 words C5:8422 12,10
+Undine5 words C5:8514 8,10
+ManticoreBeam1 words C5:85B6 2,4
+ManticoreBeam2 words C5:85C8 1,4
+ManticoreBeam3 words C5:85D2 2,4
+ManticoreBeam4 words C5:85E4 1,4
+ManticoreBeam5 words C5:85EE 2,4
+ManticoreBeam6 words C5:8600 1,4
+ManticoreBeam7 words C5:860A 2,4
+ManticoreBeam8 words C5:861C 1,4
+ManticoreBeam9 words C5:8626 2,4
+ManticoreBeam10 words C5:8638 1,4
+ManticoreBeam11 words C5:8642 2,4
+ManticoreBeam12 words C5:8654 1,4
+ManticoreBeam13 words C5:865E 2,4
+ManticoreBeam14 words C5:8670 1,4
+ManticoreBeam15 words C5:867A 2,4
+ManticoreBeam16 words C5:868C 1,4
+ManticoreBeam17 words C5:8696 2,4
+ManticoreBeam18 words C5:86A8 1,4
+ManticoreBeam19 words C5:86B2 2,4
+ManticoreBeam20 words C5:86C4 1,4
+Explode1 words C5:F11A 8,5
+Explode2 words C5:F16C 12,8
+Explode3 words C5:F22E 12,10
+Explode4 words C5:F320 16,14
+Explode5 packed C5:F4E2 16,14
+HellMasterSpell1 words C5:F4E8 18,1
+HellMasterSpell2 words C5:F50E 18,1
+HellMasterSpell3 words C5:F534 20,3
+IceWall1 words C5:F5AE 11,16
+PicoPicoHammer1 packed C5:F710 7,5
+PicoPicoHammer2 packed C5:F716 7,5
+PicoPicoHammer3 words C5:F71C 7,2
+PicoPicoHammer4 packed C5:F73A 9,2
+PicoPicoHammerLines1 lines C5:F740 7,5 packed
+PicoPicoHammerLines2 lines C5:F74A 9,2 packed
+ThunderBlade flags C5:F74E 16,8
+FireWall1 words C5:F7CE 8,6
+TidalWave1 words C5:F830 8,2
+TidalWave2 words C5:F852 8,3
+TidalWave3 words C5:F884 8,4
+TidalWave4 words C5:F8C6 8,4
+TidalWave5 packed C5:F908 4,4
+TidalWave6 packed C5:F90E 4,4
+TidalWave7 packed C5:F914 4,4
+TidalWave8 packed C5:F91A 4,4
+TidalWaveLines1 lines C5:F920 4,4 packed
+Clock1 words C5:F928 6,6
+Clock2 words C5:F972 6,6
+Clock3 words C5:F9BC 6,6
+Clock4 words C5:FA06 6,6
+DeathCloud1 bytes C5:FA50 16,8
+DeathCloudLines1 lines C5:FA56 16,8 bytes
+FlareTornado1 bytes C5:FADE 5,4
+FlareTornadoLines1 lines C5:FAE4 5,4 bytes
+FlareTornado2 bytes C5:FAFC 7,7
+FlareTornadoLines2 lines C5:FB02 7,7 bytes
+FlareTornado3 bytes C5:FB3A 8,12
+FlareTornadoLines3 lines C5:FB40 8,12 bytes
+FlareTornado4 bytes C5:FBAC 6,12
+FlareTornadoLines4 lines C5:FBB2 6,12 bytes
+FlareTornado5 bytes C5:FC06 7,4
+FlareTornadoLines5 lines C5:FC0C 7,4 bytes
+FlareTornado6 bytes C5:FC2C 6,3
+FlareTornadoLines6 lines C5:FC32 6,3 bytes
+FlareTornado7 bytes C5:FC47 6,3
+FlareTornadoLines7 lines C5:FC4D 6,3 bytes
+GodBreath1 bytes C5:FC62 3,2
+GodBreathLines1 lines C5:FC68 3,3 bytes
+GodBreath2 bytes C5:FC74 3,3
+GodBreath3 bytes C5:FC7A 3,3
+GodBreath4 bytes C5:FC80 3,3
+GodBreath5 words C5:FC86 1,3
+GodBreath6 words C5:FC8E 1,3
+GodBreath7 words C5:FC96 1,3
+GodBreath8 bytes C5:FC9E 4,4
+GodBreathLines2 lines C5:FCA4 4,4 bytes
+GodBreath9 bytes C5:FCB8 5,4
+GodBreathLines3 lines C5:FCBE 5,4 bytes
+GodBreath10 words C5:FCD6 1,4
+GodBreath11 words C5:FCE0 1,4
+GodBreath12 bytes C5:FCEA 6,11
+GodBreathLines4 lines C5:FCF0 6,11 bytes
+GodBreath13 words C5:FD3D 1,11
+GodBreath14 bytes C5:FD55 7,10
+GodBreathLines5 lines C5:FD5B 7,10 bytes
+GodBreath15 words C5:FDAB 1,10
+GodBreath16 bytes C5:FDC1 8,9
+GodBreathLines6 lines C5:FDC7 8,9 bytes
+GodBreath17 words C5:FE18 1,9
+GodBreath18 bytes C5:FE2C 8,7
+GodBreathLines7 lines C5:FE32 8,7 bytes
+GodBreath19 words C5:FE71 1,7
+GodBreath20 bytes C5:FE81 8,7
+GodBreathLines8 lines C5:FE87 8,7 bytes
+OriginBeam1 bytes C5:FEC6 9,8
+OriginBeamLines1 lines C5:FECC 9,8 bytes
+OriginBeam2 bytes C5:FF1C 16,12
+OriginBeamLines2 lines C5:FF22 16,12 bytes
+OriginBeam3 bytes C5:FFEE 16,12

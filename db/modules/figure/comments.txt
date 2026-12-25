@@ -1371,8 +1371,8 @@ C7:E2BC head Routine of each action of the dhaos arm (kind $9A).
 C7:E2CE head One frame of the dhaos arm, kind $9A. In: Y = enemy. Burning, poison and the values first, then a hit, the
 C7:E2CE head pauses of the battle, and the routine of its action (DhaosArm_Actions). Called with jsr. Needs 16-bit index.
 C7:E2CE head Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:DED3 head With half of its HP or less and its arm gone: the third of its attacks by chance. Called with jsr. Needs 16-bit
-C7:DED3 head A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C7:DED3 head With more than half of its HP and its arm gone: the third of its attacks by chance. Called with jsr. Needs
+C7:DED3 head 16-bit A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:E317 head Actions 0, 1, 2 and 4 of the dhaos arm. In: Y = enemy. Stands and faces left; does not walk and is not pushed.
 C7:E317 head With a member ahead it chooses its next action by chance. Called with jsr. Needs 16-bit index. Clobbers A, X,
 C7:E317 head $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -1388,7 +1388,7 @@ C7:E470 head page; keeps Y.
 C7:E509 head Enemy_TakeHit for the arm of Dhaos, which shakes instead of being pushed. In: Y = enemy. Out: carry set: nothing
 C7:E509 head more to do. Called with jsr. Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page;
 C7:E509 head keeps Y.
-C7:DE55 head With half of its HP or less: chooses the first of its attacks by chance. Called with jsr. Needs 16-bit A and
+C7:DE55 head With more than half of its HP: chooses the first of its attacks by chance. Called with jsr. Needs 16-bit A and
 C7:DE55 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:E5B6 head Adds enemyShiftX and enemyShiftY to its place. In: Y = enemy. Called with jsr. Needs 16-bit index; returns with
 C7:E5B6 head 8-bit A. Clobbers A.
@@ -1404,7 +1404,7 @@ C7:E635 head Routine of each action of the jamir (kinds $91, $A5).
 C7:E649 head One frame of the jamir, kinds $91, $A5. In: Y = enemy. Burning, poison and the values first, then a hit, the
 C7:E649 head pauses of the battle, and the routine of its action (Jamir_Actions). Called with jsr. Needs 16-bit index.
 C7:E649 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:DE6A head With half of its HP or less: chooses the second of its attacks by chance. Called with jsr. Needs 16-bit A and
+C7:DE6A head With more than half of its HP: chooses the second of its attacks by chance. Called with jsr. Needs 16-bit A and
 C7:DE6A head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:E6F0 head Action 0 of the jamir. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
 C7:E6F0 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
@@ -1415,8 +1415,8 @@ C7:E771 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, 
 C7:E84D head Plan 1 of the jamir: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
 C7:E84D head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
 C7:E84D head $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:DE8B head With half of its HP or less and its arm gone: chooses the first of its attacks by chance. Called with jsr. Needs
-C7:DE8B head 16-bit A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C7:DE8B head With more than half of its HP and its arm gone: chooses the first of its attacks by chance. Called with jsr.
+C7:DE8B head Needs 16-bit A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:E8E6 head Action 6 of the jamir. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:E8E6 head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
 C7:E904 head Action 7 of the jamir. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
@@ -1433,8 +1433,8 @@ C7:EA61 head keeps Y.
 C7:EAF8 head Actions 1, 2 and 4 of the jamir. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown. A
 C7:EAF8 head picture spell it was casting ends. Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X,
 C7:EAF8 head $00-$31, $88-$8A and what the picture routine of the enemy changes; keeps Y.
-C7:DEB0 head With half of its HP or less and its arm gone: the second of its attacks by chance. Called with jsr. Needs 16-bit
-C7:DEB0 head A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C7:DEB0 head With more than half of its HP and its arm gone: the second of its attacks by chance. Called with jsr. Needs
+C7:DEB0 head 16-bit A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:EB0E head One frame of the fenbeast, kinds $A3, $A7: the routine lies in bank CA. In: Y = enemy. Called with jsr. Needs
 C7:EB0E head 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:EB1D head One frame of the land urchin, kind $B0: the routine lies in bank CA. In: Y = enemy. Called with jsr. Needs
@@ -1504,7 +1504,7 @@ C7:EF05 head Action 6, a spell that sends missiles. In: Y = enemy, $28 = frame i
 C7:EF05 head which the action ends, $2C = pose. The spell takes its TP (Spell_Costs) and begins (C1:EA49); without the TP, or
 C7:EF05 head silenced (effects bit 3), a text stands there instead. Then spellRest is $3C. Called with jsl. Needs 16-bit
 C7:EF05 head index. Clobbers A, X, $00-$01, $22-$23 and in what it calls more of the direct page; keeps Y.
-C7:DEF7 head With more than half of its HP: the first of its attacks by chance. Called with jsr. Needs 16-bit A and index.
+C7:DEF7 head With half of its HP or less: the first of its attacks by chance. Called with jsr. Needs 16-bit A and index.
 C7:DEF7 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:EF92 head Action 7, a spell with a picture over the whole screen. In as for Enemy_CastMissile, and $2E = first number of
 C7:EF92 head the picture ($067E). Before frame $18 the screen moves so that the enemy is in it; then the battle stands still
@@ -1517,7 +1517,7 @@ C7:F13E head 32 heights, a frame each (Enemy_Hover).
 C7:F17E head Plan 3: goes on towards the member ahead until it is nearer than A pixels, then turns round with plan 2. In: A =
 C7:F17E head pixels, Y = enemy. Out: carry set: the plan has changed. Called with jsr. Needs 16-bit index; returns with 8-bit
 C7:F17E head A. Clobbers A, X, $00-$01, $0C-$0F, $20-$23, $2C-$2D; keeps Y.
-C7:DF1C head With more than half of its HP: the second of its attacks by chance. Called with jsr. Needs 16-bit A and index.
+C7:DF1C head With half of its HP or less: the second of its attacks by chance. Called with jsr. Needs 16-bit A and index.
 C7:DF1C head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:F22F head Plan 2: goes away from the member behind until it is A pixels away, then turns round with plan 0. In: A =
 C7:F22F head pixels, Y = enemy. Out: carry set: the plan has changed. Called with jsr. Needs 16-bit index; returns with 8-bit
@@ -1528,7 +1528,7 @@ C7:F2FF head Begins to chant one of the four spells of an enemy: each next one i
 C7:F2FF head 256, as long as there is one. Then action 5 with castFrames and spellKind of it. A spell that heals (table
 C7:F2FF head C1:2427) needs an enemy with half of its HP or less, who becomes the target; without one the action is 0. In: Y
 C7:F2FF head = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $85; keeps Y.
-C7:DF39 head With more than half of its HP: the third of its attacks by chance. Called with jsr. Needs 16-bit A and index.
+C7:DF39 head With half of its HP or less: the third of its attacks by chance. Called with jsr. Needs 16-bit A and index.
 C7:DF39 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:F39F head Ends an action: action and hasHit 0, bit 0 of marks clear. In: Y = enemy. Called with jsr. Needs 16-bit index;
 C7:F39F head returns with 8-bit A. Clobbers A.
@@ -1541,7 +1541,7 @@ C7:F448 head Enemy_Burst for other banks, which sets DB itself. Called with jsl.
 C7:F448 head $85; keeps Y.
 C7:F456 head Up to 24 and at least 8 small sprites of the kinds $2D to $30 (hpMax / 1024) that fly off in all directions. In:
 C7:F456 head Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F, $85; keeps Y.
-C7:DF4E head With more than half of its HP: the fourth of its attacks by chance. Called with jsr. Needs 16-bit A and index.
+C7:DF4E head With half of its HP or less: the fourth of its attacks by chance. Called with jsr. Needs 16-bit A and index.
 C7:DF4E head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:DF67 head Begins action 3 with text $E3. In: Y = enemy. Out: carry set. Called with jsr. Needs 16-bit index; returns with
 C7:DF67 head 16-bit A. Clobbers A, X, $00-$01, $06-$07, $0E-$0F, $20-$23, $2E-$31, $88-$8A, $B3-$B9; keeps Y.
@@ -1882,3 +1882,9 @@ CA:117D head $0A-$0F, $20-$23, $26-$29 and in what it calls more of the direct p
 CA:134F head Finds a free missile and clears it; the caller sets kind, place, speed and owner. It also gets a tag of its own
 CA:134F head for its picture ($95 to $D4). Out: X = missile, carry set: none is free. Keeps Y and $00. Called with jsl. Needs
 CA:134F head 16-bit index. Clobbers A, X; keeps Y.
+C7:3527 head How far below or above its place the giant bat flies, for each of the 16 steps.
+C7:7246 head Bit of each member in the list of those that are held.
+C7:7DB7 head Bit of each member in the list of those that are held.
+C7:DE51 head Routine of each choice while it has more than half of its HP; hoverStep counts them in a circle.
+C7:DE85 head The same when its arm is gone as well.
+C7:DEEF head The same with half of its HP or less.
