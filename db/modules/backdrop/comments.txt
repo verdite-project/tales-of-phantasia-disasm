@@ -7,11 +7,12 @@ C3:AC35 head Darker by one level a frame, down to a closed picture, and battlePl
 C3:AC35 head show before the title has run to its end ($00 = 0) the picture closes at once. Called with jsr. Any widths.
 C3:AC35 head Clobbers A, $B2; keeps X, Y.
 C3:AC76 head Groups with a song of their own: group, song; 0 behind the last. All others have song $23.
-C3:ACF0 head Picture off; song, the cells of a battle, letters and signs ($4220, $7600), colours, windows ($5C00), the HDMA
-C3:ACF0 head tables of the channels 5 to 7, the background (Backdrop_Routines), then the IRQ at line $D0. Group $152 always
-C3:ACF0 head has the background $2C, background $23 lets the hero ride. Called with jsr. Needs 16-bit index; returns with
-C3:ACF0 head 16-bit A. Clobbers A, X, Y, DB, $00-$05, $20-$25, $8C-$8D, $92, $A1, $B0-$B2, $C5, $DD-$DE and in what it calls
-C3:ACF0 head more of the direct page.
+C3:ACF0 head Picture off; the song (of Battle_SongGroups for the group, else $23; none with battleMode 2 or
+C3:ACF0 head battleKeepsSong; battleMode 1 fades song 3 in), the cells of a battle, letters and signs ($4220, $7600),
+C3:ACF0 head colours, windows ($5C00), the HDMA tables of the channels 5 to 7, the background (Backdrop_Routines), then
+C3:ACF0 head the IRQ at line $D0. Group $152 always has the background $2C, background $23 lets the hero ride. Called
+C3:ACF0 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $00-$05, $20-$25, $8C-$8D, $92,
+C3:ACF0 head $A1, $B0-$B2, $C5, $DD-$DE and in what it calls more of the direct page.
 C3:B1E1 head A routine for each of the 45 backgrounds, by battleBackground. All fill the tile map of the layers 1 and 2 at
 C3:B1E1 head $5400, the tiles at $0010 and $2120, the colours $30 to $7F and the cells from layer1Speed on.
 C3:B23B head Five tables for the rows of the third layer (HDMA channel 6: lines, x, y), each with a head of 15 bytes that
@@ -26,8 +27,9 @@ C3:B4F6 head the camera moves. In: $0E = look, as the upper byte. Called with js
 C3:B4F6 head $00-$05; keeps Y.
 C3:B571 head The same with tiles row by row, 32 to a row; both screens are the same. In: $0E = look. Called with jsr. Needs
 C3:B571 head 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
-C3:B5A6 head The same, but the second screen is the first one turned left to right. In: $0E = look. Called with jsr. Needs
-C3:B5A6 head 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B5A6 head The same, but the second screen is the first one turned left to right, and not quite (docs/backdrop.md,
+C3:B5A6 head faults): it begins four tiles too late, and from its column 14 on it shows what stands two rows lower. In:
+C3:B5A6 head $0E = look. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
 C3:B5E5 head The upper half ($5400 on, rows 0 to 15), row by row, both screens the same. In: $0E = look. Called with jsr.
 C3:B5E5 head Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
 C3:B61A head Like Backdrop_MapLowRows, with the left and the right half of each row changed. Nothing calls it. In: $0E =
