@@ -11,6 +11,7 @@ import re
 import mapbase as B
 import mapcolours
 import maptmx
+import textfile
 from mapbase import At, MapError, number
 from snesdis.codec import png
 from snesdis.c816 import to_off
@@ -20,6 +21,8 @@ TILES, WATER, KINDS, METATILES, BATTLES = 0xEDC006, 0xEEA995, 0xEF370C, 0xEF1800
 BLOCKS = (TILES, WATER, KINDS)
 SIDE, WORLDS_WITH_BATTLES, SQUARES = 256, 3, 16
 BATTLES_SIZE = 0x4B0
+LISTS = 20                              # of enemies; CA:883B has the address of the first
+LISTS_AT = 3 * 256 + 2 * (LISTS + 1)
 ENTRY = 5                               # kind of the ground, picture, two bytes for the enemies, steps
 PICTURES, SHEET = 8, 16
 
@@ -91,7 +94,10 @@ def encode_battles(w):
         for kind, picture, enemies, steps in zone:
             body += bytes((kind, picture)) + enemies.to_bytes(2, "little") + bytes([steps])
         body += b"\xFF\xFF"
-    return b"".join(w.squares) + b"".join(p.to_bytes(2, "little") for p in places) + bytes(body)
+    out = b"".join(w.squares) + b"".join(p.to_bytes(2, "little") for p in places) + bytes(body)
+    if len(out) > BATTLES_SIZE:
+        raise MapError("world/battles.txt: the lists need %d bytes too many; %d lines of kinds of ground have room" % (len(out) - BATTLES_SIZE, (BATTLES_SIZE - LISTS_AT - 2 * LISTS) // ENTRY))
+    return out + b"\xFF" * (BATTLES_SIZE - len(out))
 
 
 # ---- files --------------------------------------------------------------------------------------------------------------------------------------------
@@ -105,9 +111,7 @@ def tmx(cells, sheet):
 def read_tmx(path):
     import xml.etree.ElementTree as ET
     try:
-        root = ET.parse(path).getroot()
-    except FileNotFoundError:
-        raise MapError("%s is missing" % path) from None
+        root = ET.fromstring(textfile.read(path, MapError).encode("utf-8"))
     except ET.ParseError as e:
         raise MapError("%s: no TMX file: %s" % (path, e)) from None
     with At(path):
@@ -144,8 +148,10 @@ def _tiles(path, width, height):
         w, h, pixels, _colours, _ = png.read(path)
     except FileNotFoundError:
         raise MapError("%s is missing" % path) from None
+    except OSError as e:
+        raise MapError("%s cannot be read: %s" % (path, e.strerror)) from None
     except ValueError as e:
-        raise MapError("%s: %s" % (path, e)) from None
+        raise MapError(str(e) if path in str(e) else "%s: %s" % (path, e)) from None
     if (w, h) != (width, height):
         raise MapError("%s: %d x %d pixels, not %d x %d" % (path, w, h, width, height))
     out, columns = bytearray(), width // 8
@@ -165,7 +171,7 @@ def write_tree(w, top, colours):
     B.write(os.path.join(top, "metatiles.txt"), "# The metatiles of the worlds (docs/formats/maps.md): number: tiles of the upper left, upper right, lower left, lower right quarter, kind of the ground.\n" +
             "".join("%03d: %3d %3d %3d %3d  %d\n" % (i, *four, w.kinds[i]) for i, four in enumerate(w.metatiles)))
     out = ["# Enemies of the worlds (docs/formats/maps.md): a number for each square of 16 x 16 metatiles, 0 for none, and the lists the numbers stand for.",
-           "# A list has for each kind of ground: kind ground=picture behind the fight, enemies=set of groups, steps (which the game does not read)."]
+           "# A list has for each kind of ground: kind ground=picture behind the fight, enemies=set of groups + 256 x the least steps to a fight, steps (which the game does not read)."]
     for i, s in enumerate(w.squares):
         out.append("world %d" % (FIRST + i))
         out += [" ".join("%2d" % v for v in s[k:k + SQUARES]) for k in range(0, len(s), SQUARES)]
@@ -210,7 +216,9 @@ def read_tree(top):
                 continue
             m = re.fullmatch(r"kind=(\d+) ground=(\d+) enemies=(\d+) steps=(\d+)", line)
             if m and zone is not None:
-                zone.append((number(m[1], 254, "kind"), number(m[2], 255, "ground"), number(m[3], 0xFFFF, "enemies"), number(m[4], 255, "steps")))
+                zone.append((number(m[1], 254, "kind"), number(m[2], B.GROUNDS - 1, "ground"), number(m[3], 0xFFFF, "enemies"), number(m[4], 255, "steps")))
+                if zone[-1][2] % 256 >= B.ENEMIES:
+                    raise MapError("enemies: there are the sets 0 to %d, not %d" % (B.ENEMIES - 1, zone[-1][2] % 256))
                 if len(zone) > 8:
                     raise MapError("the game looks at 8 kinds of ground only")
             elif grid is not None and zone is None:
@@ -221,6 +229,8 @@ def read_tree(top):
         if [len(s) for s in w.squares] != [SQUARES * SQUARES] * WORLDS_WITH_BATTLES:
             raise MapError("want %d worlds of %d squares" % (WORLDS_WITH_BATTLES, SQUARES * SQUARES))
         w.squares = [bytes(s) for s in w.squares]
+        if len(w.zones) != LISTS:
+            raise MapError("there must be %d lists, not %d: the program knows where the first one is" % (LISTS, len(w.zones)))
         if max(max(s) for s in w.squares) > len(w.zones):
             raise MapError("a square has a number without a list")
     return w

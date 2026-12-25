@@ -79,6 +79,7 @@ struct Fighter size=$100
   $6D 1 pushPower     view=member
   $50 2 enemyAgility      view=enemy
   $52 2 enemyAgilityFull  view=enemy
+  $54 1 value10       view=enemy
   $55 2 enemyEvade        view=enemy
   $57 2 enemyEvadeFull    view=enemy
   $59 2 enemyAccuracy     view=enemy
@@ -102,6 +103,7 @@ struct Fighter size=$100
   $72 1 specialChance view=enemy
   $6F 2 frame         view=member
   $71 2 frame2        view=member
+  $73 2 artPart       view=member
   $75 2 speed         view=member
   $77 2 speedFull     view=member
   $79 1 pose          view=member
@@ -122,6 +124,7 @@ struct Fighter size=$100
   $95 1 bodyClass     view=enemy
   $96 3 drawRoutine   view=enemy
   $9C 2 pushSpeed     view=member
+  $9E 2 dropSpeed     view=member
   $11 1 enemyShakeFrames view=enemy
   $21 2 enemyShiftX   view=enemy
   $23 2 enemyShiftY   view=enemy
@@ -134,6 +137,7 @@ struct Fighter size=$100
   $84 2 pushX         view=enemy
   $86 2 fallSpeed     view=enemy
   $88 2 homeY         view=enemy
+  $8C 8 nameLetters   view=member
   $8C 1 strikePause   view=enemy
   $8D 1 blink         view=enemy
   $8E 1 marks         view=enemy
@@ -147,8 +151,12 @@ struct Fighter size=$100
   $A0 2 pictureTag    view=member
   $A2 1 striking      view=member
   $A3 2 floatY        view=member
+  $A5 1 turnFrames    view=member
+  $A6 1 turnFacing    view=member
   $A7 1 hitPause      view=member
+  $A8 1 blinks        view=member
   $A9 2 reach         view=member
+  $AB 1 spellList     view=member
   $AE 1 afflictionFrame view=member
   $AF 1 orderedSpell  view=member
   $B0 2 orderedTarget view=member
@@ -255,29 +263,30 @@ struct Sprite size=$20
   $15 1 facing
 end
 
-# 7E:2F00, eight of them: a number that jumps up above a fighter. Each digit has its own height.
+# 7E:2F00, eight of them: a number that jumps up above a fighter. Its digits go apart, across1 the last one (digit5) to
+# across4 the first of four (digit2). digitsMore = digits less one.
 struct Number size=$50
   $00 1 kind
   $01 1 xFraction
   $02 2 xPos
   $04 1 yFraction
   $05 2 yPos
-  $07 1 rise1Fraction
-  $08 2 rise1
-  $0A 1 rise2Fraction
-  $0B 2 rise2
-  $0D 1 rise3Fraction
-  $0E 2 rise3
-  $10 1 rise4Fraction
-  $11 2 rise4
-  $13 2 riseSpeed1
-  $15 2 riseSpeed2
-  $17 2 riseSpeed3
-  $19 2 riseSpeed4
+  $07 1 across1Fraction
+  $08 2 across1
+  $0A 1 across2Fraction
+  $0B 2 across2
+  $0D 1 across3Fraction
+  $0E 2 across3
+  $10 1 across4Fraction
+  $11 2 across4
+  $13 2 acrossSpeed1
+  $15 2 acrossSpeed2
+  $17 2 acrossSpeed3
+  $19 2 acrossSpeed4
   $1B 1 frame
   $1C 2 pictureTag
   $1E 1 colour
-  $1F 1 digit1
+  $1F 1 digitsMore
   $20 1 digit2
   $21 1 digit3
   $22 1 digit4

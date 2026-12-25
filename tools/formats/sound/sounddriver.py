@@ -10,6 +10,7 @@ import shutil
 import tempfile
 
 import soundeffects as effects
+import textfile
 from snesdis.spc700 import asm, gensrc
 from soundevents import SoundError
 
@@ -74,6 +75,8 @@ def _assemble(srcdir):
         return asm.assemble(os.path.join(srcdir, "driver.s"))
     except asm.AsmError as e:
         raise SoundError("sound CPU: %s" % e) from None
+    except OSError as e:
+        raise SoundError("sound CPU: program/%s is missing or no file" % os.path.basename(e.filename)) from None
 
 
 def build(srcdir, effect_text):
@@ -83,7 +86,11 @@ def build(srcdir, effect_text):
         raise SoundError("%s is missing" % os.path.join(srcdir, "driver.s"))
     with tempfile.TemporaryDirectory() as tmp:
         work = os.path.join(tmp, "program")
-        shutil.copytree(srcdir, work)
+        os.makedirs(work)
+        for f in sorted(os.listdir(srcdir)):
+            if os.path.isfile(os.path.join(srcdir, f)) and not f.startswith("."):
+                with open(os.path.join(work, f), "w", encoding="utf-8", newline="\n") as out:
+                    out.write(textfile.read(os.path.join(srcdir, f), SoundError))
         # the addresses of the effects count from the place behind their table
         with open(os.path.join(work, DATA), "w", encoding="utf-8", newline="\n") as f:
             f.write(_effect_source(data[:2 * effects.COUNT]) + "Effect_Data:\n" + _effect_source(data[2 * effects.COUNT:]))

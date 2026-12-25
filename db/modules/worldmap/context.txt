@@ -1,0 +1,17 @@
+# X is the address of a thing of the map; its bytes from $1D on are its own (comments of the routines). In between X is a place in a table.
+CA:7509-CA:7520 X=ptr
+CA:7E10-CA:7E28 X=ptr
+CA:88DE-CA:8C3C X=ptr
+CA:8CD0-CA:8D33 X=ptr
+CA:90F0-CA:912E X=ptr
+CA:9138-CA:9208 X=ptr
+CA:9C64-CA:9D2C X=ptr
+CA:A226-CA:A393 X=ptr
+CA:A3B5-CA:A3BE X=ptr
+CA:A3BE-CA:A46B X=ptr
+CA:A565-CA:A5F0 X=ptr
+# X is a place in a table of the matrix (walkTable)
+CA:7845-CA:7853 X=ptr
+# The take-off makes a person of the map for each member of the party that is there, and two things more
+CA:847C-CA:8528 X=MapObject Y=Fighter:member
+CA:8528-CA:8557 X=MapObject

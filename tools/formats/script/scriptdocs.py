@@ -126,8 +126,9 @@ in a text: [text.md](text.md). `python tools/formats/script/cli.py handlers` com
 | Type of a value | |
 |---|---|
 | n | a number from -32768 to 32767, or a variable |
-| person, chest, change, flag, skill, member | a number, a variable, or a name of `names.txt`; persons, skills and members up to 255, flags up to 511, chests up to 1023 |
-| item | a number: 1 to 318; from 400 on key items |
+| person, chest, change, flag, skill, member | a number, a variable, or a name of `names.txt`; persons and members up to 255, skills up to 136, flags up to 511, chests up to 1023 |
+| item | a number: 1 to 319; from 400 on key items, 400 to 420 have a name |
+| scene, map, song, group | a number: scenes up to 141, maps up to 547 and 1024 to 1026 for the worlds, songs up to 79, groups of enemies up to 371 |
 | dir | `up`, `right`, `down`, `left` (0 to 3), a number or a variable |
 | colours | an address of the ROM: `$4214D0` |
 | to | a label of the file |

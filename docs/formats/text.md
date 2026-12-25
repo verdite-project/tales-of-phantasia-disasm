@@ -100,6 +100,6 @@ The opening has a list of addresses in the order of showing, and for each a line
 
 - Bank `$EF`: texts with a number end at `EF:F003`; behind them are 4,092 bytes that nothing reads, and 1,715 in front of `EF:7000`. The build gives both to longer texts. The addresses follow, also those in the code.
 - A new number is a new line in the file; it costs four bytes more. Nothing shows it until a script does (`{item n}`) or new code.
-- A list of numbers ends with 0, so there is no text 0. The menus put words side by side: one that is longer than its neighbour is far away, is drawn over. About eight letters are safe; the build cannot know it.
+- A list of numbers ends with 0, so there is no text 0. The menus put words side by side: one that is longer than its neighbour is far away, is drawn over. About eight letters are safe. The build refuses a line of more than 32 letters (36 for the long texts) and warns of a text that is longer than every other of its section was; whether it fits its window it cannot know.
 - The names of the opening keep their size of 781 bytes all together. Tables in the banks `$C3`, `$C8` and `$C9` point behind them into bank `$C0`, and until these are known nothing there may move.
 - Names of the end: until bank `$C8` is full (`C8:F94F-FFFF` is free).

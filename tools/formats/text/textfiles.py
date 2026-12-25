@@ -71,7 +71,7 @@ def comment(text):
 def show_set(which, rom):
     out, last = [comment(HEAD[which.name])], None
     for number, lines in S.decode(which, rom):
-        here = next((s for s in sections() if s[0] == which.name and s[1] <= number <= s[2]), None)
+        here = section(which, number)
         if here is None:
             raise FileError("no line of sections.txt has the %s text %d" % (which.name, number))
         if here != last:
@@ -84,8 +84,57 @@ def show_set(which, rom):
     return "".join(out)
 
 
-def parse_set(which, text, path):
-    """-> entries for textsmall.encode"""
+def letters(line):
+    return sum(1 for _piece in S._pieces(line))
+
+
+@functools.lru_cache(2)
+def original(which, rom):
+    """({number: section}, {section: (letters in its longest line, lines of its longest text)}) of the ROM"""
+    kind, most = {}, {}
+    for number, lines in S.decode(which, rom):
+        here = kind[number] = section(which, number)
+        if not isinstance(lines, int):
+            a, b = most.get(here, (0, 0))
+            most[here] = max(a, *map(letters, lines)), max(b, len(lines))
+    return kind, most
+
+
+def section(which, number):
+    return next((s for s in sections() if s[0] == which.name and s[1] <= number <= s[2]), None)
+
+
+def check_set(which, entries, place, path, rom, say):
+    """What would give a wrong picture without an error: numbers that are gone, texts that name each other in a ring, lines wider than the screen.
+    A text longer than all of its kind in the ROM is told to `say`: whether it fits is seen in the game only."""
+    kind, most = original(which, rom)
+    gone = sorted(set(kind) - set(place))
+    if gone:
+        raise FileError("%s: the texts %s are missing; the code shows texts by their number" % (path, ", ".join(map(str, gone[:9])) + (" ..." if len(gone) > 9 else "")))
+    inside = {n: [] if isinstance(lines, int) or which.short else [int(v) for v in re.findall(r"\{text (\d+)\}", "".join(lines))] for n, lines in entries}
+    same = {n: lines for n, lines in entries if isinstance(lines, int)}
+    for n in inside:
+        seen, now = set(), {n}
+        while now:
+            seen |= now
+            now = {same.get(v, v) for m in now for v in inside[same.get(m, m)]}
+            if same.get(n, n) in now:
+                raise FileError("%s:%d: the text %d comes to itself again by {text}" % (path, place[n], n))
+            now -= seen
+    for n, lines in entries:
+        if isinstance(lines, int):
+            continue
+        wide = max(map(letters, lines))
+        if wide > (32 if which.short else 36):
+            raise FileError("%s:%d: the text %d has a line of %d letters; %d are as wide as %s" % (
+                path, place[n], n, wide, *((32, "the screen") if which.short else (36, "the picture that it is drawn into"))))
+        a, b = most.get(section(which, n), (99, 99))
+        if wide > a or len(lines) > b:
+            say("%s:%d: the text %d has %d letters and %d lines; the longest of its kind have %d and %d. Look at it in the game" % (path, place[n], n, wide, len(lines), a, b))
+
+
+def parse_set(which, text, path, rom=None, say=print):
+    """-> entries for textsmall.encode; with `rom` they are held against the texts that it has"""
     out, place = [], {}
 
     def fail(i, why):
@@ -125,6 +174,8 @@ def parse_set(which, text, path):
                     fail(place[n], "there is no long text %s" % m[1])
     if not out:
         raise FileError("%s: no text in the file" % path)
+    if rom is not None:
+        check_set(which, out, place, path, bytes(rom), say)
     return out
 
 
@@ -155,7 +206,7 @@ def build(rom, top):
     for which in S.SETS:
         text, path = read(top, which.name + ".txt")
         try:
-            out.update(S.encode(which, parse_set(which, text, path)))
+            out.update(S.encode(which, parse_set(which, text, path, rom)))
         except S.TextError as e:
             raise FileError("%s: %s" % (path, e)) from None
     for name, make in (("opening", C.pack_opening), ("end", lambda text: C.pack_end(text, C.widths(rom)))):

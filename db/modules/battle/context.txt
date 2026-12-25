@@ -65,7 +65,8 @@ C1:7DEC-C1:815D X=Missile
 C1:82D1-C1:8313 X=Sprite
 C1:8458-C1:8810 X=Missile
 C1:8B34-C1:8CCE X=Fighter:enemy
-C1:8CE7-C1:906B X=Missile
+C1:8CD6-C1:8D1C X=Fighter:enemy
+C1:8D1C-C1:906B X=Missile
 C1:9102-C1:9152 X=Sprite
 C1:9213-C1:9248 X=Missile
 C1:92A4-C1:92E2 X=Sprite
@@ -108,7 +109,8 @@ C1:C41E-C1:C421 X=ptr
 C1:C4E6-C1:C4E9 X=Fighter:member
 C1:C4F7-C1:C70D X=Sprite
 C1:C720-C1:C745 X=Missile
-C1:C898-C1:C923 X=Fighter
+C1:C898-C1:C902 X=Fighter
+C1:C902-C1:C977 X=ptr
 C1:CA7F-C1:CB11 X=Fighter
 C1:CC00-C1:DA65 X=Fighter:enemy Y=Fighter
 C1:DA6B-C1:DA9F X=Fighter:enemy Y=Fighter:member

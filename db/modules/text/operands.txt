@@ -1,0 +1,34 @@
+# The records of the names are reached by their address in the bank: Y holds it
+C8:C7D4 $0000
+C8:C7D9 ^Text_EndPages
+# X is the object of the speaker
+C8:D4BE $7E0000+MapObject::pose
+C8:D4C9 $7E0000+MapObject::direction
+C8:D4D0 $7E0000+MapObject::pose
+C8:D4D4 $7E0000+MapObject::moveFlags
+C8:D4DA $7E0000+MapObject::moveFlags
+# X is the window
+C8:DCB8 $7E0000+TextWindow::lines
+C8:E01B $7E0000+TextWindow::speed
+C8:E02E $7E0000+TextWindow::colours
+C8:E077 $7E0000+TextWindow::resumeAt
+C8:E08A $7E0000+TextWindow::state
+C8:E090 $7E0000+TextWindow::state
+C8:E5AE $7E0000+TextWindow::phase
+C8:E5C0 $7E0000+TextWindow::column
+C8:E5CE $7E0000+TextWindow::pictureAt
+C8:E5E7 $7E0000+TextWindow::line
+C8:E5F6 $7E0000+TextWindow::column
+C8:E616 $7E0000+TextWindow::pictureAt
+C8:E61C $7E0000+TextWindow::column
+C8:E622 $7E0000+TextWindow::column
+C8:E632 $7E0000+TextWindow::pictureAt
+C8:E638 $7E0000+TextWindow::column
+C8:E63D $7E0000+TextWindow::column
+C8:E643 $7E0000+TextWindow::phase
+C8:E8E9 $7E0000+TextWindow::pictureAt
+C8:E90D $7E0000+TextWindow::line
+C8:E916 $7E0000+TextWindow::top
+C8:E91F $7E0000+TextWindow::column
+C8:E931 $7E0000+TextWindow::phase
+C8:E97F $7E0000+TextWindow::pictureAt

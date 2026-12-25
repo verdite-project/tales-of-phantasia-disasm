@@ -54,6 +54,8 @@ def pack_opening(text):
         order[n] = len(lines)
         a, b = m[2], m[3]
         lines += bytes([max(len(a), len(b)), len(a)]) + a.encode() + bytes([0, len(b)]) + b.encode() + b"\0"
+    if not order:
+        raise CreditsError(None, "no name in the file")
     if sorted(order) != list(range(1, len(order) + 1)):
         raise CreditsError(None, "the numbers in front must be 1, 2, 3 ... without a gap")
     room = LINES_END - LIST - 2 * len(order) - 2

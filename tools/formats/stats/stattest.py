@@ -110,7 +110,8 @@ BAD = [
     ("things.toml", "thing 1", "against0", 16), ("groups.toml", "group 0", "enemies", []), ("arts.toml", "art 1", "parts", [1, 2]),
     ("spells.toml", "spell 77", "castFrames", 1), ("members.toml", "", "speeds", [1]), ("uses.toml", "", "targets", [9] * 17),
     ("encounters.toml", "set 0", "groups", [1] * 9), ("encounters.toml", "set 1", "limits", [3, 2, 1]), ("shops.toml", "shop 0", "things", [1] * 300),
-    ("shops.toml", "shop 0", "number", 1),
+    ("shops.toml", "shop 0", "number", 1), ("monsters.toml", "monster 1", "loot1", 320), ("monsters.toml", "monster 1", "spell1", 77),
+    ("monsters.toml", "monster 1", "nameNumber", 174), ("things.toml", "thing 1", "use", 60), ("things.toml", "thing 1", "use", 180), ("things.toml", "thing 1", "kind", 13),
 ]
 
 
@@ -130,6 +131,20 @@ def errors():
         except StatError:
             pass
     print("stattest errors: %d of %d wrong values are refused" % (len(BAD) - bad, len(BAD)))
+    path = os.path.join(top, "uses.toml")
+    text = T.FILES["uses.toml"][0](data)
+    for what, raw, good in (("a mark in front (BOM)", b"\xef\xbb\xbf" + text.encode(), True), ("CRLF", text.replace("\n", "\r\n").encode(), True),
+                            ("no UTF-8", text.encode() + b"\xff", False), ("nothing in it", b"", False)):
+        with open(path, "wb") as f:
+            f.write(raw)
+        try:
+            S.build(top, ["uses.toml"])
+            taken = True
+        except StatError as e:
+            taken = path not in str(e)
+        if taken != good:
+            print("uses.toml, %s: %s" % (what, "taken" if taken else "refused"))
+            bad += 1
     return int(bool(bad))
 
 

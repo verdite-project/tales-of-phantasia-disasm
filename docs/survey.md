@@ -29,16 +29,16 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 
 | Bank | Code | Addresses | What |
 |---|---|---|---|
-| C0 | 44,946 | 268 | `0000` NMI, `0166` IRQ, which is the clock of the game, `0508-283C` sound, members of the party in battles, `7915` title and opening, `A309-B0F9` shapes in the windows, `BF73` start after reset, saves |
-| C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FD44` the objects of maps and scenes, `FDE8` a new one, their 151 kinds (`FE12`) |
+| C0 | 44,922 | 392 | `0000` NMI, `0166` IRQ, which is the clock of the game, `0508-283C` sound, members of the party in battles, `7915` title and opening, `A309-B0F9` shapes in the windows, `BF73` start after reset, saves |
+| C1 | 61,816 | 1,247 | battle: persons, enemies and what they do, `B556` who is hit, `FD44` the objects of maps and scenes, `FDE8` a new one, their 151 kinds (`FE12`) |
 | C2 | 55,796 | 1,877 | `0000-1105` list of the sprites, pictures of objects; menus, 86 states with 10 routines each (`15E8`) |
 | C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `ABE2` on: beginning and end of a battle, the 45 backgrounds ([backdrop.md](backdrop.md)); `E3A7` on: angles, products, divisions, chance |
 | C4 | 58,254 | 1,002 | `0000-3DB9` commands of the map scripts; `3DBA` on: the 142 scenes in code (`9A4D`) |
-| C5 | 52,249 | 834 | effects of the battles: tables for windows, colours and shifts, line by line |
-| C6 | 60,504 | 892 | maps: loading, persons, moving tiles; `E000` on: behaviour of the persons |
+| C5 | 52,249 | 1,152 | effects of the battles: tables for windows, colours and shifts, line by line |
+| C6 | 60,536 | 892 | maps: loading, persons, moving tiles; `E000` on: behaviour of the persons |
 | C7 | 63,612 | 1,128 | figures of the battles; `F4CF` the unpacker; `F724` the loop of the game, pad, fades |
 | C8 | 18,923 | 676 | figures of the battles, letters and windows of the texts, `EFEA` on: shapes in the windows for maps |
-| C9 | 5,812 | 8 | which picture a figure of a battle shows; `CEF2` colours from bank DA, `D952` and `D967` wait for the picture |
+| C9 | 5,858 | 8 | which picture a figure of a battle shows; `CEF2` colours from bank DA, `D952` and `D967` wait for the picture |
 | CA | 41,444 | 300 | enemies and missiles of the battles, the world map (`7500` on) |
 | 40 | 390 | 0 | `F000` reset, `F002` the handler of the other interrupts, `F0F0` upload of the sound program |
 
@@ -55,7 +55,7 @@ The habit of this program is a call through a cell: `lda table,x : sta $88 : per
 | Place | What |
 |---|---|
 | `C4:2E5E` | commands of the map scripts, 256 words; the script is at `7E:BFA0` |
-| `C1:FE12` | kinds of the objects of maps and scenes, 151 far addresses; the records are at `7E:2000` ([actor.md](actor.md)) |
+| `C1:FE12` | kinds of the objects of maps and scenes, 151 far addresses, called from the loop of a map (`C7:F77D`, `C7:F7EE`); the records are at `7E:2000` ([actor.md](actor.md)) |
 | `C4:9A4D` | the scenes in code, 142 words |
 | `C2:15E8` | states of the menu: 86 records of 10 routines, one for each button ([menu.md](menu.md)) |
 | `C7:0045` | what a figure of a battle does in each frame: 177 words, by the number at `+1` of its record |
@@ -67,7 +67,7 @@ The habit of this program is a call through a cell: `lda table,x : sta $88 : per
 | `$002D`, `$002F`, `$004C` in a record | address of the routine of the next frame, set by constants (`immslot` in `db/seeds.txt`) |
 | `$149C`, `$149E` | two routines in bank C4 that are called when the map comes back after a fight, set through `C4:3DBA` |
 
-One jump stays without a target, and has none: the script command at `C4:0162` divides, pushes a byte (`C4:0190`) and does not take it off before its `rts`.
+One jump stays without a target, and has none: the script command at `C4:0162` divides, pushes a byte (`C4:0181`) and does not take it off before its `rts`.
 A script that used it would crash; no run so far has met one.
 
 ## Data between the code
@@ -99,13 +99,14 @@ the first control) through an address taken from other data.
 | C4:C959-CF58 | three tables of 128 colours for the lines of the picture (HDMA), four bytes each | C4:C899, C4:C8B1, C4:C8C8 |
 | C4:FB3E-FCC3 | places and groups of sprites of a scene | C4:F9E1, C4:FA08 |
 | C5:69E9-86CD, F11A-FFF3 | pictures out of tiles for spells ([formats/effect.md](formats/effect.md)), in front of them tables for HDMA | C5:13F2, C5:146F, C5:1552, C5:2B1C |
-| C6:283B-2954, 5DB4, 6D12, C494 | ways and groups of sprites of the behaviours ([formats/actor.md](formats/actor.md)) | C6:27A1, C6:5DA3, C6:6CFD, C6:C2A4 |
+| C6:283B-2954, 5DB4, 6D12 | ways and groups of sprites of the behaviours ([formats/actor.md](formats/actor.md)) | C6:27A1, C6:5DA3, C6:6CFD |
+| C6:C494 | the routine that draws a member in flight, by the kind of the member | CA:84F5, C2:742D, C4:8B93 |
 | C7:FD5E-FF9D | sine, 128 steps for a circle and half a circle more; from `FEDE` on the same with 64 steps, which nothing reads | C4:7F0B, CA:A492 |
 | C8:068E-0CF9, 0E60-8093 | lists of pictures for sparks and for missiles, as in C3 | C8:067B, C8:0D0F |
 | C8:9BA1-C73E | records that the menus and the battles read, fields up to `+$21` | C2:278A, C2:86F1, C8:9730 |
 | C8:CB09-D236 | codes of letters to tiles | C8:C9E8 |
 | C9:0FE5, 120F, 181E, 2261, 290D, 2B7C-BF92, C0AC-CEF1 | lists of pictures for figures, as in C3 | C9:0FA9 ... C9:2B65, C9:C095 |
-| CA:A01F-A225 | tiles of the world map | CA:9F5F |
+| CA:A01F-A225 | sprites of the small map and of the compass | CA:9F5F, CA:9DE2, CA:9D2C |
 | CA:A671-A692 | tables of windows for HDMA | CA:7A59, CA:7EAA, C4:6E2E |
 | CA:A693-F24E | the pictures of persons and things: a word for each of 256, then a head of 6 bytes and 6 bytes for each pose | C2:03EC, C4:09F2, C6:016B |
 
@@ -136,9 +137,9 @@ No code names a byte in these ranges, and none was read in the run above. They a
 
 ## Code that nothing reaches
 
-99 labels in `db/unreferenced.txt` are whole routines that no jump, table or far address leads to; the search was the code map and every
+97 labels in `db/unreferenced.txt` are whole routines that no jump, table or far address leads to; the search was the code map and every
 byte of the ROM as part of a `jsr`, `jmp`, `jsl`, `jml` or a far address. Among them: a viewer for pictures behind an endless loop (`C0:C3FD`: the pad moves the
-picture, A ends it) and in front of it a test of the picture with four HDMA tables (`C0:C36B`, `C277`), four tests (`C2:34CC`) that the table in front of them does not use, twelve ways to add to a colour channel (`C6:A192`).
+picture, A ends it) and in front of it a test of the picture with four HDMA tables (`C0:C36B`, `C277`), four tests (`C2:34CC`) that the table in front of them does not use, twelve that move a layer by 32 (`C6:A192`).
 Their register widths are taken from what they do (tier 2 and 3 in `db/seeds.txt` and `seeds.auto.txt`).
 
 ## What is not known

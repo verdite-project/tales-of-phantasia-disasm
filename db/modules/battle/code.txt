@@ -105,17 +105,7 @@ code C1:0000-C1:04AD m16 x16 t1
 code C1:04AD-C1:058E m16 x16 t1
 jumptable C1:058E-C1:059E site=C1:0544 bank=C1 m16 x16 call
 code C1:059E-C1:05D0 m16 x16 t1
-code C1:05E0-C1:0893 m8 x16 t1
-code C1:0893-C1:08D0 m8 x16 t1
-code C1:08D0-C1:0918 m8 x16 t1
-code C1:0918-C1:0955 m8 x16 t1
-code C1:0955-C1:0956 m8 x16 t1
-code C1:0956-C1:0963 m16 x16 t1
-code C1:0963-C1:0964 m16 x16 t1
-code C1:0964-C1:09C3 m8 x16 t1
-jumptable C1:09C3-C1:09C5 site=C1:09BE bank=C1 m16 x16 call
-code C1:09C5-C1:0A1A m16 x16 t1
-code C1:0A1A-C1:0A45 m16 x16 t1
+code C1:05E0-C1:0707 m8 x16 t1
 code C1:0A45-C1:0A66 m8 x16 t1
 code C1:0A66-C1:0A67 m8 x16 t1
 code C1:0A67-C1:0B52 m16 x16 t1
@@ -453,7 +443,8 @@ code C1:A9B0-C1:AA17 m16 x16 t1
 code C1:AA17-C1:ABC1 m8 x16 t1
 code C1:ABE7-C1:ACC8 m8 x16 t1
 code C1:ACC8-C1:ACE2 m16 x16 t1
-code C1:ACE2-C1:AFDE m8 x16 t1
+code C1:ACE2-C1:AEFF m8 x16 t1
+code C1:AFA6-C1:AFDE m8 x16 t1
 code C1:AFDE-C1:B2D1 m16 x16 t1
 code C1:B2D1-C1:B594 m16 x16 t1
 code C1:B594-C1:BCA5 m8 x16 t1

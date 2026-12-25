@@ -1,3 +1,32 @@
+C1:0707 head Moves battleCameraX towards cameraTarget, by 8 pixels at most, and the layers with it: each goes layer1Speed or
+C1:0707 head layer2Speed / 32 of the way. For each 8 pixels that a layer has gone on layer1Column or layer2Column counts up,
+C1:0707 head and a layer that is laid column by column (layersWithColumns) gets its next column. In the frame in which the
+C1:0707 head way changes nothing moves. Out: battleCameraX, layer1X, layer2X, cameraWay = 1 or $FF. Called with jsr. Any
+C1:0707 head widths. Clobbers A, $00-$02, $20-$23, $2A-$2B, $30-$31; keeps X, Y.
+C1:0851 head Says which column of layer 1 is to be sent next: the one that comes in on the side to which the camera goes,
+C1:0851 head over the one that has left. In: $30 = way of the camera, layer1X. Out: layer1Source, layer1Place, bit 0 of
+C1:0851 head columnCopies. Called with jsr. Needs 8-bit A. Clobbers A, $00-$01; keeps X, Y.
+C1:08D1 head The same for layer 2. In: $30 = way of the camera, layer2X. Out: layer2Source, layer2Place, bit 1 of
+C1:08D1 head columnCopies. Called with jsr. Needs 8-bit A. Clobbers A, $00-$01; keeps X, Y.
+C1:0956 head Backdrop_MakeBands for other banks. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$02, $0E-$0F,
+C1:0956 head $20-$23.
+C1:095A head Makes the HDMA table with the scroll values of layer 1 for each band (bandTableNext): 16 lines with 0, then for
+C1:095A head each of bandCount bands its lines and battleCameraX * speed / 32 + bandShifts; then the heat (backdropHeat).
+C1:095A head Nothing without bandsOn. In: bands, bandShifts, battleCameraX. Called with jsr. Needs 16-bit index. Clobbers A,
+C1:095A head X, Y, $00-$02, $0E-$0F, $20-$23.
+C1:09C3 head Routine of each number of backdropHeat, from 1 on; there is one.
+C1:09C5 head Eight of the shifts of the bands (bandShifts, from the second on) from the row heatStep of the table at FF:7E5D,
+C1:09C5 head 16 bytes a row, 36 rows. Out: heatStep goes on by one, from $23 to 0. Called with jsr. Needs 16-bit index;
+C1:09C5 head returns with 8-bit A. Clobbers A, X; keeps Y.
+C1:0A1A head Backdrop_ShowBands for other banks. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01.
+C1:0A1E head Copies the finished table of the bands to the place that HDMA reads (bandTableNext to bandTable), 3 bytes for
+C1:0A1E head each band and 4 more. For the time between two pictures. Nothing without bandsOn. Called with jsr. Needs 16-bit
+C1:0A1E head index. Clobbers A, X, Y, DB, $00-$01.
+C1:AEFF head Writes the scroll registers of the layers 1 and 2: layer1X and layer2X across; down 17 lines above the map for
+C1:AEFF head layer 1 and 111 lines into it for layer 2, both less the shift of a quake; or, while a picture of a spell has
+C1:AEFF head set frontOwnScroll, frontX to groundY. The first two bands of layerBands are $10 + quakeShift + windowTall and
+C1:AEFF head $7F less both. In: quakeShift, windowTall. Out: M7SEL from mode7Outside when it is not 0. Called with jsl. Any
+C1:AEFF head widths. Clobbers A, $00-$01, $04-$05; keeps X, Y.
 C3:ABE2 head A whole battle: Battle_SetUp, Battle_Run, Battle_FadeOut; then colour math and HDMA are off again.
 C3:ABE2 head battleGroup, battleBackground and battleMode say which one, battleResult how it ended. The video memory and
 C3:ABE2 head most of the work RAM are used up; who calls it loads its picture again. Called with jsl. Needs 16-bit

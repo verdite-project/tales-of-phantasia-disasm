@@ -4,7 +4,7 @@ CB:0000 head moving water (far, $FFFF: none); kinds of ground of the metatiles (
 CB:0000 head squares.
 CB:0060 head Place of each world map's record in World_Records; index mapNumber - $400.
 CA:74BE head Loads a world map and begins its script: World_LoadParts, then no zones, the stacks of the scripts are
-CA:74BE head empty, and 7E:13BE is the place of the first command. Called with jsl. In: mapNumber from $400 on,
+CA:74BE head empty, and scriptPos is the place of the first command. Called with jsl. In: mapNumber from $400 on,
 CA:74BE head frontCellX and frontCellY = square of the party, worldView; DB shows the low cells, D = 0, 16-bit index
 CA:74BE head registers, any width of A. Clobbers A, Y and the cells of World_LoadParts; keeps X, DB and all flags.
 CA:74E5 head Loads a world map with the screen off: registers, tiles, colours, metatiles, the 64 rows and 64 columns
@@ -26,29 +26,32 @@ CA:7C04 head and the haze behind. Each step takes 1/16 of the difference. Called
 CA:7C04 head 16-bit index registers, any width of A. Clobbers A, X, Y, $00-$0D, $20, $21; keeps DB and all flags.
 CA:7CF9 head Sets the DMA channels for the tables of the matrix, 1 and 4 on foot, else 1 to 5 and 7, and builds the
 CA:7CF9 head tables of the view that worldView says: on foot, in flight or far. Called with jsl. In: D = 0, 16-bit index
-CA:7CF9 head registers, any width of A. Clobbers A, X, Y, $00-$05, $0A, $0C-$0D, $10-$18, $1E-$23; asks for the HDMA in
+CA:7CF9 head registers, any width of A. Clobbers A, X, Y, $00-$05, $0A-$0D, $10-$19, $1E-$23; asks for the HDMA in
 CA:7CF9 head hdmaChannels; keeps DB and all flags. In a flight with height 0 no table is built.
 CA:7E04 head World_Load inside of a script: all is copied to VRAM in pieces of 4000 bytes in blanks, 144 colours of
 CA:7E04 head CGRAM are made black, those in memory and the tiles of the sprites stay, and only the layer of mode 7 and
 CA:7E04 head the sprites are shown. The script of the world map begins anew. Called with jsl. In: as World_Load.
 CA:7E04 head Clobbers A, Y and the cells of World_LoadParts; keeps X, DB and all flags.
+CA:7FFA pre World_LoadParts takes the height of the map less 1 here, this the size of worldCells: with the party in rows
+CA:7FFA pre 0 to 24 the first row comes from behind the table and the others follow from row 0 on.
 CA:8204 head The party on a world map in each frame, kind 18 of the things on a map: the water moves on every 8 frames,
 CA:8204 head two colours pulse (237, and 238 or 239), the land takes the colours of the haze near square (64, 240), the
 CA:8204 head button for the menu, then World_Walk or World_Fly, and a new row or column when the view has gone 16
 CA:8204 head pixels. Called with jsl from the list of the things. In: X = the thing, DB = 0, D = 0, 16-bit index
 CA:8204 head registers, any width of A. Out: X, DB and all flags as before. Clobbers A, Y and most cells of the direct
 CA:8204 head page.
-CA:83BD head Looks for the zone in worldZones that holds the square of the party. Called with jsr. In: DB shows the low
-CA:83BD head cells, D = 0, 16-bit index registers, any width of A. Out: carry set: found, X = its place; carry clear:
-CA:83BD head none. Clobbers A, X, $02, $03; keeps Y, DB and all other flags.
-CA:8402 head The walk on a world map: a step is 8 pixels, 2 in each frame. A square whose kind of ground is 32 or more
-CA:8402 head is closed. The party is two squares wide in steps between two squares, and when only one of them is closed
-CA:8402 head it slides past the corner (slideStep). Between two steps the zones are looked for; poison and healing
-CA:8402 head (C6:98DD) have their turn in each frame of a step, and the steps to the next battle are counted at its end.
-CA:8402 head The enemies depend on the part of the map, 16 x 16 squares, and on the kind of ground
-CA:8402 head (World_BattleSquares). The button for the flight begins the take-off when the party has what it needs (bit
-CA:8402 head 2 of 7E:1595). Called with jsl. In: DB = 0, D = 0, 16-bit index registers, any width of A. Clobbers A, X, Y
-CA:8402 head and most cells of the direct page; keeps DB and all flags.
+CA:83BD head Looks for the zone in worldZones that holds the square of the party; the squares of column 0 and row 0 are
+CA:83BD head in none. Called with jsr. In: DB shows the low cells, D = 0, 16-bit index registers, any width of A. Out:
+CA:83BD head carry set: found, X = its place; carry clear: none. Clobbers A, X, $02, $03; keeps Y, DB and all other
+CA:83BD head flags.
+CA:8402 head The walk on a world map: a step is 8 pixels, 2 in each frame. A square whose kind of ground is 32 or more is
+CA:8402 head closed. The party is two squares wide in steps between two squares, and when only one of them is closed it
+CA:8402 head slides past the corner (slideStep). Between two steps the zones are looked for; poison and healing
+CA:8402 head (Food_Walk) have their turn in each frame of a step, and the steps to the next battle are counted at its
+CA:8402 head end. The enemies depend on the part of the map, 16 x 16 squares, and on the kind of ground
+CA:8402 head (World_BattleSquares). The button for the flight begins the take-off when the party has what it needs (bit 2
+CA:8402 head of keyItems + 2). Called with jsl. In: DB = 0, D = 0, 16-bit index registers, any width of A. Clobbers A, X,
+CA:8402 head Y and most cells of the direct page; keeps DB and all flags.
 CA:8890 head Loads the tiles of the party in flight: 6144 bytes to VRAM $6000, in the next blank. Called with jsl. In:
 CA:8890 head DB = 0, D = 0, 16-bit index registers, any width of A. Clobbers A, Y, packedSource, unpackDest, the cells
 CA:8890 head of Packing_Unpack and 7F:D100 on; keeps X, DB and all flags.
@@ -59,16 +62,21 @@ CA:88DE head DB = 0, D = 0, 16-bit index registers. Out: 8 or 16-bit A. Clobbers
 CA:88DE head $20-$23; keeps X.
 CA:8A1C head The landing, kind 33 of the things on a map: turns the view back to the north and goes down by 3 in each
 CA:8A1C head frame, while the party comes to a whole square; then the view tilts back to that of the walk, the party's
-CA:8A1C head members in flight go, and the song of the world map plays, unless bit 3 of 7E:137F is set. Called with jsl
-CA:8A1C head from the list of the things. In: as World_RunTakeOff; $21 of the record = turn for each frame, $23 = angle,
-CA:8A1C head both with 8 bits behind the point. Out: 8 or 16-bit A. Clobbers A, Y, $00-$07, $0A-$0D, $10-$19, $1E-$23,
-CA:8A1C head and what Sound_PlaySong clobbers; keeps X.
-CA:8C3C head The flight in each frame. One button lands, when the square under the party is open (kinds below 32); one
-CA:8C3C head makes the party faster, up to flightSpeed 255; left and right turn, up and down change the height; with
-CA:8C3C head another button held and little speed the party moves without turning. Then the matrix is built for the new
-CA:8C3C head angle and height. Called with jsl. In: DB = 0, D = 0, 16-bit index registers, any width of A. Clobbers A,
-CA:8C3C head X, Y, $00-$0F, $10-$18, $1E-$23, and what Sound_SendCommand clobbers; keeps DB and all flags.
-CA:9068 head Not used: World_FinishFlight as a routine of its own.
+CA:8A1C head members in flight go, and the song of the world map plays, unless bit 3 of effectFlags is set. Called with
+CA:8A1C head jsl from the list of the things. In: as World_RunTakeOff; $21 of the record = turn for each frame, $23 =
+CA:8A1C head angle, both with 8 bits behind the point. Out: 8 or 16-bit A. Clobbers A, Y, $00-$05, $0A-$0D, $10-$16, $18,
+CA:8A1C head $19, $1E-$23, and what Sound_PlaySong clobbers; keeps X.
+CA:8A81 pre The bank of data is 0, so this does not reach the record, which is in bank 7E: the angle passes north by
+CA:8A81 pre less than one step and comes back in the next frame.
+CA:8AF7 pre The same test runs again, where the one for x goes on; after it the lower bits are 0 and it ends.
+CA:8C3C head The flight in each frame. cancelButton lands, when the square under the party is open (kinds below 32);
+CA:8C3C head confirmButton makes the party faster, up to flightSpeed 255; left and right turn, up lowers and down raises
+CA:8C3C head flightHeight; with targetButton held and flightSpeed below $40 the party moves without turning. Then the
+CA:8C3C head matrix is built for the new angle and height. Called with jsl. In: DB = 0, D = 0, 16-bit index registers,
+CA:8C3C head any width of A. Clobbers A, X, Y, $00-$12, $14-$16, $18, $19, $1E-$23, and what Sound_SendCommand clobbers;
+CA:8C3C head keeps DB and all flags.
+CA:9068 head Not used: World_FinishFlight as a routine of its own; nothing leads here (tools/unrefcheck.py). In: DB = 0.
+CA:9068 head Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $0A-$12, $14-$16, $18-$19, $1E-$23, $92.
 CA:906A head The end of World_Fly: moves the sky with turnSpeed, keeps the place on the map below 2048 pixels, and
 CA:906A head builds the tables of the matrix in the other of the two sets. In: P and DB of the caller on the stack.
 CA:90ED head Leaves World_Fly. In: P and DB of the caller on the stack.
@@ -92,14 +100,13 @@ CA:958C head $10-$12 = column of the matrix table, D = 0, 16-bit index registers
 CA:958C head addresses in hdmaTables. Clobbers A, X, Y, $04, $05, $0A, $0B, $20-$23; keeps DB and all flags.
 CA:95F9 head The next row of squares above: unpacks it into worldCells and gets its two rows of tiles ready for the
 CA:95F9 head interrupt. Called with jsl. In: frontCellY already moved, DB shows the low cells, D = 0, 16-bit index
-CA:95F9 head registers, any width of A. Clobbers A, X, Y, $00, $01, $04, $05, $10-$15, $22-$24, $28-$2F; keeps DB and
-CA:95F9 head all flags.
+CA:95F9 head registers, any width of A. Clobbers A, X, Y, $04, $05, $10-$15, $22-$24, $28-$2F; keeps DB and all flags.
 CA:9649 head Like World_DrawRowAbove for the next row below.
 CA:9694 head The common end of World_DrawRowAbove and World_DrawRowBelow. In: 16-bit A; $04 = scroll of the row in
 CA:9694 head pixels, $10 = place of the row in worldCells, P of the caller on the stack.
 CA:9773 head Gets the next column of squares at the left ready for the interrupt; it is in worldCells already. Called
 CA:9773 head with jsl. In: frontCellX already moved, DB shows the low cells, D = 0, 16-bit index registers, any width of
-CA:9773 head A. Clobbers A, X, Y, $00, $01, $04, $05, $10-$15, $22-$25, $2A-$2D; keeps DB and all flags.
+CA:9773 head A. Clobbers A, X, Y, $00, $01, $04, $05, $10-$12, $14, $15, $22-$25, $2A-$2D; keeps DB and all flags.
 CA:9790 head Like World_DrawColumnLeft for the next column at the right.
 CA:97AB head The common end of World_DrawColumnLeft and World_DrawColumnRight. In: 16-bit A; $00 = column of the map,
 CA:97AB head $04 = scroll of the column in pixels, P of the caller on the stack.
@@ -117,27 +124,27 @@ CA:9C47 head Clobbers A, $30, $1E, $1F; keeps X, Y, DB and all flags.
 CA:9C64 head The small map and the compass, kind 34 of the things on a map. Start opens and closes the map; the opening
 CA:9C64 head takes 9 frames, each with its sprites (SmallMap_OpeningFrames). The map itself is 5 x 5 sprites of 16
 CA:9C64 head pixels, moved by half a pixel for each square; the party is a mark that blinks, and in flight an arrow with
-CA:9C64 head 16 directions. In flight the compass has four letters on a circle and an arrow for the turn. Called with
-CA:9C64 head jsl from the list of the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = 0, 8 or 16-bit
-CA:9C64 head A. Clobbers A, Y, $00-$0B, $1E-$23, $30, $31; keeps X.
+CA:9C64 head 16 directions. In flight the compass has four letters on a circle and an arrow for the turn. Called with jsl
+CA:9C64 head from the list of the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = 0, 8 or 16-bit A.
+CA:9C64 head Clobbers A, Y, $00-$0B, $1E-$23, $30; keeps X.
 CA:A01F head Tile words of the two sprites of the turn: none, left, right.
 CA:A02B head The party on the small map in flight, for 16 directions: tile word, distance in x and y.
 CA:A06B head Place of each of the 9 pictures of the opening in SmallMap_OpeningSprites.
 CA:A07D head Sprites of the opening: x, y, tile word, bits for the high table; $FFFF ends a picture.
 CA:A1D9 head The frame of the open map: sprites as in SmallMap_OpeningSprites; $FF ends them.
 CA:A226 head Moves the view to a square, kind 19 of the things on a map: $1D and $1F of the record = speed in x and y,
-CA:A226 head $21 and $23 = direction (0 none, positive or negative), $25 and $27 = square where it ends. Called with jsl
-CA:A226 head from the list of the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = $7E, 8 or 16-bit
-CA:A226 head A. Clobbers A, $00, $01; keeps X, Y.
+CA:A226 head $21 and $23 = direction (0 none, positive or negative), $25 and $27 = square where it ends. While it moves
+CA:A226 head it puts the bits of confirmButton into scriptButtons. Called with jsl from the list of the things. In: X =
+CA:A226 head the thing, D = 0, 16-bit index registers. Out: DB = $7E, 8 or 16-bit A. Clobbers A, $00, $01; keeps X, Y.
 CA:A334 head Changes viewHeight, kind 20 of the things on a map: $1D of the record = height with 8 bits behind the
 CA:A334 head point, $1F where it ends, $21 speed, $23 not 0: down. At height 0 the matrix is set for the angle alone.
 CA:A334 head Called with jsl from the list of the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB =
 CA:A334 head $7E, 8 or 16-bit A. Clobbers A; keeps X, Y.
-CA:A3BE head Turns the view, kind 21 of the things on a map: $1D of the record = angle that it has turned, $21 speed,
-CA:A3BE head $23 not 0: to the other side, $25 angle where it began, $27 angle after which it ends, or $FFFF. At height
-CA:A3BE head 0 it sets the matrix for the angle and the scale of World_RunZoom. Called with jsl from the list of the
-CA:A3BE head things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = $7E, 8-bit A. Clobbers A, $00-$06;
-CA:A3BE head keeps X, Y.
+CA:A3BE head Turns the view, kind 21 of the things on a map: $1D of the record = angle that it has turned, $21 speed, $23
+CA:A3BE head not 0: to the other side, $25 angle where it began, $27 angle after which it ends, or $FFFF. At height 0,
+CA:A3BE head except in the far view, it sets the matrix for the angle and the scale of World_RunZoom. Called with jsl
+CA:A3BE head from the list of the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = $7E, 8-bit A.
+CA:A3BE head Clobbers A, $00-$07; keeps X, Y.
 CA:A565 head Changes the scale of the view, kind 22 of the things on a map: $1D of the record 0: the number grows, so
 CA:A565 head the picture gets smaller; $1F = scale, $23 speed, $25 scale where it ends. Called with jsl from the list of
 CA:A565 head the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = $7E, 16-bit A. Clobbers A; keeps X,

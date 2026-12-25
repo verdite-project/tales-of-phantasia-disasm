@@ -80,10 +80,6 @@
 7E:0752 1 battleTint2
 
 # What the interrupts of the title use
-7E:0324 1 testFrames           in=C0:0287-C0:02D8
-7E:0325 1 testMinutes2         in=C0:0287-C0:02D8
-7E:0326 1 testSeconds2         in=C0:0287-C0:02D8
-7E:0327 1 testFrames2          in=C0:0287-C0:02D8
 7E:080B 2 cloudScroll          in=C0:02EB-C0:03B2
 7E:8169 10 flightColours       in=C0:0000-C0:0455,C4:6D5B-C4:6E1A   note=colours $DB to $DF
 7E:1443 1 rainbowRed           in=C0:00B2-C0:0124

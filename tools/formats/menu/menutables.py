@@ -296,9 +296,9 @@ Vertical scrolling of the layer with the letters: for so many lines of the scree
 of the menu 12 apart, which is made here. A table may be shorter than it is, but not longer; lines 1 to 127.""", signed, lambda x, w: number(x["scroll"], -32768, 32767, w + ": scroll").to_bytes(2, "little", signed=True))
 LAYERS_OUT, LAYERS_IN = lines_file("layers", LAYERS, ("lines", "main", "sub"), 2, """
 Which layers are shown for so many lines of the screen, as the hardware takes them for TM and TS: 1, 2 and 4 for the three layers, 16 for
-the sprites. A table may be shorter than it is, but not longer; lines 1 to 127.""", both, lambda x, w: bytes([number(x["main"], 0, 255, w + ": main"), number(x["sub"], 0, 255, w + ": sub")]))
+the sprites. A table may be shorter than it is, but not longer; lines 1 to 127.""", both, lambda x, w: bytes([number(x["main"], 0, 31, w + ": main"), number(x["sub"], 0, 31, w + ": sub")]))
 MAIN_OUT, MAIN_IN = lines_file("main", MAIN, ("lines", "main"), 1, """
-The same for the pages that set only TM.""", lambda d: "main = 0x%02X" % d[0], lambda x, w: bytes([number(x["main"], 0, 255, w + ": main")]))
+The same for the pages that set only TM.""", lambda d: "main = 0x%02X" % d[0], lambda x, w: bytes([number(x["main"], 0, 31, w + ": main")]))
 FILES = {
     "texts.toml": (texts_out, texts_in),
     "windows.toml": (windows_out, windows_in),
@@ -313,9 +313,11 @@ FILES = {
 
 def read(path):
     try:
-        with open(path, "rb") as f:
-            return tomllib.load(f)
+        with open(path, encoding="utf-8-sig") as f:
+            return tomllib.loads(f.read())
     except FileNotFoundError:
         raise MenuError("%s is missing" % path) from None
+    except UnicodeDecodeError as e:
+        raise MenuError("%s: byte %d is no UTF-8" % (path, e.start)) from None
     except tomllib.TOMLDecodeError as e:
         raise MenuError("%s: %s" % (path, e)) from None

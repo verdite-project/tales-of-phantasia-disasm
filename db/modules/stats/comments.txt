@@ -2,26 +2,174 @@ C8:8929 head A new game: the names that the members begin with (texts $F234 to $
 C8:8929 head fields of artUses. A 8-bit, index 16-bit. Clobbers A, X, $20-$21, $88-$8A; keeps Y.
 C8:898F head Makes a member with the values it joins with. In: X = record, $20 = person from 1 (Stats_StartRoutines: 1
 C8:898F head to 7 the members, 8 to 11 the four of the opening battle). Then its place in the battle. A 8-bit, index
-C8:898F head 16-bit. Clobbers A, $00-$03; keeps X, Y. What it calls by a table is not counted.
+C8:898F head 16-bit. Clobbers A, $00-$03, $85, $88-$8A; keeps X, Y.
 C8:89AF head Routine that fills a record with the values of a person, by the number of the person less 1. The values
 C8:89AF head stand in the code.
 C8:89C5 head Gives the member X a place in the battle: $20 pixels to the left of the leftmost one, and moves the others
 C8:89C5 head when it would come nearer than $20 to the edge; $90 when it is the first. A 16-bit, index 16-bit. Clobbers
 C8:89C5 head A, Y, $00-$03; keeps X.
+C8:8A49 head Person 1, the hero, as at the beginning of the game: kind 1, level 1, 144 HP, 10 TP, his own values, four
+C8:8A49 head things, luck by chance, the first name of 7E:07D1, no arts and no places for them (knownArts and artButtons 0).
+C8:8A49 head In: Y = record. Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C8:8A49 head A, X, Y, $00-$01, $85, $88-$8A.
+C8:8B1C head Person 2: kind 2, level 2, 34 experience, 153 HP, 22 TP, two things, the name at 7E:07D9, no spells. In: Y =
+C8:8B1C head record. Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
+C8:8B1C head $00-$01, $85, $88-$8A.
+C8:8BEE head Person 3: kind 3, level 12, 3000 experience, 700 HP, 146 TP, five things, the name at 7E:07E1, the first and the
+C8:8BEE head third of its spells known. In: Y = record. Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index;
+C8:8BEE head returns with 16-bit A. Clobbers A, X, Y, $00-$01, $85, $88-$8A.
+C8:8CD0 head Person 7: kind 7, level 1, 128 HP, 160 TP, absent, things 2 to 6, the name at 7E:0801, no spells. Leaves luck,
+C8:8CD0 head agility, evade and accuracy as they are. In: Y = record. Out: X = record. DB = $7E. Called with jsr. Needs
+C8:8CD0 head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $00-$01, $88-$8A.
+C8:8D80 head Person 4: kind 4, level 1, 101 HP, no TP, three things, the name at 7E:07E9, no spells. In: Y = record. Out: X =
+C8:8D80 head record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $00-$01, $85,
+C8:8D80 head $88-$8A.
+C8:8E45 head Person 5: kind 5, level 1, 256 HP, 112 TP, absent, the name at 7E:07F1. Things, luck, agility, evade and
+C8:8E45 head accuracy stay as they are. In: Y = record. Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index;
+C8:8E45 head returns with 16-bit A. Clobbers A, X, Y, $88-$8A.
+C8:8EAB head Person 6: kind 6, level 9, 1100 experience, 780 HP, 65 TP, four things, the name of kind 5 (7E:07F1), which
+C8:8EAB head ScriptCmd_Join puts right. The loop for the twelve spells takes the kind into its place (index is read as a
+C8:8EAB head word, $0600 more), so it writes to 7F:3096 and not to knownSkills: the member joins without them. In: Y =
+C8:8EAB head record. Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
+C8:8EAB head $00-$01, $85, $88-$8A.
+C8:8F73 head Person 8, a guest of the opening battle: kind 8, level 1, 2311 HP, 435 TP, nothing worn in the first place, the
+C8:8F73 head name at 7E:07D1. In: Y = record. Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index; returns with
+C8:8F73 head 16-bit A. Clobbers A, X, Y, $88-$8A.
+C8:8FE0 head Person 9, a guest of the opening battle: kind 9, 1810 of 3413 HP, 251 TP, accuracy 1, no name. In: Y = record.
+C8:8FE0 head Out: X = record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
+C8:9036 head Person 10, a guest of the opening battle: kind 10, 765 of 1572 HP, 312 TP, no name. In: Y = record. Out: X =
+C8:9036 head record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
+C8:907E head Person 11, a guest of the opening battle: kind 11, 0 of 3113 HP, 113 TP, no name. In: Y = record. Out: X =
+C8:907E head record. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
 C8:90C6 head Reckons what a member has from its own values and the seven things that it wears: reach, attack, thrust,
 C8:90C6 head blow rests, criticalChance, defence, agility, luck, pushPower, evade, accuracy, resistances, elements,
 C8:90C6 head states of the blow, kind of the weapon. In: X = record. The powers of what is worn come after it
 C8:90C6 head (Stats_CollectPowers, Stats_ApplyPowers). A 8-bit, index 16-bit. Clobbers A, Y, $00-$05, $20-$21; keeps X.
 C8:931D head Sets the bits of powers1 to powers7 and partyPowers for the seven things that a member wears. In: X =
-C8:931D head record. A 8-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y. What it calls by a table is not
-C8:931D head counted.
+C8:931D head record. A 8-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y.
 C8:9357 head The bit for one thing. In: A = thing, Y = record. A power is a use of $80 or more. A 16-bit, index 16-bit.
-C8:9357 head Clobbers A, Y, $00-$03, $20-$21; keeps X. What it calls by a table is not counted.
+C8:9357 head Clobbers A, $00-$03, $20-$21; keeps X, Y.
 C8:9383 head Routine of each power, from $80 on, 52 of them. Each sets one bit.
+C8:93EB head Use $80 of something worn: bit 0 of powers1, by which spells and arts cost half. In: Y = member. DB = $7E.
+C8:93EB head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:93ED head Sets the bits A in powers1 of a member. In: A = bits, Y = member. Reached by a jump, not called, with 8-bit A
+C8:93ED head and 16-bit index; stack and registers as in the routine it belongs to.
+C8:93F4 head Use $81 of something worn: bit 1 of powers1, by which every blow is evaded. In: Y = member. Called with jsr.
+C8:93F4 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:93F8 head Use $82 of something worn: bit 2 of powers1, by which every state is kept away. In: Y = member. Called with jsr.
+C8:93F8 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:93FC head Use $83 of something worn: bit 3 of powers1, by which poison and paralysis are kept away in 30 percent of the
+C8:93FC head cases. In: Y = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9400 head Use $84 of something worn: bit 4 of powers1, by which petrifaction is kept away in 30 percent of the cases. In:
+C8:9400 head Y = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9404 head Use $85 of something worn: bit 5 of powers1, by which evade 10 percent up. In: Y = member. Called with jsr.
+C8:9404 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9408 head Use $86 of something worn: bit 6 of powers1, by which paralysis is kept away in half of the cases. In: Y =
+C8:9408 head member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:940C head Use $87 of something worn: bit 7 of powers1, by which defence 0, and for the hero no arts and twice the
+C8:940C head experience. In: Y = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9410 head Use $88 of something worn: bit 0 of powers2, by which defence 10 percent up. In: Y = member. DB = $7E. Called
+C8:9410 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9412 head Sets the bits A in powers2 of a member. In: A = bits, Y = member. Reached by a jump, not called, with 8-bit A
+C8:9412 head and 16-bit index; stack and registers as in the routine it belongs to.
+C8:9419 head Use $89 of something worn: bit 1 of powers2, by which speed 25 percent up. In: Y = member. Called with jsr.
+C8:9419 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:941D head Use $8A of something worn: bit 2 of powers2, by which only 70 percent of the damage of a blow. In: Y = member.
+C8:941D head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9421 head Use $8B of something worn: bit 1 of partyPowers, by which the party gets away in half of the time. Out:
+C8:9421 head partyPowers. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C8:942A head Use $8C of something worn: bit 4 of powers2, by which greatest HP 30 percent up. In: Y = member. Called with
+C8:942A head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:942E head Use $8D of something worn: bit 5 of powers2, by which greatest TP 30 percent up. In: Y = member. Called with
+C8:942E head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9432 head Use $8E of something worn: bit 6 of powers2, by which luck 50 up. In: Y = member. Called with jsr. Needs 8-bit A
+C8:9432 head and 16-bit index. Clobbers A; keeps X, Y.
+C8:9436 head Use $8F of something worn: bit 7 of powers2, by which two arrows. In: Y = member. Called with jsr. Needs 8-bit A
+C8:9436 head and 16-bit index. Clobbers A; keeps X, Y.
+C8:943A head Use $90 of something worn: bit 0 of powers3, by which an arrow is never evaded. In: Y = member. DB = $7E. Called
+C8:943A head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:943C head Sets the bits A in powers3 of a member. In: A = bits, Y = member. Reached by a jump, not called, with 8-bit A
+C8:943C head and 16-bit index; stack and registers as in the routine it belongs to.
+C8:9443 head Use $91 of something worn: bit 1 of powers3, by which arrows leave two pictures behind them. In: Y = member.
+C8:9443 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9447 head Use $92 of something worn: bit 2 of powers3, by which arrows cost 10 HP and strike harder. In: Y = member.
+C8:9447 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:944B head Use $93 of something worn: bit 3 of powers3, by which lights at the staff of member 2. In: Y = member. Called
+C8:944B head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:944F head Use $94 of something worn: bit 4 of powers3, by which lights round a member that stands. In: Y = member. Called
+C8:944F head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9453 head Use $95 of something worn: bit 5 of powers3, by which other lights round a member that stands. In: Y = member.
+C8:9453 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9457 head Use $96 of something worn: bit 6 of powers3, by which lights round the hero. In: Y = member. Called with jsr.
+C8:9457 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:945B head Use $97 of something worn: bit 7 of powers3, by which 5 percent of the HP come back each 128 frames. In: Y =
+C8:945B head member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:945F head Use $98 of something worn: bit 0 of powers4, by which attack and thrust 10 percent up. In: Y = member. DB = $7E.
+C8:945F head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9461 head Sets the bits A in powers4 of a member. In: A = bits, Y = member. Reached by a jump, not called, with 8-bit A
+C8:9461 head and 16-bit index; stack and registers as in the routine it belongs to.
+C8:9468 head Use $99 of something worn: bit 1 of powers4, by which casting takes half the time. In: Y = member. Called with
+C8:9468 head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:946C head Use $9A of something worn: bit 2 of powers4, by which spells and arts cost two thirds. In: Y = member. Called
+C8:946C head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9470 head Use $9B of something worn: bit 3 of powers4, by which every blow is evaded, by another thing. In: Y = member.
+C8:9470 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9474 head Use $9C of something worn: bit 4 of powers4, by which every state is kept away, by another thing. In: Y =
+C8:9474 head member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9478 head Use $9D of something worn: bit 5 of powers4, by which evade 5 percent up. In: Y = member. Called with jsr. Needs
+C8:9478 head 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:947C head Use $9E of something worn: bit 6 of powers4, by which speed 20 percent up. In: Y = member. Called with jsr.
+C8:947C head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9480 head Use $9F of something worn: bit 7 of powers4, by which speed half, and a push only half as far. In: Y = member.
+C8:9480 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9484 head Use $A0 of something worn: bit 0 of powers5, by which some spells are kept away (Battle_CheckProtection). In: Y
+C8:9484 head = member. DB = $7E. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9486 head Sets the bits A in powers5 of a member. In: A = bits, Y = member. Reached by a jump, not called, with 8-bit A
+C8:9486 head and 16-bit index; stack and registers as in the routine it belongs to.
+C8:948D head Use $A1 of something worn: bit 1 of powers5, by which some spells are kept away (Battle_CheckProtection). In: Y
+C8:948D head = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9491 head Use $A2 of something worn: bit 2 of powers5, by which some spells are kept away (Battle_CheckProtection). In: Y
+C8:9491 head = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9495 head Use $A3 of something worn: bit 4 of powers5, by which poison ends at once. In: Y = member. Called with jsr.
+C8:9495 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:9499 head Use $A4 of something worn: bit 5 of powers5, by which petrifaction ends at once. In: Y = member. Called with
+C8:9499 head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:949D head Use $A5 of something worn: bit 6 of powers5, by which paralysis ends at once. In: Y = member. Called with jsr.
+C8:949D head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94A1 head Use $A6 of something worn: bit 5 of partyPowers, by which the party gets away in 70 percent of the time. Out:
+C8:94A1 head partyPowers. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C8:94AA head Use $A7 of something worn: bit 0 of powers6, by which luck 10 percent up. In: Y = member. DB = $7E. Called with
+C8:94AA head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94AC head Sets the bits A in powers6 of a member. In: A = bits, Y = member. Reached by a jump, not called, with 8-bit A
+C8:94AC head and 16-bit index; stack and registers as in the routine it belongs to.
+C8:94B3 head Use $A8 of something worn: bit 1 of powers6, by which comes back once from the dead. In: Y = member. Called with
+C8:94B3 head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94B7 head Use $A9 of something worn: bit 3 of powers5, by which some spells are kept away (Battle_CheckProtection). In: Y
+C8:94B7 head = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94BB head Use $AA of something worn: bit 2 of partyPowers, which nothing reads: the only reads of the cell ask for the
+C8:94BB head bits 0, 1, 4 and 5. Out: partyPowers. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C8:94C4 head Use $AB of something worn: bit 3 of partyPowers, which nothing reads: the only reads of the cell ask for the
+C8:94C4 head bits 0, 1, 4 and 5. Out: partyPowers. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C8:94CD head Use $AC of something worn: bit 3 of powers6, by which lights round a member that stands. In: Y = member. Called
+C8:94CD head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94D1 head Use $AD of something worn: artCommandsOn = 1, by which the hero does arts by directions of the pad (C1:DD9C).
+C8:94D1 head Out: artCommandsOn. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C8:94D7 head Use $AE of something worn: bit 4 of powers6, by which a daze ends twice as fast. In: Y = member. Called with
+C8:94D7 head jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94DB head Use $AF of something worn: bit 5 of powers6, by which a TP comes back each 128 frames. In: Y = member. Called
+C8:94DB head with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94DF head Use $B0 of something worn: bit 6 of powers6, by which for the hero a blow costs 1 TP and an art 4 more. In: Y =
+C8:94DF head member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94E3 head Use $B1 of something worn: bit 7 of powers6, by which defence 5 percent up. In: Y = member. Called with jsr.
+C8:94E3 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94E7 head Use $B2 of something worn: bit 0 of powers7, by which states are kept away in 30 percent of the cases. In: Y =
+C8:94E7 head member. DB = $7E. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+C8:94F0 head Use $B3 of something worn: bit 2 of powers6, by which for the hero no arts, and one and a half times the
+C8:94F0 head experience. In: Y = member. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
 C8:94F4 head What the powers change in the values of a member (docs/battle.md). In: X = record. A 8-bit, index 16-bit.
 C8:94F4 head Clobbers A, $00-$03, $20-$25; keeps X, Y.
-C8:969A head Out: Y = place of the thing A in Things. A = 0 changes nothing. In: A = number of a thing. A 16-bit, index
-C8:969A head 16-bit. Clobbers A, Y; keeps X.
+C8:969A head Out: Y = place of the thing A in Things. A = 0 changes nothing. Carry set, but clear for 0. In: A = number
+C8:969A head of a thing. A 16-bit, index 16-bit. Clobbers A, Y; keeps X.
 C8:96DF head A field of a thing. In: A = its offset in the record, Y = place of the record. Out: A = the value: words
 C8:96DF head for 3, 7, 9 and $21, a nibble for $16, $17, $1B and $1C, their upper nibbles with $80 to $83, else a byte.
 C8:96DF head With 0: $00-$02 = price. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y.
@@ -40,13 +188,14 @@ C8:9A4F head the own ones again. The other full values become those of now, and 
 C8:9A4F head = record. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
 C8:9ABB head Counts the members who are neither petrified nor dead (ableMembers; who is paralysed counts) and adds the
 C8:9ABB head levels of all (partyLevels: a quarter of the sum). A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
-C8:9B06 head Out: A = $00 = members that are there, 0 to 4. A 16-bit, index 16-bit. Clobbers A, X, $00; keeps Y.
+C8:9B06 head Out: $00 and the lower byte of A = members that are there, 0 to 4; the upper byte of A is what $01 holds.
+C8:9B06 head A 16-bit, index 16-bit. Clobbers A, X, $00; keeps Y.
 C8:9B2E head Counts who can fight. When nobody can in four calls one after the other the battle is lost: battleOutcome
 C8:9B2E head 1, battleEnd 3. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
 C8:9B8B head Out: A = A * $20 / 100. In: A = number, $20 = per cent. A 16-bit, index 16-bit. Clobbers A, $00-$03,
 C8:9B8B head $20-$25; keeps X, Y.
 C8:9BA1 head The things, 319 records (Thing), the first is thing 1. tools/formats/stats.
-CB:16B5 head 80 sets of 32 bytes: eight groups, $FFFF behind the last, then eight limits, words. Reader: C6:94A6. A
-CB:16B5 head number from 0 to 255 is drawn, the first limit that is not less wins.
+CB:16B5 head 80 sets of 32 bytes: eight groups, $FFFF behind the last when there are fewer, then eight limits, words.
+CB:16B5 head Reader: C6:94A6. A number from 0 to 255 is drawn, the first limit that is not less wins.
 CB:2565 head Where the list of a shop starts in Shop_Lists, 56 words. Reader: C2:B1F7.
 CB:25D5 head Things of the shops, a word each, $FFFF behind the last.
