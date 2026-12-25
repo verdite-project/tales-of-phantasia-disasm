@@ -1,0 +1,12 @@
+# Unused space. No instruction or pointer names it, and the last thing in front of it has a known end. In every other 128 bytes more bits are
+# set, as in a chip that was never written.
+filler C8:F94F-C9:0000
+filler EF:694D-EF:7000
+filler EF:F004-F0:0000
+
+# Added to an offset out of the tables of the numbered texts, whose bank the routine has set before
+ptrimm C9:D830 bank=EF
+ptrimm C9:D858 bank=EF
+# Y behind the pointer $88, which holds C8:0000
+ptrimm C8:C7DD bank=C8
+ptrimm C8:C84B bank=C8

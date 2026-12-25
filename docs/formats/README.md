@@ -8,7 +8,10 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | `packed` | the packed blocks that no other codec has, unpacked | [packing.md](packing.md) |
 | `maps` | maps as TMX, metatiles, tiles, colours, changes, world maps | [maps.md](maps.md), and what they mean: [map.md](../map.md) |
 | `gfx` | the other pictures as PNG, tile maps as text | [gfx.md](gfx.md) |
+| `stats` | enemies and groups, things, arts, spells, levels, encounters, shops as TOML | [stats.md](stats.md) |
 | `sound` | songs and effects as text, samples and voices as WAV, the program of the sound CPU as assembly | [sound.md](sound.md) |
+| `script` | the event scripts with the texts of the maps | [../script.md](../script.md), [script-commands.md](script-commands.md) |
+| `text` | the texts with a number: items, spells, enemies, menus, battles; the names of the makers | [text.md](text.md) |
 
 ```
 python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/
@@ -37,6 +40,8 @@ was edited.
 | `edited_fields(address, data, tree)` | the same for a range whose files were changed |
 | `text_labels(rom, tree)`, `label_file(rom)` | the places inside the ranges that others point to |
 | `packed_blocks(top)` | blocks that this codec has as files of its own: `{number: unpacked bytes}`. `top` may be a tree without them; then those of the ROM |
+| `source_blocks()` | numbers of those blocks whose bytes the assembler builds, because they hold addresses: `packed` leaves their size to the linked image |
+| `packings` | `{name: packer}` for the packing that an `overlay` line of the database names; the packer runs after the linker |
 | `install()` | called once when the tools start |
 | `padding` | byte that may follow a file which is shorter than its range |
 | `whole` | `True`: each range is one object |

@@ -121,7 +121,7 @@ In each frame of a step `Ground_ActOnPlayer` (`C6:CC4F`) and for other persons `
 
 34 is closed for those on the ground only; no map has it. A thing 32 pixels or more above the ground is not asked.
 
-**Zones** are no part of the record. The map's script makes them, a cell or a rectangle at a time (commands 33 and 34, `C4:0D76`, `C4:0DE2`), and takes them away (54, 55, `C4:1EB2`, `C4:1EEE`). The number says what starts:
+**Zones** are no part of the record. The map's script makes them, a cell or a rectangle at a time (commands $21 and $22, `C4:0D76`, `C4:0DE2`), and takes them away ($36, $37, `C4:1EB2`, `C4:1EEE`). The number says what starts:
 
 | Number | |
 |---|---|
@@ -134,7 +134,7 @@ the map (`C4:0F4B`), with the map and the cell; so there is no table of exits.
 
 ## What changes on a map
 
-`Map_Changes` (`CB:0068`) has 310 numbers for 203 lists of cells that get another metatile: opened chests, bridges, broken walls. A script runs one by its number (command 35, `C4:154F`).
+`Map_Changes` (`CB:0068`) has 310 numbers for 203 lists of cells that get another metatile: opened chests, bridges, broken walls. A script runs one by its number (command $23, `C4:154F`).
 
 | Numbers | |
 |---|---|

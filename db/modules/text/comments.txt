@@ -1,0 +1,178 @@
+C2:B54B head Looks for a long text by its number. Called with jsl, any width of A, 16-bit index registers. In: A = number. Out: carry clear, X =
+C2:B54B head its offset in Text_Long; carry set: there is none. Keeps DB, Y and the widths; clobbers A, X, $20.
+C2:B575 head Text_FindShort for jsl.
+C2:B579 head Looks for a short text by its number. Called with jsr, any width of A, 16-bit index registers. In: A = number. Out: carry clear, X =
+C2:B579 head its offset in Text_Short, Y = twice its place in the list; carry set: there is none. Keeps DB and the widths; clobbers A, X, Y, $20.
+C2:B5A4 head Draws a short text into the tile map of the menu, 7E:3180. Called with jsl, any width of A, 16-bit index registers. In: A = number,
+C2:B5A4 head X = offset in the map of its first letter, $06 = colours (0 to 7) in the low byte; D = 0. A new line starts one row of tiles further
+C2:B5A4 head down. Letters with a mark put the mark into the row above. Without such a text nothing is drawn. Keeps DB, Y and the flags; clobbers
+C2:B5A4 head A, X, $20-$25.
+C2:B5CD head The same for a text that was looked up. In: Y = its offset in Text_Short, X and $06 as above.
+C2:B5D8 head The loop of both, entered with 16-bit A and with DB, Y and the flags pushed.
+C2:B662 head Draws a string of the small font that lies anywhere, up to $FF, into the tile map of the menu. Called with jsl, any width of A,
+C2:B662 head 16-bit index registers. In: A (low byte) = its bank, Y = its address, X = offset in 7E:3180, $06 = colours. It knows no new line.
+C2:B662 head Keeps DB and the flags; clobbers A, X, Y, $22-$25.
+C8:C73F head Shows the names of the makers at the end of the game: first the pages, two lines each that come out of the dark and go again, then
+C8:C73F head the roll. Called with jsl, any width of A, 16-bit index registers; comes back when all is shown. The letters are the tiles of block
+C8:C73F head 0067, unpacked to 7F:0000. Song $47, or $48 when bit 4 or 5 of $A6 is set. Clobbers A, X, Y, $00-$26, $88-$8A and the video
+C8:C73F head registers.
+C8:C901 head Copies the letters of the last line, $1E bytes from 7F:($16) to $14 in VRAM, and the tile map 7E:4180. Called with jsr behind the
+C8:C901 head start of a blank, any width of A, 16-bit index registers. Keeps Y and the flags; clobbers A, X; $1E = 0.
+C8:C959 head Clears the tile map 7E:4180, 2048 bytes. Called with jsr, any width of A, 16-bit index registers. Keeps all registers but A.
+C8:C991 head Puts a line together from tiles of 8 dots, each letter as wide as EndNames_Letters says, and writes it into the middle of a row of
+C8:C991 head the tile map. Called with jsr, any width of A, 16-bit index registers. In: $88 = the names, Y = offset of the line, X = offset of
+C8:C991 head the row, $18, $1A, $1C = next tile, its place in 7F and in VRAM. Out: Y behind the line, $14, $16, $1E = what EndNames_CopyPicture
+C8:C991 head has to copy. Keeps the widths; clobbers A, X, $00-$02, $20-$26.
+C8:CAF1 head Starts again at tile 4 when tile $380 is reached. Called with jsr, 16-bit A. Sets $18, $1A, $1C; clobbers A.
+C8:CB09 head Two bytes for each letter from $20 to $7A: the tile, and the width in tiles of 8 dots with bit 7 for tiles from $100 on.
+C8:D237 head Opens a window for the text at textPos. Called with jsl, any width of A, 16-bit index registers; D = 0. In: $20 = row, $21 = lines,
+C8:D237 head $22 = kind: 0 with a frame and colours that change from line to line, 1 without both, 2 none: the letters are sprites. Makes the
+C8:D237 head object of the window at 7E:20A0 (struct TextWindow), clears the buffer of the letters, sets HDMA channels 3 to 6, and turns the
+C8:D237 head speaker to the leader unless bit 2 of windowFlags is set. The window grows in the following frames (Window_Grow). Keeps DB and the
+C8:D237 head flags; clobbers A, X, Y, $23-$25.
+C8:D44C head Starts to close the window; the speaker looks again where it looked before. Letters without a window go at once. Called with jsl,
+C8:D44C head any width of A, 16-bit index registers. Keeps all registers but A.
+C8:D4E9 head Draws the inside of the window into the tile map 7E:5980: the sides of the frame for kind 0, else the empty tile between two plain
+C8:D4E9 head ones. Called with jsr, 16-bit registers, DB = $7E. In: $22 = kind, $24 = lines. Keeps $22; clobbers A, X, Y.
+C8:D55B head Object of kind 4: a window that opens or closes, one step in each frame. Not called: the objects of the map run through a table. In:
+C8:D55B head X = the object. Writes the HDMA tables of its edges for the next frame, in turns at 7E:8C4B, 8E4B, 8F4B, 904B or $800 behind them.
+C8:D55B head When it is open the object becomes one of kind 5; when it is closed textPos = 0. Keeps the flags; clobbers A, Y, $00-$11.
+C8:D94A head Object of kind 5: the text in an open window. Not called: the objects run through a table. In: X = the object. Shows a letter when
+C8:D94A head its time has come, or at once with a button held; waits for the button at the end of a page, rolls the lines up, and runs the codes
+C8:D94A head of the text through Text_Codes. With windowTwice it does two steps in a frame. Keeps the flags; clobbers A, Y, $00-$31, $88.
+C8:DE3C head Code 0. In: X = the window. Out: $00 = 0 go to the next line; 2 when the line is empty: go on. All codes are jumped to by
+C8:DE3C head Window_RunText and Window_RunLetters with 16-bit A and Y = textPos behind the code, and return $00: 0 next line, 1 done for this
+C8:DE3C head frame, 2 go on, 3 the page begins anew.
+C8:DE4D head Code $4001 and a variable: its value in up to eight digits. Out: digits of the window, digitAt = the first that is not 0.
+C8:DEFE head Code 1: waits for the button, then a new page. A window rolls its lines up until the page is empty: the code is read again until
+C8:DEFE head then. Letters without a window (bit 3 of flags) only wait here.
+C8:DF63 head Code 2 and a number: the name of a member, 0 the leader's, from 7E:07D1, eight bytes each. The name is put behind the texts as a
+C8:DF63 head text of its own and read from there; resumeAt says where to go on.
+C8:DFC0 head Turns a string of the small font into a text of the map: a word for each letter, with its glyph in the large font + $15. Called with
+C8:DFC0 head jsl, any width of A, 16-bit index registers. In: Y = address in bank 7E, X = where to in bank 7E, up to $FF. Out: X at the $FFFF.
+C8:DFC0 head Keeps DB, Y and the flags; clobbers A.
+C8:DFDB eol code of the small font to glyph of the large one
+C8:E007 head Code 3 and a number: frames for each letter, 255: the speed that the player has chosen, or 3 while the player cannot go on by a
+C8:E007 head button.
+C8:E02A head Code 4 and a number: the colours of the letters that follow. The next letter starts on a whole tile.
+C8:E040 head Code $4006 and a word: the short text with this number, put behind the texts as a name is. A number without a text: next line.
+C8:E099 head Object of kind 6: a text without a window, whose letters are sprites. Not called: the objects run through a table. In: X = the
+C8:E099 head object. As Window_RunText; at the end of a page the letters run together in the middle within 16 frames. Keeps the flags; clobbers
+C8:E099 head A, Y, $00-$31, $88.
+C8:E35A head Value of a variable of the scripts in a text to $20-$23. Called with jsr, any width of A, 16-bit index registers, D = 0. In: Y = its
+C8:E35A head place in the texts, in the form of Script_FindVariable. Out: Y behind it. Keeps X and the flags; clobbers A, $00-$02, $10-$12.
+C8:E42C head Adds the dots that the lines have rolled up to the HDMA table of the vertical scroll. Called with jsr, 16-bit index registers. In: X
+C8:E42C head = the window, $10 = 0 or $800. Keeps the flags; clobbers A, Y.
+C8:E444 head Moves the rows of the tile map up by one line of text and clears the last. Called with jsr, 16-bit index registers. In: X = the
+C8:E444 head window. Asks for the copy to VRAM. Keeps X and the flags; clobbers A, $00, $02.
+C8:E4CC head Next letter or code of the text at textPos. Called with jsr; X = the window, DB = $7E, D = 0. Out: $00 = code or glyph + 5, $FFFF
+C8:E4CC head the end. At the last place of a line it looks one letter ahead: one that must not stand at the start of a line (list 4B:A50E) goes
+C8:E4CC head with it into the next line. Keeps X and the flags; clobbers A, Y, $02.
+C8:E550 head Reads a letter or code at Y. Called with jsr, 16-bit registers. Out: A, Y behind it; carry set at the end of the text. A code below
+C8:E550 head $80 has one byte, others two with bit 7 in the first; with bit 1 of flags of the window X the text is in words as a menu has it, and
+C8:E550 head the numbers are turned into those of a map. Keeps X.
+C8:E5A9 head Draws a letter into the picture of the window and its tiles into the map, and goes one letter further. Called with jsl, any width of
+C8:E5A9 head A, 16-bit index registers. In: X = the window, $00 = glyph + 5. Letters stand 14 dots apart, so four of them take seven tiles; phase
+C8:E5A9 head is the place among the four. Keeps X, Y, DB and the flags; clobbers A, $00-$05, $2E-$30.
+C8:E66D head Four tiles, two wide, for a letter. Called with jsr, 16-bit registers. In: X = offset in 7E:5980, $02 = place in the picture, $04 =
+C8:E66D head colours. Keeps X; clobbers A.
+C8:E691 head Two tiles, one above the other, for the last letter of four. As above; X two further.
+C8:E6AD head Text_DrawGlyph for a picture in bank 7F.
+C8:E6C3 head Draws a letter of the large font as four tiles of two bit planes, with its outline in the second one. Called with jsr, any width of
+C8:E6C3 head A, 16-bit index registers. In: X = its offset in the font F0:0000, Y = address in bank 7E, $2E = its place among four letters (0 to
+C8:E6C3 head 3), D = 0. For places 1 to 3 the letter is moved 2, 4, 6 dots to the left, into the tile before it (Text_GlyphShifts). Keeps
+C8:E6C3 head $00-$07, DB, the widths and the flags; clobbers A, X, Y, $30.
+C8:E6D7 head The rest of both, reached by bra with the bank of the picture in $06 and four words pushed.
+C8:E818 head Called through Text_GlyphShifts: moves the letter 2 dots into the tiles before it.
+C8:E844 head The first of four letters stays.
+C8:E845 head Moves the letter 4 dots.
+C8:E880 head Moves the letter 6 dots, and puts the 32 bytes back that Text_DrawGlyph has kept at 7E:65E1.
+C8:E8E4 head Draws a letter for a text without a window, and its sprite. Called with jsl, any width of A, 16-bit index registers. In: X = the
+C8:E8E4 head window, $00 = glyph + 5; phase counts the letters. Keeps X, Y, DB and the flags; clobbers A, $00-$03, $20-$23, $30, $31.
+C8:E999 head Draws a letter of the large font as four tiles of four bit planes for a sprite of 16 x 16 dots, with an outline on all sides. Called
+C8:E999 head with jsr. In: A = bank, Y = address of the picture (rows of 16 tiles), X = offset in the font. Keeps $00-$05, $10, DB and the flags;
+C8:E999 head clobbers A, X, Y, $30, $31.
+C8:EB70 head Object with the hands of `choose`: one small sprite for each answer, the chosen one in another pose; they grow from an eighth to
+C8:EB70 head their full size, one after the other. Not called: the objects run through a table. In: X = the object, 7E:20C5 = kind of the choice,
+C8:EB70 head 7E:20C7 = the chosen answer. Keeps X; clobbers A, Y, $0A-$11, $2E-$31.
+C8:ECE2 head Offsets in Choice_Hands by kind of the choice.
+C8:ECF6 head Five bytes for each hand: pose, x and y from the place of the choice.
+C8:ED50 head Eight steps of the size of a hand (object +$15): $800 is an eighth, $100 full size.
+C8:ED60 head Draws a long text, which is copied to 7E:9C4B first, into a picture in bank 7F and its tiles into the map 7E:3180. Called with jsl,
+C8:ED60 head any width of A, 16-bit index registers. In: A = number, X = offset in the map, $00 = offset in the picture 7F:E600, $04 = colours
+C8:ED60 head (low byte). Does not know {text}. Keeps DB and the flags; clobbers A, X, Y, $00-$05, $10-$15, $20, $2E, $30, $88-$8A.
+C8:EDF0 head Draws a long text into the picture 7E:7969 and its tiles into the map 7E:3180. Called with jsl, any width of A, 16-bit index
+C8:EDF0 head registers. In: A = number, X = offset in the map, $00 = offset in the picture, $04 = colours (low byte). Without such a text nothing
+C8:EDF0 head is drawn. Keeps DB and the flags; clobbers A, X, Y, $00-$19, $20, $2E, $30, $88-$8A.
+C8:EE12 head The same for a text that lies anywhere; {text} works in texts of Text_Long only. In: $88 = its address, X, $00, $04 as above.
+C8:EE1C head The loop of both. The word $0A puts another long text in: where to go on is kept on a stack that begins at 7E:7969.
+C8:EEBF head The end of both.
+C8:EEC2 head Four tiles, two wide, into 7E:3180. Called with jsr, 16-bit registers. In: X, $04 = the tile with its colours. Moves $00, $04 and
+C8:EEC2 head $10 on; clobbers A.
+C8:EEF0 head Two tiles, one above the other. As above.
+C8:EF1C head The codes 0 to 4, $4001 and $4006 of the texts of the maps.
+C9:CEF2 head Copies colours from bank DA to CGRAM, where CGADD points. Called with jsl during a blank, any width of A, 16-bit index registers.
+C9:CEF2 head In: X = address, A (low byte) = number of colours, 0: 256. Keeps DB, D, Y and the flags; clobbers A, X.
+C9:CF1F head Fills the tile map 7E:5180, 2048 bytes, with the empty tile $44. Called with jsl, any width of A, 16-bit index registers. Keeps DB
+C9:CF1F head and the flags; clobbers A, X, Y.
+C9:CF56 head Fills rows 2 to 17 of the same map. Keeps X and Y as well.
+C9:CF91 head Fills the tile map 7E:4180, 2048 bytes, with $0200. Called with jsl, any width of A, 16-bit index registers. Keeps DB and the flags;
+C9:CF91 head clobbers A, X, Y.
+C9:CFBE head Clears the tile map 7E:3180, 3584 bytes. Called with jsl, any width of A, 16-bit index registers. Keeps DB and the flags; clobbers
+C9:CFBE head A, X, Y.
+C9:CFEB head Copies a short text and its $FF to [$88], and moves $88 to the $FF. Called with jsl, any width of A, 16-bit index registers. In: A =
+C9:CFEB head number, $88-$8A = where to. Without such a text nothing is written. Keeps DB, Y and the flags; clobbers A, $20.
+C9:D028 head The same for a string that lies anywhere. In: A (low byte) = its bank, Y = its address.
+C9:D045 head Copies a long text and its $FFFF to [$88], and moves $88 to the $FFFF. Called with jsl, any width of A, 16-bit index registers. In:
+C9:D045 head A = number, $88-$8A = where to. Keeps DB, Y and the flags; clobbers A, $20.
+C9:D084 head Draws a short text into the tile map 7E:5180. Called with jsl, any width of A, 16-bit index registers. In: A = number, X = offset of
+C9:D084 head its first letter, $06 = colours in the low byte; D = 0. Keeps DB, Y and the flags; clobbers A, X, $20-$25.
+C9:D099 head The same with $20 and $24 set and the flags, DB and Y pushed; from C9 only.
+C9:D135 head The letter under the mark tile $B2 for the codes $C0 to $E8.
+C9:D15E head The letter under the mark tile $B3 for the codes $E9 to $F2.
+C9:D168 head Draws a string of the small font that lies anywhere into 7E:5180. Called with jsl, any width of A, 16-bit index registers. In: A
+C9:D168 head (low byte) = bank, Y = address, X = offset in the map, $06 = colours. Knows no new line. Keeps DB and the flags; clobbers A, X, Y,
+C9:D168 head $22-$25.
+C9:D1E8 head Draws a text of words in the large font that lies anywhere, up to $FFFF. Called with jsl, any width of A, 16-bit index registers.
+C9:D1E8 head In: A (low byte) = bank, Y = address, X = offset in 7E:5180, $06 = colours, $B3 = offset in the picture 7E:7969, $B5 = its first
+C9:D1E8 head tile less $114; both go on. Keeps DB and the flags; clobbers A, X, Y, $00, $20-$23, $2E, $30.
+C9:D204 head The loop of it, reached by bra. In: X, Y, $00, $22, $2E.
+C9:D23F head A new line for the loop above: two rows further down. Nothing leads here.
+C9:D24C head The end of it.
+C9:D24F head Draws a number of 32 bits in decimal digits into 7E:5180. Called with jsl, any width of A, 16-bit index registers. In: $00-$03 =
+C9:D24F head number, A (low byte) = digits, 10 at most, X = offset in the map, $04 = what stands in front of it: 0 nothing, 1 blanks, else zeros,
+C9:D24F head $06 = colours. Nothing calls it. Out: X behind it, $00-$03 = 0. Keeps DB, Y, $24-$29 and the flags; clobbers A, $20, $22.
+C9:D2FF head The same for 16 bits, five digits at most.
+C9:D39D head Powers of ten from 1,000,000,000 down to 1, four bytes each, 0 at the end.
+C9:D3B1 head The same from 10,000 down.
+C9:D3C9 head Puts all sprites of the OAM copy at 7E:10AC off the screen and clears their upper bits. Called with jsl, any width of A, 16-bit
+C9:D3C9 head index registers. Keeps DB, X and the flags; clobbers A.
+C9:D3F2 head Draws a long text into 7E:5180 and the picture 7E:7969. Called with jsl, any width of A, 16-bit index registers. In: A = number, X,
+C9:D3F2 head $06, $B3, $B5 as for Text_DrawLargeString. Does not know {text}. Keeps DB and the flags; clobbers A, X, Y, $00, $20-$23, $2E, $30.
+C9:D479 head Four tiles, two wide, into 7E:5180. Called with jsr, 16-bit registers. In: X, $00 = colours. $B5 four and $B3 64 further, X behind
+C9:D479 head the letter; clobbers A.
+C9:D4AA head Two tiles, one above the other; $B5 two and $B3 32 further.
+C9:D4CB head Draws a letter of the large font as four tiles of two bit planes, with its outline in the second. Called with jsr, 16-bit index
+C9:D4CB head registers. In: X = offset in the font F0:0000, Y = address in bank 7E, $2E = place among four letters. Keeps $00-$03 and the flags;
+C9:D4CB head clobbers A, X, Y, DB, $30. As Text_DrawGlyph, but the last letter of four does not keep what lies behind it.
+C9:D5E8 head The first of four letters stays.
+C9:D5E9 head Moves the letter 2 dots into the tiles before it.
+C9:D616 head Moves it 4 dots.
+C9:D651 head Moves it 6 dots.
+C9:D69A head Writes a number of 32 bits as digits of a long text to 7E:076B, one word each. Called with jsl, any width of A, 16-bit index
+C9:D69A head registers. In: $00-$03 = number, A = digits (8 bits), $04 = what stands in front of it: 0 nothing, 1 blanks (the word $10), else
+C9:D69A head zeros ($11). Out: X behind it, $00-$03 = 0. Keeps DB, Y and the flags; clobbers A, $20-$27.
+C9:D72F head Puts the blank tile $103 into 7E:5180. Called with jsl, any width of A, 16-bit index registers. In: X = offset, A (low byte) = how
+C9:D72F head many. Out: X behind them. Keeps the flags; clobbers A, $20.
+C9:D746 head Turns a short text into a long one. Called with jsl, any width of A, 16-bit index registers. In: A = number, X = where to in bank
+C9:D746 head 7E. Out: X at the $FFFF. Keeps DB, Y and the flags; clobbers A, $20.
+C9:D7AB head The same for a string in bank 7E. In: Y = its address.
+C9:D7F2 head Counts the words of a long text up to its $FFFF. Called with jsl, any width of A, 16-bit index registers. In: X = its address in
+C9:D7F2 head bank 7E. Out: $00-$01. Keeps DB and the widths; clobbers A, X.
+C9:D80F head Address of a short text in bank EF. Called with jsl, any width of A, 16-bit index registers. In: $20 = number. Out: X; without such
+C9:D80F head a text the length of the list. Keeps DB and the widths; clobbers A.
+C9:D837 head The same for a long text.
+C9:D85F head The glyph of the large font for each code of the small one, a byte each.
+C9:D952 head Waits for the start of the next vertical blank. Called with jsl, any width of A, 16-bit index registers. Keeps all registers but A.
+C9:D967 head Waits until $B1, which the interrupt changes, has been 0 and is not any more. Called with jsl, any width of A, 16-bit index
+C9:D967 head registers. Keeps all registers but A.

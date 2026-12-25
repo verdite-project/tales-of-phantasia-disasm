@@ -184,8 +184,15 @@ struct Missile size=$30
   $1B 2 hit2          view=arrow
   $1D 2 hit3          view=arrow
   $1F 2 hit4          view=arrow
+  $13 2 shotTag
+  $17 2 stuckTo
+  $1F 2 variant
+  $21 2 shotFrame
+  $23 2 phase
+  $25 2 count
   $27 2 owner
   $29 2 target
+  $2B 1 shotFilm
 end
 
 # Kinds of monsters: packed block 306 (FF:E000), unpacked to 7F:8000 while a battle is set up (C8:044B). The first is kind 1.

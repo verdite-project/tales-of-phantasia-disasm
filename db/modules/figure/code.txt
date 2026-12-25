@@ -747,6 +747,8 @@ code C9:2867-C9:2895 m16 x16 t1
 code C9:28C7-C9:290D m16 x16 t1
 code C9:2A25-C9:2A53 m16 x16 t1
 code C9:2B4E-C9:2B7C m16 x16 t1
+code C9:BE13-C9:BE40 m8 x16 t1
+code C9:BE40-C9:BE41 m8 x16 t1
 code C9:BF93-C9:BFD9 m16 x16 t1
 code C9:C07E-C9:C0AC m16 x16 t1
 jumptable CA:0000-CA:0016 site=CA:0061 bank=CA m16 x16

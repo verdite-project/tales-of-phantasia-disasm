@@ -3,3 +3,15 @@ C5:0000-C6:0000 scope=battle
 C6:0000-C6:00DC scope=battle
 C8:061A-C8:8094 scope=battle
 CA:13E0-CA:737D scope=battle
+CA:1573-CA:737D scope=battle Y=Missile
+CA:171C-CA:19DE scope=battle X=Fighter Y=Missile
+CA:1743-CA:174F scope=battle X=Fighter Y=Fighter
+CA:1771-CA:1791 scope=battle X=Fighter Y=Fighter
+CA:180D-CA:1811 scope=battle X=Fighter Y=Fighter
+CA:1830-CA:183E scope=battle X=Fighter Y=Fighter
+CA:18BE-CA:18CC scope=battle X=Fighter Y=Fighter
+CA:193A-CA:1948 scope=battle X=Fighter Y=Fighter
+CA:19AC-CA:19BA scope=battle X=Fighter Y=Fighter
+CA:3288-CA:3309 scope=battle X=Fighter Y=Missile
+CA:32CE-CA:32DD scope=battle X=Fighter Y=Fighter
+CA:5BC7-CA:5BCF scope=battle Y=Fighter

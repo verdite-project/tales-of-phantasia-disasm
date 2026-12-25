@@ -1,7 +1,3 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
 C2:8CF2 $02          # a count: it is decreased at C2:8D51. The address at C2:8CDA is of work RAM, for the DMA from $7F
 C2:8CDA $D100
-
-# The tables of the packed blocks (docs/formats/packing.md): the index register holds only the distance from the start of the bank or table.
-C1:EB2D Packing_NumberedBlocks
-C1:EB35 Packing_NumberedBlocks+2

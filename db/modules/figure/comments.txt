@@ -1588,8 +1588,9 @@ C1:FB95 head Clears $40 bytes of the upper row. In: X = place in bank $7F. Calle
 C1:FB95 head 8-bit A. Clobbers A.
 C1:FC1B head Clears $40 bytes of the lower row. In: X = place in bank $7F. Called with jsr. Needs 16-bit index; returns with
 C1:FC1B head 16-bit A. Clobbers A.
-C1:FC9F head No room for a tile. Takes registers from the stack. Out: carry set. Called with jsr. Any widths. Clobbers
-C1:FC9F head A.
+C1:FC9F head No room for a tile. Takes registers from the stack. Out: carry set. Y then stands at the address of the
+C1:FC9F head tile, not behind it, so the rest of the list is read 3 bytes too early. Called with jsr. Any widths.
+C1:FC9F head Clobbers A.
 C1:FCA4 head Moves the shown pictures together, so that the free ones lie at the end. Called with jsl. Needs 16-bit index.
 C1:FCA4 head Clobbers A, X, Y, $10-$11, $20-$21, $A2-$A7.
 C1:FCE6 head Moves one shown picture to the free place $A6 and mends the list and the table of tags. In: $A4 = first of the
@@ -1760,6 +1761,9 @@ C9:2A25 head Picture of the fenbeast for pose and frame. In: Y = enemy, DB = $7E
 C9:2A25 head with jsl. Needs 16-bit index. Clobbers A, $00-$03, $10-$11, $20-$21, $88-$8A; keeps X, Y.
 C9:2B4E head Picture of the bigfoot for pose and frame. In: Y = enemy, DB = $7E. Out: picture, enemyFrame; no shadow. Called
 C9:2B4E head with jsl. Needs 16-bit index. Clobbers A, $00-$03, $10-$11, $20-$21, $88-$8A; keeps X, Y.
+C9:BE13 head Picture for pose and frame of a figure that no monster has (Figure_UnusedPoses). In: Y = enemy, DB = $7E.
+C9:BE13 head Nothing calls it. Called with jsl. Needs 16-bit index. Clobbers A, $00-$03, $10-$11, $20-$21, $88-$8A; keeps X,
+C9:BE13 head Y.
 C9:BF93 head Picture and shadow of the wyvern for pose and frame. In: Y = enemy, DB = $7E. Out: picture, enemyFrame,
 C9:BF93 head shadowPicture. Called with jsl. Needs 16-bit index. Clobbers A, X, $00-$03, $10-$11, $20-$21, $88-$8A; keeps Y.
 C9:C07E head Picture of the land urchin for pose and frame. In: Y = enemy, DB = $7E. Out: picture, enemyFrame; no shadow.

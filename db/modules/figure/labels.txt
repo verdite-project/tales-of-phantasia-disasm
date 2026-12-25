@@ -691,6 +691,7 @@ C9:2867 routine Figure_PoseDhaosArm
 C9:28C7 routine Figure_PoseJamir
 C9:2A25 routine Figure_PoseFenbeast
 C9:2B4E routine Figure_PoseBigfoot
+C9:BE13 routine Figure_PoseUnused
 C9:BF93 routine Figure_PoseWyvern
 C9:C07E routine Figure_PoseLandUrchin
 CA:0000 data Fenbeast_Actions
