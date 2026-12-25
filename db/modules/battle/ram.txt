@@ -21,7 +21,7 @@
 
 # The frame
 7E:00C5 1 battlePause          scope=battle   note=bits, any of them stops something; bit 7 a spell with a picture of its own
-7E:00C7 1 battleFrame          scope=battle
+7E:00C7 1 battleFrame          scope=battle note=steps of the battle, two pictures of the screen each
 7E:03C7 1 effectsOff           scope=battle   note=no sound effects
 7E:08C3 2 timeStop             scope=battle   note=frames in which the enemies stand still
 7E:08C5 1 thingRest            scope=battle   note=frames until the next thing can be used
@@ -45,7 +45,7 @@
 7E:060E 20 hitList             scope=battle   note=records of those who are touched, 0 behind the last
 7E:0622 20 hitX                scope=battle   note=a word for each in hitList
 7E:0636 20 hitY                scope=battle
-7E:08F1 1 greatBlows           scope=battle   note=bit 0 the party was struck hard, bit 1 it struck hard: more than 1/16 of the greatest HP
+7E:08F1 1 supportWanted        scope=battle   note=bit 0 a blow of an enemy took more than 1/8 of the greatest HP, bit 1 a blow of the hero took 1/16 or less
 7E:0941 2 damageCount          scope=battle   note=what the monsters $1F, $97 and $98 have taken
 
 # Escape

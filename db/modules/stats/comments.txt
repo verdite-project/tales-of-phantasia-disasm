@@ -35,10 +35,11 @@ C8:997E head Adds the byte A with its sign to $00, -127 to 127. A 16-bit, index 
 C8:997E head Y.
 C8:99AF head $00 = the highest value of a field in all that a member wears, or $00 when that is higher. In: X = record,
 C8:99AF head $02 = field, $00. A 16-bit, index 16-bit. Clobbers A, Y, $00-$03, $20-$21; keeps X.
-C8:9A4F head Before the values are reckoned: no action, no effects, no powers, and the values without what changed them
-C8:9A4F head in a battle. In: X = record. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
-C8:9ABB head Counts the members who can fight (ableMembers) and adds the levels of all (partyLevels: a quarter of the
-C8:9ABB head sum). A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
+C8:9A4F head Before the values are reckoned: no action, no effects, no powers; the greatest HP and TP and the luck are
+C8:9A4F head the own ones again. The other full values become those of now, and are reckoned anew right after it. In: X
+C8:9A4F head = record. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C8:9ABB head Counts the members who are neither petrified nor dead (ableMembers; who is paralysed counts) and adds the
+C8:9ABB head levels of all (partyLevels: a quarter of the sum). A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
 C8:9B06 head Out: A = $00 = members that are there, 0 to 4. A 16-bit, index 16-bit. Clobbers A, X, $00; keeps Y.
 C8:9B2E head Counts who can fight. When nobody can in four calls one after the other the battle is lost: battleOutcome
 C8:9B2E head 1, battleEnd 3. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.

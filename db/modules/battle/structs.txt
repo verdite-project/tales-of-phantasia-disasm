@@ -86,7 +86,7 @@ struct Fighter size=$100
   $5D 1 enemyPushPower    view=enemy
   $5E 1 weight        view=enemy
   $5F 1 enemyBlowStatus   view=enemy
-  $60 1 restTime      view=enemy
+  $60 1 drainsTp      view=enemy
   $61 1 strikeChance  view=enemy
   $62 1 counterChance view=enemy
   $63 2 loot1         view=enemy
@@ -192,7 +192,7 @@ struct Monster size=$3C
   $29 1 against7
   $2A 1 against8
   $2B 1 blowStatus
-  $2C 1 restTime
+  $2C 1 drainsTp
   $2D 1 strikeChance
   $2E 1 counterChance
   $2F 1 loot1Chance

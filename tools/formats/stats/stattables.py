@@ -61,18 +61,18 @@ MONSTER = [
     Field("againstStates", 0x28, 1, "taken off the chance of poison, paralysis and what weakens; 255: never"),
     Field("against7", 0x29, 1, RESIST % 7),
     Field("against8", 0x2A, 1, RESIST % 8),
-    Field("blowStatus", 0x2B, 1, "what its blow can cause, bits: 1 poison, 2 petrified, 4 paralysed"),
-    Field("restTime", 0x2C, 1, "frames that it rests after an action, in fours"),
+    Field("blowStatus", 0x2B, 1, "what its blow can cause, bits: 1 poison, 2 petrified, 4 paralysed; for the kinds whose blow takes HP away: how much, in eights"),
+    Field("drainsTp", 0x2C, 1, "for the kinds whose blow takes TP away: how much, in fours; it gets them"),
     Field("strikeChance", 0x2D, 1, "chance in 256 to strike when a member is near"),
     Field("counterChance", 0x2E, 1, "chance in 256 to strike while the member near it strikes"),
     Field("loot1Chance", 0x2F, 1, "chance of loot1 in 256; the luck of the party is added"),
     Field("loot2Chance", 0x30, 1, "chance of loot2 in 256"),
     Field("spell1", 0x31, 1, "spell; 0 none"),
-    Field("spell2", 0x32, 1, "spell that takes its place with a chance of 100 in 65536"),
+    Field("spell2", 0x32, 1, "spell that takes its place in 156 of 256 cases, if it is not 0"),
     Field("spell3", 0x33, 1, "the same"),
     Field("spell4", 0x34, 1, "the same"),
     Field("unread35", 0x35, 1, "copied to the record of the enemy and overwritten there"),
-    Field("specialChance", 0x36, 1, "monster 22 only: chance in 65536, every 32nd frame, of its special action"),
+    Field("specialChance", 0x36, 1, "monster 22 only: chance in 256, every 32nd frame, of an action that it does once"),
     Field("airborne", 0x37, 1, "1: it flies: it evades in the air too"),
     Field("criticalChance", 0x38, 1, "chance in 256 that its blow does one and a half times the damage"),
     Field("pushPower", 0x39, 1, "how far its blow pushes, in pixels a frame"),
@@ -317,7 +317,7 @@ def members_data(tree, path):
 
 def uses_text(t):
     return legend("Who can be chosen when a thing is used in a battle, by the use of the thing (things.toml).", [
-        ("targets", "for the uses 1 to 17: 0 a member who can fight, 1 nobody, 2 an enemy, 3 to 5 as the code at C1:53F9 says")]) + "\ntargets = %s\n" % _show(list(t["target_kinds"]))
+        ("targets", "for the uses 1 to 17: 0 a member who is neither dead nor petrified, 1 an enemy, 2 nobody is asked for, 3 a member who is dead or petrified, 4 one who is poisoned, petrified or paralysed, 5 a dead one")]) + "\ntargets = %s\n" % _show(list(t["target_kinds"]))
 
 
 def uses_data(tree, path):
