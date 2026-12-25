@@ -1,0 +1,14 @@
+# From `control` on foot through the village and out of its gate: a scene at the gate, then the world map (0400), square 2E,96
+hold Down 56
+hold Right 8
+hold Down 8
+hold Right 168
+hold Down 200
+hold Left 9
+hold Down 35
+wait 60
+mash A 740 12
+hold Down 60
+wait 200
+shot world
+wait 4
