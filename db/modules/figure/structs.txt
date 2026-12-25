@@ -1,0 +1,13 @@
+# 7E:65E1, 80 of them: the pictures that a battle shows, as a list in the order of drawing, the front one first (docs/figure.md)
+struct ShownPicture size=$0F
+  $00 2 next
+  $02 2 tag
+  $04 1 order
+  $05 2 xPos
+  $07 2 yPos
+  $09 1 scrolls
+  $0A 1 palette
+  $0B 1 attributes
+  $0C 2 picture
+  $0E 1 bank
+end
