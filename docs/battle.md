@@ -144,7 +144,7 @@ rnd & 63 + 800 + 8 x level (a missile), C5:3D0D rnd & 127 + 1600 + 32 x level (a
 
 | State | Bit | What it does | Where |
 |---|---|---|---|
-| poison | ailments.0 | 10 HP each 128 frames for the hero, member 2 and the enemies. The others lose nothing: their routines do not call for it. Outside a battle 1 HP each 32 steps | C1:63F5, C0:6B76, C7:110A, C6:98DD |
+| poison | ailments.0 | 10 HP each 128 frames for the hero, member 2 and the enemies. The others lose nothing: their routines do not call for it. Outside a battle 1 HP each 32 pictures of walking | C1:63F5, C0:6B76, C7:110A, C6:98DD |
 | petrified | ailments.1 | no action, no evading; lasts | C0:552B |
 | paralysed | ailments.2 | the same | |
 | dead | ailments.3 | | C0:4E5A |
@@ -259,7 +259,7 @@ others learn by the scripts of the maps.
 
 ## Food and walking
 
-Every 32 steps on a map (C6:98DD): a poisoned member loses 1 HP but never the last one. If somebody is hurt, the best food bag that is not empty loses 25, 15 or 10, and everybody who can fight gets as many HP. In a food bag a thing counts with
+While the party walks on a map, in each picture whose number (`frameCounter`, C7:F73C) divides by 32 (C6:98DD): a poisoned member loses 1 HP but never the last one. If somebody is hurt, the best food bag that is not empty loses 25, 15 or 10, and everybody who can fight gets as many HP. In a food bag a thing counts with
 its `food` (`things.toml`).
 
 Steps until a battle (C6:ACAD): the least number of the place + rnd & 31 (from 44 on & 63) + average luck / 8 - 16, at least 1; 255 with one charm, 10 + rnd & 15 with the other (`$148B`). Which group (C6:94A6): the lower byte of rnd against the

@@ -24,9 +24,6 @@ RANGES = {
     "cast_frames": (0xCA7422, 76),
     "spell_kinds": (0xCA746E, 76),
     "encounter_sets": (0xCB16B5, 80 * 32),
-    "world_zones": (0xCB20B5, 0x300),
-    "world_index": (0xCB23B5, 42),
-    "world_lists": (0xCB23DF, 0x186),
     "shop_index": (0xCB2565, 112),
     "shop_lists": (0xCB25D5, 0x414),
 }
@@ -327,15 +324,6 @@ def uses_data(tree, path):
 
 # --- encounters.toml
 
-WORLD = [
-    Field("ground", 0, 1, "kind of ground on which the party stands"),
-    Field("background", 1, 1, "background of the battle"),
-    Field("set", 2, 1, "which [[set]]"),
-    Field("steps", 3, 1, "least steps to the next battle"),
-    Field("unread4", 4, 1, "not read"),
-]
-
-
 def encounters_text(t):
     sets, data = [], t["encounter_sets"]
     for n in range(80):
@@ -347,26 +335,14 @@ def encounters_text(t):
         while len(limits) > len(found) and limits[-1] == limits[-2]:
             limits.pop()
         sets.append({"number": n, "groups": found, "limits": limits})
-    zones = t["world_zones"]
-    lists = []
-    for n in range(1, 21):
-        at, entries = word(t["world_index"], 2 * n), []
-        while t["world_lists"][at] != 0xFF:
-            entries.append({f.name: f.get(t["world_lists"], at) for f in WORLD})
-            at += 5
-        lists.append({"number": n, "entries": entries})
-    maps = "".join("\n# world map %d\nmap%d = [\n%s]\n" % (m, m, "".join("  " + " ".join("%2d," % v for v in zones[256 * m + 16 * r:256 * m + 16 * r + 16]) + "\n" for r in range(16))) for m in range(3))
-    return legend("""Which groups of enemies appear where. The records of the maps name a set, a background and the least steps; the world maps
-have a zone for each square of 16 x 16 tiles.""", [
-        ("map0, map1, map2", "world maps: the zone of each square, 16 rows of 16; 0 no battles"),
+    return legend("""Which groups of enemies appear where. The records of the maps name a set, a background and the least steps; for the world maps
+assets/maps/battles.txt does (its number of the enemies is the set + 256 x the least steps).""", [
         ("[[set]]", "up to eight groups; one is chosen by chance:"), ("  groups", "numbers of groups (groups.toml)"),
-        ("  limits", "rising: a number from 0 to 255 is drawn, the first limit that is not less wins; past the last group the last one; limits behind it have no effect"),
-        ("[[zone]]", "zone of the world maps, 1 to 20: up to eight entries, the first with the right ground counts:")] + [("  " + f.name, f.text) for f in WORLD]) \
-        + maps + records("set", sets) + records("zone", lists)
+        ("  limits", "rising: a number from 0 to 255 is drawn, the first limit that is not less wins; past the last group the last one; limits behind it have no effect")]) + records("set", sets)
 
 
 def encounters_data(tree, path):
-    only(tree, path, ["map0", "map1", "map2", "set", "zone"])
+    only(tree, path, ["set"])
     sets = b""
     for r in rows(tree, path, "set", 0, 80, ["groups", "limits"]):
         where = "%s: set %d" % (path, r["number"])
@@ -375,22 +351,7 @@ def encounters_data(tree, path):
         if len(g) > len(l) or l != sorted(l):
             raise StatError(where + " needs a limit for each group, and none smaller than the one before")
         sets += words((g + [0xFFFF] + [0] * 8)[:8]) + words((l + [l[-1]] * 8)[:8])
-    index, lists = [0], b""
-    for r in rows(tree, path, "zone", 1, 20, ["entries"]):
-        where = "%s: zone %d" % (path, r["number"])
-        entries = r.get("entries")
-        if type(entries) is not list or not 1 <= len(entries) <= 8:
-            raise StatError(where + " needs one to eight entries")
-        index.append(len(lists))
-        for e in entries:
-            if type(e) is not dict or set(e) != {f.name for f in WORLD}:
-                raise StatError("%s: an entry needs %s" % (where, ", ".join(f.name for f in WORLD)))
-            check(e["ground"], 0, 254, where + ": ground")
-            check(e["set"], 0, 79, where + ": set")
-            lists += pack(WORLD, e, 5, where)
-        lists += b"\xFF\xFF"
-    zones = b"".join(bytes(numbers(tree.get("map%d" % m), 0, 20, "%s: map%d" % (path, m), 256, 256)) for m in range(3))
-    return {"encounter_sets": sets, "world_zones": zones, "world_index": words(index), "world_lists": fit(lists, RANGES["world_lists"][1], path + ": zones", 0xFF)}
+    return {"encounter_sets": sets}
 
 
 # --- shops.toml

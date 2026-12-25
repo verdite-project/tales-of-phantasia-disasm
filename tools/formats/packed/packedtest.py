@@ -2,9 +2,9 @@
 
     python tools/formats/packed/packedtest.py mod [--build-dir build/packed-mod]
 
-Changes 64 bytes in the middle of one block of the background pictures (D6:0000) and of three blocks of the map archive, so that these no longer pack as
-well as before, builds with --mod, and reads the new ROM: every block of this codec, at the address the linker gave it, must unpack to its
-file, and every pointer in the directory of the maps must lead to the block it led to before. Without the emulator.
+Changes 64 bytes in the middle of one block of the background pictures (D6:0000), of the layouts of three maps and of the tiles of a map, so that these no longer
+pack as well as before, builds with --mod, and reads the new ROM: every block that no other codec has as a range, at the address the linker gave it, must unpack to its
+file (a block that another codec has as a file of its own is changed by the hook change_block of that codec), and every pointer in the directory of the maps must lead to the block it led to before. Without the emulator.
 """
 import argparse
 import os
@@ -24,12 +24,31 @@ import map_directory            # noqa: E402
 import packed_list as L         # noqa: E402
 import packedtree as T          # noqa: E402
 import packing as P             # noqa: E402
+import plugin                   # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import to_off     # noqa: E402
 
 
-def change(tree, blocks):
+def contents(tree, blocks):
+    """{number: bytes} of all blocks, from the files of all codecs. The directory of the maps is not among them: it holds addresses."""
+    others, out = T.given(os.path.join(tree, "packed")), {}
     for b in blocks:
+        if b.address == map_directory.ADDRESS:
+            continue
+        if b.number in others:
+            out[b.number] = others[b.number]
+        else:
+            with open(os.path.join(tree, "packed", T.file_name(b)), "rb") as f:
+                out[b.number] = f.read()
+    return out
+
+
+def change(tree, blocks):
+    owner = {n: codec for codec in plugin.CODEC_NAMES if plugin.hook(codec, "packed_blocks") for n in plugin.hook(codec, "packed_blocks")(tree)}
+    for b in blocks:
+        if b.number in owner:
+            plugin.hook(owner[b.number], "change_block")(tree, b.number, random.Random(b.number))
+            continue
         path = os.path.join(tree, "packed", T.file_name(b))
         with open(path, "rb") as f:
             data = bytearray(f.read())
@@ -37,7 +56,6 @@ def change(tree, blocks):
         data[at:at + 64] = random.Random(b.number).randbytes(64)
         with open(path, "wb") as f:
             f.write(data)
-        print("changed %s: packed %d bytes, before %d" % (b.name, len(P.pack(bytes(data))), b.size))
 
 
 def mod(build):
@@ -46,18 +64,25 @@ def mod(build):
     blocks = T.own_blocks(old)
     maps = map_directory.load(old).pointers()
     used = {to_off(a) for _at, kind, a in maps if kind == "MapLayout"}
-    chosen, given = [b for b in blocks if b.address == 0xD60000], T.given(T.assets_dir())
+    chosen = [b for b in blocks if b.address == 0xD60000]
     for run in L.runs(blocks):                  # maps with other blocks behind them, in three banks, two of them below $80
-        b = next((b for b in run[:-1] if b.off in used and b.length > 1000 and b.number not in L.EXCEPTIONS and b.number not in given), None)
+        b = next((b for b in run[:-1] if b.off in used and b.length > 1000 and b.number not in L.EXCEPTIONS), None)
         if b and b.address >> 16 not in [c.address >> 16 for c in chosen] and (b.address < 0x800000 or len(chosen) < 2) and len(chosen) < 4:
             chosen.append(b)
-    if len(chosen) != 4:
+    sheets = {to_off(a) for _at, kind, a in maps if kind == "MapTiles"}
+    chosen += [b for b in blocks if b.off in sheets and b.address >> 16 not in [c.address >> 16 for c in chosen]][:1]
+    if len(chosen) != 5:
         raise SystemExit("packedtest: found only %d blocks to change" % len(chosen))
     for d in (build, tree):
         shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(os.path.dirname(T.assets_dir()), tree)
-    others = T.given(os.path.join(tree, "packed"))      # blocks that another codec has as files of its own
+    before = contents(tree, blocks)
     change(tree, chosen)
+    files = contents(tree, blocks)
+    for b in chosen:
+        print("changed %s: packed %d bytes, before %d" % (b.name, len(P.pack(files[b.number])), b.size))
+    if {n for n in files if files[n] != before[n]} != {b.number for b in chosen}:
+        raise SystemExit("packedtest: the change did not reach the blocks")
     r = subprocess.run([sys.executable, "tools/build.py", "--build-dir", build, "--mod", "--map", "--assets", tree], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("packedtest: the build failed\n" + (r.stdout + r.stderr)[-2000:])
@@ -69,14 +94,8 @@ def mod(build):
     for b in blocks:
         a = place[b.address] = labels.get(b.name) or labels["__mod_%06X" % b.address]     # the name a changed build gives to places without a label
         moved += a != b.address
-        path = os.path.join(tree, "packed", T.file_name(b))
-        if b.address != map_directory.ADDRESS:
-            want = others.get(b.number)
-            if want is None:
-                with open(path, "rb") as f:
-                    want = f.read()
-            if P.unpack(new, to_off(a))[0] != want:
-                wrong.append("%s at %06X unpacks to other bytes" % (b.name, a))
+        if b.address != map_directory.ADDRESS and P.unpack(new, to_off(a))[0] != files[b.number]:
+            wrong.append("%s at %06X unpacks to other bytes" % (b.name, a))
     now = map_directory.Directory(P.unpack(new, to_off(place[map_directory.ADDRESS]))[0]).pointers()
     followed = 0
     for (at, kind, a), (at2, kind2, a2) in zip(maps, now, strict=True):

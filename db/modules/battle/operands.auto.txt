@@ -20,7 +20,7 @@ C1:2677 .loword(data_C168F4)  # ptrimm, trace.txt:15
 C1:26C1 .loword(data_C1696C)  # ptrimm, trace.txt:16
 C1:2BCC .loword(data_C16930)  # ptrimm, trace.txt:17
 C1:2C07 .loword(data_C16935)  # ptrimm, trace.txt:18
-C1:4866 .loword(data_DA4940)  # xptr X holds the address, used as the index of C9:CF0B
+C1:4866 .loword(Map_ColoursDA+32)  # xptr X holds the address, used as the index of C9:CF0B
 C1:4A0C .loword(data_C168F4)  # ptrimm, trace.txt:19
 C1:4A18 .loword(data_C169E9)  # ptrimm, trace.txt:20
 C1:4A29 .loword(data_C169EE)  # ptrimm, trace.txt:21

@@ -22,8 +22,5 @@ C8:9B2E routine Stats_CheckDefeat
 C8:9B8B routine Stats_TakePercent
 C8:9BA1 data Things
 CB:16B5 data Encounter_Sets
-CB:20B5 data Encounter_WorldZones
-CB:23B5 data Encounter_WorldIndex
-CB:23DF data Encounter_WorldLists
 CB:2565 data Shop_Index
 CB:25D5 data Shop_Lists

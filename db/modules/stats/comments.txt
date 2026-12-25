@@ -48,9 +48,5 @@ C8:9B8B head $20-$25; keeps X, Y.
 C8:9BA1 head The things, 319 records (Thing), the first is thing 1. tools/formats/stats.
 CB:16B5 head 80 sets of 32 bytes: eight groups, $FFFF behind the last, then eight limits, words. Reader: C6:94A6. A
 CB:16B5 head number from 0 to 255 is drawn, the first limit that is not less wins.
-CB:20B5 head Zone of each square of 16 x 16 tiles of the three world maps, 256 bytes each. Reader: CA:87D9.
-CB:23B5 head Where the list of a zone starts in Encounter_WorldLists, a word each; zone 0 has no battles.
-CB:23DF head Lists of the zones: five bytes for each kind of ground (kind, background, set, least steps, not read), $FF
-CB:23DF head behind the last.
 CB:2565 head Where the list of a shop starts in Shop_Lists, 56 words. Reader: C2:B1F7.
 CB:25D5 head Things of the shops, a word each, $FFFF behind the last.

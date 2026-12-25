@@ -164,7 +164,7 @@ level(0xC16DAD, 0xC16E61); level(0xC16E62, 0xC16F10); level(0xC16F11, 0xC16FC4);
 -- outside of battles
 local function bags() return w(0x7E1484) .. "," .. w(0x7E1486) .. "," .. w(0x7E1488) end
 local function walkers() return {life = members(0x3F, 2), most = members(0x3D, 2), states = members(0x1B, 2), wounds = members(0xD1, 2), bags = bags()} end
-rule("food", 0xC698DD, function() local p = walkers(); p.steps = b(0x7E13B0); return p end, {[0xC69A01] = function() return {result = members(0x3F, 2) .. ";" .. bags()} end})
+rule("food", 0xC698DD, function() local p = walkers(); p.picture = b(0x7E13B0); return p end, {[0xC69A01] = function() return {result = members(0x3F, 2) .. ";" .. bags()} end})
 rule("set", 0xC694A6, function(s) return {set = s["cpu.a"] % 256} end, {[0xC694E7] = cell(0x7E03C0)})
 rule("steps", 0xC6ACAD, function() return {least = b(0x7E143B), charm = b(0x7E148B), lucks = lucks(), wounds = members(0xD1, 2)} end, {[0xC6AD14] = function() return {result = b(0x7E143C)} end})
 -- what one side has when the picture of the battle is there
@@ -491,7 +491,7 @@ def reckon(name, o, draws):
     if name == "food":
         life, most, states, wounds = ([None if v == "-" else int(v) for v in o[k].split(",")] for k in ("life", "most", "states", "wounds"))
         bags = [int(v) for v in o["bags"].split(",")]
-        if o["steps"] & 0x1F == 0:
+        if o["picture"] & 0x1F == 0:
             life = [v - 1 if v is not None and states[n] & 1 and v >= 2 else v for n, v in enumerate(life)]
             hungry = [n for n, v in enumerate(life) if v is not None and not wounds[n] & 0xFF and not states[n] & 0x0A and v < most[n]]
             best = next((n for n in (2, 1, 0) if bags[n]), None)

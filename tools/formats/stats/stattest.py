@@ -98,8 +98,7 @@ def mod(build):
             value = value[0] if isinstance(value, list) else value << 4 | before[table][at] & 15 if field == "against3" else value
             if got != value:
                 wrong.append("%s %s: %s is %d and not %d" % (name, record, field, got, value))
-    alike = [n for n in ("masterable", "pairs", "learn_arts", "learn_spells", "spell_costs", "spell_kinds", "experience", "witch_powers",
-                         "world_zones", "world_lists") if found[n] != before[n]]
+    alike = [n for n in ("masterable", "pairs", "learn_arts", "learn_spells", "spell_costs", "spell_kinds", "experience", "witch_powers") if found[n] != before[n]]
     print("\n".join(wrong + ["%s changed" % n for n in alike]))
     differ = sum(a != b for n in found for a, b in zip(found[n], before[n]))
     print("stattest mod: %d fields changed in %d files, %d bytes of the tables differ, %d wrong" % (len(CHANGES), len(T.FILES), differ, len(wrong) + len(alike)))

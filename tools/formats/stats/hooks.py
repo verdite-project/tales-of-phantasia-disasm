@@ -18,5 +18,5 @@ def packed_blocks(top):
 
 
 def edited_fields(address, _data, _tree):
-    """No range holds an address of the ROM: the tables of the zones and of the shops count from the start of their lists."""
+    """No range holds an address of the ROM: the table of the shops counts from the start of its lists."""
     return [] if any(address == a for a, _size in T.RANGES.values()) else None

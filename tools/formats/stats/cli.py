@@ -29,7 +29,6 @@ LABELS = {
     "learn_arts": "Level_HeroArts", "learn_spells": "Level_HealerSpells", "masterable": "Level_Masterable", "pairs": "Level_Pairs",
     "experience": "Level_Experience", "art_costs": "Art_Costs", "member_speeds": "Member_Speeds", "things": "Things",
     "spell_costs": "Spell_Costs", "cast_frames": "Spell_CastFrames", "spell_kinds": "Spell_Kinds", "encounter_sets": "Encounter_Sets",
-    "world_zones": "Encounter_WorldZones", "world_index": "Encounter_WorldIndex", "world_lists": "Encounter_WorldLists",
     "shop_index": "Shop_Index", "shop_lists": "Shop_Lists",
 }
 HEAD = """# Numbers of battles, things and shops, rebuilt by tools/formats/stats/cli.py from assets/stats/: docs/formats/stats.md.
