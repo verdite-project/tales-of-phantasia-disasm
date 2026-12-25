@@ -1,3 +1,4 @@
+C4:5399-C4:53C4 X=Fighter:member
 # Names that hold in the menu only, and names of the battle that the menu uses.
 C2:15E8-C2:B54B scope=menu,battle
 C2:B6E2-C2:F2A8 scope=menu,battle

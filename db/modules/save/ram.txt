@@ -7,3 +7,4 @@ B0:7F0D 1 saveSlot            note=the slot that was used last
 7E:9D4B 256 scriptVariables     note=v0 to v255, the same for all maps; v0 to v95 are saved
 7E:1800 $2C0 knownElements     scope=battle   note=four bytes for each kind of monster, two bits for each element: 1 half, 2 nothing, 3 double
 7E:1460 1 smallMapFlags        note=bit 0 closed, bit 1 the compass is shown
+7E:13C3 1 savedPicture          note=picture of the player while the game is written and read

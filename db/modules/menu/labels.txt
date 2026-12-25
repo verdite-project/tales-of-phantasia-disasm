@@ -637,6 +637,8 @@ C2:F22C local done
 C2:F22D routine Menu_ItemsPageUp
 C2:F246 routine Menu_ItemsPageDown
 C2:F25E entry Menu_ItemsPageShow
+C4:5393 routine Menu_RestParty
+C4:53D5 routine Menu_RestAtInn
 C6:E91B routine Menu_UseThing
 C6:E921 local next
 C6:E936 local found
@@ -711,7 +713,7 @@ C6:F430 routine Menu_DoStrength1
 C6:F45A routine Menu_DoAgility1
 C6:F48D routine Menu_UsePriceHalf
 C6:F4A3 routine Menu_UsePriceLow
-C6:F4B8 routine Menu_UsePriceLevel
+C6:F4B8 routine Menu_UsePriceLuck
 C6:F4D7 entry Menu_ShowUsed
 C6:F51F routine Menu_UseFewBattles
 C6:F534 routine Menu_UseManyBattles

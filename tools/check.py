@@ -39,6 +39,7 @@ def parts(build):
     yield "menu", [py, "tools/formats/menu/cli.py", "verify", "--build-dir", build + "-menu"]
     yield "menu-errors", [py, "tools/formats/menu/menutest.py", "errors"]
     yield "menu-mod", [py, "tools/formats/menu/menutest.py", "mod", "--build-dir", build + "-menu-mod"]
+    yield "menu-page", [py, "tools/game/menupage.py", "check"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 

@@ -30,7 +30,7 @@ TEXTS = {
     "music": (0xC6F6EE, 0x3D, "Menu_MusicTexts", "page of the songs"),
 }
 WINDOWS = {
-    "yes_no": (0xC268FE, 0x40, "Menu_YesNoWindow", "yes and no", 8),
+    "yes_no": (0xC268FE, 0x40, "Menu_YesNoWindow", "yes and no; only a routine that nothing calls reads it", 8),
     "ask": (0xC2693E, 0xD8, "Menu_AskWindow", "the question after a name is entered", 18),
     "save_ask": (0xC26A16, 0x90, "Menu_SaveAskWindow", "the question on the pages of the saves", 18),
     "colour_bars": (0xC298C3, 0x2C, "Menu_ColourBars", "frame of the numbers of the colours", 11),

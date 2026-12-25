@@ -29,6 +29,7 @@ from snesdis.c816 import to_off         # noqa: E402
 CHANGES = [
     ("texts.toml", 'text = 0x7531, map = "windows", x = 10, y = 2', 'text = 0x7531, map = "windows", x = 11, y = 3', ("texts_main", 5, bytes([0, 0x31, 0x75, 0xD6, 0x20]))),
     ("windows.toml", '"25F4 25F5 25F5', '"25F4 2540 25F5', ("windows_yes_no", 2, bytes([0x40, 0x25]))),
+    ("windows.toml", '[ask]\nrows = [\n  "25F4 25F5', '[ask]\nrows = [\n  "25F4 2540', ("windows_ask", 2, bytes([0x40, 0x25]))),
     ("scroll.toml", "{ lines = 8, scroll = -1 }", "{ lines = 9, scroll = -2 }", ("scroll_main", 0, bytes([9, 0xFE, 0xFF]))),
     ("layers.toml", "{ lines = 63, main = 0x14, sub = 0x08 }", "{ lines = 62, main = 0x15, sub = 0x08 }", ("layers_items", 0, bytes([62, 0x15, 8]))),
     ("layers_main.toml", "{ lines = 47, main = 0x16 }", "{ lines = 46, main = 0x16 }", ("main_equip", 0, bytes([46, 0x16]))),

@@ -28,7 +28,9 @@ C4:18DB-C4:1A8F  unsorted  unsorted/bank_c4_18db.s
 C4:1A8F-C4:1CE6  map  map/change_cells.s
 C4:1CE6-C4:1EB2  unsorted  unsorted/bank_c4_1ce6.s
 C4:1EB2-C4:1F64  map  map/zones_remove.s
-C4:1F64-C5:0000  unsorted  unsorted/bank_c4_1f64.s
+C4:1F64-C4:5393  unsorted  unsorted/bank_c4_1f64.s
+C4:5393-C4:5453  menu  menu/rest.s
+C4:5453-C5:0000  unsorted  unsorted/bank_c4_5453.s
 C5:0000-C6:0000  unsorted  unsorted/bank_c5.s
 C6:0000-C6:6E32  unsorted  unsorted/bank_c6.s
 C6:6E32-C6:6E4A  packing  packing/load_block.s
