@@ -108,19 +108,30 @@ def pack_all(jobs):
     return dict(P.deal(_pack_some, jobs))
 
 
-def fit(blocks, packed, contents, changed):
+def in_source():
+    """The blocks that another codec has as source with addresses in it (hook `source_blocks`): the build packs them itself (overlay.py)."""
+    import plugin
+    return {n for c in plugin.CODEC_NAMES for n in plugin.hook(c, "source_blocks", set)()}
+
+
+SPARE = 8                       # bytes that a block written as source may pack longer because its addresses are other ones
+
+
+def fit(blocks, packed, contents, changed, source):
     """Make these blocks as long together as they were: the changed ones shorter, then the ones behind, then those in front.
     -> (numbers of the blocks that did not change and are packed shorter, bytes that are still too many)"""
-    size = sum(len(packed[b.number]) - b.size for b in blocks)
+    def length(b, data):        # the build grows the place of a block written as source, and never makes it smaller
+        return max(len(data) + SPARE if b.number in changed else 0, b.size) if b.number in source else len(data)
+    size = sum(length(b, packed[b.number]) - b.size for b in blocks)
     first = min((i for i, b in enumerate(blocks) if b.number in changed), default=0)
     order = [b for b in blocks if b.number in changed] + [b for b in blocks[first:] + blocks[:first][::-1] if b.number not in changed]
-    order = [b for b in order if b.address != map_directory.ADDRESS]
+    order = [b for b in order if b.address != map_directory.ADDRESS and (b.number not in source or b.number in changed)]
     out = []
     while order and size > 0:
         some, order = order[:4 * P.JOBS], order[4 * P.JOBS:]
         shorter = pack_all([(b.number, contents(b), True) for b in some])
         for b in some:
-            gain = len(packed[b.number]) - len(shorter[b.number])
+            gain = length(b, packed[b.number]) - length(b, shorter[b.number])
             if size > 0 and gain > 0:
                 packed[b.number] = shorter[b.number]
                 size -= gain
@@ -156,31 +167,33 @@ def build(top, out):
 
     def contents(b):
         return new[b.number] if b.number in new else P.unpack(rom, b.off)[0]
-    changed = set(new)
+    changed, source = set(new), in_source()
     for piece in L.runs(lst):
         mine = [b for b in piece if b.number in changed]
         if not mine:
             continue
-        shorter, more = fit(piece, packed, contents, changed)
+        shorter, more = fit(piece, packed, contents, changed, source)
         if more > 0:
             for part in L.runs([b for b in lst if b.off >> 16 == piece[0].off >> 16 and b not in piece]):
                 if more > 0:
                     before = sum(len(packed[b.number]) for b in part)
                     for b in part:
-                        if b.number not in changed and b.address != map_directory.ADDRESS:
+                        if b.number not in changed and b.number not in source and b.address != map_directory.ADDRESS:
                             tight = P.pack_tight(contents(b))
                             if len(tight) < len(packed[b.number]):
                                 packed[b.number] = tight
                                 shorter.append(b.number)
                     more -= before - sum(len(packed[b.number]) for b in part)
         elif more < 0:
-            packed[piece[-1].number] += bytes([FILLER]) * -more
+            last = [b for b in piece if b.number not in source and b.address != map_directory.ADDRESS][-1:]
+            for b in last:
+                packed[b.number] += bytes([FILLER]) * -more
         notes.append("%s: %s%s%s" % (fa(piece[0].address), ", ".join("block %04d now %d bytes (%+d)" % (
             b.number, len(packed[b.number]), len(packed[b.number]) - b.size) for b in mine),
             "; packed shorter to make room: %d others" % len(shorter) if shorter else "",
             "; %d bytes more than the blocks of this bank can make up for" % more if more > 0 else ""))
     for b in lst:
-        _emit(out, "%04d" % b.number, packed[b.number])
+        _emit(out, "%04d" % b.number, rom[b.off:b.end] if b.number in source else packed[b.number])
     first = None
     for address, data, used in W.maps(rom):
         path = os.path.join(top, world_name(address))

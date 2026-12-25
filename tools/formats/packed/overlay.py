@@ -9,6 +9,7 @@ import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import map_directory            # noqa: E402
 import packing                  # noqa: E402
+import plugin                   # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import to_off     # noqa: E402
 
@@ -55,3 +56,5 @@ class Block:
 
 
 PACKINGS = {"block": Block}
+for _codec in plugin.CODEC_NAMES:           # blocks of other codecs that hold addresses
+    PACKINGS.update(plugin.hook(_codec, "packings", dict)())

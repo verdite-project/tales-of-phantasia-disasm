@@ -1,0 +1,282 @@
+# Records of a battle (docs/battle.md). A view names what a field is for members or for enemies only.
+
+# 7E:6A91, six members: four stand in a battle, the hero is the first. 7E:8169, eight enemies.
+struct Fighter size=$100
+  $00 1 index
+  $01 1 kind
+  $02 1 action
+  $03 1 xFraction
+  $04 2 xPos
+  $06 1 yFraction
+  $07 2 yPos
+  $09 2 knockX
+  $0B 2 knockY
+  $0D 1 hitKind
+  $0E 1 dying
+  $0F 2 groundY
+  $11 1 shakeFrames   view=member
+  $12 1 facing
+  $14 1 width
+  $15 1 height
+  $16 2 target
+  $18 1 effects
+  $19 1 effects2
+  $1A 1 poses
+  $1B 1 ailments
+  $20 1 shifts        view=member
+  $21 2 shiftX        view=member
+  $23 2 shiftY        view=member
+  $25 1 castFrames
+  $26 1 spell
+  $27 1 spellKind
+  $28 1 spellRest
+  $29 2 picture
+  $2B 2 weaponPicture view=member
+  $2F 1 hasHit
+  $30 1 airborne
+  $31 1 criticalChance
+  $32 1 against0
+  $33 1 against1
+  $34 1 against2
+  $35 1 against3
+  $36 1 against4
+  $37 1 againstDeath
+  $38 1 againstStates
+  $39 1 against7
+  $3A 1 against8
+  $3B 2 hpOwn         view=member
+  $3D 2 hpMax
+  $3F 2 hp
+  $41 2 tpOwn         view=member
+  $43 2 tpMax
+  $45 2 tp
+  $47 1 level
+  $48 2 attack
+  $4A 2 attackFull
+  $4C 2 thrust        view=member
+  $4E 2 thrustFull    view=member
+  $4C 2 enemyDefence      view=enemy
+  $4E 2 enemyDefenceFull  view=enemy
+  $50 2 strength      view=member
+  $52 2 defence       view=member
+  $54 2 defenceFull   view=member
+  $56 1 defenceOwn    view=member
+  $57 2 agility       view=member
+  $59 2 agilityFull   view=member
+  $5B 1 agilityOwn    view=member
+  $5C 1 luck          view=member
+  $5D 1 luckOwn       view=member
+  $5E 2 evade         view=member
+  $60 2 evadeFull     view=member
+  $62 1 evadeOwn      view=member
+  $63 2 accuracy      view=member
+  $65 2 accuracyFull  view=member
+  $67 1 accuracyOwn   view=member
+  $68 2 elements      view=member
+  $6A 1 blowStatus    view=member
+  $6B 1 blowRest      view=member
+  $6C 1 blowRestAir   view=member
+  $6D 1 pushPower     view=member
+  $50 2 enemyAgility      view=enemy
+  $52 2 enemyAgilityFull  view=enemy
+  $55 2 enemyEvade        view=enemy
+  $57 2 enemyEvadeFull    view=enemy
+  $59 2 enemyAccuracy     view=enemy
+  $5B 2 enemyAccuracyFull view=enemy
+  $5D 1 enemyPushPower    view=enemy
+  $5E 1 weight        view=enemy
+  $5F 1 enemyBlowStatus   view=enemy
+  $60 1 drainsTp      view=enemy
+  $61 1 strikeChance  view=enemy
+  $62 1 counterChance view=enemy
+  $63 2 loot1         view=enemy
+  $65 2 loot2         view=enemy
+  $67 1 loot1Chance   view=enemy
+  $68 1 loot2Chance   view=enemy
+  $69 2 givesMoney        view=enemy
+  $6B 2 givesExperience   view=enemy
+  $6D 1 spells        view=enemy
+  $6E 1 spell2        view=enemy
+  $6F 1 spell3        view=enemy
+  $70 1 spell4        view=enemy
+  $72 1 specialChance view=enemy
+  $6F 2 frame         view=member
+  $71 2 frame2        view=member
+  $75 2 speed         view=member
+  $77 2 speedFull     view=member
+  $79 1 pose          view=member
+  $7A 1 weaponKind    view=member
+  $7B 2 worn          view=member
+  $7D 2 worn1         view=member
+  $7F 2 worn2         view=member
+  $81 2 worn3         view=member
+  $83 2 worn4         view=member
+  $85 2 accessory1    view=member
+  $87 2 accessory2    view=member
+  $89 3 experience    view=member
+  $7B 2 enemySpeed        view=enemy
+  $7D 2 enemySpeedFull    view=enemy
+  $81 1 palette       view=enemy
+  $82 2 nameNumber    view=enemy
+  $93 1 specialDone   view=enemy
+  $95 1 bodyClass     view=enemy
+  $96 3 drawRoutine   view=enemy
+  $9C 2 pushSpeed     view=member
+  $9E 1 keepsStates   view=enemy
+  $A0 2 pictureTag    view=member
+  $A2 1 striking      view=member
+  $A3 2 floatY        view=member
+  $A7 1 hitPause      view=member
+  $A9 2 reach         view=member
+  $AE 1 afflictionFrame view=member
+  $AF 1 orderedSpell  view=member
+  $B0 2 orderedTarget view=member
+  $B2 1 strategy      view=member
+  $B3 1 powers1       view=member
+  $B4 1 powers2       view=member
+  $B5 1 powers3       view=member
+  $B6 1 powers4       view=member
+  $B7 1 powers5       view=member
+  $B8 1 powers6       view=member
+  $B9 1 powers7       view=member
+  $BA 1 stopFrames    view=member
+  $BB 2 strongFrames  view=member
+  $D1 1 absent        view=member
+end
+
+# 7E:C7A0, 64 of them: what flies and strikes in a battle: arrows, shots, parts of spells. Routines by the kind: CA:1424.
+struct Missile size=$30
+  $00 1 kind
+  $01 1 xFraction
+  $02 2 xPos
+  $04 1 yFraction
+  $05 2 yPos
+  $07 1 facing
+  $08 1 side
+  $09 2 speedX
+  $0B 2 speedY
+  $0D 2 startX        view=arrow
+  $0F 2 startY        view=arrow
+  $11 2 picture
+  $15 2 reach         view=arrow
+  $19 2 hit1          view=arrow
+  $1B 2 hit2          view=arrow
+  $1D 2 hit3          view=arrow
+  $1F 2 hit4          view=arrow
+  $27 2 owner
+  $29 2 target
+end
+
+# Kinds of monsters: packed block 306 (FF:E000), unpacked to 7F:8000 while a battle is set up (C8:044B). The first is kind 1.
+struct Monster size=$3C
+  $00 2 nameNumber
+  $02 2 hp
+  $04 2 tp
+  $06 1 level
+  $08 1 width
+  $0A 1 height
+  $0C 2 attack
+  $0E 2 agility
+  $10 1 value10
+  $12 2 evade
+  $14 2 accuracy
+  $16 2 money
+  $18 2 experience
+  $1A 2 speed
+  $1C 2 defence
+  $1E 2 loot1
+  $20 2 loot2
+  $22 5 against
+  $27 1 againstDeath
+  $28 1 againstStates
+  $29 1 against7
+  $2A 1 against8
+  $2B 1 blowStatus
+  $2C 1 drainsTp
+  $2D 1 strikeChance
+  $2E 1 counterChance
+  $2F 1 loot1Chance
+  $30 1 loot2Chance
+  $31 4 spells
+  $35 1 value35
+  $36 1 specialChance
+  $37 1 airborne
+  $38 1 criticalChance
+  $39 1 pushPower
+  $3A 1 weight
+  $3B 1 bodyClass
+end
+
+# 7E:BFA0, 64 of them: small pictures that move by themselves and end with their film: sparks, dust, stars.
+struct Sprite size=$20
+  $00 1 kind
+  $01 1 xFraction
+  $02 2 xPos
+  $04 1 yFraction
+  $05 2 yPos
+  $07 2 speedX
+  $09 2 speedY
+  $0B 2 accelX
+  $0D 2 accelY
+  $0F 2 frame
+  $11 2 pictureTag
+end
+
+# 7E:2F00, eight of them: a number that jumps up above a fighter. Each digit has its own height.
+struct Number size=$50
+  $00 1 kind
+  $01 1 xFraction
+  $02 2 xPos
+  $04 1 yFraction
+  $05 2 yPos
+  $07 1 rise1Fraction
+  $08 2 rise1
+  $0A 1 rise2Fraction
+  $0B 2 rise2
+  $0D 1 rise3Fraction
+  $0E 2 rise3
+  $10 1 rise4Fraction
+  $11 2 rise4
+  $13 2 riseSpeed1
+  $15 2 riseSpeed2
+  $17 2 riseSpeed3
+  $19 2 riseSpeed4
+  $1B 1 frame
+  $1C 2 pictureTag
+  $1E 1 colour
+  $1F 1 digit1
+  $20 1 digit2
+  $21 1 digit3
+  $22 1 digit4
+  $23 1 digit5
+end
+
+# A thing: 319 records from C8:9BA1 (Things) on, the first is thing 1. $06, $10 and $11 are not read (docs/formats/stats.md).
+struct Thing size=$23
+  $00 3 price
+  $03 2 food
+  $05 1 reach
+  $07 2 attack
+  $09 2 thrust
+  $0B 1 blowRest
+  $0C 1 blowRestAir
+  $0D 1 criticalChance
+  $0E 1 accuracy
+  $0F 1 agility
+  $12 1 defence
+  $13 1 evade
+  $14 1 luck
+  $15 1 pushPower
+  $16 1 against01
+  $17 1 against23
+  $18 1 against4
+  $19 1 againstDeath
+  $1A 1 againstStates
+  $1B 1 against78
+  $1C 1 usableAndStatus
+  $1D 1 wearers
+  $1E 1 kind
+  $1F 1 use
+  $20 1 becomes
+  $21 2 elements
+end

@@ -1,0 +1,24 @@
+# The object of the window
+C8:D55B-C8:D62D X=TextWindow
+C8:D65E-C8:D949 X=TextWindow
+C8:D94A-C8:DDD0 X=TextWindow
+C8:DDE0-C8:DFC0 X=TextWindow
+C8:E007-C8:E040 X=TextWindow
+C8:E099-C8:E0DB X=TextWindow
+C8:E113-C8:E168 X=TextWindow
+C8:E1C3-C8:E31F X=TextWindow
+C8:E42C-C8:E454 X=TextWindow
+C8:E4CC-C8:E5A9 X=TextWindow
+C8:E0DB-C8:E113 X=ptr Y=ptr
+C8:E168-C8:E1C3 X=ptr Y=ptr
+C8:EB70-C8:EBA7 X=ptr Y=ptr
+C8:EBAB-C8:EBF5 X=ptr Y=ptr
+C8:EC0D-C8:EC22 X=ptr Y=ptr
+C8:EC26-C8:EC2C X=ptr Y=ptr
+C8:EC30-C8:EC82 X=ptr Y=ptr
+C8:EC86-C8:ECE2 X=ptr Y=ptr
+# Letters in a picture, by address
+C8:E76F-C8:E77F Y=ptr
+C8:E818-C8:E8E4 X=ptr Y=ptr
+C8:EB30-C8:EB5F X=ptr
+C9:D5E9-C9:D69A X=ptr

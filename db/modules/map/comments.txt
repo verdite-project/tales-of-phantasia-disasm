@@ -1,11 +1,11 @@
-C4:0D76 head Script command 33: makes a cell a zone. Reads x, y and the number of the zone. On a world map (bit 5 of
+C4:0D76 head Script command $21: makes a cell a zone. Reads x, y and the number of the zone. On a world map (bit 5 of
 C4:0D76 head 7E:137D) it adds an entry of five bytes to the list at 7E:9E4B instead: x, y, x, y, number. In: Y = place
 C4:0D76 head in the script, DB = $7E, D = 0, 16-bit index registers. Out: Y behind the command; A is 8 bits wide on a
 C4:0D76 head map, 16 on a world map. Clobbers A, X, $00-$02, $10-$12, $20-$23.
-C4:0DE2 head Script command 34: makes a rectangle of cells a zone. Reads x and y of the first cell, x and y of the last,
+C4:0DE2 head Script command $22: makes a rectangle of cells a zone. Reads x and y of the first cell, x and y of the last,
 C4:0DE2 head and the number; on a world map it adds them to the list at 7E:9E4B. In, out: as Map_SetZone. Clobbers A, X,
 C4:0DE2 head $00-$04, $10-$12, $20-$23.
-C4:154F head Script command 35: runs a change of the map (Map_Changes). Reads its number. 0 to 127 last and are done
+C4:154F head Script command $23: runs a change of the map (Map_Changes). Reads its number. 0 to 127 last and are done
 C4:154F head only once: their bit of keptChanges is set. 128 to 255 take away the bit of the change 128 lower and are
 C4:154F head done only when it was set. From 256 on the change is temporary, and its bit of temporaryChanges is set
 C4:154F head unless bit 1 of its list is. For a change of another map only the bit is set or taken; it is done when that
@@ -24,21 +24,21 @@ C4:177A head Clobbers A, X, Y, $00, $02-$04, $06-$0A, $10, $11; keeps $0C-$0F, D
 C4:18A0 head One cell of Map_ApplyChange. In: X = place of the entry (offset of the cell, metatile), $00 = 3 front, 2
 C4:18A0 head ground, 1 third layer, $0C and $10 = what is added for groundKinds and for the layer, DB = $7F, D = 0,
 C4:18A0 head 16-bit index registers, any width of A. Clobbers A, Y, $02; keeps X and all flags.
-C4:1A8F head Script command 31: puts a metatile into a cell. Reads the layer (1 front, 2 ground, else third), x, y and
+C4:1A8F head Script command $1F: puts a metatile into a cell. Reads the layer (1 front, 2 ground, else third), x, y and
 C4:1A8F head the number of the metatile, and draws the layer again; for the ground layer groundKinds follows the
 C4:1A8F head metatile, and bit 7, the zone, stays. The width of the ground layer is used for all three. In: Y = place in
 C4:1A8F head the script, DB = $7E, D = 0, 16-bit index registers. 16-bit A. Out: Y behind the command, 8-bit A. Clobbers
 C4:1A8F head A, X, $00-$13, $16, $17, $1C-$23, $2E-$31.
-C4:1B07 head Script command 32: fills a rectangle of cells with a metatile. Reads the layer (as Map_SetCell), x and y of
+C4:1B07 head Script command $20: fills a rectangle of cells with a metatile. Reads the layer (as Map_SetCell), x and y of
 C4:1B07 head the first cell, x and y of the last, and the metatile. A fault of the game: for the ground layer the
 C4:1B07 head attributes of the metatile are kept in $0C, but groundKinds gets x of the first cell ($02) instead, and
 C4:1B07 head always in the first cell of the rectangle. In, out, clobbers: as Map_SetCell.
 C4:1BB9 head Draws a layer again and copies it to VRAM in the next blank. Nothing is done for a layer that moves by
 C4:1BB9 head itself. Called with jsl. In: $00 = 1 front, 2 ground, else third layer; D = 0, DB = $7E, 16-bit index
 C4:1BB9 head registers, any width of A. Clobbers A, X, $00-$13, $16, $17, $20-$22, $2E-$31; keeps Y, DB and all flags.
-C4:1EB2 head Script command 54: takes the zone from a cell. Reads x and y. In: Y = place in the script, DB = $7E, D = 0,
+C4:1EB2 head Script command $36: takes the zone from a cell. Reads x and y. In: Y = place in the script, DB = $7E, D = 0,
 C4:1EB2 head 16-bit index registers. Out: Y behind the command, 8-bit A. Clobbers A, X, $00, $01, $10-$12, $20-$23.
-C4:1EEE head Script command 55: takes the zones from a rectangle of cells. Reads x and y of the first and of the last
+C4:1EEE head Script command $37: takes the zones from a rectangle of cells. Reads x and y of the first and of the last
 C4:1EEE head cell. In, out: as Map_RemoveZone. Clobbers A, X, $00-$03, $10-$12, $20-$23.
 C6:6E4B head Loads what all maps have in common, and forgets which script, tiles and colours are in memory, so that the
 C6:6E4B head next map loads all of its own: two blocks of tiles, two rows of sprite colours, and the colours 0 to 15 for

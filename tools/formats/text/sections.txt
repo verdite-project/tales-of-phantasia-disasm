@@ -1,0 +1,26 @@
+# What the numbers of the texts stand for: set | first | last | what | the code that shows it (docs/formats/text.md).
+# `python tools/formats/text/cli.py uses` compares it with the numbers that the code holds.
+short | 1000 | 1033 | words of the sound test | C0:C79E, C0:CA62-CCBC
+short | 2000 | 2499 | spells and arts, 2000 + number: 2000-2029 the third member, 2030-2053 the second, 2054- calls and what enemies cast | C1:7289, C1:CF3C, C2:DC7C
+short | 2500 | 2506 | what an enemy is weak against, and the words behind it | C1:E958
+short | 3000 | 3318 | items, 2999 + number | C1:741E, C2:225A, C2:28602, C2:8D6F, C2:E7AF, C6:9482 and more
+short | 3400 | 3420 | key items, 3400 + number | C2:3935, C2:BF27, C6:9482
+short | 5001 | 5018 | titles of the members, 5000 + number | C2:8D6F
+short | 10000 | 10063 | names of the songs in the sound test, 10000 + number | C0:CA07
+short | 30000 | 30177 | words of the menus | bank C2, with lists of colour, number, place (C2:7719 and others), C4:8FD6, C6:F04E-F9F4
+short | 31000 | 31006 | family names of the members, 31000 + number | C2:8D6F, C2:A892
+short | 31099 | 31136 | sword arts as they are read, 31100 + number | C2:DC7C
+short | 34997 | 34999 | words for tests; no code shows them |
+short | 50000 | 50173 | enemies, 50000 + number | C1:D144, C1:EA31
+short | 60001 | 60015 | words of the menus and battles; no code shows 60003 | C1:1A2B-1FB0, C1:D144, C1:D34D, C2:9198, C2:AEE7
+short | 61000 | 61019 | orders for the members in battle | C1:1CF2, C2:8D6F
+short | 62004 | 62014 | first names of the members, before the player changes them | C8:8094-8929
+long | 1 | 12 | messages of the battles | C1:0B40-7950
+long | 100 | 136 | sword arts, 100 + number | C1:7201, C1:760A, C1:CFA4, C2:3E21, C2:407F, C2:B130
+long | 200 | 230 | what enemies do | C7:050D-E470
+long | 3000 | 3318 | what an item is, 2999 + number | C2:C89D, C2:E7AF
+long | 3400 | 3420 | what a key item is, 3400 + number | C2:BF27
+long | 3500 | 3565 | what a spell does, 3500 + number | C2:DC7C
+long | 4000 | 4036 | what a sword art does, 4000 + number | C2:DC7C
+long | 30000 | 30102 | headings and messages of the menus, shops, chests and of the end | bank C2, C4:8DE5-8FB0, C6:8CC2, C6:97A1, C6:E9AF-F9F4
+long | 60000 | 60046 | parts that other long texts name with {text N} | C8:EE1C

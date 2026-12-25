@@ -140,7 +140,7 @@ them is not known where the table does not say so. "Noise" is what an empty chip
 | `E8`-`EC` | `E8:0000` table, then the blocks of the 50 scripts up to `EC:C030`; `EC:C031-CFFF` noise; `EC:D000` block of a world map, `EC:FA50`, `EC:FF99` |
 | `ED` | rows of the second, the fourth and the first world (`0000`, `9811`, `E781`), tiles of the world map (`C006`), two small blocks |
 | `EE` | rows of the third world (`0000`), block of a world map (`2123`), tiles in blocks and as they are |
-| `EF` | tiles, `EF:1800` metatiles of the world map, small blocks, `EF:3800` directory of the maps, `EF:370C` attributes of the world map, `EF:7000`-`EFFF` texts and names; noise at `694D-6FFF` and from `F000` |
+| `EF` | tiles, `EF:1800` metatiles of the world map, small blocks, `EF:3800` directory of the maps, `EF:370C` attributes of the world map, `EF:7000`-`F003` texts and names; noise at `694D-6FFF` and from `F000` |
 | `F0` | font, 1 bpp, up to `CBFF`; then noise |
 | `F8`-`FF` | blocks of samples and samples as they are, alternating; `FF:4EA0`-`FF:A136` tiles and small blocks; `FF:A137-DFFF` noise; `FF:E000` block that `C8:0015` loads together with `C9:E000`, records of numbers; noise from `F8B8` |
 | `40` | block `0000`-`A6F6` (a picture, `C4:BEAE`), tiles, code and tiles from `F000` |
