@@ -2,6 +2,7 @@
 
     assets/packed/NNNN.bin          the unpacked bytes of block NNNN (packed_list.py counts them in the order of the ROM)
     assets/packed/directory.bin     the directory of the maps, which is written as source and packed by the build itself
+                                    (block 0000, the groups of enemies, is written as source too)
     assets/packed/world_XXXX.bin    a world map: 256 rows of 128 words, XXXX its place in the ROM
 
 Blocks that another codec rebuilds itself (the songs, sounds and the program of the sound CPU) have no file here.
@@ -20,6 +21,7 @@ for _p in (os.path.dirname(HERE), HERE):
     if _p not in sys.path:
         sys.path.append(_p)
 
+import battle_groups            # noqa: E402
 import map_directory            # noqa: E402
 import packed_list as L         # noqa: E402
 import packing as P             # noqa: E402
@@ -28,8 +30,12 @@ from snesdis import profile     # noqa: E402
 from snesdis.c816 import canon, fa, to_off      # noqa: E402
 
 MANIFEST = os.path.join(profile.current().root, "db", "assets", "packed.txt")
-FIELDS = os.path.join(profile.current().root, "db", "map_directory", "data.txt")
-DIRECTORY = 0x600000            # where the source of the directory is linked (`overlay` in db/modules/packing/trace.txt)
+# the blocks that are written as source: address -> what reads them, where they are linked (`overlay` in db/modules/packing/trace.txt), the
+# name of the file for overlay.py, the folder in db/ and the kind of their pointers, what they are
+SOURCES = {
+    map_directory.ADDRESS: (map_directory, 0x600000, "directory", "map_directory", "ptr24", 3, "the directory of the maps"),
+    battle_groups.ADDRESS: (battle_groups, 0x610000, "groups", "battle_groups", "ptr16 bank=DA", 2, "the block with the groups of enemies"),
+}
 FILLER = 0xFF                   # behind the last block of a piece that became shorter; nothing reads it
 
 
@@ -112,7 +118,7 @@ def fit(blocks, packed, contents, changed):
     size = sum(len(packed[b.number]) - b.size for b in blocks)
     first = min((i for i, b in enumerate(blocks) if b.number in changed), default=0)
     order = [b for b in blocks if b.number in changed] + [b for b in blocks[first:] + blocks[:first][::-1] if b.number not in changed]
-    order = [b for b in order if b.address != map_directory.ADDRESS]
+    order = [b for b in order if b.address not in SOURCES]
     out = []
     while order and size > 0:
         some, order = order[:4 * P.JOBS], order[4 * P.JOBS:]
@@ -141,10 +147,11 @@ def build(top, out):
         else:
             data = _read(path)
         packed[b.number] = rom[b.off:b.end]
-        if b.address == map_directory.ADDRESS:
-            if len(data) != map_directory.SIZE:
-                raise TreeError("%s: the directory of the maps has %d bytes, not %d" % (path, map_directory.SIZE, len(data)))
-            _emit(out, "directory", data)           # the build puts the packed bytes into the range of the block
+        if b.address in SOURCES:
+            module, _place, name, *_rest, what = SOURCES[b.address]
+            if len(data) != module.SIZE:
+                raise TreeError("%s: %s has %d bytes, not %d" % (path, what, module.SIZE, len(data)))
+            _emit(out, name, data)                  # the build puts the packed bytes into the range of the block
         elif data != P.unpack(rom, b.off)[0]:
             new[b.number] = data
     try:
@@ -165,7 +172,7 @@ def build(top, out):
                 if more > 0:
                     before = sum(len(packed[b.number]) for b in part)
                     for b in part:
-                        if b.number not in changed and b.address != map_directory.ADDRESS:
+                        if b.number not in changed and b.address not in SOURCES:
                             tight = P.pack_tight(contents(b))
                             if len(tight) < len(packed[b.number]):
                                 packed[b.number] = tight
@@ -214,15 +221,18 @@ def manifest():
 
 
 def fields():
-    """db/map_directory/data.txt: the pointers of the directory, as rows of addresses in its source."""
-    at = sorted({a for a, _k, _t in map_directory.load(profile.current().read_rom()).pointers()})
-    lines = ["# Where the directory of the maps holds addresses. Written by `python tools/formats/packed/cli.py fields`; what the parts of a record",
-             "# are: tools/formats/map_directory.py, docs/formats/packing.md."]
-    i = 0
-    while i < len(at):
-        n = 1
-        while i + n < len(at) and at[i + n] == at[i] + 3 * n:
-            n += 1
-        lines.append("%s-%s ptr24" % (fa(DIRECTORY + at[i]), fa(DIRECTORY + at[i] + 3 * n)))
-        i += n
-    return "\n".join(lines) + "\n"
+    """{path: text} of db/map_directory/data.txt and db/battle_groups/data.txt: the pointers of these blocks, as rows of addresses in their source."""
+    out = {}
+    for module, place, _name, folder, kind, width, what in SOURCES.values():
+        at = sorted({a for a, _k, _t in module.load(profile.current().read_rom()).pointers()})
+        lines = ["# Where %s holds addresses. Written by `python tools/formats/packed/cli.py fields`; what the parts of a record" % what,
+                 "# are: tools/formats/%s.py, docs/formats/packing.md." % module.__name__]
+        i = 0
+        while i < len(at):
+            n = 1
+            while i + n < len(at) and at[i + n] == at[i] + width * n:
+                n += 1
+            lines.append("%s-%s %s" % (fa(place + at[i]), fa(place + at[i] + width * n), kind))
+            i += n
+        out[os.path.join(profile.current().root, "db", folder, "data.txt")] = "\n".join(lines) + "\n"
+    return out

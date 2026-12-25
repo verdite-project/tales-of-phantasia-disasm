@@ -127,3 +127,6 @@ FF:42D1-100:0000  unsorted  unsorted/bank_ff.s
 # game unpacks it to 7F:0000, where many other things are at other times; its place here is an address that nothing on the cartridge has.
 60:0000-60:B800  packing  packing/map_directory.s  image=mapdirectory
 extra packing map_directory/data.txt
+# The groups of enemies (block C9:E000, to 7F:C000) in the same way.
+61:0000-61:2BE6  packing  packing/battle_groups.s  image=battlegroups
+extra packing battle_groups/data.txt

@@ -281,3 +281,111 @@ ptrimm C3:BBC4 bank=C3
 ptrimm C0:C3CD bank=C0       # the test at C0:C36B: to $4322, $4332, $4342; one bank for all four, C0:C3DF
 ptrimm C0:C3D3 bank=C0
 ptrimm C0:C3D9 bank=C0
+
+# --- routines that take an address
+ptrarg C5:13F2 Y bank=A.lo      # a picture of words: width, height, the words
+ptrarg C5:146F Y bank=A.lo      # pictures of bytes: width, height, a word that is added, the address of the lines
+ptrarg C5:1552 Y bank=A.lo
+ptrarg C5:15E9 Y bank=A.lo
+ptrimm C5:3ED8 bank=C5       # to C5:13F2 by one of two ways
+ptrimm C5:CD58 bank=C5       # Y for C5:1552 or C5:15E9, one of two pictures
+ptrimm C5:CD64 bank=C5
+ptrimm C5:D0D6 bank=C5       # the same
+ptrimm C5:D0E2 bank=C5
+
+# the table of HDMA channel 4, 5, 6 or 7 for the next picture ($141B, $141F, $1421, $141D: C2:6BED), or $43x2 itself; the bank of the channel is C2
+ptrimm C2:2263 bank=C2
+ptrimm C2:235D bank=C2
+ptrimm C2:23AC bank=C2
+ptrimm C2:2477 bank=C2
+ptrimm C2:2502 bank=C2
+ptrimm C2:28CB bank=C2
+ptrimm C2:31B0 bank=C2
+ptrimm C2:34AF bank=C2
+ptrimm C2:761D bank=C2
+ptrimm C2:825C bank=C2
+ptrimm C2:8B80 bank=C2
+ptrimm C2:8C0A bank=C2
+ptrimm C2:92C0 bank=C2
+ptrimm C2:9E73 bank=C2
+ptrimm C2:A088 bank=C2
+ptrimm C2:B041 bank=C2
+ptrimm C2:B127 bank=C2
+ptrimm C2:B307 bank=C2
+ptrimm C6:F297 bank=C2
+ptrimm C6:F754 bank=C2
+ptrimm C6:F764 bank=C2
+ptrimm C6:F8AC bank=C2
+
+# the picture of an object of a battle ($0C of its record, the bank C1 at $0E; drawn by C1:F55B)
+ptrimm C1:1612 bank=C1
+ptrimm C1:16EC bank=C1
+ptrimm C1:1710 bank=C1
+ptrimm C1:175F bank=C1
+ptrimm C1:187A bank=C1
+ptrimm C1:18CF bank=C1
+ptrimm C1:22A6 bank=C1
+ptrimm C1:22E7 bank=C1
+ptrimm C1:2335 bank=C1
+ptrimm C1:2677 bank=C1
+ptrimm C1:26C1 bank=C1
+ptrimm C1:52DE bank=C1
+ptrimm C1:531F bank=C1
+ptrimm C1:536C bank=C1
+ptrimm C1:56F5 bank=C1
+ptrimm C1:573F bank=C1
+ptrimm C1:5954 bank=C1
+ptrimm C1:599E bank=C1
+ptrimm C1:5B02 bank=C1
+ptrimm C1:5B62 bank=C1
+ptrimm C1:60FA bank=C1
+ptrimm C1:6144 bank=C1
+ptrimm C1:6293 bank=C1
+ptrimm C3:0115 bank=C3       # a list of pictures for C3:0000
+
+ptrimm C1:4A0C bank=C1       # through $24 to the same place (C1:4A2E, C1:4C0F)
+ptrimm C1:4A18 bank=C1
+ptrimm C1:4A29 bank=C1
+ptrimm C1:4BED bank=C1
+ptrimm C1:4BF9 bank=C1
+ptrimm C1:4C0A bank=C1
+ptrimm C1:2BCC bank=C1
+ptrimm C0:5BCC bank=C0       # C0:5BEC reads through $88
+
+ptrarg C6:00DC $88 bank=C6      # what a new object does first (`jmp ($0088)` at C6:01D1)
+ptrimm C6:0470 bank=C6       # the same argument, set before another call
+ptrimm C6:4D57 bank=C6
+ptrimm C6:6659 bank=C6
+
+# --- the opening
+ptrfield C0:95A7 ptr16 bank=C0 stride=4 count=11     # a number of a star, a list of pictures (C0:94B7)
+# the lists: sprites (x, y, word; $FFFF) for each second frame, then 0 (C0:9540)
+ptrfield C0:95D1 ptr16 bank=C0 stride=2 count=6
+ptrfield C0:95DF ptr16 bank=C0 stride=2 count=5
+ptrfield C0:95EB ptr16 bank=C0 stride=2 count=5
+ptrfield C0:95F7 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9601 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:960B ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9615 ptr16 bank=C0 stride=2 count=6
+ptrfield C0:9623 ptr16 bank=C0 stride=2 count=5
+ptrfield C0:962F ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9639 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9643 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9F88 ptr16 bank=C0 stride=2 count=22     # the lines of text (C0:98EC), then 0
+
+# --- pictures of the scenes: pieces of a list for each side and state, 0 none (C4:77CC, 79DB); the code takes the start of the lists off (C4:77D1)
+ptrfield C2:BF0F ptr24 stride=3 count=5     # colours of a figure for each of its pictures (C2:BE14), none for number 5
+ptrfield C2:BF21 ptr24 stride=3 count=2
+ptrfield C4:7D30 ptr16 bank=C4 stride=2 count=5
+ptrfield C4:7D3C ptr16 bank=C4 stride=2 count=5
+ptrfield C4:7D48 ptr16 bank=C4 stride=2 count=5
+ptrfield C4:7D54 ptr16 bank=C4 stride=2 count=5
+ptrimm C4:77D1 bank=C4
+ptrimm C4:79E0 bank=C4
+unit C4:7D60-C4:7DE4
+
+# --- texts found by their number: a list of numbers up to 0, and at the same place of a second one the distance from the first text
+ptrimm C9:D830 bank=EF       # numbers EF:8A8E, distances EF:9206
+ptrimm C9:D858 bank=EF       # numbers EF:E5DA, distances EF:EAF0
+unit EF:7000-EF:8A8E
+unit EF:997C-EF:E5DA

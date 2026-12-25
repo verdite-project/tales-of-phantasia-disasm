@@ -126,6 +126,12 @@ without gaps up to `$B358`, except for 12 bytes at `$1627`; two maps have the sa
 The build has the directory as source (`db/modules.txt`, `image=mapdirectory`; an `overlay` of the toolkit at the fictitious address
 `60:0000`), so its 2,227 pointers follow the blocks, and packs it again.
 
+### The groups of enemies
+
+The block `C9:E000` is written as source in the same way (`image=battlegroups`, address `61:0000`), for it has 1,116 addresses of colours in bank `$DA`.
+`C8:0002` unpacks it to `7F:C000` at the start of a battle. Its first 372 words are the offsets of the records, chosen by `$03C0`. A record has 7 bytes for each
+enemy (kind, a byte, x, y, a byte), a byte 0, one more byte, and the addresses of three sets of colours. `python tools/formats/battle_groups.py` reads it.
+
 ### Is the list complete?
 
 - 186 chains of blocks follow one another without a gap; the archive of the maps, `4C:0000-5E:D5BF`, is full but for a few bytes at the ends of the banks.
@@ -146,7 +152,7 @@ them is not known where the table does not say so. "Noise" is what an empty chip
 |---|---|
 | `C0`-`C2`, `C4`-`C8` | code and tables, not yet parted; noise from `C2:F200`, `C8:F900`. `C0:2AB9` table of sounds, `C1:EB3E` and `C2:8D57` and `C6:6BEF` tables of blocks |
 | `C3` | code of the scenes of the fights from `C3:AE31` on; before it records of 8 bytes with addresses of tiles in `CB`-`E0`, `FF` and `40`-`4B`; noise from `C3:EC00` |
-| `C9` | code and tables; `C9:DA44-DFFF` noise, `C9:E000` block: offsets, chosen by `$03C0`, and records (`C8:0033`); noise from `F82F` |
+| `C9` | code and tables; `C9:DA44-DFFF` noise, `C9:E000` the groups of enemies; noise from `F82F` |
 | `CA` | code, among it the world map; noise from `CA:F200` |
 | `CB` | `CB:0000` worlds, tables up to `2FFF`; tiles from `3000` |
 | `CC` | tiles |

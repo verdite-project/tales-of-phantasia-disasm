@@ -76,3 +76,4 @@ CA:9C2E local count
 
 # The unpacked directory of the maps
 60:0000 table MapDirectory
+61:0000 table BattleGroups

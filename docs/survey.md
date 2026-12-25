@@ -87,6 +87,7 @@ the first control) through an address taken from other data.
 | C2:68FE-6B1B | tiles for windows and places in menus | C2:B7C7, C2:48B2, C2:3E9A |
 | C2:8A29-8B48 | texts of a menu as `C8:EDF0` writes them, in front their addresses | C2:8931 |
 | C2:E8BE-EB04 | the number of a picture for each thing: up to $18F at `E9B1`, from $190 on at `EAF0`. No code names `E8BE-E9B0` | C2:BEC8 |
+| C1:6824-6CA0 | pictures and groups of sprites for the marks and cursors of a battle; the pixels of some are at `40:F1C0-FD5F`, seen in bank 00 | C1:1612, C1:5A7D, C1:67A1 |
 | C3:0400-206D, 2366, 26F8, 29CF, 2BEA, 30FF-ABE1 | lists of pictures for figures: words with the start of each list, then the steps, read by C3:0000 | C3:0068 ... C3:3099 |
 | C3:B1E1-B32F | an address for each picture behind a battle, and blocks of $1A and $24 bytes that are copied as a whole | C3:B186, C3:BBCD |
 | C3:E84B-EBFF | the angle for a quotient, and sine curves | C3:E432, C3:E484 |
@@ -94,7 +95,7 @@ the first control) through an address taken from other data.
 | C4:7D0A-7E17 | places and lengths for the pictures of scenes | C4:7BA6 |
 | C4:C959-CF58 | three tables of 128 colours for the lines of the picture (HDMA), four bytes each | C4:C899, C4:C8B1, C4:C8C8 |
 | C4:FB3E-FCC3 | places and groups of sprites of a scene | C4:F9E1, C4:FA08 |
-| C5:69E9-86CD | pictures out of tiles for effects: width, height, words; and lines of brightness (`69FF`) | C5:148A*, C5:2B1C |
+| C5:69E9-86CD, F119-FFF3 | pictures out of tiles for effects: width, height, words (`tools/formats/tile_pictures.py`); and lines of brightness (`69FF`). No constant names the 128 bytes at `F74E` | C5:148A*, C5:2B1C, C5:91E0 .loword(data_C5F534)  # ptrarg Y of the call at C5:91E6 |
 | C6:283B-2954, 5DB4, 6165, 6D12, C494 | groups of sprites, and places for them | C6:27A1, C6:5DA3, C6:6CFD, C6:C2A4 |
 | C7:FD5E-FF9D | sine, 256 steps for a circle, and the first quarter again | C4:7F0B, CA:A492 |
 | C8:068E-0CF9, 0E60-8093 | lists of pictures for figures, as in C3 | C8:067B, C8:0D0F |
@@ -102,7 +103,7 @@ the first control) through an address taken from other data.
 | C8:CB09-D236 | codes of letters to tiles | C8:C9E8 |
 | C9:0FE5, 120F, 181E, 2261, 290D, 2B7C-BF92, C0AC-CEF1 | lists of pictures for figures, as in C3 | C9:0FA9 ... C9:2B65, C9:C095 |
 | CA:A01F-A225 | tiles of the world map | CA:9F5F |
-| CA:A671-F25F | outside the battles, for each kind of figure: a word with the start of its records of 6 bytes, the records (`A693` on), then groups of sprites of any length | C2:03EC, C4:09F2, C6:016B |
+| CA:A671-F24E | outside the battles, for each of 256 kinds of figure: a word with the start of its record (`A693` on), then the records: 6 bytes for the kind, 6 for each picture (`tools/formats/field_figures.py`) | C2:03EC, C4:09F2, C6:016B |
 
 Banks CB to FF and 41 to 5F have no code. CB has the records of the four worlds and the tables behind them (`CB:0000-2FFF`), read from CA and C4;
 what lies in the others stands in the tables of [packing.md](formats/packing.md#what-the-banks-hold).
@@ -122,12 +123,10 @@ addresses have many bits set and those at odd ones few, or the other way round, 
 | C7:FF9E | C7:FFFF | |
 | C8:F94F | C8:FFFF | |
 | C9:DA44 | C9:DFFF | `C9:E000` is a packed block; behind it, from `F82F`, the same again |
-| CA:F260 | CA:FFFF | about; behind the groups of sprites |
+| CA:F24F | CA:FFFF | behind the pictures of the last figure |
 | 40:F186 | 40:FFAF | with pieces of tiles in between, about `F5C0-FF7F`; the same bytes in C0 |
 
 No code names a byte in these ranges, and none was read in the run above. They are not `filler` lines yet: a moved build does not use them.
-
-`C5:F118-FFFF` is no such noise. It has pictures out of tiles in the form of `C5:69E9`, but no code names them.
 
 ## Code that nothing reaches
 

@@ -4,7 +4,8 @@
 
 Changes 64 bytes in the middle of one block of the background pictures (D6:0000) and of three blocks of the map archive, so that these no longer pack as
 well as before, builds with --mod, and reads the new ROM: every block of this codec, at the address the linker gave it, must unpack to its
-file, and every pointer in the directory of the maps must lead to the block it led to before. Without the emulator.
+file, and every pointer in the directory of the maps must lead to the block it led to before, every one in the groups of enemies, of which
+one is changed as well, to the same colours. Without the emulator.
 """
 import argparse
 import os
@@ -20,6 +21,7 @@ for _p in (ROOT, os.path.join(ROOT, "tools"), os.path.dirname(HERE), HERE):
     if _p not in sys.path:
         sys.path.append(_p)
 
+import battle_groups            # noqa: E402
 import map_directory            # noqa: E402
 import packed_list as L         # noqa: E402
 import packedtree as T          # noqa: E402
@@ -57,6 +59,14 @@ def mod(build):
         shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(os.path.dirname(T.assets_dir()), tree)
     change(tree, chosen)
+    groups = [b for b in blocks if b.address == battle_groups.ADDRESS]
+    for b in groups:
+        with open(os.path.join(tree, "packed", T.file_name(b)), "r+b") as f:
+            old_groups = battle_groups.Groups(bytearray(f.read()))
+            at = old_groups.starts[1] + 1               # the byte behind the kind of the first enemy
+            old_groups.data[at] ^= 1
+            f.seek(0)
+            f.write(old_groups.data)
     r = subprocess.run([sys.executable, "tools/build.py", "--build-dir", build, "--mod", "--map", "--assets", tree], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("packedtest: the build failed\n" + (r.stdout + r.stderr)[-2000:])
@@ -69,7 +79,7 @@ def mod(build):
         a = place[b.address] = labels.get(b.name) or labels["__mod_%06X" % b.address]     # the name a changed build gives to places without a label
         moved += a != b.address
         path = os.path.join(tree, "packed", T.file_name(b))
-        if b.address != map_directory.ADDRESS:
+        if b.address not in T.SOURCES:
             with open(path, "rb") as f:
                 if P.unpack(new, to_off(a))[0] != f.read():
                     wrong.append("%s at %06X unpacks to other bytes" % (b.name, a))
@@ -83,6 +93,14 @@ def mod(build):
         followed += a != a2
         if (at, kind) != (at2, kind2) or not good:
             wrong.append("the pointer at $%X of the directory (%s) leads to %06X" % (at, kind, a2))
+    for b in groups:
+        now = battle_groups.Groups(P.unpack(new, to_off(place[b.address]))[0])
+        fields = {i for at, _k, _a in old_groups.pointers() for i in (at, at + 1)}
+        if any(x != y for i, (x, y) in enumerate(zip(old_groups.data, now.data, strict=True)) if i not in fields):
+            wrong.append("%s unpacks to other bytes" % b.name)
+        for (at, _k, a), (_at2, _k2, a2) in zip(old_groups.pointers(), now.pointers(), strict=True):
+            if old[to_off(a):to_off(a) + 32] != new[to_off(a2):to_off(a2) + 32]:
+                wrong.append("the pointer at $%X of the groups of enemies leads to %06X" % (at, a2))
     print("\n".join(wrong[:20]))
     print("packedtest mod: %d of %d blocks at another address, %d of %d pointers of the maps changed, %d wrong" % (moved, len(blocks), followed, len(maps), len(wrong)))
     return int(bool(wrong) or not moved or not followed or len(new) != len(old))

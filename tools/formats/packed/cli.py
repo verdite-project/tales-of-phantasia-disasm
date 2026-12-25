@@ -4,7 +4,7 @@
     python tools/formats/packed/cli.py build    [--assets assets/packed] [--build-dir build/packed]
     python tools/formats/packed/cli.py verify   [--build-dir build/packed]     both, in a fresh directory, and the comparison with the ROM
     python tools/formats/packed/cli.py manifest                                write db/assets/packed.txt
-    python tools/formats/packed/cli.py fields                                  write db/map_directory/data.txt
+    python tools/formats/packed/cli.py fields                                  write db/map_directory/data.txt and db/battle_groups/data.txt
 """
 import argparse
 import os
@@ -58,10 +58,10 @@ def main():
         elif a.command == "verify":
             return verify(a.build_dir)
         else:
-            path, text = (T.MANIFEST, T.manifest()) if a.command == "manifest" else (T.FIELDS, T.fields())
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8", newline="\n") as f:
-                f.write(text)
+            for path, text in ({T.MANIFEST: T.manifest()} if a.command == "manifest" else T.fields()).items():
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(text)
     except (T.TreeError, P.PackError) as e:
         raise SystemExit("error: %s" % e)
     return 0
