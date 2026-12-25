@@ -3,8 +3,8 @@
 
 # Whole routines of the game that no jump, table or far address in the ROM leads to (tier 2 and 3 in db/seeds.txt and seeds.auto.txt)
 C0:0269  code   Unused_IrqBottom
-C0:1F26  code   sub_C01F26
-C0:214E  code   sub_C0214E
+C0:1F26  code   Sound_SendCommandLocked
+C0:214E  code   Sample_SendTriples
 C0:4912  code   Unused_HealerReturn
 C0:85B1  code   Title_PutStar
 C0:9A7D  code   Title_MakeTurnFar
@@ -55,13 +55,13 @@ C3:B61A  code   Unused_MapLowSwapped
 C3:E54C  code   Unused_MultiplyPpu
 C3:E670  code   Unused_SquareRoot
 C3:E6F7  code   Unused_RandomSimple
-C4:04FD  code   sub_C404FD
-C4:81BC  code   sub_C481BC
-C4:F7FC  code   sub_C4F7FC
-C5:119A  code   sub_C5119A
-C5:11DD  code   sub_C511DD
-C5:D118  code   sub_C5D118
-C6:4E31  code   sub_C64E31
+C4:04FD  code   Script_DivideLongsKeep
+C4:81BC  code   Unused_LoadBlock211
+C4:F7FC  code   FireFlickers_Unused
+C5:119A  code   Effect_CountRestAtHero
+C5:11DD  code   Effect_CountRestAtDouble
+C5:D118  code   Origin_DrawBeamStart
+C6:4E31  code   UnusedSprites_Draw
 C6:A192  code   Unused_AddFrontX
 C6:A197  code   Unused_AddFrontY
 C6:A19C  code   Unused_AddGroundX
@@ -75,17 +75,17 @@ C6:A1D0  code   Unused_SubtractGroundY
 C6:A1D5  code   Unused_SubtractThirdX
 C6:A1DA  code   Unused_SubtractThirdY
 C6:DBFD  code   Unused_ZoneReturn
-C7:0B2F  code   sub_C70B2F
-C7:1020  code   sub_C71020
-C7:1106  code   sub_C71106
-C7:113E  code   sub_C7113E
-C7:2671  code   sub_C72671
-C7:7AED  code   sub_C77AED
-C7:9DE7  code   sub_C79DE7
-C7:DEE8  code   sub_C7DEE8
-C7:E610  code   sub_C7E610
-C7:EB2E  code   sub_C7EB2E
-C7:EB46  code   sub_C7EB46
+C7:0B2F  code   Enemy_MoveLongFar
+C7:1020  code   Enemy_BurnFar
+C7:1106  code   Enemy_PoisonFar
+C7:113E  code   Enemy_ReckonFar
+C7:2671  code   Enemy_TakeHitAsBigFar
+C7:7AED  code   GazeHound_Decide
+C7:9DE7  code   Gnome_ChooseSpell
+C7:DEE8  code   FeatheredDhaos_Jumps
+C7:E610  code   Missile_IsKind4COut
+C7:EB2E  code   Enemy_TakeHitCall
+C7:EB46  code   Enemy_MoveOnGroundCall
 C8:8266  code   Unused_SetUpHero
 C8:836C  code   Unused_SetUpArcher
 C8:8428  code   Unused_SetUpKind5
@@ -93,12 +93,12 @@ C8:8510  code   Unused_SetUpSummoner
 C8:8605  code   Unused_SetUpWitch
 C8:8708  code   Unused_SetUpHealer
 C8:F88E  code   Unused_WindowSetPoint
-C9:D23F  code   sub_C9D23F
-C9:D24F  code   sub_C9D24F
-CA:18F4  code   sub_CA18F4
-CA:3287  code   sub_CA3287
-CA:4CB0  code   sub_CA4CB0
-CA:710D  code   sub_CA710D
+C9:D23F  code   Text_DrawLargeNewLine
+C9:D24F  code   Text_DrawLongNumber
+CA:18F4  code   Missile_SpellAtEnemyCounted
+CA:3287  code   Missile_Nothing
+CA:4CB0  code   Missile_StopClod
+CA:710D  code   Missile_SinkKnife
 CA:9068  code   Unused_FinishFlight
 
 # Entries behind the first of a table of code that the index reaches (db/seeds.txt, `codetable` with `stride`)
