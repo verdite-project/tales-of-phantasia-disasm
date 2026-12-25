@@ -1,8 +1,8 @@
 # Tales of Phantasia (Super Famicom, Japan): disassembly
 
 A disassembly of *Tales of Phantasia* for the Super Famicom, the Japanese release of 1995, as ca65 assembly source. Assembled and
-linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Work in progress: see
-[Where it stands](#where-it-stands).
+linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Every routine is named and described,
+the data are files that can be changed, and the ROM can be moved: see [Where it stands](#where-it-stands).
 
 - **You need your own ROM.** This repository contains no ROM and no game data. What is not code is extracted from your ROM
   into the gitignored `assets/` and `build/`.
