@@ -60,7 +60,7 @@ What each button does in each of the 86 states. A name without a module begins w
 | `$0F` | `AT_GIVE` | confirm `GiveConfirm`; cancel `GiveCancel`; target `ItemsChangeView`; left `GiveLeft`; right `GiveRight` |
 | `$10` | `AT_FOOD` | confirm `FoodConfirm`; cancel `FoodCancel`; up `FoodLeft`; down `FoodRight` |
 | `$11` | `AT_ORDER_SWAP` | confirm `SwapBegin`; cancel `BackToMain`; down `OrderToParty`; left `OrderToRestore`; right `OrderToOk` |
-| `$12` | `AT_FITTING` | confirm `FittingChoose`; cancel `EquipListCancel`; target `SwapElements`; L `FittingPageUp`; R `FittingPageDown`; up `FittingUp`; down `FittingDown` |
+| `$12` | `AT_FITTING` | confirm `FittingChoose`; cancel `EquipListCancel`; target `FittingChangeView`; L `FittingPageUp`; R `FittingPageDown`; up `FittingUp`; down `FittingDown` |
 | `$13` | `AT_ASK_FIRST` | confirm `AskMemberConfirm`; cancel `AskMemberCancel`; up, down `AskToThird`; left, right `AskToSecond` |
 | `$14` | `AT_ASK_SECOND` | confirm `AskMemberConfirm`; cancel `AskMemberCancel`; up, down `AskToFourth`; left, right `AskToFirst` |
 | `$15` | `AT_ASK_THIRD` | confirm `AskMemberConfirm`; cancel `AskMemberCancel`; up, down `AskToFirst`; left, right `AskToFourth` |
@@ -69,11 +69,11 @@ What each button does in each of the 86 states. A name without a module begins w
 | `$18` | `AT_EQUIP_BEST` | confirm, down `EquipChoose`; cancel `BackToMain`; left `EquipToTakeOff`; right `EquipToPutOn` |
 | `$19` | `AT_STATUS` | confirm `StatusConfirm`; cancel `BackToMain`; up `StatusUp`; down `StatusDown`; left `StatusPrevious`; right `StatusNext` |
 | `$1A` | `AT_EQUIP_MEMBER` | confirm `BestEquipment`; cancel `EquipCancel`; up `EquipToLastPlace`; down `EquipToFirstPlace`; left `EquipLeft`; right `EquipRight` |
-| `$1B` | `AT_EQUIP_PLACES` | confirm `OpenFitting`; cancel `EquipCancel`; target `SwapElements`; up `EquipPlaceUp`; down `EquipPlaceDown` |
+| `$1B` | `AT_EQUIP_PLACES` | confirm `OpenFitting`; cancel `EquipCancel`; target `FittingChangeView`; up `EquipPlaceUp`; down `EquipPlaceDown` |
 | `$1C` | `AT_ORDER_RESTORE` | confirm `OrderRestore`; cancel `BackToMain`; down `OrderToParty`; left `OrderToOk`; right `OrderRightOfRestore` |
 | `$1D` | `AT_ORDER_PARTY` | confirm `OrderPickUp`; cancel `OrderPutBack`; up `OrderToOk`; left `OrderLeft`; right `OrderRight` |
 | `$1E` | `AT_ITEMS_LIST` | confirm `ItemsConfirm`; cancel `ItemsCancel`; target `ItemsChangeView`; L `ItemsPageUp`; R `ItemsPageDown`; up `ItemsUp`; down `ItemsDown`; left `ItemsLeft`; right `ItemsRight` |
-| `$1F` | `AT_TAKE_OFF_PLACES` | confirm `TakeOff`; cancel `EquipCancel`; target `SwapElements`; up `TakeOffUp`; down `TakeOffDown` |
+| `$1F` | `AT_TAKE_OFF_PLACES` | confirm `TakeOff`; cancel `EquipCancel`; target `FittingChangeView`; up `TakeOffUp`; down `TakeOffDown` |
 | `$20` | `AT_ORDER_CARRY` | confirm `OrderPutDown`; cancel `OrderWalkBack`; left `OrderWalkLeft`; right `OrderWalkRight` |
 | `$21` | `AT_TEXT_SPEED` | cancel `BackToMain`; up `SettingToOk`; down `SettingToConfirm`; left `TextSpeedDown`; right `TextSpeedUp` |
 | `$22` | `AT_TOP_RED` | cancel `BackToMain`; up `SettingFromBelow`; down `SettingToTopGreen`; left `ColourLess`; right `ColourMore` |
@@ -124,10 +124,10 @@ What each button does in each of the 86 states. A name without a module begins w
 | `$4F` | `AT_SELL_LIST` | confirm `ListConfirm`; cancel `ListCancel`; target `ChangeView`; L `PageUp`; R `PageDown`; up `Up`; down `Down`; left `Less`; right `More` |
 | `$50` | `AT_SHOP_YES` | confirm `Pay`; cancel `PayCancel`; L `PageUpAsked`; R `PageDownAsked`; up `UpAsked`; down `DownAsked`; left, right `PayOtherChoice` |
 | `$51` | `AT_SHOP_NO` | confirm, cancel `PayCancel`; L `PageUpAsked`; R `PageDownAsked`; up `UpAsked`; down `DownAsked`; left, right `PayOtherChoice` |
-| `$52` | `AT_SWAP_FIRST` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFourth`; left, right `SwapToFirst` |
-| `$53` | `AT_SWAP_SECOND` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFirst`; left, right `SwapToFourth` |
-| `$54` | `AT_SWAP_THIRD` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToSecond`; left, right `SwapToThird` |
-| `$55` | `AT_SWAP_FOURTH` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToThird`; left, right `SwapToSecond` |
+| `$52` | `AT_SWAP_SECOND` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFourth`; left, right `SwapToFirst` |
+| `$53` | `AT_SWAP_THIRD` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFirst`; left, right `SwapToFourth` |
+| `$54` | `AT_SWAP_FOURTH` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToSecond`; left, right `SwapToThird` |
+| `$55` | `AT_SWAP_FIRST` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToThird`; left, right `SwapToSecond` |
 
 <!-- end of buttons -->
 

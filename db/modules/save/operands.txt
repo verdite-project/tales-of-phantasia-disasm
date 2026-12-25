@@ -1,0 +1,5 @@
+# The eight bytes of the name
+C0:E514 Fighter::nameLetters
+C0:E51A Fighter::nameLetters+2
+C0:E520 Fighter::nameLetters+4
+C0:E526 Fighter::nameLetters+6

@@ -98,7 +98,7 @@ C0:99D7 routine Title_NameFromBelow
 C0:99F9 routine Title_NameStayB
 C0:9A1A routine Title_NameToRight
 C0:9A5B routine Title_MakeTurn
-C0:9A7D routine Title_MakeTurnFar
+C0:9A7D routine Title_UnusedTurn
 C0:9A80 entry Title_MakeTurnAny
 C0:9B62 routine Title_MakeTurn0
 C0:9BA3 routine Title_MakeTurn270

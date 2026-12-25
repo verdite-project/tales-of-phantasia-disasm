@@ -14,7 +14,8 @@ C2:21AD-C2:2216 X=MenuObject:skills
 C2:2234-C2:2250 X=MenuObject:items
 C2:229F-C2:22CA X=MenuObject:items Y=Fighter:member
 C2:2320-C2:237D X=MenuObject:skills
-C2:2386-C2:25A9 X=MenuObject:items
+C2:2386-C2:2544 X=MenuObject:items
+C2:2545-C2:25A9 X=MenuObject:skills
 C2:25B1-C2:28F7 X=MenuObject:items Y=Fighter:member
 C2:2945-C2:2952 X=Fighter:member
 C2:2A14-C2:2A1F X=MenuObject:items

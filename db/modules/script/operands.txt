@@ -1,0 +1,11 @@
+# X is an object of the map
+C4:3987 $7E0000+MapObject::xPos
+C4:398F $7E0000+MapObject::yPos
+C4:3A59 $7E0000+MapObject::xPos
+C4:3A60 $7E0000+MapObject::yPos
+C4:3BF7 $7E0000+MapObject::xPos
+C4:3BFF $7E0000+MapObject::yPos
+# Y is the record of a member
+C4:290C Fighter::accessory2
+C4:2913 Fighter::accessory2
+C4:2A1B Fighter::accessory2

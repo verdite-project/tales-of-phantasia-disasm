@@ -23,10 +23,10 @@ C2:1E3D head Flute in the bag: each of the ten buttons plays a note, effects $13
 C2:1E3D head together. The buttons are the fixed ones, not those of the settings. In: X = MenuObject, 16-bit A and index.
 C2:1E3D head Clobbers A, $00-$01, cells of the sound.
 C2:1EFC head Things, a member is chosen for a piece of equipment, confirm. When none is left in the bag text $7574 says so.
-C2:1EFC head The member must be able to wear it (Thing wearers against a table at C4:305E). Its kind decides the place: 1 to
-C2:1EFC head 7 worn, 8 worn1, 9 worn2, $0A worn3, $0B worn4, others accessory1, or accessory2 when only that one is empty.
-C2:1EFC head Bag_PutOn does it; refused when it carries. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16
-C2:1EFC head bits wide. Clobbers A, X, Y, cells of $00-$31, $88-$8A, cells of the sound.
+C2:1EFC head The member must be able to wear it (Thing wearers against FlagMasks). Its kind decides the place: 1 to 7 worn, 8
+C2:1EFC head worn1, 9 worn2, $0A worn3, $0B worn4, others accessory1, or accessory2 when only that one is empty. Bag_PutOn
+C2:1EFC head does it; refused when it carries. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide.
+C2:1EFC head Clobbers A, X, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C2:1FFF head Things, choice of who gets it, left: the member before, places 3 to 0 in a ring. Empty places and members who
 C2:1FFF head are absent are passed over. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, Y, $00-$07,
 C2:1FFF head cells of the sound.
@@ -36,10 +36,10 @@ C2:203B head Sends the cursor to the member in place: 56 pixels for each. In: X 
 C2:203B head index. Out: 8-bit A. Clobbers A, $00-$07, cells of the sound.
 C2:2053 head Spells of a member, confirm: casts one outside of a battle. Only the member of kind 2 can. Refused with a text
 C2:2053 head when the member is petrified, paralysed or dead ($0E of ailments; text $757B) or has too few TP (text $757A),
-C2:2053 head and without one for a spell that is not known, or that only battles have (Menu_SpellFlags). $28 = TP that it
-C2:2053 head costs after Menu_ReckonSpellCost; the routine of Menu_SpellRoutines for it goes on and takes them. In: X =
-C2:2053 head MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, cells of $00-$30, $88-$8A,
-C2:2053 head cells of the sound.
+C2:2053 head and without one for a spell that only battles have (Menu_SpellFlags); for one that is not known nothing happens
+C2:2053 head at all. $28 = TP that it costs after Menu_ReckonSpellCost; the routine of Menu_SpellRoutines for it goes on and
+C2:2053 head takes them. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, cells
+C2:2053 head of $00-$30, $88-$8A, cells of the sound.
 C2:2151 head What a spell costs a member. In: A = cost of the spell (8 bits), Y = Fighter, DB = $7E, 16-bit index. Out: $28 =
 C2:2151 head cost, a word: with thing $116 as an accessory two thirds of it, with thing $50 half, at least 1. Clobbers A,
 C2:2151 head $29.
@@ -94,10 +94,10 @@ C2:25AD head List of the things, confirm. $1E = place in the bag from here on. W
 C2:25AD head (transmuting), another thing for the thing under the cursor. Else, by its record: food (Thing food) asks "yes"
 C2:25AD head or "no" to put it into the food bags, unless the party has none or all are full (text $7572); a piece of
 C2:25AD head equipment (Thing kind) asks which member gets it; any other goes to Menu_UseThing. In: X = MenuObject, DB = $7E,
-C2:25AD head 16-bit index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, $00-$19, $1C-$25, $28-$29, $2E-$31, $88-$8A, cells of
+C2:25AD head 16-bit index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, $00-$19, $1C-$25, $28-$29, $2E-$31, $88-$8B, cells of
 C2:25AD head the sound.
 C2:29E8 head Head of the things, confirm: sorts the bag in the way sortKind when two or more places are taken. It only asks
-C2:29E8 head for it (sortWait 3, 7E:201E = 15); Menu_StepItems sorts. For the sort by name text $7552 says that it takes
+C2:29E8 head for it (sortWait = 3, sortPause = 15); Menu_StepItems sorts. For the sort by name text $7552 says that it takes
 C2:29E8 head time. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, $00-$05,
 C2:29E8 head $10-$19, $20-$21, $2E-$30, $88-$8A, cells of the sound.
 C2:2A8D head Status, up: scrolls the list of the hero's arts by $48 pixels when it is at the end. In: X = MenuObject, DB =
@@ -138,8 +138,8 @@ C2:2DDF head $7590 when there are 15), and the total must not exceed the money. 
 C2:2DDF head MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, cells of $00-$31, $88-$8A,
 C2:2DDF head cells of the sound.
 C2:2EEC head Writes the number of the row under the cursor and the total. In: Y = row in the list, a word, X = MenuObject,
-C2:2EEC head $04 = row of the page, DB = $7E, 16-bit index. More than 9,999,999 is shown as that. Out: 16-bit A. Clobbers A,
-C2:2EEC head X, Y, cells of $00-$2B, cells of the sound.
+C2:2EEC head $04 = the same row, DB = $7E, 16-bit index. More than 9,999,999 is shown as that. Out: 16-bit A. Clobbers A, X,
+C2:2EEC head Y, cells of $00-$2B, cells of the sound.
 C2:2F54 head Shop, up in the list: one row up; at the top of the window the list scrolls (shopScrollRest 16 pixels). In: X =
 C2:2F54 head MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, Y, cells of $00-$31, cells of
 C2:2F54 head the sound.
@@ -195,8 +195,8 @@ C2:38C3 head Shop, choice at the head: to "sell" (state $4C). In: X = MenuObject
 C2:38C3 head Clobbers A, Y, $00-$07, $10-$11, cells of the sound.
 C2:38D6 head Shop, choice at the head: to "leave" (state $4D). In: X = MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit
 C2:38D6 head A. Clobbers A, Y, $00-$07, $10-$11, cells of the sound.
-C2:38E9 head Clears the text line when it says something (redraw). In: X = MenuObject, DB = $7E, 16-bit index. Clobbers A, Y,
-C2:38E9 head $00-$05, $10-$11.
+C2:38E9 head Clears the text line when it says something (messageShown). In: X = MenuObject, DB = $7E, 16-bit index. Clobbers
+C2:38E9 head A, Y, $00-$05, $10-$11.
 C2:390C head Things of the story, cancel: back to the head of the page. In: X = MenuObject, DB = $7E, 16-bit A and index.
 C2:390C head Out: A 8 or 16 bits wide. Clobbers A, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C2:3935 head Head of the things, confirm on "things of the story": writes the names of those the party has (bits of keyItems)
@@ -360,7 +360,7 @@ C2:4A4B head Clobbers A, Y, $00-$07, $10-$13, $20-$21, cells of the sound.
 C2:4A99 head Name entry, up in the table of letters: one row up, or the table scrolls by a row, three pixels a frame. In: X =
 C2:4A99 head MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, Y, $00-$07, $1E-$21, cells of the sound.
 C2:4B32 head When the row has no letter under the cursor, goes left to its last one. Out: carry set when the cursor has
-C2:4B32 head moved. In: X = MenuObject, X = MenuObject, DB = $7E, 16-bit index. Clobbers A, Y, $00-$01, $20-$21.
+C2:4B32 head moved. In: X = MenuObject, DB = $7E, 16-bit index. Clobbers A, Y, $00-$01, $20-$21.
 C2:4B97 head Name entry, down in the table of letters: one row down, or the table scrolls by a row. In: X = MenuObject, DB =
 C2:4B97 head $7E, 16-bit index. Out: 8-bit A. Clobbers A, Y, $00-$07, $1E-$21, cells of the sound.
 C2:4C28 head Name entry, left in the table of letters: one letter to the left; ten in a row, five and five, each half ends
@@ -392,8 +392,8 @@ C2:4E05 head X, Y, cells of $00-$2B, cells of the sound.
 C2:4E93 head Order of the party, somebody is chosen to change with the fifth member, confirm: the two records and their 32
 C2:4E93 head bytes of knownSkills change places, with 7F:D100 in between. Refused for the hero (state $55), and with text
 C2:4E93 head $7596 when the fifth one cannot fight ($0E of ailments) and the chosen one is the last who can. In: X =
-C2:4E93 head MenuObject, DB = $7E, 16-bit index. Out: A 8 or 16 bits wide, DB changed. Clobbers A, X, Y, $00-$19, $20-$25,
-C2:4E93 head $28-$29, $2E-$30, $88-$8A, cells of the sound.
+C2:4E93 head MenuObject, DB = $7E, 16-bit index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, $00-$19, $20-$25, $28-$29,
+C2:4E93 head $2E-$30, $88-$8A, cells of the sound.
 C2:4FBF head Choice of who changes: to place 1, top right (state $52). In: X = MenuObject, DB = $7E, 16-bit A and index. Out:
 C2:4FBF head 8-bit A. Clobbers A, $00-$07, cells of the sound.
 C2:4FD4 head Choice of who changes: to place 2, bottom left (state $53). In: X = MenuObject, DB = $7E, 16-bit A and index.
@@ -404,8 +404,8 @@ C2:4FFE head Choice of who changes: to place 0, the hero (state $55), who cannot
 C2:4FFE head index. Out: 8-bit A. Clobbers A, $00-$07, cells of the sound.
 C2:5013 head Choice of who changes, cancel: back to "change" at the head. In: X = MenuObject, DB = $7E, 16-bit A and index.
 C2:5013 head Out: 8-bit A. Clobbers A, X, $00-$05, $0A-$11, cells of the sound.
-C2:5016 head Clears the values of the fifth member and draws the party anew. In: X = MenuObject, DB = $7E, 16-bit A and
-C2:5016 head index. Out: 8-bit A. Clobbers A, X, $00-$05, $0A-$11.
+C2:5016 head Clears the values of the fifth member, puts the cursor back on "change" and sets the colours of the page. In: X
+C2:5016 head = MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A. Clobbers A, X, $00-$05, $0A-$11.
 C2:5043 head Order of the party, head: the cursor goes to "restore" (state $1C). In: X = MenuObject, DB = $7E, 16-bit A and
 C2:5043 head index. Out: A 8 or 16 bits wide. Clobbers A, $00-$07, cells of the sound.
 C2:5069 head Order of the party, left on "OK": to "change" while the story is at $0402 (storyPlace), else to "restore". In: X
@@ -499,8 +499,8 @@ C2:5770 head Settings, speed of the texts, left: 5 to 1 in a ring; while the but
 C2:5770 head MenuObject, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, Y, cells of $00-$28, cells of the sound.
 C2:579A head Not used: a way to choose the speed of the texts in a state of its own; cancel, with the value of before. In: X
 C2:579A head = MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A. Clobbers A, Y, cells of $00-$28.
-C2:57B9 head Not used: the same, confirm. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A.
-C2:57D0 head Not used: the same, begin (state $22, which the colours have now). In: X = MenuObject, DB = $7E, 8-bit A, 16-bit
+C2:57B9 head Not used: the same, confirm. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A. Clobbers A.
+C2:57D0 head Not used: the same, begin (state $22, which the colours have now). In: X = MenuObject, DB = $7E, 16-bit A and
 C2:57D0 head index. Out: 16-bit A. Clobbers A.
 C2:5804 head Settings: the cursor goes to the speed of the texts (state $21). In: X = MenuObject, DB = $7E, 16-bit A and
 C2:5804 head index. Out: A 8 or 16 bits wide. Clobbers A, $00-$07, cells of the sound.
@@ -565,8 +565,8 @@ C2:5E0F head Out: 8-bit A. Clobbers A, X, Y, $00-$0D, $10-$19, $1E-$23, cells of
 C2:5E1E head Main page: the cursor goes to "equipment". This routine and the seven others for a choice keep its number in
 C2:5E1E head mainChoice. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A. Clobbers A, $00-$07, cells of the
 C2:5E1E head sound.
-C2:5E2E head A part of Menu_ToEquipment that others jump to. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
-C2:5E2E head Clobbers A, $00-$07, cells of the sound.
+C2:5E2E head The sound of a step, then the cursor walks to goalX and goalY. In: X = MenuObject, DB = $7E, 16-bit index. Out:
+C2:5E2E head 8-bit A. Clobbers A, $00-$07, cells of the sound.
 C2:5E31 head Lets the cursor walk to goalX and goalY: sets bit 0 of motion and the speed (Menu_StartCursor). In: X =
 C2:5E31 head MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, $00-$07.
 C2:5E40 head Main page: the cursor goes to "settings". In: X = MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A.
@@ -626,7 +626,7 @@ C2:60E3 head Equipment, confirm on "best" (choice 2): for the places worn to wor
 C2:60E3 head fit (equipLists, sorted) goes on when nothing is worn there or it is better by the rule of
 C2:60E3 head Menu_CompareEquipment. The old thing goes into the bag; when 15 of it are there already the place stays as it is
 C2:60E3 head and text $7553 says so. The two accessories are not looked at. In: X = MenuObject, DB = $7E, 16-bit index. Out:
-C2:60E3 head A 8 or 16 bits wide, DB changed. Clobbers A, X, Y, cells of $00-$31, $88-$8A, cells of the sound.
+C2:60E3 head A 8 or 16 bits wide. Clobbers A, X, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C2:6206 head How two things of a kind are compared, by the kind 0 to $0B of the worn one.
 C2:621E head Out: carry clear when the new weapon has more attack and thrust together than the worn one. In: X = new thing, Y
 C2:621E head = worn thing, offsets in Things, DB = $C8, 16-bit A and index. Clobbers A, $30-$31.
@@ -648,12 +648,12 @@ C2:62E2 head 8-bit A. Clobbers A, $00-$07, cells of the sound.
 C2:62F2 head Equipment, cancel at the member or at a place: back to the head, on the word that was chosen. In: X =
 C2:62F2 head MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A. Clobbers A, $00-$05, $10-$11, cells of the sound.
 C2:630A head Not used: a jump that nothing reaches. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A.
-C2:630C head A part of Menu_EquipDeadBranch that others jump to. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out:
-C2:630C head 8-bit A. Clobbers A, $00-$05, $10-$11.
-C2:631C head A part of Menu_EquipDeadBranch that others jump to. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
-C2:631C head Clobbers A, $00-$05, $10-$11.
-C2:6336 head A part of Menu_EquipDeadBranch that others jump to. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
-C2:6336 head Clobbers A.
+C2:630C head Back to "take off" or "best" (states $17 and $18), then as Menu_EquipClearHelp. In: X = MenuObject, DB = $7E,
+C2:630C head 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A, $00-$05, $10-$11.
+C2:631C head Clears the help at the bottom, then as Menu_EquipCursorBack. In: X = MenuObject, DB = $7E, 16-bit index. Out:
+C2:631C head 8-bit A. Clobbers A, $00-$05, $10-$11.
+C2:6336 head Puts the cursor back where it was at the head and clears the list. In: X = MenuObject, DB = $7E, 16-bit index.
+C2:6336 head Out: 8-bit A. Clobbers A.
 C2:634F head Equipment, down at the member: to the first of the seven places (state $1B put on, $1F take off). Not for
 C2:634F head "best". In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, $00-$07, cells of the sound.
 C2:6380 head Equipment, up at the member: to the last of the seven places. Not for "best". In: X = MenuObject, DB = $7E,
@@ -669,16 +669,16 @@ C2:6410 head Equipment, put on, up: the place before; from the first one to the 
 C2:6410 head index. Out: 8-bit A. Clobbers A, Y, $00-$07, $10-$11, cells of the sound.
 C2:6430 head Equipment, put on, down: the next place; from the last one to the member. In: X = MenuObject, DB = $7E, 16-bit
 C2:6430 head index. Out: 8-bit A. Clobbers A, Y, $00-$07, $10-$11, cells of the sound.
-C2:6439 head A part of Menu_EquipPlaceDown that others jump to. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
-C2:6439 head Clobbers A, Y, $00-$07, $10-$11, cells of the sound.
-C2:646E head A part of Menu_EquipPlaceDown that others jump to. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out:
-C2:646E head 8-bit A. Clobbers A, $00-$07, cells of the sound.
+C2:6439 head Clears the help and the list and sends the cursor to the picture of the member (state $1A). In: X = MenuObject,
+C2:6439 head DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, Y, $00-$07, $10-$11, cells of the sound.
+C2:646E head One place down. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A, $00-$07, cells of
+C2:646E head the sound.
 C2:6487 head Equipment, take off, up: the place before; from the first one to the member. In: X = MenuObject, DB = $7E,
 C2:6487 head 16-bit index. Out: 8-bit A. Clobbers A, $00-$07, $10-$11, cells of the sound.
 C2:64A7 head Equipment, take off, down: the next place; from the last one to the member. In: X = MenuObject, DB = $7E, 16-bit
 C2:64A7 head index. Out: 8-bit A. Clobbers A, $00-$07, $10-$11, cells of the sound.
-C2:64C9 head A part of Menu_TakeOffDown that others jump to. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
-C2:64C9 head Clobbers A, $00-$07, $10-$11, cells of the sound.
+C2:64C9 head Clears the help and sends the cursor to the picture of the member (state $1A). In: X = MenuObject, DB = $7E,
+C2:64C9 head 16-bit index. Out: 8-bit A. Clobbers A, $00-$07, $10-$11, cells of the sound.
 C2:64F8 head Equipment, take off, confirm: the thing of the place goes into the bag. Refused when nothing is worn there, for
 C2:64F8 head the weapon of the member of kind 3 (text $7550), and when 15 of the thing are in the bag already (text $7554).
 C2:64F8 head Then the member is reckoned anew. In: X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide, DB
@@ -696,13 +696,13 @@ C2:6679 head index. Out: 8-bit A. Clobbers A, Y, $00-$07, $10-$11, $20-$25, $88-
 C2:669F head Not used: an RTS behind a jump. Keeps all registers.
 C2:66A0 head Equipment, right at the member: the next member who is there, in a ring. In: X = MenuObject, DB = $7E, 16-bit
 C2:66A0 head index. Out: 8-bit A. Clobbers A, Y, $00-$07, $10-$11, $20-$25, $88-$8A, cells of the sound.
-C2:66C6 head A part of Menu_EquipRight that others jump to. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Clobbers A,
-C2:66C6 head X, Y, $00-$07, $10-$11, $20-$25, $88-$8A, cells of the sound.
+C2:66C6 head Draws the member with what is worn. In: X = Fighter, its MenuObject on the stack, which it pulls, DB = $7E,
+C2:66C6 head 8-bit A, 16-bit index. Clobbers A, X, Y, $00-$07, $10-$11, $20-$25, $88-$8A, cells of the sound.
 C2:66F9 head Head of the things, down: into the list of the things (state $1E), to the row at the top of the window. In: X =
 C2:66F9 head MenuObject, DB = $7E, 16-bit A and index. Out: 8-bit A. Clobbers A, Y, cells of $00-$31, cells of the sound.
 C2:6733 head List of the things, up: one row up; at the top of the window the list scrolls (Menu_DrawItemsRow), at the top of
-C2:6733 head the list to the head of the page. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out: A 8 or 16 bits wide.
-C2:6733 head Clobbers A, Y, cells of $00-$31, $88-$8A, cells of the sound.
+C2:6733 head the list to the head of the page. In: X = MenuObject, DB = $7E, any width of A, 16-bit index. Out: A 8 or 16
+C2:6733 head bits wide. Clobbers A, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C2:679E head List of the things, cancel: to the head of the page. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
 C2:679E head Clobbers A, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C2:67AF head Puts the cursor on the way to sort that was used last (state 9) and shows the help. In: X = MenuObject, DB =
@@ -747,9 +747,9 @@ C2:6ED1 head The same for three bytes, 1 to 8 digits. In: $28-$2A = number, A = 
 C2:6ED1 head 16-bit index. Clobbers A, X, Y, cells of $00-$2A.
 C2:6FA0 head Goes from the map into a menu: keeps the upper part of video memory at 7E:BFA0 and 7F:7000 and the scroll
 C2:6FA0 head values, sets screen modes, unpacks letters and frames, makes the colours (Menu_ResetColours), makes the cursor
-C2:6FA0 head object, and reckons all members anew. The caller opens a page after it. In: 16-bit index. Clobbers A, X, Y,
-C2:6FA0 head $00-$05, $20-$25, cells of the sound.
-C2:722B head The colours of the menus in shownColours, from 42:0020 to 42:00C7. Asks for the copy (frameCopies bit 1). In:
+C2:6FA0 head object, and reckons the members who are there anew. The caller opens a page after it. In: 16-bit index. Clobbers
+C2:6FA0 head A, X, Y, $00-$05, $20-$25, cells of the sound.
+C2:722B head The colours of the menus in shownColours, from 42:0040 to 42:00C7. Asks for the copy (frameCopies bit 1). In:
 C2:722B head 16-bit index. Clobbers A, X.
 C2:727C head Goes back to the map or the world map: fades out, puts video memory and scroll values back, unpacks the script
 C2:727C head of the map again and draws the map anew. In: 16-bit index. Clobbers A, X, Y, $00-$0D, $10-$19, $1E-$23, cells of
@@ -770,8 +770,8 @@ C2:775B head Words in the window of a member, and those of the lower line.
 C2:777F head Scroll values of the main page for HDMA: lines, value (word); 0 ends it. All tables of this form move the rows
 C2:777F head of 12 lines onto tiles of 16.
 C2:77A7 head Writes name, level, HP, TP, experience and what is missing for the next level of the four members into the
-C2:77A7 head windows of the main page. HP and TP are in palette 6 when a quarter or less is left; an absent member has only a
-C2:77A7 head name and a word for it. In: 16-bit index. Clobbers A, X, Y, cells of $00-$2B, $88-$8A.
+C2:77A7 head windows of the main page. HP and TP are in palette 6 when a quarter or less is left, but not at 0; an absent
+C2:77A7 head member has only a name and a word for it. In: 16-bit index. Clobbers A, X, Y, cells of $00-$2B, $88-$8A.
 C2:795E head Opens the page of the things: tile maps, letters, list from itemsTop on, HDMA for scrolling and colours. In:
 C2:795E head 16-bit index. Clobbers A, X, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C2:7C3E head HDMA table for TM and TS on the page of the things: lines, two bytes.
@@ -791,7 +791,7 @@ C2:7E59 head Writes the number of the row under the cursor of 160. In: 16-bit in
 C2:7EA1 head Draws seven rows of the bag from itemTop on. The place $13F, which nothing searches, has text $7553. Asks for
 C2:7EA1 head the copy. In: 16-bit index. Clobbers A, Y, cells of $00-$31.
 C2:7F16 head Draws one place of the bag: a sign, the name and the number. In: X = place, $1E = place in the tile map, 8-bit
-C2:7F16 head or 16-bit A, DB = $7E, 16-bit index. The sign says while nothing is held: E equipment, a circle for what the
+C2:7F16 head or 16-bit A, DB = $7E, 16-bit index. While transmuting is 0 the sign says: E equipment, a circle for what the
 C2:7F16 head menu can use (bit 0 of Thing uses), a cross for the rest. One of the eight newest things (recentItems) is
 C2:7F16 head written in palette 5. An empty place stays as it is. Clobbers A, Y, cells of $00-$31.
 C2:7FC4 head Draws the row that scrolls into the window of the things. In: A = 0 below, else above, 8 bits, 16-bit index.
@@ -807,8 +807,8 @@ C2:837F head Words before the values of the hero, who has attack and thrust.
 C2:839E head Words before the values of the others.
 C2:83B3 head Not read: a scroll table; the page of the equipment has Menu_EquipHeadScroll.
 C2:83CF head HDMA table for TM on the page of the equipment.
-C2:83EF head Makes the six lists of things that fit for each of the four places. In: DB = $7E, 16-bit index. Out: DB changed.
-C2:83EF head Clobbers A, Y, cells of $00-$31, $88-$89.
+C2:83EF head Makes the six lists of things that fit for each of the four places. In: DB = $7E, 16-bit index. Clobbers A, Y,
+C2:83EF head cells of $00-$31, $88-$89.
 C2:8419 head Makes the HDMA table that scrolls the list of things that fit, as Menu_SetItemsScroll. In: 16-bit index.
 C2:8419 head Clobbers A, $00-$03.
 C2:848E head Makes one of equipLists: the things of the bag that a member can wear at a place, the best first
@@ -844,12 +844,13 @@ C2:8D6F head Writes the page of the status: name and title, level, HP, TP, exper
 C2:8D6F head thrust, defence, accuracy, evade and what is worn; for the hero the arts on the four buttons, for the others the
 C2:8D6F head order of battle. An absent member has only a name. In: A = place of the member, 16-bit index. Clobbers A, Y,
 C2:8D6F head $00-$11, $20-$25, $28-$2B, $30-$31, $88-$8A.
-C2:9186 head Bit of the nine elements in Fighter elements, in the order of the page.
+C2:9186 head A bit of heroTitles for each star of the hero on the page of the status; the ninth word is not read.
 C2:9198 head Opens the page of the order of the party: keeps battlePlaces twice, for "restore" (oldPlaces) and for cancel
 C2:9198 head (heldPlaces). The third word of the head, "change", is there only while the story is at $0402 (storyPlace). In:
 C2:9198 head 16-bit index. Clobbers A, X, Y, $00-$19, $20-$25, $28-$29, $2E-$30, $88-$8A, cells of the sound.
 C2:92F0 head Writes name, HP and TP of the four members into the page of the order. The members who are not there are left
-C2:92F0 head out. In: 16-bit index. Clobbers A, X, Y, $00-$09, $0E-$11, $20-$25, $28-$29, $88-$8A.
+C2:92F0 head out. chosen becomes the last one who is there. In: 16-bit index. Clobbers A, X, Y, $00-$09, $0E-$11, $20-$25,
+C2:92F0 head $28-$29, $88-$8A.
 C2:942D head Begins an HDMA table of gradients in the one of the two tables that is not shown. In: DB = $7E, 8-bit A, 16-bit
 C2:942D head index. Out: X = address behind the first entry. On return 16-bit A. Clobbers A.
 C2:9461 head Gradients of the page of the order: head, sky and ground of the picture, windows. In: 16-bit index. Clobbers A,
@@ -910,9 +911,9 @@ C2:A892 head Opens the name entry for the member in place with the portrait and 
 C2:A892 head when the status opened it. In: 16-bit index. Clobbers A, X, Y, $00-$07, $0A-$19, $20-$25, $2E-$30, $88-$8A,
 C2:A892 head cells of the sound.
 C2:AAE4 head HDMA table for TM on the page of the name entry.
-C2:AAF5 head Looks for a row of letters among the small texts. In: A = number of the text, 7E:203F = where to begin, 16-bit
-C2:AAF5 head index. Out: carry clear, X = its place behind the small letters, Y = its number there times 2; carry set when it
-C2:AAF5 head is not there. Clobbers A, $20-$21.
+C2:AAF5 head Looks for a row of letters among the small texts. In: A = number of the text, nameNumbers = where to begin,
+C2:AAF5 head 16-bit index. Out: carry clear, X = its place behind the small letters, Y = its number there times 2; carry set
+C2:AAF5 head when it is not there. Clobbers A, $20-$21.
 C2:AB22 head Clears the place first and then draws as Menu_DrawLetters. In: A = number of the text, X = place in the tile
 C2:AB22 head map, 16-bit index. Clobbers A, X, Y, $20-$21.
 C2:AB55 head Draws the five letters of half a row of the table, with blanks between. In: A = number of the text, X = place in
@@ -981,19 +982,20 @@ C2:BC36 head The step of each page, by page.
 C2:BC4E head Step of the main page: play time when the minute changes, and the four members as figures with their signs. In:
 C2:BC4E head X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, cells of $00-$31, $88-$89.
 C2:BD4C head Picture of the thing that pictureThing names and, for a thing of the equipment, the signs of the elements it
-C2:BD4C head has, four at a time. The colours are sent when redraw asks for it. In: X = MenuObject, DB = $7E, 16-bit index.
-C2:BD4C head Clobbers A, Y, cells of $00-$31, $88-$89.
+C2:BD4C head has, four at a time. The colours are sent when the byte at $35 of the object (itemPicture, fitPicture,
+C2:BD4C head shopPicture) is not 0. In: X = MenuObject, DB = $7E, 16-bit index. Clobbers A, Y, cells of $00-$31, $88-$89.
 C2:BF0F head Address of the 16 colours of the sign of each element, three bytes each.
 C2:BF27 head Step of the page of the things: sorts the bag when sortWait runs out, moves the list while it scrolls, draws the
 C2:BF27 head signs of the kinds, the arrows and the members for whom the thing in hand is, and writes the words about the
-C2:BF27 head thing under the cursor. In: X = MenuObject, DB = $7E, 16-bit index. Out: A 8 or 16 bits wide, DB changed.
-C2:BF27 head Clobbers A, X, Y, $00-$31, $88-$8A, cells of the sound.
-C2:C49A head Song page of the things: L starts the song again, R shows the next.
+C2:BF27 head thing under the cursor. In: X = MenuObject, DB = $7E, 16-bit index. Out: A 8 or 16 bits wide. Clobbers A, X, Y,
+C2:BF27 head $00-$31, $88-$8A, cells of the sound.
+C2:C49A head Song page of the things: Select begins song $50 anew and switches on the next two of its tracks 0 to 7 (sound
+C2:C49A head command $1E), Start leaves the page.
 C2:C876 head Tiles of the nine signs of the kinds at the top of the page of the things.
 C2:C87F head Ten signs of the song page: picture, x, y.
 C2:C89D head Writes a thing with big letters: name, kind, and either its words or, for equipment the party knows, its values:
-C2:C89D head attack or attack and thrust, defence, accuracy, evade, and its elements into thingElements for the picture. A
-C2:C89D head thing for sale has its price instead. In: A = number of the thing, 16 bits, $1C = place of the letters in VRAM,
+C2:C89D head attack or attack and thrust, defence, accuracy, evade, and its elements into thingElements for the picture. Food
+C2:C89D head has its value instead (Thing food). In: A = number of the thing, 16 bits, $1C = place of the letters in VRAM,
 C2:C89D head $1E = place in the tile map, X = MenuObject, DB = $7E, 16-bit index. Clobbers A, Y, cells of $00-$31, $88-$8A.
 C2:CB9A head Sorts by insertion ten bytes an entry: number, count, eight letters. In: $00 = first entry, $02 = end, DB = $7F,
 C2:CB9A head 16-bit index. Clobbers A, $00-$01, $20-$2C, $2E-$2F.
@@ -1012,10 +1014,10 @@ C2:CDB2 head Writes the number of the row under the cursor: itemTop + row + 1. I
 C2:CDB2 head cells of $00-$29.
 C2:CDDD head Step of the page of the equipment: arrows, figure of the member, scrolling of the list, and when the cursor
 C2:CDDD head rests the words about the thing and what it changes. In: X = MenuObject, DB = $7E, 16-bit index. Out: A 8 or 16
-C2:CDDD head bits wide, DB changed. Clobbers A, X, Y, $00-$0A, $0C, $0E-$31, $88-$8A.
+C2:CDDD head bits wide. Clobbers A, X, Y, $00-$0A, $0C, $0E-$31, $88-$8A.
 C2:CFF3 head Shows what a thing would change: copies the member to 7E:964B, puts the thing on without touching the bag,
 C2:CFF3 head reckons and writes the five values, palette 4 when it falls, 5 when it rises, and copies the member back. In: X
-C2:CFF3 head = MenuObject, DB = $7E, 16-bit index. Out: DB changed. Clobbers A, Y, cells of $00-$29.
+C2:CFF3 head = MenuObject, DB = $7E, 16-bit index. Clobbers A, Y, cells of $00-$29.
 C2:D1A9 head Step of the page of the status: figure, portrait, and the title of the hero sliding in and out by the window of
 C2:D1A9 head the HDMA table. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, cells of $00-$31,
 C2:D1A9 head $88-$89, cells of the sound.
@@ -1046,12 +1048,12 @@ C2:E206 head index. Clobbers A.
 C2:E25E head Step of the page of the shop: frame of sprites, signs of the buttons, arrows, the four members with what the
 C2:E25E head thing would mean for them, scrolling, and when the cursor rests the words about the thing. In: X = MenuObject,
 C2:E25E head DB = $7E, 16-bit index. Clobbers A, Y, $00-$0C, $0E-$31, $88-$8A.
-C2:E6C0 head x and y of the twelve sprites between the parts of the page, words.
+C2:E6C0 head x and y of the 24 sprites between the parts of the page, words.
 C2:E6F0 head How a thing is compared with the one that is worn, by the kind of the thing.
 C2:E708 head Things without a place are not compared: $30 stays as it was. Keeps all registers.
 C2:E709 head Compares attack and thrust together with the weapon a member has. In: X = offset in Things, Y = Fighter, DB =
-C2:E709 head $7E, 16-bit A and index. Out: $30 = 2 better, 0 the same, $FFFE worse; DB = $C8. On return 16-bit A. Clobbers A,
-C2:E709 head Y, $0A-$0B, $31.
+C2:E709 head $7E, 16-bit A and index. Out: $30 = $FFFE when the thing is better than what is worn, 0 the same, 2 worse; DB =
+C2:E709 head $C8. On return 16-bit A. Clobbers A, Y, $0A-$0B, $31.
 C2:E738 head $30 = 2. Out: 16-bit A. Clobbers A, $30-$31.
 C2:E740 head $30 = $FFFE. Out: 16-bit A. Clobbers A, $30-$31.
 C2:E748 head $30 = 0. Out: 16-bit A. Clobbers $30-$31.
@@ -1101,17 +1103,17 @@ C2:ED42 head R in the list of things that fit: eight rows down, not past the end
 C2:ED42 head index. Out: A 8 or 16 bits wide. Clobbers A, Y, cells of $00-$29, $88-$8A, cells of the sound.
 C2:ED79 head Confirm in the list of things that fit: puts the thing on (Bag_PutOn), makes the lists of this place new for all
 C2:ED79 head members and goes back to the seven places. When what is worn cannot go into the bag it says so (text $7554). In:
-C2:ED79 head X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide, DB changed. Clobbers A, X, Y, cells of
-C2:ED79 head $00-$31, $88-$8A, cells of the sound.
+C2:ED79 head X = MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, X, Y, cells of $00-$31,
+C2:ED79 head $88-$8A, cells of the sound.
 C2:EE50 head Makes the lists of wornPlace new for the members of the four places. In: DB = $7E, 7E:201F = place; $06 counts
-C2:EE50 head as 5; 16-bit index. Out: DB changed. Clobbers A, Y, cells of $00-$31, $88-$89.
+C2:EE50 head as 5; 16-bit index. Clobbers A, Y, cells of $00-$31, $88-$89.
 C2:EE7E head L on the page of the status: the member before; the fifth one takes part only while the story is at $0402. In: X
 C2:EE7E head = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00-$11, $20-$25, $28-$2B, $30-$31,
 C2:EE7E head $88-$8A, cells of the sound.
 C2:EEBC head R on the page of the status: the next member. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers
 C2:EEBC head A, X, Y, $00-$11, $20-$25, $28-$2B, $30-$31, $88-$8A, cells of the sound.
-C2:EEFC head Shows the member at place A, 8 bits. In: X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out: 8-bit A. Clobbers
-C2:EEFC head A, X, Y, $00-$11, $20-$25, $28-$2B, $30-$31, $88-$8A, cells of the sound.
+C2:EEFC head Shows the member at place. In: A = kind of the member, X = MenuObject, DB = $7E, 8-bit A, 16-bit index. Out:
+C2:EEFC head 8-bit A. Clobbers A, X, Y, $00-$11, $20-$25, $28-$2B, $30-$31, $88-$8A, cells of the sound.
 C2:EF6D head Up in the list of things that fit: a row, or the list scrolls 12 pixels in four frames. In: X = MenuObject, DB =
 C2:EF6D head $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, Y, $00-$09, $0E-$11, $1E-$25, $28-$29, cells of
 C2:EF6D head the sound.
@@ -1122,8 +1124,8 @@ C2:F00E head $00-$09, $0E-$11, $1E-$25, $28-$29, cells of the sound.
 C2:F020 head A part of Menu_FittingDown that others jump to. Keeps all registers.
 C2:F021 head Draws the row that scrolls into the list of things that fit. In: A = 0 below, else above, 8 bits, 16-bit index.
 C2:F021 head Clobbers A, Y, $00-$09, $0E-$11, $1E-$25, $28-$29.
-C2:F135 head Y in the list of things that fit: turns listView over. In: X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A.
-C2:F135 head Clobbers A, $00-$01, cells of the sound.
+C2:F135 head The target button on the page of the equipment: turns listView over, the words about a thing or its values. In:
+C2:F135 head X = MenuObject, DB = $7E, 16-bit index. Out: 8-bit A. Clobbers A, $00-$01, cells of the sound.
 C2:F149 head Confirm on one of the seven places: opens the list of things that fit; refused when it is empty. In: X =
 C2:F149 head MenuObject, DB = $7E, 16-bit A and index. Out: A 8 or 16 bits wide. Clobbers A, Y, cells of $00-$29, $88-$8A,
 C2:F149 head cells of the sound.

@@ -7,7 +7,7 @@ C0:1F26  code   sub_C01F26
 C0:214E  code   sub_C0214E
 C0:4912  code   sub_C04912
 C0:85B1  code   Title_PutStar
-C0:9A7D  code   Title_MakeTurnFar
+C0:9A7D  code   Title_UnusedTurn
 C0:A404  code   sub_C0A404
 C0:A4A4  code   sub_C0A4A4
 C0:AD1E  code   sub_C0AD1E

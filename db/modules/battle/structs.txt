@@ -135,6 +135,7 @@ struct Fighter size=$100
   $84 2 pushX         view=enemy
   $86 2 fallSpeed     view=enemy
   $88 2 homeY         view=enemy
+  $8C 8 nameLetters   view=member
   $8C 1 strikePause   view=enemy
   $8D 1 blink         view=enemy
   $8E 1 marks         view=enemy
