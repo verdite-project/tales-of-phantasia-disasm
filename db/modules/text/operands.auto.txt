@@ -2,7 +2,7 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C8:C782 .loword(Packed_Block0067)  # ptrarg Y of the call at C8:C787
 C8:C785 ^Packed_Block0067  # ptrarg bank of the call at C8:C787
-C8:C791 .loword(data_DA4968)  # xptr X holds the address, used as the index of C9:CF0B
+C8:C791 .loword(Map_ColoursDA+72)  # xptr X holds the address, used as the index of C9:CF0B
 C8:C7AA .loword(EndNames_Zero)  # ptr24 low word to C8:C7AA, used by [$4302]
 C8:C7B0 ^EndNames_Zero  # ptr24 bank byte of the pointer at C8:C7AA
 C8:C7D4 .loword(sub_C80000)  # ptr24 low word to C8:C7D4, used by [$0088]

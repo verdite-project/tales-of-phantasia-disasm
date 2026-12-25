@@ -30,6 +30,16 @@ python tools/build.py --build-dir build/x      # must print MATCH
 make check                                     # everything that has to stay true
 ```
 
+## Change something
+
+```
+cp -r assets build/my-files                                           # a copy with its hidden files; change only the copy
+python tools/build.py --build-dir build/mine --mod --assets build/my-files   # prints MOD BUILD OK and the name of the new ROM
+```
+
+Between the two commands edit a file in `build/my-files/`, for example `maps/map/002.tmx`, a map for the editor [Tiled](https://www.mapeditor.org)
+([docs/formats/maps.md](docs/formats/maps.md)), or a song in `sound/` ([docs/formats/sound.md](docs/formats/sound.md)). The banks have little free space: what does not fit stops the build with a message.
+
 ## How it is made
 
 | Place | Holds |
@@ -53,5 +63,7 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
 | Code found | 481,759 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
 | Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
+| Maps | 544 maps and 4 worlds for the editor Tiled, their tilesets, 282 files of other graphics: rebuilt byte-identical | `python tools/formats/maps/cli.py verify`, `python tools/formats/gfx/cli.py verify` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
+| Run in the emulator | 70.2 % of the code bytes, 1,718 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Names | begun | `python tools/lint.py` |

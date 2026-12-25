@@ -139,7 +139,11 @@ through the code of each handler and compares the number of operands and bytes t
 | `7E:13CD` | number of the script that is loaded |
 | `7E:9D4B` | `scriptVariables`, 256 bytes, the first 96 saved |
 | `7F:CF00` | address of the object of each person, a word by number |
-| `7E:137C` | bit 7 an event runs, bit 6 another one waits below it |
+| `7E:137C` | `modeFlags`: bit 7 an event of a person runs, bit 6 another event waits below it |
+| `7E:137D` | `scriptFlags`: bit 3 the script stands still while a scene runs, bit 1 zones start nothing, bit 2 the player obeys no button |
+| `7E:137E` | `sceneFlags`: bit 0 one can save here and no fights come by chance; the other bits, and `effectFlags` (`7E:137F`): `db/modules/script/ram.txt` |
+| `7E:13B4` | `windowFlags`: bits 0 and 1 a window, bit 2 the script holds the player, bit 3 the menu |
+| `$DB` | `eventStack`: the events that were interrupted, down from `7E:BFA0` |
 | `$D5` | stack of `call` and of values, down from `7E:BF80` |
 
 ## Limits

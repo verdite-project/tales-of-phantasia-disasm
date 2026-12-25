@@ -7,7 +7,7 @@ C4:000B pre Runs the next command; scriptWait not 0 ends the share of this frame
 C4:0034 pre $80 + n: the command behind it runs n times, each time with new operands.
 C4:0058 eol kept for the next row of a repeated command
 C4:006B head Script command $00 `nop`, goes on at once. Nothing. No script uses it.
-C4:006C head Script command $FF `end`, ends the event. Ends the event. An event that was interrupted goes on. Takes bit 7 of eventState away, and
+C4:006C head Script command $FF `end`, ends the event. Ends the event. An event that was interrupted goes on. Takes bit 7 of modeFlags away, and
 C4:006C head bit 6 with the last event on the stack at $DB. With something on the stack at $D5 an interrupted event goes on; else scriptWait =
 C4:006C head $FFFF and nothing runs.
 C4:00A2 head Script command $01 `assignment`, goes on at once. `v96 = v111.w - 1`: a variable gets the value of an expression. The first byte

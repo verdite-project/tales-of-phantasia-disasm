@@ -1,0 +1,9 @@
+# db/assets/maps.txt -- colours of the maps, their changes, and the metatiles and battles of the worlds, rebuilt by tools/formats/maps/cli.py from assets/maps/
+# (docs/formats/maps.md). Written by `python tools/formats/maps/cli.py manifest`. The packed blocks of the maps go through the hook packed_blocks.
+!build {python} tools/formats/maps/cli.py build --build-dir {build}
+
+CB:0068  +$164D  {build}/assets/maps/changes.bin  label=Map_Changes
+CB:20B5  +$4B0  {build}/assets/maps/world_battles.bin  label=World_BattleSquares
+DA:4920  +$17E8  {build}/assets/maps/colours_da.bin  label=Map_ColoursDA
+EF:1800  +$400  {build}/assets/maps/world_metatiles.bin  label=World_Metatiles
+42:0000  +$70F0  {build}/assets/maps/colours_42.bin  label=Map_Colours
