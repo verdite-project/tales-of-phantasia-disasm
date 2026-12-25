@@ -498,6 +498,7 @@ notptr CB:0060-CB:0068   # 0, 24, 48, 72: distances from the start of the record
 unit CB:0060-CB:02D4   # +8, C4:6DC1
 unit CB:02D4-CB:16B5   # +2 +3 +4 +5 +6, C4:1617
 unit CB:23DF-CB:2565   # +1 +2 +3, CA:883B
+unit 4B:A50E-4B:A540   # 24 numbers and an end mark; C8:E526 goes through them, C8:E4D8 and C8:E4E5 read the first two alone
 unit DA:4940-DA:4960   # +1, C2:71A3
 unit DA:4970-DA:4C00   # four colours for each of the numbers 1 to 82 in $067E: C1:CD47 reads number * 8; C7:EFF2 reads the costs CA:73D0 by the same number, up to the next table CA:7422
 unit DA:4CA8-DA:4CC8   # 16 colours, C0:8B69; the last five are read one by one too, C0:8B9E
@@ -564,3 +565,23 @@ unit 42:5F50-42:6310   # 9 sets of colours of the maps that lie over each other:
 unit 42:0990-42:0A90   # $100 bytes of colours of a world map (CA:7ABF, addresses at +8 of World_Records)
 unit 42:0A90-42:0B90   # $100 bytes of colours of a world map (CA:7ABF, addresses at +8 of World_Records)
 unit 42:0B90-42:0C90   # $100 bytes of colours of a world map (CA:7ABF, addresses at +8 of World_Records)
+
+# --- ends of banks that nothing reads
+# Proof for each: it has no name, no address field points into it, the thing in front of it ends there, and none of the bytes is in the code/data log
+# of the original over all input scripts and all 1,718 jobs of tools/emu/joblists (`jobcmp.py cdl`). C1:FFD7-FFFF is not here: the last byte is read once.
+filler C2:F2A8-C3:0000   # behind the last routine
+filler C3:EC00-C4:0000   # behind the curves; the last byte that a run read is C3:EB7C
+filler C4:FE2C-C5:0000   # behind the last routine
+filler C6:FCD7-C7:0000   # behind the last routine
+filler C7:FF9E-C8:0000
+filler C8:F94F-C9:0000   # behind the last routine
+filler C9:DA44-C9:E000   # between the last routine and the packed block at C9:E000
+filler C9:F82F-CA:0000   # behind that block
+filler CA:F24F-CB:0000   # behind the pictures of the last figure
+filler EF:694D-EF:7000   # behind the packed directory of the maps
+filler EF:F004-F0:0000
+filler FF:A217-FF:E000   # behind the last pictures; random bytes
+filler FF:F8B8-100:0000   # behind the packed block at FF:E000
+filler 40:F186-40:F1C0   # between the start-up code and the sprites
+filler 40:FD60-40:FFB0   # between the sprites and the header
+filler 5E:D5C0-5F:0000   # behind the last packed block of the maps; what is left of other packed data

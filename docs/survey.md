@@ -40,7 +40,8 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 | CA | 41,444 | 300 | figures of the battles, the world map (`7500` on) |
 | 40 | 390 | 0 | `F000` reset, `F002` the handler of the other interrupts, `F0F0` upload of the sound program |
 
-`C0:F000-FFFF` is a copy of `40:F000-FFFF` except for the checksum. Nothing calls it, reads it or runs in it.
+`C0:F000-FFFF` is a copy of `40:F000-FFFF` except for the checksum. Nothing calls it or runs in it, and no name points into it; over all the
+jobs four pieces of 8 to 10 bytes are read (`C0:F404`, `FD04`, `FF04`, `FF24`), so it is no `filler`.
 
 **`BRK`, `COP`, `STP`, `WAI`, `WDM`** do not stand in the code found. `BRK` and `COP` would lead to `40:F002`, which switches the picture off and
 stays in an endless loop. So `[trace] trap` in `game.toml` is empty: a place where the trace meets one of them is a fault of the map.
@@ -124,9 +125,12 @@ addresses have many bits set and those at odd ones few, or the other way round, 
 | C8:F94F | C8:FFFF | |
 | C9:DA44 | C9:DFFF | `C9:E000` is a packed block; behind it, from `F82F`, the same again |
 | CA:F24F | CA:FFFF | behind the pictures of the last figure |
-| 40:F186 | 40:FFAF | with pieces of tiles in between, about `F5C0-FF7F`; the same bytes in C0 |
+| 40:F186 | 40:F1BF | then sprites up to `FD5F` |
+| 40:FD60 | 40:FFAF | the header follows |
 
-No code names a byte in these ranges, and none was read in the run above. They are not `filler` lines yet: a moved build does not use them.
+No code names a byte in these ranges, and no input script and no job of `tools/emu/joblists` reads one. They are `filler` lines in `db/seeds.txt`, so moved and edited
+builds take their room there. The exception is `C1:FFD7-FFFF`: the log of the runs has a read of `C1:FFFF`, and no instruction was found that does it. Five more ends hold other left-over
+bytes and are read by nothing: `5E:D5C0-FFFF`, `EF:694D-6FFF`, `EF:F004-FFFF`, `FF:A217-DFFF` and `FF:F8B8-FFFF`.
 
 ## Code that nothing reaches
 
@@ -137,7 +141,6 @@ Their register widths are taken from what they do (tier 2 and 3 in `db/seeds.txt
 
 ## What is not known
 
-- What `C5:F118-FFFF` is for. No operand, table or constant in the code has an address in it, and the run above does not read it.
 - The descriptions of the data above come from the code that reads it, not from edits. "Records" without fields are not decoded yet.
 - `python tools/emu/audit.py --inputs FILE` lists the words in data that the game uses as addresses and the database does not name yet. A build with
   moved data is wrong wherever they point.
