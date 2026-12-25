@@ -27,7 +27,8 @@ C0:8513 head Puts the 52 sprites of the big letters, four rows of thirteen. In: 
 C0:8513 head $00, $02-$04, $06-$07.
 C0:857D head Tiles of the 52 sprites.
 C0:85B1 head Not used: a sprite at $B0, $C0 whose tiles and times come from Title_StarFrames. In: $2A = frames left, $2C =
-C0:85B1 head place in the table, 16-bit A and X, 16-bit index. Out: 16-bit A. Clobbers A, X, Y, $04, $2A-$2D.
+C0:85B1 head place in the table, 16-bit A and X, $04 = a counter for nobody, 16-bit index. Out: 16-bit A. Clobbers A, X, Y,
+C0:85B1 head $04, $2A-$2D.
 C0:85FC head Frames and tiles for Title_PutStar, which nothing calls.
 C0:8612 head Takes two of 31 from each part of the colours at 7E:D440, but not below the goal. In: Y = goal in bank $DA, $00
 C0:8612 head = how many colours, 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F, $20-$25.
@@ -40,12 +41,12 @@ C0:8775 head Waits for the next vertical blank and until the pad has been read. 
 C0:8775 head but the cross) is held. Clobbers A.
 C0:87C0 head Four sparkles, ten bytes each: place, step, first picture. 0 ends it.
 C0:87EA head Lets four sparkles fly for 32 frames and shows then the pictures of Title_FlashTiles, 80 frames in all, while
-C0:87EA head the sky begins to move. In: $2E = place of the sky, DB = $00, 16-bit index. Out: carry set when a button ended
-C0:87EA head it. On return 16-bit A. Clobbers A, X, Y, $20-$27, $2E-$31.
+C0:87EA head the sky begins to move. In: $2E = place of the sky, $26 = frame, DB = $00, 16-bit index. Out: carry set when a
+C0:87EA head button ended it. On return 16-bit A. Clobbers A, X, Y, $20-$27, $2E-$31.
 C0:889F head A frame of a sparkle and its sprite. In: X = record, Y = place in spriteList, $24 = picture, $2E = place of the
-C0:889F head sky, 16-bit A and index. Out: Y behind the sprite. On return 16-bit A. Clobbers A.
+C0:889F head sky, DB = $00, 16-bit A and index. Out: Y behind the sprite. On return 16-bit A. Clobbers A.
 C0:88E1 head Four sprites of the flash at the left edge, another picture every eight frames. In: Y = place in spriteList, $20
-C0:88E1 head = frame, 16-bit A and index. Clobbers A, X.
+C0:88E1 head = frame, $2E = place of the sky, 16-bit A and index. Clobbers A, X.
 C0:898E head The opening of a new game: the battle of the kinds 8, 9, $0B and $0A against group 5, mode 1 (C3:ABE2), then the
 C0:898E head flight over the land with the names (Title_FlyNames). Out: $00 = 1 when a button ended the flight. Clears the
 C0:898E head cells of the battle. DB must be $00 and becomes it. In: 16-bit index. On return DB = $00. Clobbers A, X, Y,
@@ -277,18 +278,19 @@ C0:DAA9 head Tile words of the bands, eight bytes for each height.
 C0:DBC8 head Asks the sound chip for its sixteen channels, 33 bytes in all, each second frame while a song fades, and moves
 C0:DBC8 head the sixteen meters and their marks. In: DB = $00, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00, $02, cells
 C0:DBC8 head of the sound.
-C0:DC4A head A part of SoundTest_StepChannels that others jump to. In: 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A, X, Y,
-C0:DC4A head $00, $02.
-C0:DC79 head Not used. In: Y = channel, 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00, $02.
-C0:DC7E head A part of SoundTest_ForgetChannel that others jump to. In: 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A, X,
-C0:DC7E head Y, $00, $02.
+C0:DC4A head A part of SoundTest_StepChannels that others jump to. In: Y = channel, $02 = channels done, 8-bit A, 16-bit
+C0:DC4A head index. Out: 8-bit A. Clobbers A, X, Y, $00, $02.
+C0:DC79 head Not used. In: Y = channel, $02 = channels done, 8-bit A, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00, $02.
+C0:DC7E head A part of SoundTest_ForgetChannel that others jump to. In: Y = channel, $02 = channels done, 8-bit A, 16-bit
+C0:DC7E head index. Out: 8-bit A. Clobbers A, X, Y, $00, $02.
 C0:DD68 head Turns the notes of the eight channels into 28 bands with overtones and moves the bands and their marks. In: DB =
 C0:DD68 head $00, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00, $02, $04, $06.
 C0:DF07 head A note that falls on a band: that band and up to six on both sides. In: X = band, $04 = strength; DB = $00;
 C0:DF07 head 8-bit A, 16-bit index. Clobbers A, $00.
 C0:DFBD head A note a third behind a band. In: X = band, $04 = strength; DB = $00; 8-bit A, 16-bit index. Clobbers A, $00,
 C0:DFBD head $02, $06.
-C0:DFDA head A part of SoundTest_SpreadBehind that others jump to. In: 8-bit A, 16-bit index. Clobbers A, $06.
+C0:DFDA head A part of SoundTest_SpreadBehind that others jump to. In: X = band, $00 = two thirds of the strength, $02 = half
+C0:DFDA head of $00, 8-bit A, 16-bit index. Clobbers A, $06.
 C0:E144 head A note a third before the next band. In: X = band, $04 = strength; DB = $00; 8-bit A, 16-bit index. Clobbers A,
 C0:E144 head $00, $02, $06.
 C0:E164 head Writes a small text into the page. In: A = number of the text, X = place, $06 = palette, 16-bit index. Goes on

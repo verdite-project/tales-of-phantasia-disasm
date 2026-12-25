@@ -135,7 +135,7 @@ What each button does in each of the 86 states. A name without a module begins w
 
 Two rows of four words: arts, things, order, settings; equipment, strategy, status, saving. Left and right go through all eight in a ring, up and down change the row. Arts, equipment and status ask for a member first
 (`Menu_AskMemberConfirm`, `C2:607D`): not an empty place; an absent member only for the status; for the arts not the members 4, 5 and 7, who have none. Saving is refused while bit 0 of `sceneFlags` is clear (`C2:5F12`):
-the world maps and the places for it set it. The page also shows money, play time, `battlesFought` and the sum of the three food bags. HP and TP are in another colour when a quarter or less is left.
+the world maps and the places for it set it. The page also shows money, play time, `battlesFought` and the sum of the three food bags. HP and TP are in another colour when a quarter or less is left, but not at 0.
 
 ## Things
 
