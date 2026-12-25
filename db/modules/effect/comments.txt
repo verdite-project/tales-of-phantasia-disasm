@@ -173,8 +173,9 @@ C5:21DD head Clobbers A, X, Y and in what it calls more of the direct page.
 C5:21E8 head Steps of the picture IceTornado.
 C5:21F4 head Step 0. Tiles, colours and colour math. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $92,
 C5:21F4 head $C5-$C6, $CD-$D4; keeps Y.
-C5:227A head Step 1. The tornado grows at the target through 8 pictures of 6 frames each; sound $68. Called with jsr. Needs
-C5:227A head 16-bit A and index. Clobbers A, X, Y, $20-$23, $B7-$B8 and in what it calls more of the direct page.
+C5:227A head Step 1. The tornado turns at the target: three pictures of 2 frames each, 8 times; sound $68 the third
+C5:227A head time. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $20-$23, $B7-$B8 and in what it calls
+C5:227A head more of the direct page.
 C5:22F6 head Step 2. The tiles and the colours of the full tornado. Called with jsr. Needs 16-bit index; returns with 8-bit
 C5:22F6 head A. Clobbers A, X, $92; keeps Y.
 C5:2344 head Step 3. The tornado turns, in 3, 4 or 5 pictures by the size of the target (list C5:25E0), one every second
@@ -205,9 +206,9 @@ C5:282D head Step 3. 15 frames, then sound $5C. Called with jsr. Needs 16-bit A 
 C5:282D head more of the direct page; keeps X, Y.
 C5:284E head Step 4. Four times, every second frame, a mask of 8 bytes (StoneWall_Masks) takes pixels off the tiles of the
 C5:284E head wall. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$02, $B7-$B8.
-C5:2909 head Step 5. The target is struck, element 1, 8 times the level + 50, push 2, and suffers from the element from then
-C5:2909 head on (bit 0 of effects) when its byte +$32 is below 3. Ends the effect. Called with jsr. Needs 16-bit index;
-C5:2909 head returns with 8-bit A. Clobbers A, X, Y, $00-$07, $20-$27, $2C-$2F, $85, $B7, $C5.
+C5:2909 head Step 5. The target is struck, element 1, 8 times the level + 50, push 2, and suffers from the element from
+C5:2909 head then on (bit 0 of effects) when its against0 is below 3. Ends the effect. Called with jsr. Needs 16-bit
+C5:2909 head index; returns with 8-bit A. Clobbers A, X, Y, $00-$07, $20-$27, $2C-$2F, $85, $B7, $C5.
 C5:2984 head Begins the picture 6 at the target of the caster. In: X = caster. Called with jsl. Needs 16-bit index. Clobbers
 C5:2984 head A, $00-$05, $20, $C5; keeps X, Y.
 C5:298E head Picture 6, of spell $20: runs the step effectStep (DeepMist_Steps). Called with jsr. Needs 16-bit A and index.
@@ -223,11 +224,12 @@ C5:2B7B head and index. Clobbers A, X; keeps Y.
 C5:2BB8 head Step 2. The state of the mist is tried on everybody in the picture (Effect_StateAtEnemies,
 C5:2BB8 head Effect_StateAtMembers, bit $400). Ends the effect. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C5:2BB8 head Clobbers A, X, DB, $00-$07, $26-$2F, $85, $92, $C5, $CA-$CC; keeps Y.
-C5:2CE2 head Tries a state on all enemies between two places across; a miss is shown. In: $28 and $2A = places, $26 = bits of
-C5:2CE2 head effects, $2C = chance in 256, $2E = 0 with the ring SpellRing, 1 with SpellRingDark, 2 without a ring and dazed.
-C5:2CE2 head Called with jsl. Needs 16-bit index. Clobbers A, X, DB, $00-$07, $28-$29, $85; keeps Y.
-C5:2D6F head The same for the members. Called with jsl. Needs 16-bit index. Clobbers A, X, DB, $00-$07, $28-$29, $85; keeps
-C5:2D6F head Y.
+C5:2CE2 head Tries a state on all enemies between two places across; a miss is shown. In: $28 and $2A = places, $26 =
+C5:2CE2 head bits of effects, $2C = chance in 256, $2E = 0 with the ring SpellRing, 1 with SpellRingDark, 2 without a
+C5:2CE2 head ring and dazed. When no missile is free for a ring the X on the stack stays there (C5:2D47), and the return
+C5:2CE2 head goes astray. Called with jsl. Needs 16-bit index. Clobbers A, X, DB, $00-$07, $28-$29, $85; keeps Y.
+C5:2D6F head The same for the members, with the same fault. Called with jsl. Needs 16-bit index. Clobbers A, X, DB,
+C5:2D6F head $00-$07, $28-$29, $85; keeps Y.
 C5:2DFC head Begins the picture 7 at the target of the caster. In: X = caster. Called with jsl. Needs 16-bit index. Clobbers
 C5:2DFC head A, $00-$05, $20, $C5; keeps X, Y.
 C5:2E06 head Picture 7, of spell $25: runs the step effectStep (AcidRain_Steps). Called with jsr. Needs 16-bit A and index.
@@ -415,10 +417,10 @@ C5:4A17 head Step 0. Tiles and colours; the wave begins at the hero, 456 at most
 C5:4A17 head hero. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $68-$6D, $7B-$80, $92, $B7-$B8, $C5-$C6.
 C5:4AEC head Step 1. The camera arrives; the wave lies on a background, which is moved to its place. Called with jsr. Needs
 C5:4AEC head 16-bit A and index. Clobbers A, Y, $00-$03, $0E-$0F, $20-$2D, $B7-$B8; keeps X.
-C5:4B17 head Step 2. The wave stands for $10 frames while the palette darkens, then runs over the ground by effectSpeed a
-C5:4B17 head frame, until it is out of the picture or for $10 frames more; sound $6E at the end. Called with jsr. Needs
-C5:4B17 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $20-$25, $92, $B7-$B8 and in what it calls more
-C5:4B17 head of the direct page.
+C5:4B17 head Step 2. The wave stands for $10 frames while the palette darkens, then runs over the ground by
+C5:4B17 head effectDirection a frame, until it is out of the picture or for $10 frames more; sound $6E at the end.
+C5:4B17 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $20-$25, $92, $B7-$B8
+C5:4B17 head and in what it calls more of the direct page.
 C5:4BBF head Puts the wave into the map, one of three pictures, by its direction. Called with jsr. Needs 16-bit index.
 C5:4BBF head Clobbers A, X, Y, $20-$23, $B7-$B8, $CD-$D4 and in what it calls more of the direct page.
 C5:4C13 head Step 3. The colours fade, $10 frames. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
@@ -450,11 +452,11 @@ C5:5273 head Step 5. The palette comes back, 8 frames. Called with jsr. Needs 16
 C5:5273 head $20-$25, $92, $B8, $CA.
 C5:52B8 head Step 6. Ends the effect. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $00-$01
 C5:52B8 head and in what it calls more of the direct page.
-C5:52E5 head Lets the first enemy burst: Volt_ShowBurst, ends its burning, and gives the driver of the music a command. For
+C5:52E5 head Lets the first enemy burst: Indignation_ShowBurst, ends its burning, and gives the driver of the music a command. For
 C5:52E5 head the opening battle. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F, $2E-$2F, $34-$37,
 C5:52E5 head $85.
 C5:5303 head Makes a light at the first enemy that goes to the right edge (missile BurstLight) and eight round it
-C5:5303 head (BurstLightCircle). Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $2E-$2F; keeps Y.
+C5:5303 head (BurstLightCircle). Called with jsl. Needs 16-bit index. Clobbers A, X, $00-$03, $2E-$2F; keeps Y.
 C5:53A4 head Begins the picture 16 at effectTarget, or at the next one who can act. Called with jsl. Needs 16-bit index.
 C5:53A4 head Clobbers A, $00-$05, $C5; keeps X, Y.
 C5:53E7 head Picture 16, of spell $4A: runs the step effectStep (Charm_Steps). The spell of the yuinals ($4A), and of the
@@ -565,8 +567,8 @@ C5:620B head or 16 to the left of the caster's left edge; sound $74. Called with
 C5:620B head A. Clobbers A, X, $B7-$B8 and in what it calls more of the direct page; keeps Y.
 C5:6284 head Step 2. $28 frames of the beam (ManticoreBeam_DrawBeam); the palette darkens for $10. Called with jsr. Needs
 C5:6284 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$05, $20-$27, $2A-$2D, $5E, $92, $B7-$B8.
-C5:62D2 head Puts the beam into the map: its head, then as many parts as there have been frames, by effectSpeed. Called with
-C5:62D2 head jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $20-$27, $2A-$2D, $B7-$B8.
+C5:62D2 head Puts the beam into the map: its head, then as many parts as there have been frames, to the side of
+C5:62D2 head effectDirection. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $20-$27, $2A-$2D, $B7-$B8.
 C5:6362 head Step 3. The beam fades and the palette comes back, $10 frames. Called with jsr. Needs 16-bit index; returns with
 C5:6362 head 8-bit A. Clobbers A, X, Y, $00-$05, $20-$27, $2A-$2D, $B7-$B8.
 C5:63C1 head Step 4. The members between the caster and the edge ahead are struck with 2000, no element, push 4. Ends the
@@ -1107,8 +1109,8 @@ C5:CC75 head jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $B7-
 C5:CC75 head page; keeps Y.
 C5:CCF8 head Step 2. $28 frames of the beam (OriginBeam_DrawBeam); the palette darkens for $10. Called with jsr. Needs 16-bit
 C5:CCF8 head index; returns with 8-bit A. Clobbers A, X, Y, $5E, $92, $B7-$B8 and in what it calls more of the direct page.
-C5:CD46 head Puts the beam into the map, by effectSpeed; its tiles go to VRAM in frame 3. Called with jsr. Needs 16-bit A and
-C5:CD46 head index. Clobbers A, Y, $00-$09, $20-$27, $B8-$BD; keeps X.
+C5:CD46 head Puts the beam into the map, in the direction of the caster (effectDirection); its tiles go to VRAM in frame
+C5:CD46 head 3. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $00-$09, $20-$27, $B8-$BD; keeps X.
 C5:CDD3 head Step 3. The beam fades and the palette comes back, $10 frames. Called with jsr. Needs 16-bit index; returns with
 C5:CDD3 head 8-bit A. Clobbers A, X, Y, $00-$01, $B7-$B8 and in what it calls more of the direct page.
 C5:CE32 head Step 4. The other side from the caster to 136 pixels to the left, or to 168 of the picture to the right, is
@@ -1280,8 +1282,9 @@ C5:EA80 head Step 1. The palette darkens for $10 frames; two windows; sound $87.
 C5:EA80 head Clobbers A, X, $00-$01, $92, $B8-$B9, $CA and in what it calls more of the direct page; keeps Y.
 C5:EAD6 head Windows 1 and 2 from the tables at 7E:8C4B and 7E:904B (HDMA channels 2 and 3), and three more tables that are
 C5:EAD6 head empty. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $CA-$CC; keeps Y.
-C5:EB99 head Step 2. A triangle turns in a ring, $50 frames. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$09,
-C5:EB99 head $88-$8A and in what it calls more of the direct page.
+C5:EB99 head Step 2. A triangle turns in a ring, $50 frames, and two others with corners by chance flash in each frame.
+C5:EB99 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$09, $88-$8A and in what it calls more of the
+C5:EB99 head direct page.
 C5:ED1D head Step 3. The palette comes back, $10 frames. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C5:ED1D head A, X, Y, $00-$03, $20-$25, $92, $B8, $CA-$CB.
 C5:ED6C head Step 4. Everybody of the other side in the picture is struck, push 3, and may be poisoned ($B4 in 256). Ends the
@@ -1338,9 +1341,9 @@ C8:0DBC head Shows the picture of a missile behind all figures (order $7F), with
 C8:0DBC head = attributes. Called with jsl. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $A2-$A7; keeps Y.
 C8:0E0D head As Missile_Show, with another palette. In: Y = missile, $20 = palette. Called with jsl. Needs 16-bit index.
 C8:0E0D head Clobbers A, X, $00-$05, $10-$11, $A2-$A7; keeps Y.
-CA:13E0 head Runs the routine of each of the 64 missiles by its kind (Missile_Routines). While a spell with a picture stops
-CA:13E0 head the battle (battlePause bit 7) only the kinds from $51 on go on. Called with jsl. Needs 16-bit index. Clobbers
-CA:13E0 head A, X, Y and in what it calls more of the direct page.
+CA:13E0 head Runs the routine of each of the 64 missiles by its kind (Missile_Routines). While a spell with a picture
+CA:13E0 head stops the battle (battlePause bit 7) only the kinds from $51 on go on; with bit 0 or 6 none does. Called
+CA:13E0 head with jsl. Needs 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 CA:1424 head Routine of each kind of missile, by the kind less 1.
 CA:150A head Moves a missile by a speed. In: Y = missile, $0A and $0C = speed across and down in 256ths of a pixel. Called
 CA:150A head with jsr. Needs 16-bit A and index. Clobbers A.
@@ -1612,8 +1615,10 @@ CA:57D4 head Clobbers A, X, $00-$01, $0A-$0F and in what it calls more of the di
 CA:5861 head Kind $3A. In: Y = missile. A thing that falls on the enemies: 2000, sinks faster and faster. Called with jsr.
 CA:5861 head Needs 16-bit index. Clobbers A, X, $00-$03, $0A-$0D, $10-$13, $20-$21 and in what it calls more of the direct
 CA:5861 head page; keeps Y.
-CA:58E2 head Kind $3B. In: Y = missile. Lights that circle, a turn; the poison ends (ailments bit 0). Called with jsr. Needs
-CA:58E2 head 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$25, $88-$8A, $A2-$A7; keeps Y.
+CA:58E2 head Kind $3B. In: Y = missile. Lights that circle, a turn; the poison ends (ailments bit 0). kind is not set to
+CA:58E2 head 0 at the end: the missile stays for the rest of the battle and heals the poison of its target in each
+CA:58E2 head frame. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$25, $88-$8A, $A2-$A7;
+CA:58E2 head keeps Y.
 CA:5917 head Kind $3C. In: Y = missile. A light that circles; without anything at its end. Called with jsr. Needs 16-bit
 CA:5917 head index. Clobbers A, X, $00-$05, $10-$11, $20-$25, $88-$8A, $A2-$A7; keeps Y.
 CA:593D head As Missile_CircleIn, with a film of its own; the angle does not go on by itself. In: Y = missile. Called with

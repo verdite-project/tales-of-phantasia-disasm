@@ -150,17 +150,19 @@ A changed file: one tile of `FireWall1` with another palette and turned, built w
 
 ## Faults of the original
 
-1. **`Explode_Fade`, C5:8A20-8A5D**: the frame divided by 4 chooses the tiles, up to 7, but `Explode_TileSources` has six words for it. From frame 24 on it reads the next table, and $E00 bytes from 7F:0010 and then 7F:0017 go to VRAM
-   as tiles. Read from the code; the colours have
+1. **`Explode_Fade`, C5:8A24-8A4C**: the frame divided by 4 chooses the tiles, up to 7, but `Explode_TileSources` has six words for it. From frame 24 on it reads the next table, and $E00 bytes from 7F:0010 and then 7F:0017 go to VRAM
+   as tiles. Seen in the emulator with skill $11 (sources 7F:0010 in frame 24, 7F:0017 in frame 28); the colours have
    lost 24 of 32 by then, so little of it can be seen.
 2. **CA:4CA6** compares without a branch: the clod that Gnome throws always becomes the rock, and CA:4CB0-4CC1 is never reached.
 3. **CA:2F1C-2F40** reckons how far the stone of the grimlocks may fly, $30, $60 for kind $7B and $90 for kind $67, and CA:2F4F then compares with $30 for all of them.
 4. **CA:710D-711F** is never reached.
 5. **C5:D5B1** writes to 00:8E4B, which is ROM, and does nothing: the table it means (C5:D5BF) is at 7E:8E4B.
 6. **C5:00C1 `Distortion_Trap`** is an endless loop. No step leads there.
-7. **C5:D0FC, the beam of Origin**: the branch for frames 0 to 3 goes back to C5:D0F2 instead of on to C5:D118 (`Origin_DrawBeamStart`). The start of the beam to the right is not drawn; tiles go to the map by the Y, column and row left from before.
-   Read from the code.
+7. **C5:D0FC, the beam of Origin**: the branch for frames 0 to 3 goes back to C5:D0F2 instead of on to C5:D118 (`Origin_DrawBeamStart`). The start of the beam to the right is not drawn. Y, column and row are those left from before; with skill $3F the row was 1,668, which `Effect_PutByteBlock` takes for outside of the picture, so nothing was written instead.
+   A beam to the left begins as it should.
 8. **C5:A58D `FireWall_SwapColours`**: the loop runs on into `FireWall_TurnLoop`, so only the first group of colours is swapped and the other two are turned.
-9. **C5:5303 `Volt_ShowBurst`**: when all 64 missiles are in use it leaves with `plp : rts` (C5:5327, C5:535C), though it is called with `jsl` and has nothing on the stack for them. The game would go astray there. Read from the code, not seen.
+9. **C5:5303 `Indignation_ShowBurst`**: when all 64 missiles are in use it leaves with `plp : rts` (C5:5327, C5:535C), though it is called with `jsl` and has nothing on the stack for them. Seen with skill $12, `battleMode` 1 for this step and all 64 records filled by a script: the game ends in the BRK at 00:F001; with free records it goes on. In play it needs 64 missiles at once.
+10. **C5:2D47 in `Effect_StateAtEnemies`, C5:2DD4 in `Effect_StateAtMembers`**: X lies on the stack, and when no missile is free the branch goes past the `plx`: `plb`, `plp` and `rtl` then take the wrong bytes. Seen with skill $2D and all 64 records filled: the battle makes no more step, the program runs astray.
+11. **CA:58E2 `Missile_RunAntidote`** never sets its kind to 0. Seen with skill $22: its missile was still in its record 2,100 frames after the cast. Its target, poisoned again by a script, was cured in the next frame; the others stayed poisoned. So who was cured once cannot be poisoned any more in this battle, and each cast takes one of the 64 records for good.
 
 The two arts without a name that write over the enemies are no fault of an effect: battle.md, "Two arts that do not exist".
