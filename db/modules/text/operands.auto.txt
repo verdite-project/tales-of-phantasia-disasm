@@ -5,8 +5,6 @@ C8:C785 ^Packed_Block0067  # ptrarg bank of the call at C8:C787
 C8:C791 .loword(Map_ColoursDA+72)  # xptr X holds the address, used as the index of C9:CF0B
 C8:C7AA .loword(EndNames_Zero)  # ptr24 low word to C8:C7AA, used by [$4302]
 C8:C7B0 ^EndNames_Zero  # ptr24 bank byte of the pointer at C8:C7AA
-C8:C7D4 .loword(Battle_SetUpEnemies)  # ptr24 low word to C8:C7D4, used by [$0088]
-C8:C7D9 ^Battle_SetUpEnemies  # ptr24 bank byte of the pointer at C8:C7D4
 C8:C7DD .loword(Text_EndPages)  # ptrimm, trace.txt:11
 C8:C84B .loword(Text_EndRoll)  # ptrimm, trace.txt:12
 C8:EE03 .loword(Text_Long)  # ptr24 low word to C8:EE03, used by [$0088]

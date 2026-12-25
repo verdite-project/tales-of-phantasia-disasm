@@ -3,7 +3,7 @@
 short | 1000 | 1033 | words of the sound test | C0:C79E, C0:CA62-CCBC
 short | 2000 | 2499 | spells and arts, 2000 + number: 2000-2029 the third member, 2030-2053 the second, 2054- calls and what enemies cast | C1:7289, C1:CF3C, C2:DC7C
 short | 2500 | 2506 | what an enemy is weak against, and the words behind it | C1:E958
-short | 3000 | 3318 | items, 2999 + number | C1:741E, C2:225A, C2:28602, C2:8D6F, C2:E7AF, C6:9482 and more
+short | 3000 | 3318 | items, 2999 + number | C1:741E, C2:225A, C2:8602, C2:8D6F, C2:E7AF, C6:9482 and more
 short | 3400 | 3420 | key items, 3400 + number | C2:3935, C2:BF27, C6:9482
 short | 5001 | 5018 | titles of the members, 5000 + number | C2:8D6F
 short | 10000 | 10063 | names of the songs in the sound test, 10000 + number | C0:CA07

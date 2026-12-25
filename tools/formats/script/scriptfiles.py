@@ -133,10 +133,15 @@ def names_of(top):
         fail(path, e)
 
 
-def assemble(path, names):
-    """-> (events, texts, addresses)"""
+def assemble(path, names, items):
+    """-> (events, texts, addresses); items: the numbers of the short texts, which {item N} may name"""
+    text = read(path)
+    for i, line in enumerate(text.split("\n"), 1):
+        for n in re.findall(r"\{item (\d+)\}", line) if line.strip().startswith('"') else ():
+            if int(n) not in items and int(n) < 0xFFFF:
+                raise FileError("%s:%d: {item %s}: assets/text/short.txt has no text %s" % (path, i, n, n))
     try:
-        events, texts, addresses = S.assemble(S.parse(read(path), names))
+        events, texts, addresses = S.assemble(S.parse(text, names))
     except S.ScriptError as e:
         fail(path, e)
     size = len(events) + len(texts)
@@ -150,11 +155,13 @@ def assemble(path, names):
 
 @functools.lru_cache(4)
 def _built(top, _stamp):
-    names = names_of(top)
-    return [assemble(os.path.join(top, file_name(i)), names) for i in range(R.COUNT)]
+    names, items = names_of(top), textsmall.short_numbers(os.path.dirname(top), profile.current().read_rom())
+    return [assemble(os.path.join(top, file_name(i)), names, items) for i in range(R.COUNT)]
 
 
 def build(top):
     """[(events, texts, addresses)] of all scripts"""
     stamp = tuple((e.name, e.stat().st_mtime_ns, e.stat().st_size) for e in sorted(os.scandir(top), key=lambda e: e.name))
+    items = os.path.join(os.path.dirname(os.path.abspath(top)), "text", "short.txt")
+    stamp += (os.stat(items).st_mtime_ns, os.stat(items).st_size) if os.path.isfile(items) else ()
     return _built(os.path.abspath(top), stamp)

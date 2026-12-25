@@ -1,2 +1,3 @@
 # Names of places that no module of their own has yet (docs/database.md of the toolkit)
 E8:0000 table Map_ScriptBlocks
+4B:A50E data Text_NoLineStart

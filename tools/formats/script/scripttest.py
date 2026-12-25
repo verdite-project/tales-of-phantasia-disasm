@@ -35,10 +35,14 @@ WRONG = [       # body of a script, line of the error in it, words of the messag
     ("    walk 1, 2, 3", 4, "walk has 4 values"), ("    wlak 1, 2, 3, 4", 4, "no command"), ("    goto b", 4, "no label b"), ("    wait 5000000", 4, "too large"),
     ("    say\n    end", 5, "no text"), ('    say\n        "漢€"', 5, "no letter"), ('    say\n        "{nmae 1}"', 5, "not known"), ('    "abc"', 4, "without a command"),
     ("    v1 = 300", 4, "does not fit"), ("    v300 = 1", 4, "no variable"), ("    set_flag 512", 4, "512"), ("    wait:\n        1", 4, "cannot have rows"),
-    ("    if v1 = 2 else a", 4, ""), ("    if v1 == 2", 4, "LABEL"), ("    set_flag door", 4, "door"), ("a:\n    end", 8, "in line 4 as well"), ("    colours 0, 5", 4, "address of the ROM"),
+    ("    if v1 = 2 else a", 4, ""), ("    if v1 == 2", 4, "LABEL"), ("    if v1 == 2 and v2 == 3 or v3 == 1 else a", 4, "cannot be mixed"), ("    if v1 or v2 and v3 else a", 4, "cannot be mixed"), ("    set_flag door", 4, "door"), ("a:\n    end", 8, "in line 4 as well"), ("    colours 0, 5", 4, "address of the ROM"),
     ("    turn 1, north", 4, "north"), ("    v1 = (v2 + 3", 4, "too early"), ("    zone:\n    end", 5, "no rows"), ("\tset_flag $4214D0", 4, "address"),
-    ("    set_flag 1 -> v3", 4, "system variable"),
+    ("    set_flag 1 -> v3", 4, "system variable"), ("    wait 70000", 4, "-32768 to 32767"), ("    start_scene 142", 4, "0 to 141"), ("    go_map 548, 0, 1, 1, up", 4, "0 to 547"),
+    ("    song 80, 0, 0", 4, "0 to 79"), ("    battle 372, 0", 4, "0 to 371"), ("    give_item 320, 1", 4, "1 to 319"), ("    learn 137", 4, "0 to 136"), ("    v255.w = 1", 4, "no variable"),
+    ('    say\n        "{name 8}"', 5, "0 to 7"), ('    say\n        "{item 3002}"', 5, "has no text 3002"), ('    say\n        "{glyph 1632}"', 5, "0 to 1631"),
+    ('    caption\n        "ABCDEFGHIJKLMNOP"', 5, "15 letters"),
 ]
+NAMES = [("flag 1 = a\nflag 1 = b", 2), ("flag 1 = a\nflag 2 = a", 2), ("flag 512 = a", 1), ("flag 1 = v5", 1), ("flag 1 = gald", 1), ("flag 1 a", 1)]
 RIGHT = ["    if v1 == 2 and map > 3 then a", "    v1.w = (v2.w + 3) * 4 - v3.w", '    say\n        "{name 1}{page}"\n        "0{number v99.w}"', "    zone:\n        1, 2, 0\n        3, 4, 0",
          "    test_flag 5 -> r1", "    colours 128, $4214D0"]
 
@@ -48,7 +52,7 @@ def try_script(top, body):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(MAIN % body)
     try:
-        F.assemble(path, F.S.Names())
+        F.assemble(path, F.S.Names(), {3001})
     except F.FileError as e:
         return str(e)
     return None
@@ -67,13 +71,24 @@ def errors():
             if said:
                 print("%r: %s" % (body, said))
                 bad += 1
+        for text, line in NAMES:
+            with open(os.path.join(top, F.NAMES), "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            try:
+                F.names_of(top)
+                said = "taken"
+            except F.FileError as e:
+                said = str(e)
+            if "%s:%d: " % (F.NAMES, line) not in said:
+                print("%r in names.txt: %s" % (text, said))
+                bad += 1
         long = '    say\n        "%s"\n' % ("ABCDEFGH" * 4) * 500
         said = try_script(top, long.rstrip("\n"))
         if not said or "there is room for" not in said:
             print("a script of %d bytes: %s" % (len(long), said))
             bad += 1
     bad += colours()
-    print("script errors: %d cases, %d wrong" % (len(WRONG) + len(RIGHT) + 2, bad))
+    print("script errors: %d cases, %d wrong" % (len(WRONG) + len(RIGHT) + len(NAMES) + 2, bad))
     return int(bool(bad))
 
 

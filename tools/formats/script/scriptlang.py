@@ -63,7 +63,15 @@ def commands():
 
 COMMANDS = {c.code: c for c in commands()}
 BY_NAME = {c.name: c for c in COMMANDS.values()}
-RANGE = {"person": 255, "flag": 511, "chest": 1023, "member": 255, "skill": 255, "change": 0x7FFF, "item": 0x7FFF}
+RANGE = {"person": ((0, 255),), "flag": ((0, 511),), "chest": ((0, 1023),), "member": ((0, 255),), "skill": ((0, 136),), "change": ((0, 0x7FFF),),
+         "item": ((1, 319), (400, 431)), "scene": ((0, 141),), "map": ((0, 547), (1024, 1026)), "song": ((0, 79),), "group": ((0, 371),),
+         "dir": ((0, 255),), "n": ((-0x8000, 0x7FFF),)}
+
+
+def check_range(kind, n, what):
+    """The numbers of a kind that the game has something for; others would read behind the tables without a word."""
+    if kind in RANGE and not any(a <= n <= b for a, b in RANGE[kind]):
+        raise ScriptError("%s is not from %s" % (what, " or ".join("%d to %d" % r for r in RANGE[kind])))
 
 
 class Var:
@@ -354,8 +362,10 @@ class Names:
             kind, n, name = m[1], int(m[2]), m[3]
             if (kind, n) in self.name or (kind, name) in self.number:
                 raise ScriptError("%d: %s %d or the name %s stands there twice" % (i, kind, n, name))
-            if n > RANGE[kind]:
-                raise ScriptError("%d: the numbers of a %s go up to %d" % (i, kind, RANGE[kind]))
+            if n > RANGE[kind][-1][1]:
+                raise ScriptError("%d: the numbers of a %s go up to %d" % (i, kind, RANGE[kind][-1][1]))
+            if parse_var(name) is not None:
+                raise ScriptError("%d: %s is a variable already" % (i, name))
             self.name[kind, n], self.number[kind, name] = name, n
 
 
@@ -434,7 +444,7 @@ LABEL = re.compile(r"[A-Za-z_]\w*")
 
 def parse_var(s):
     m = VARIABLE.fullmatch(s)
-    if m and m[1] and int(m[1]) < 256:
+    if m and m[1] and int(m[1]) + SIZES.index(m[3] or "b") < 256:
         return Var(False, int(m[1]), SIZES.index(m[3] or "b"))
     if m and m[2] in SYSTEM_NUMBER:
         n = SYSTEM_NUMBER[m[2]]
@@ -445,7 +455,7 @@ def parse_var(s):
 def need_var(s):
     v = parse_var(s)
     if v is None:
-        raise ScriptError("%s is no variable; there are v0 to v255 (.w for two bytes, .l for three) and the names in docs/script.md" % s)
+        raise ScriptError("%s is no variable; there are v0 to v255 (.w for two bytes, .l for three, up to v254.w and v253.l) and the names in docs/script.md" % s)
     return v
 
 
@@ -474,8 +484,8 @@ def parse_value(s, name, kind, names):
         return v
     if (kind == "colours") != isinstance(v, Address):
         raise ScriptError("%s: %s" % (name, "an address of the ROM is needed, like $4214D0" if kind == "colours" else "no address can stand here"))
-    if kind == "dir" and not 0 <= v < 256 or kind in RANGE and not 0 <= v <= RANGE[kind]:
-        raise ScriptError("%s: %s is not from 0 to %d" % (name, s, RANGE.get(kind, 255)))
+    if kind != "colours":
+        check_range(kind, v, "%s: %s" % (name, s))
     return v
 
 
@@ -540,6 +550,8 @@ def parse_condition(s):
             if not isinstance(b, Var) and a.size == 1 and natural(b) > 1:
                 raise ScriptError("%s has two bytes: numbers from -32768 to 32767" % a)
         link = t.take() if t.look() in ("and", "or") else None
+        if link and parts and link != parts[-1][3]:          # C4:0837 never looks at what stands behind the change
+            raise ScriptError("`and` and `or` cannot be mixed in one `if`: the game would never look at what stands behind the second; use another `if`")
         parts.append((op, a, b, link))
         if not link:
             break
@@ -641,6 +653,8 @@ def parse(text, names):
                 if m:
                     if s.items or int(m[2]) > 255:
                         raise ScriptError("events stand in front of the script, with numbers from 0 to 255")
+                    if any(e[0] == (PERSON if m[1] == "person" else ZONE) and e[1] == int(m[2]) for e in s.events):
+                        raise ScriptError("on %s %s stands there twice; only the first would run" % (m[1], m[2]))
                     s.events.append((PERSON if m[1] == "person" else ZONE, int(m[2]), m[3], i))
                 elif re.fullmatch(r"[A-Za-z_]\w*:", body):
                     if body[:-1] in labels:
@@ -762,8 +776,12 @@ class Writer:
             self.label(row[0], op)
         elif is_text(c):
             n = len(self.texts)
-            if kinds == ["byte"] and n > 255:
-                raise ScriptError("%d: %s can only show one of the first 256 texts of a file" % (op.line, c.name))
+            if kinds == ["byte"] and n > 127:               # the number is doubled in 8 bits (C4:0EC2)
+                raise ScriptError("%d: %s can only show one of the first 128 texts of a file" % (op.line, c.name))
+            if kinds == ["byte"]:
+                letters = len(re.sub(r"\{(number|name|item)[^}]*\}", "x", re.sub(r"\{(speed|colour) \d+\}", "", "".join(row))))
+                if len(row) > 1 or letters > 15:
+                    raise ScriptError("%d: %s shows one line of 15 letters; more are not drawn" % (op.line + 1, c.name))
             self.texts.append(T.pack(row, pack_name))
             self.out += bytes([n]) if kinds == ["byte"] else T.pack_index(n)
         elif kinds == ["cell"]:

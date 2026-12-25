@@ -11,9 +11,11 @@ class StatError(ValueError):
 
 
 class Field:
-    """size: bytes. nibble: 0 the low, 1 the high four bits of the byte. signed: -128 to 127. hexa: written as 0x.."""
+    """size: bytes. nibble: 0 the low, 1 the high four bits of the byte. signed: -128 to 127. hexa: written as 0x.. valid: [(low, high)] of
+    the numbers that the game knows, when they are fewer than fit."""
 
-    def __init__(self, name, at, size, text, nibble=None, signed=False, hexa=False):
+    def __init__(self, name, at, size, text, nibble=None, signed=False, hexa=False, valid=()):
+        self.valid = valid
         self.name, self.at, self.size, self.text, self.nibble, self.signed, self.hexa = name, at, size, text, nibble, signed, hexa
 
     def get(self, data, base):
@@ -24,6 +26,8 @@ class Field:
         bits = 8 * self.size if self.nibble is None else 4
         low, high = (-(1 << bits - 1), (1 << bits - 1) - 1) if self.signed else (0, (1 << bits) - 1)
         check(value, low, high, "%s: %s" % (where, self.name))
+        if self.valid and not any(a <= value <= b for a, b in self.valid):
+            raise StatError("%s: %s must be %s, not %d" % (where, self.name, " or ".join("%d to %d" % v for v in self.valid), value))
         if self.nibble is None:
             out[base + self.at:base + self.at + self.size] = value.to_bytes(self.size, "little", signed=self.signed)
         else:
@@ -73,10 +77,12 @@ def records(kind, rows):
 
 def read(path):
     try:
-        with open(path, "rb") as f:
-            return tomllib.load(f)
+        with open(path, encoding="utf-8-sig") as f:
+            return tomllib.loads(f.read())
     except FileNotFoundError:
         raise StatError("%s is missing" % path) from None
+    except UnicodeDecodeError as e:
+        raise StatError("%s: byte %d is no UTF-8" % (path, e.start)) from None
     except tomllib.TOMLDecodeError as e:
         raise StatError("%s: %s" % (path, e)) from None
 

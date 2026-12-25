@@ -95,7 +95,7 @@ AT_BUY_LIST            $4E  MenuState
 AT_SELL_LIST           $4F  MenuState
 AT_SHOP_YES            $50  MenuState
 AT_SHOP_NO             $51  MenuState
-AT_SWAP_FIRST          $52  MenuState
-AT_SWAP_SECOND         $53  MenuState
-AT_SWAP_THIRD          $54  MenuState
-AT_SWAP_FOURTH         $55  MenuState
+AT_SWAP_SECOND         $52  MenuState
+AT_SWAP_THIRD          $53  MenuState
+AT_SWAP_FOURTH         $54  MenuState
+AT_SWAP_FIRST          $55  MenuState
