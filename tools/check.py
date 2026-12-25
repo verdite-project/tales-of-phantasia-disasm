@@ -33,12 +33,19 @@ def parts(build):
     yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
     yield "sound-errors", [py, "tools/formats/sound/selftest.py", "errors"]
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
+    yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
+    yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
+    yield "script-handlers", [py, "tools/formats/script/cli.py", "handlers"]
+    yield "script-errors", [py, "tools/formats/script/scripttest.py", "errors"]
+    yield "script-mod", [py, "tools/formats/script/scripttest.py", "mod", "--build-dir", build + "-script-mod"]
+    yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
+    yield "text-errors", [py, "tools/formats/text/cli.py", "errors", "--build-dir", build + "-text"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"packed-mod", "sound-errors"}
+AFTER_BUILD = {"packed-mod", "sound-errors", "script-mod"}
 
 
 def test_classes():

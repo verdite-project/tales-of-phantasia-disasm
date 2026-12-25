@@ -1,0 +1,184 @@
+"""Checks of the scripts and texts beyond the round trip.
+
+    python tools/formats/script/scripttest.py errors                 script files that must be refused, with file and line, and some that must not
+    python tools/formats/script/scripttest.py longer DIR             copies the asset tree to DIR; the first scene and some texts get longer there
+    python tools/formats/script/scripttest.py mod [--build-dir D]    builds that tree with --mod and reads the ROM: every block, table and text where the pointers say
+
+The asset tree itself is never changed.
+"""
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+for _p in (_ROOT, os.path.join(_ROOT, "tools"), os.path.dirname(HERE), HERE, os.path.join(os.path.dirname(HERE), "text")):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+import packing                  # noqa: E402
+import scriptfiles as F         # noqa: E402
+import scriptrom as R           # noqa: E402
+import textfiles                # noqa: E402
+import textsmall                # noqa: E402
+from snesdis import profile     # noqa: E402
+from snesdis.c816 import to_off     # noqa: E402
+
+MAIN = "on zone 0 a\n\nmain:\n%s\n    end\n\na:\n    end\n"
+WRONG = [       # body of a script, line of the error in it, words of the message
+    ("    walk 1, 2, 3", 4, "walk has 4 values"), ("    wlak 1, 2, 3, 4", 4, "no command"), ("    goto b", 4, "no label b"), ("    wait 5000000", 4, "too large"),
+    ("    say\n    end", 5, "no text"), ('    say\n        "漢€"', 5, "no letter"), ('    say\n        "{nmae 1}"', 5, "not known"), ('    "abc"', 4, "without a command"),
+    ("    v1 = 300", 4, "does not fit"), ("    v300 = 1", 4, "no variable"), ("    set_flag 512", 4, "512"), ("    wait:\n        1", 4, "cannot have rows"),
+    ("    if v1 = 2 else a", 4, ""), ("    if v1 == 2", 4, "LABEL"), ("    set_flag door", 4, "door"), ("a:\n    end", 8, "in line 4 as well"), ("    colours 0, 5", 4, "address of the ROM"),
+    ("    turn 1, north", 4, "north"), ("    v1 = (v2 + 3", 4, "too early"), ("    zone:\n    end", 5, "no rows"), ("\tset_flag $4214D0", 4, "address"),
+    ("    set_flag 1 -> v3", 4, "system variable"),
+]
+RIGHT = ["    if v1 == 2 and map > 3 then a", "    v1.w = (v2.w + 3) * 4 - v3.w", '    say\n        "{name 1}{page}"\n        "0{number v99.w}"', "    zone:\n        1, 2, 0\n        3, 4, 0",
+         "    test_flag 5 -> r1", "    colours 128, $4214D0"]
+
+
+def try_script(top, body):
+    path = os.path.join(top, F.file_name(0))
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(MAIN % body)
+    try:
+        F.assemble(path, F.S.Names())
+    except F.FileError as e:
+        return str(e)
+    return None
+
+
+def errors():
+    bad = 0
+    with tempfile.TemporaryDirectory() as top:
+        for body, line, why in WRONG:
+            said = try_script(top, body)
+            if said is None or "%s:%d: " % (F.file_name(0), line) not in said or why not in said:
+                print("%r: %s" % (body, said))
+                bad += 1
+        for body in RIGHT:
+            said = try_script(top, body)
+            if said:
+                print("%r: %s" % (body, said))
+                bad += 1
+        long = '    say\n        "%s"\n' % ("ABCDEFGH" * 4) * 500
+        said = try_script(top, long.rstrip("\n"))
+        if not said or "there is room for" not in said:
+            print("a script of %d bytes: %s" % (len(long), said))
+            bad += 1
+    print("script errors: %d cases, %d wrong" % (len(WRONG) + len(RIGHT) + 1, bad))
+    return int(bool(bad))
+
+
+SCRIPT = 1                      # the village of the first map with control
+TEXT_FOR_ALL = '    say\n        "THIS TEXT IS NEW"\n        "IT HAS THREE LINES"\n        "GALD {number gald}{page}"\n        "AND A SECOND PAGE"\n    wait_window\n    set_flag 511\n    gald += 500\n'
+
+
+def replace(path, pattern, new, count=1):
+    with open(path, encoding="utf-8") as f:
+        text, n = re.subn(pattern, new, f.read(), count=count, flags=re.M)
+    if not n:
+        raise SystemExit("%s: nothing fits %s" % (path, pattern))
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def longer(to):
+    """Every person of the village says something new first; a menu word, an item, its description and the names at the end get longer.
+    The names of the opening get shorter: bank C0 has no room."""
+    source = os.path.dirname(F.assets_dir())
+    if not os.path.isdir(source):
+        raise SystemExit("there is no asset tree: build once")
+    if os.path.exists(to):
+        if not os.path.isdir(os.path.join(to, "script")):
+            raise SystemExit("%s exists and is no asset tree" % to)
+        shutil.rmtree(to)
+    shutil.copytree(source, to)
+    replace(os.path.join(to, "script", F.file_name(SCRIPT)), r"^(person_\d+:\n)", lambda m: m[1] + TEXT_FOR_ALL, 0)
+    short, long = os.path.join(to, "text", "short.txt"), os.path.join(to, "text", "long.txt")
+    replace(short, r'^30000 ".*"$', '30000 "NEW STATUS"')
+    replace(short, r'^3001 ".*"$', '3001 "A LONGER NAME"')
+    replace(short, r'^30012 "', '30999 "ONE MORE NUMBER"\n30012 "')
+    replace(long, r'^30000 ".*"$', '30000 "A NEW HEADING"')
+    replace(long, r'^3000 "', '3000 "NEW WORDS IN FRONT. ')
+    replace(os.path.join(to, "text", "opening.txt"), r'^1 +"[^"]+"', '1 "Boss"')
+    replace(os.path.join(to, "text", "end.txt"), r'^roll:$', 'roll:\n"A NEW LINE"\ngap 2')
+
+
+def mod(build):
+    tree, game = build + "-assets", profile.current()
+    longer(tree)
+    shutil.rmtree(build, ignore_errors=True)
+    r = subprocess.run([sys.executable, "tools/build.py", "--build-dir", build, "--mod", "--map", "--assets", tree], cwd=_ROOT, capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise SystemExit("scripttest: the build failed\n" + (r.stdout + r.stderr)[-2500:])
+    with open(os.path.join(build, game.name + ".sfc"), "rb") as f:
+        new = f.read()
+    with open(os.path.join(build, game.name + ".labels"), encoding="utf-8") as f:
+        labels = {m[2]: int(m[1], 16) for m in re.finditer(r"^al ([0-9A-Fa-f]+) \.(\w+)", f.read(), re.M)}
+    old, wrong, moved = game.read_rom(), [], 0
+
+    def place(address, label):              # a changed build also names every range of a codec by its old address
+        return labels.get(label) or labels["__mod_%06X" % address]
+
+    def pointer(at):
+        return int.from_bytes(new[at:at + 3], "little")
+    for i, ((_n, a, _m, b), built) in enumerate(zip(R.blocks(old), F.build(os.path.join(tree, "script")))):
+        for k, was in enumerate((a, b)):
+            now = pointer(to_off(R.TABLE) + 6 * i + 3 * k)
+            moved += now != was
+            if packing.unpack(new, to_off(now))[0] != built[k]:
+                wrong.append("script %d, %s: the block at %06X has other bytes" % (i, "texts" if k else "events", now))
+    made = textfiles.build(old, os.path.join(tree, "text"))
+    now = {label: place(a, label) for a, _e, _n, label in textfiles.ranges()}
+    for a, _e, name, label in textfiles.ranges():
+        at = to_off(now[label])
+        if name != "opening_list" and new[at:at + len(made[name])] != made[name]:
+            wrong.append("%s at %06X has other bytes" % (label, now[label]))
+        moved += now[label] != a
+    at, first = to_off(now["Text_OpeningList"]), now["Text_Opening"]
+    lines = textfiles.C.pack_opening(textfiles.read(os.path.join(tree, "text"), "opening.txt")[0])[2]
+    if [int.from_bytes(new[at + 2 * i:at + 2 * i + 2], "little") for i in range(len(lines))] != [(first + n) & 0xFFFF for n in lines]:
+        wrong.append("the list of the opening names other places")
+    # the instructions that name the tables, at the places where the original has them
+    for label, sites in readers(old).items():
+        for site in sites:
+            if new[site:site + 2] != (now[label] & 0xFFFF).to_bytes(2, "little"):
+                wrong.append("the instruction at offset %06X does not name %s" % (site, label))
+    print("\n".join(wrong[:20]))
+    print("scripttest mod: %d blocks and %d ranges read back, %d of them at another address, %d wrong" % (2 * R.COUNT, len(textfiles.ranges()), moved, len(wrong)))
+    return int(bool(wrong) or not moved)
+
+
+def readers(old):
+    """{label: [offsets of 16-bit operands]} of `lda table,x` and `lda table,y` in the banks whose code did not move."""
+    out = {}
+    for which in textsmall.SETS:
+        for address, label in ((which.texts, ""), (which.ids, "Numbers"), (which.offsets, "Offsets")):
+            word = (address & 0xFFFF).to_bytes(2, "little")
+            sites = [m.start() + 1 for m in re.finditer(rb"[\xbd\xb9]" + re.escape(word), old[0x90000:0x9E000])]
+            out["Text_" + which.name.capitalize() + label] = [0x90000 + s for s in sites]
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=("errors", "longer", "mod"))
+    ap.add_argument("to", nargs="?")
+    ap.add_argument("--build-dir", default="build/script-mod")
+    a = ap.parse_args()
+    if a.command == "errors":
+        return errors()
+    if a.command == "longer":
+        if not a.to:
+            ap.error("longer needs a directory")
+        return longer(a.to)
+    return mod(os.path.join(_ROOT, a.build_dir))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

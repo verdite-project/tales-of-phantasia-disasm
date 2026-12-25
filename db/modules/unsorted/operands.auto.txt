@@ -134,7 +134,7 @@ C2:780A ^data_C2775B  # ptr24 bank byte of the pointer at C2:7810
 C2:7810 .loword(data_C2775B)  # ptr24 low word to C2:7810, used by [$0088]
 C2:7A0A ^Packed_Block0313  # ptrarg bank (DMA source bank register) of the call at C2:7A1C
 C2:7A0E .loword(Packed_Block0313)  # ptrarg $F1 of the call at C2:7A1C
-C2:7A54 .loword(data_EF9206)  # ptr24 table base added to an offset, stored to [$4302] (bank $EF)
+C2:7A54 .loword(Text_ShortOffsets)  # ptr24 table base added to an offset, stored to [$4302] (bank $EF)
 C2:7B5C .loword(data_C27C3E)  # ptr24 low word to C2:7B5C, used by [$4352]
 C2:7B65 ^data_C27C3E  # ptr24 bank byte of the pointer at C2:7B5C
 C2:7B89 .loword(data_C27C76)  # ptr24 low word to C2:7B89, used by [$4332]
@@ -693,18 +693,6 @@ C8:0010 .loword(Packed_Block0306)  # ptrarg Y of the call at C8:0015
 C8:0013 ^Packed_Block0306  # ptrarg bank of the call at C8:0015
 C8:0022 .loword(Packed_Block0000)  # ptrarg Y of the call at C8:0027
 C8:0025 ^Packed_Block0000  # ptrarg bank of the call at C8:0027
-C8:C782 .loword(Packed_Block0067)  # ptrarg Y of the call at C8:C787
-C8:C785 ^Packed_Block0067  # ptrarg bank of the call at C8:C787
-C8:C791 .loword(data_DA4968)  # xptr X holds the address, used as the index of C9:CF0B
-C8:C7AA .loword(data_C8C73E)  # ptr24 low word to C8:C7AA, used by [$4302]
-C8:C7B0 ^data_C8C73E  # ptr24 bank byte of the pointer at C8:C7AA
-C8:C7D4 .loword(sub_C80000)  # ptr24 low word to C8:C7D4, used by [$0088]
-C8:C7D9 ^sub_C80000  # ptr24 bank byte of the pointer at C8:C7D4
-C8:EE03 .loword(data_EF997C)  # ptr24 low word to C8:EE03, used by [$0088]
-C8:EE0A ^data_EF997C  # ptr24 bank byte of the pointer at C8:EE03
-C9:D26F .loword(data_C9D39D)  # xptr Y holds the address, used as the index of C9:D280
-C9:D31F .loword(data_C9D3B1)  # xptr Y holds the address, used as the index of C9:D330
-C9:D6A7 .loword(data_C9D39D)  # xptr Y holds the address, used as the index of C9:D6BB
 CA:7557 ^data_CA74BC  # ptr24 bank byte of the pointer at CA:755C
 CA:755C .loword(data_CA74BC)  # ptr24 low word to CA:755C, used by [$4302]
 CA:7577 ^Packed_Block0197  # ptrarg bank (DMA source bank register) of the call at CA:7589

@@ -1,0 +1,136 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code C4:0000-C4:0034 m8 x16 t1
+code C4:0034-C4:006A m8 x16 t1
+code C4:006A-C4:006B m8 x16 t1
+code C4:006B-C4:01B7 m16 x16 t1
+code C4:01B7-C4:01EA m16 x16 t1
+code C4:01EA-C4:01F9 m8 x16 t1
+code C4:01F9-C4:0300 m8 x16 t1
+code C4:0300-C4:0317 m8 x16 t1
+code C4:0317-C4:0346 m8 x16 t1
+code C4:0346-C4:0469 m16 x16 t1
+code C4:0469-C4:04FD m16 x16 t1
+code C4:04FD-C4:0505 m16 x16 t2
+code C4:0505-C4:05E7 m16 x16 t1
+code C4:05E7-C4:05FE m8 x16 t1
+code C4:05FE-C4:0680 m8 x16 t1
+code C4:0680-C4:0695 m8 x16 t1
+code C4:0695-C4:06BD m8 x16 t1
+code C4:06BD-C4:0763 m8 x16 t1
+code C4:0763-C4:0764 m8 x16 t1
+code C4:0764-C4:07B3 m16 x16 t1
+code C4:07B3-C4:0806 m8 x16 t1
+code C4:0806-C4:085B m8 x16 t1
+code C4:085B-C4:085F m16 x16 t1
+code C4:085F-C4:0891 m8 x16 t1
+code C4:0891-C4:0C1B m16 x16 t1
+code C4:0C1B-C4:0C1D m16 x16 t1
+code C4:0C1D-C4:0C1E m8 x16 t1
+code C4:0C1E-C4:0CAD m16 x16 t1
+code C4:0CAD-C4:0D5E m16 x16 t1
+code C4:0D5E-C4:0D76 m8 x16 t1
+code C4:0E88-C4:0E96 m16 x16 t1
+code C4:0E96-C4:0F4B m16 x16 t1
+code C4:0F4B-C4:1100 m16 x16 t1
+code C4:1100-C4:1125 m16 x16 t1
+code C4:1125-C4:117D m16 x16 t1
+code C4:117D-C4:125B m16 x16 t1
+code C4:125B-C4:12C5 m16 x16 t1
+code C4:12C5-C4:132F m8 x16 t1
+code C4:132F-C4:1359 m8 x16 t1
+code C4:1359-C4:136D m16 x16 t1
+code C4:136D-C4:139C m8 x16 t1
+code C4:139C-C4:13C4 m16 x16 t1
+code C4:13C4-C4:1436 m16 x16 t1
+code C4:1436-C4:1476 m16 x16 t1
+code C4:1476-C4:1485 m16 x16 t1
+code C4:1485-C4:154F m16 x16 t1
+code C4:18DB-C4:1999 m16 x16 t1
+code C4:1999-C4:1A3C m8 x16 t1
+code C4:1A3C-C4:1A8A m16 x16 t1
+code C4:1CE6-C4:1D8F m16 x16 t1
+code C4:1D8F-C4:1DB2 m16 x16 t1
+code C4:1DB2-C4:1DD9 m16 x16 t1
+code C4:1DD9-C4:1E02 m16 x16 t1
+code C4:1E02-C4:1E0A m16 x16 t1
+code C4:1E0A-C4:1E50 m16 x16 t1
+code C4:1E50-C4:1EAB m16 x16 t1
+code C4:1EAB-C4:1EB2 m16 x16 t1
+code C4:1F64-C4:1FBB m16 x16 t1
+code C4:1FBB-C4:1FD1 m16 x16 t1
+code C4:1FD1-C4:2018 m16 x16 t1
+code C4:2018-C4:2082 m16 x16 t1
+code C4:2082-C4:20FA m16 x16 t1
+code C4:20FA-C4:2147 m16 x16 t1
+code C4:2147-C4:2254 m16 x16 t1
+code C4:2254-C4:233E m16 x16 t1
+code C4:233E-C4:2432 m16 x16 t1
+code C4:2432-C4:246E m16 x16 t1
+code C4:246E-C4:247D m16 x16 t1
+code C4:247D-C4:261A m16 x16 t1
+code C4:261A-C4:2690 m8 x16 t1
+code C4:2690-C4:2691 m8 x16 t1
+code C4:2691-C4:270B m16 x16 t1
+code C4:270B-C4:2827 m8 x16 t1
+code C4:2827-C4:288B m16 x16 t1
+code C4:288B-C4:28DF m16 x16 t1
+code C4:28DF-C4:28FE m8 x16 t1
+code C4:28FE-C4:2951 m8 x16 t1
+code C4:2951-C4:29BF m16 x16 t1
+code C4:29BF-C4:2A36 m16 x16 t1
+code C4:2A36-C4:2ABB m16 x16 t1
+code C4:2ABB-C4:2B54 m16 x16 t1
+code C4:2B54-C4:2B85 m16 x16 t1
+code C4:2B85-C4:2BD0 m16 x16 t1
+code C4:2BD0-C4:2C14 m16 x16 t1
+code C4:2C14-C4:2C31 m16 x16 t1
+code C4:2C31-C4:2C4E m16 x16 t1
+code C4:2C4E-C4:2C6B m16 x16 t1
+code C4:2C6B-C4:2C95 m16 x16 t1
+code C4:2C95-C4:2D19 m16 x16 t1
+code C4:2D19-C4:2D45 m16 x16 t1
+code C4:2D45-C4:2D71 m16 x16 t1
+jumptable C4:2D71-C4:2D7F site=C4:08A8 bank=C4 m16 x16
+jumptable C4:2D7F-C4:2D91 site=C4:00F8 bank=C4 m8 x16
+jumptable C4:2D91-C4:2DA3 site=C4:01E4 bank=C4 m16 x16
+jumptable C4:2DA3-C4:2DB5 site=C4:02FA,C4:05E1 bank=C4 m16 x16
+jumptable C4:2DB5-C4:2DC3 site=C4:011E bank=C4 m8 x16
+jumptable C4:2DC3-C4:2DD1 site=C4:020C bank=C4 m16 x16
+jumptable C4:2DD1-C4:2DDF site=C4:032A,C4:0611 bank=C4 m16 x16
+jumptable C4:2DDF-C4:2DE7 site=C4:00C6 bank=C4 m16 x16
+jumptable C4:2DE7-C4:2DEF site=C4:0B9E bank=C4 m16 x16
+jumptable C4:2E5E-C4:305E site=C4:005D bank=C4 m16 x16
+code C4:38BD-C4:38E0 m8 x16 t1
+code C4:38E0-C4:38FE m8 x16 t1
+code C4:38FE-C4:38FF m8 x16 t1
+jumptable C4:38FF-C4:3933 site=C4:38FA,C4:38DA bank=C4 m16 x16
+code C4:3933-C4:394B m8 x16 t1
+code C4:394B-C4:395F m16 x16 t1
+code C4:395F-C4:3962 m16 x16 t1
+code C4:3962-C4:3975 m8 x16 t1
+code C4:3975-C4:3A15 m16 x16 t1
+code C4:3A15-C4:3A39 m16 x16 t1
+code C4:3A39-C4:3AEE m16 x16 t1
+code C4:3AEE-C4:3B02 m16 x16 t1
+code C4:3B02-C4:3B65 m16 x16 t1
+code C4:3B65-C4:3B99 m16 x16 t1
+code C4:3B99-C4:3BCF m16 x16 t1
+code C4:3BCF-C4:3BD2 m16 x16 t1
+code C4:3BD2-C4:3BE5 m8 x16 t1
+code C4:3BE5-C4:3C7A m16 x16 t1
+code C4:3C7A-C4:3C9F m16 x16 t1
+code C4:3C9F-C4:3CA2 m16 x16 t1
+code C4:3CA2-C4:3CC5 m8 x16 t1
+code C4:3CC5-C4:3D0E m16 x16 t1
+code C4:3D0E-C4:3D33 m16 x16 t1
+code C4:3D33-C4:3D3C m16 x16 t1
+code C4:3D3C-C4:3D5C m16 x16 t1
+code C4:3D5C-C4:3D81 m16 x16 t1
+code C4:3D81-C4:3DBA m8 x16 t1

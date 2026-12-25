@@ -1,0 +1,14 @@
+# The texts of the menus, battles and credits, rebuilt by tools/formats/text/cli.py from assets/text/. What the ranges are: docs/formats/text.md.
+# Written by `python tools/formats/text/cli.py manifest`.
+!build {python} tools/formats/text/cli.py build --build-dir {build}
+
+C0:9F88  +$2E  {build}/assets/text/opening_list.bin  label=Text_OpeningList
+C0:9FB6  +$2DF  {build}/assets/text/opening.bin  label=Text_Opening
+C8:CBBF  +$9F  {build}/assets/text/end_pages.bin  label=Text_EndPages
+C8:CC5E  +$5D9  {build}/assets/text/end_roll.bin  label=Text_EndRoll
+EF:7000  +$1A8E  {build}/assets/text/short.bin  label=Text_Short
+EF:8A8E  +$778  {build}/assets/text/short_numbers.bin  label=Text_ShortNumbers
+EF:9206  +$776  {build}/assets/text/short_offsets.bin  label=Text_ShortOffsets
+EF:997C  +$4C5E  {build}/assets/text/long.bin  label=Text_Long
+EF:E5DA  +$516  {build}/assets/text/long_numbers.bin  label=Text_LongNumbers
+EF:EAF0  +$514  {build}/assets/text/long_offsets.bin  label=Text_LongOffsets
