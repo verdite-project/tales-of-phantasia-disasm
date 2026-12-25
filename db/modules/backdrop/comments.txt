@@ -64,10 +64,10 @@ C3:BAFE head Sends the map of the windows, 7E:5180, $800 bytes, to VRAM $5C00, t
 C3:BAFE head a blank. Called with jsl. Needs 16-bit index. Clobbers A, X; keeps Y.
 C3:BB77 head Brings a new table of rows (battleRowsNew, if battleRowsLength is not 0) to the one that is shown, and behind it
 C3:BB77 head the end that listScroll asks for. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
-C3:BBD3 head Makes the table of the third layer for the upper 144 lines in battleRowsNew. In: $24 = 0: moved by $20, $22; 1:
-C3:BBD3 head the picture is pulled in from above, down to line $22 (negative: still further up), and by $20 to the side; 2:
-C3:BBD3 head an x for each line, Y = 128 words in bank $7E. Called with jsl. Needs 16-bit index. Clobbers A, Y, $00-$03,
-C3:BBD3 head $0E-$0F, $22-$23, $26-$2D; keeps X.
+C3:BBD3 head Makes the table of the third layer for the upper 144 lines in battleRowsNew. In: $20 = x, $22 = y, $24 = 0:
+C3:BBD3 head moved, and what goes out at one end of 128 lines comes in at the other; 1: moved, and the line at the edge fills
+C3:BBD3 head what gets free; 2: $20 and $22 do not count, Y = an x for each of 128 lines, words in bank $7E. Called with jsl.
+C3:BBD3 head Needs 16-bit index. Clobbers A, Y, $00-$03, $0E-$0F, $22-$23, $26-$2D; keeps X.
 C3:BE6D head Background 0: the ruins of a castle in front of a pale sky. Called with jsr. Needs 16-bit A and index; returns
 C3:BE6D head with 8-bit A. Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
 C3:C087 head Background 1: the forest in blue green. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
@@ -167,9 +167,9 @@ C3:DF45 head Lines and speed of each band of the fortress.
 C3:DF69 head Unpacks the tiles of the layer that is sent piece by piece to 7F:0000 again, after a spell has used that memory.
 C3:DF69 head Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $68-$6D, $7B-$80.
 C3:DF81 head The colours behind the windows of a battle at once, 7E:6180: 23 black lines, 18 lines at the top from the upper
-C3:DF81 head colour of the windows to a quarter of it, 109 black, 56 lines for the windows below. 7E:0204 = 1 at the top
-C3:DF81 head takes the lower colour: a skill of an enemy. Called with jsl. Needs 16-bit index. Clobbers A, X, $0A-$0F; keeps
-C3:DF81 head Y.
+C3:DF81 head colour of the windows to a quarter of it, 109 black, 56 lines for the windows below. With 7E:0204 not 0 the top
+C3:DF81 head begins with the lower colour of the windows: so with the name of a spell that an enemy casts
+C3:DF81 head (Enemy_CastPicture). Called with jsl. Needs 16-bit index. Clobbers A, X, $0A-$0F; keeps Y.
 C3:E003 head The same at 7E:F780; Battle_Run copies it in the next step (bit 0 of battleCopies2). Called with jsl. Needs
 C3:E003 head 16-bit index. Clobbers A, X, $0A-$0F, $B8-$B9; keeps Y.
 C3:E08A head The same for a window of two rows of text at the top, 34 lines. Called with jsl. Needs 16-bit index. Clobbers A,
