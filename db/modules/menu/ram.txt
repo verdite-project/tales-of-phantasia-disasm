@@ -49,7 +49,7 @@
 7E:148E 1 priceFactor         note=of 256, for buying; 0: the full price
 7E:148F 1 townPrices          note=row of Shop_TownPrices for the goods $12F to $138
 7E:14B1 2 mapLight            note=bits of the lamps that are lit
-7E:145C 2 mapSong
+7E:145C 1 mapSong
 
 # Lists of the open page
 7E:924B 256 shopAmounts       in=C2:2AB5-C2:390C,C2:B1E0-C2:B452,C2:E25E-C2:E708   note=how many of each row
