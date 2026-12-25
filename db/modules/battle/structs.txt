@@ -122,6 +122,27 @@ struct Fighter size=$100
   $95 1 bodyClass     view=enemy
   $96 3 drawRoutine   view=enemy
   $9C 2 pushSpeed     view=member
+  $11 1 enemyShakeFrames view=enemy
+  $21 2 enemyShiftX   view=enemy
+  $23 2 enemyShiftY   view=enemy
+  $2D 2 shadowPicture
+  $73 2 enemyFrame    view=enemy
+  $75 2 step          view=enemy
+  $77 2 soarFrames    view=enemy
+  $79 2 hoverStep     view=enemy
+  $7F 1 enemyPose     view=enemy
+  $84 2 pushX         view=enemy
+  $86 2 fallSpeed     view=enemy
+  $88 2 homeY         view=enemy
+  $8C 1 strikePause   view=enemy
+  $8D 1 blink         view=enemy
+  $8E 1 marks         view=enemy
+  $90 2 burnFrames    view=enemy
+  $92 1 plan          view=enemy
+  $94 1 startFacing   view=enemy
+  $99 2 hpBefore      view=enemy
+  $9B 1 wasHurt       view=enemy
+  $9C 2 counterDamage view=enemy
   $9E 1 keepsStates   view=enemy
   $A0 2 pictureTag    view=member
   $A2 1 striking      view=member
@@ -165,8 +186,15 @@ struct Missile size=$30
   $1B 2 hit2          view=arrow
   $1D 2 hit3          view=arrow
   $1F 2 hit4          view=arrow
+  $13 2 shotTag
+  $17 2 stuckTo
+  $1F 2 variant
+  $21 2 shotFrame
+  $23 2 phase
+  $25 2 count
   $27 2 owner
   $29 2 target
+  $2B 1 shotFilm
 end
 
 # Kinds of monsters: packed block 306 (FF:E000), unpacked to 7F:8000 while a battle is set up (C8:044B). The first is kind 1.
@@ -222,6 +250,9 @@ struct Sprite size=$20
   $0D 2 accelY
   $0F 2 frame
   $11 2 pictureTag
+  $13 1 order
+  $14 1 palette
+  $15 1 facing
 end
 
 # 7E:2F00, eight of them: a number that jumps up above a fighter. Each digit has its own height.

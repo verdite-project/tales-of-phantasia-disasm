@@ -1,0 +1,3 @@
+# The routine for the pictures of a figure that no monster has. No jump and no far address in the ROM names C9:BE13, but the bytes are the same as in the
+# routine of every other figure (Figure_PoseWyvern and the like): it reads Figure_UnusedPoses right behind it, calls C3:0000, and ends with PLP, RTL.
+seed C9:BE13 m8 x16

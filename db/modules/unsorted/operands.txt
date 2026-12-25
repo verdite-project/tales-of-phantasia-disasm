@@ -1,2 +1,1 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
-C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B

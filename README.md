@@ -67,6 +67,7 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | Scripts, texts | 50 event scripts for 548 maps with 3,201 texts, and 955 short and 650 long texts of menus and battles: as text files, rebuilt byte-identical | `python tools/formats/script/cli.py verify`, `python tools/formats/text/cli.py verify` |
 | Battles | rules with the address of each step; 176 enemies, 372 groups, 319 things, spells, shops as TOML; 9,204 numbers of played battles as the rules reckon them | [docs/battle.md](docs/battle.md), `python tools/game/fightlog.py check` |
 | Menus, saves | every page and button, shops, inns, the save field by field; words, windows and lists as text files; 144 results predicted and played | [docs/menu.md](docs/menu.md), `python tools/game/menuplay.py` |
+| Figures and effects | 53 figures of enemies, 10 of members and guests, 115 kinds of missiles, 58 pictures of spells: poses, films and pictures as text, rebuilt byte-identical; 227,875 pictures of running battles against the files, 5 not as in them | [docs/figure.md](docs/figure.md), [docs/effect.md](docs/effect.md), `python tools/game/figureview.py battle GROUP...`, `spell SKILL...` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes, 1,719 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Names | begun | `python tools/lint.py` |
