@@ -1,0 +1,34 @@
+C0:E28C head Reads a slot into work RAM and begins the game where it was saved. In: A = slot 0 to 2, 8 bits, 16-bit index.
+C0:E28C head Darkens the screen, clears memory, reads the cells in the order in which Save_Write wrote them, reckons the
+C0:E28C head members (C2:65F4), puts the names into their records, and opens the map or the world map. The caller has checked
+C0:E28C head the slot. Clobbers A, $00-$19, $1E-$25, $2E-$31, $88-$89, cells of the sound.
+C0:E485 head How a field is read, by its kind: 0 bits, 1 to 3 so many bytes.
+C0:E48D head Reads so many bits as [$10] says into the byte at ($14), the first field in the lowest bits of its byte. In: X =
+C0:E48D head place in the slot, $00, $01, $04 = byte that is being used up, 16-bit index. Out: X behind it. On return 16-bit
+C0:E48D head A. Clobbers A, $00-$02, $04, $10-$11.
+C0:E4C1 head In: X = place in the slot, $14 = address, 16-bit index. Out: X behind it. On return 8-bit A. Clobbers A.
+C0:E4CB head In: X = place in the slot, $14 = address, 16-bit index. Out: X behind it. On return 16-bit A. Clobbers A.
+C0:E4D6 head In: X = place in the slot, $14 = address, 16-bit index. Out: X behind it. On return 8-bit A. Clobbers A,
+C0:E4D6 head $14-$15.
+C0:E4EE head Copies the eight letters of each member's name from memberNames into the record. In: 16-bit index. Clobbers A.
+C0:E53B head Writes the game into a slot. In: A = slot 0 to 2, 8 bits, 16-bit index. Head, cells of Save_MemberFields for
+C0:E53B head each of the six members, the blocks between, cells of Save_OtherFields, length, checksum: with the last byte the
+C0:E53B head sum of all is 0. Out: carry clear; carry set and neither length nor checksum when the cells need $A00 bytes or
+C0:E53B head more. Clobbers A, cells of $00-$2F, $88-$89.
+C0:E7F9 head How a field is written, by its kind: 0 bits, 1 to 3 so many bytes.
+C0:E801 head Writes so many of the lowest bits as [$10] says of the byte at ($14); a byte goes to the slot when eight have
+C0:E801 head come together. In: X = place in the slot, $00, $01 = byte in the making, 16-bit index. Out: X behind it, $0C
+C0:E801 head counted. On return 16-bit A. Clobbers A, $00-$02, $04, $0D, $10-$11.
+C0:E831 head In: X = place in the slot, $14 = address, 16-bit index. Out: X behind it, $0C counted. On return 16-bit A.
+C0:E831 head Clobbers A, $0D.
+C0:E83F head In: X = place in the slot, $14 = address, 16-bit index. Out: X behind it, $0C counted. On return 16-bit A.
+C0:E83F head Clobbers A, $0D.
+C0:E84E head In: X = place in the slot, $14 = address, 16-bit index. Out: X behind it, $0C counted. On return 8-bit A.
+C0:E84E head Clobbers A, $0D, $14-$15.
+C0:E86C head Does a slot hold a game? The five letters, its own number, a length that is not 0, and the sum of all bytes 0.
+C0:E86C head In: A = slot 0 to 2, 8 bits, 16-bit index. Out: carry clear when it does. Clobbers A, $00-$03, $0E, $10-$11.
+C0:E8F1 head The five letters at the head of each slot.
+C0:E8F6 head Fields of a member that are saved: offset in the record (three bytes), kind, and for kind 0 the number of bits.
+C0:E8F6 head $FFFF ends it.
+C0:E979 head Other cells that are saved: address (two bytes), kind, and for kind 0 the number of bits. The last fourteen name
+C0:E979 head address 0 and hold nothing. $FFFF ends it.

@@ -1,0 +1,116 @@
+# The object of the menu, 7E:2000: record 0 of the persons of a map (MapObject). Menu_Run is called by its script. The bytes that every
+# page uses in the same way come first; a view belongs to one page.
+struct MenuObject size=$50
+  $00 1 kind
+  $07 1 height
+  $08 1 picture
+  $09 1 pictureBits
+  $0B 1 depth
+  $0C 1 pose
+  $0D 1 drawFlags
+  $0E 1 stepFlags
+  $0F 1 moveFlags
+  $11 1 state
+  $12 2 pictureThing
+  $17 1 place
+  $19 1 cursorStepX
+  $1A 1 cursorStepY
+  $1B 1 shownPart
+  $1D 1 turnStep
+  $1E 1 turnSide
+  $25 2 turnTimer
+  $2F 2 otherCursor
+  $31 2 thirdCursor
+  $33 2 fourthCursor
+  $37 1 goalX
+  $38 1 goalY
+  $39 1 cursorX
+  $3A 1 cursorY
+  $3D 1 page
+  $3E 1 motion
+  $3F 2 chosenThing
+  $41 1 choice
+  $44 1 listView
+  $4E 1 thingElements
+  $27 1 shownMinute     view=main
+  $1E 1 sortPause       view=items
+  $1F 1 sortKind        view=items
+  $20 1 itemColumn      view=items
+  $21 1 itemTop         view=items
+  $22 1 itemRow         view=items
+  $23 2 itemScroll      view=items
+  $25 2 itemScrollDone  view=items
+  $27 1 itemTextWait    view=items
+  $29 1 storyRow        view=items
+  $2A 1 storyColumn     view=items
+  $2B 1 sortWait        view=items
+  $2D 2 useRoutine      view=items
+  $35 1 itemPicture     view=items
+  $45 1 transmuting     view=items
+  $46 1 oldSong         view=items
+  $4A 4 wearMarks       view=items
+  $1F 1 wornPlace       view=equipment
+  $21 2 fitTop          view=equipment
+  $23 2 fitScroll       view=equipment
+  $27 2 fitScrollDone   view=equipment
+  $29 2 fitCount        view=equipment
+  $35 1 fitPicture      view=equipment
+  $3F 2 fitRow          view=equipment
+  $45 1 fitTextWait     view=equipment
+  $27 1 newPortrait     view=status
+  $29 1 slideRest       view=status
+  $2B 1 slideTable      view=status
+  $1D 8 turns           view=party
+  $27 4 walkSides       view=party
+  $2B 4 walkSteps       view=party
+  $35 1 chosen          view=party
+  $3B 1 frameStage      view=party
+  $3C 1 frameWidth      view=party
+  $27 1 strategyRow     view=strategy
+  $1D 1 newSpeed        view=settings
+  $1E 1 oldSpeed        view=settings
+  $1F 1 speedWait       view=settings
+  $20 1 speedSigns      view=settings
+  $21 6 colourParts     view=settings
+  $27 2 settingScroll   view=settings
+  $29 2 settingScrollRest view=settings
+  $17 1 slotsUsed       view=save
+  $2D 1 saveAnswer      view=save
+  $35 1 slot            view=save
+  $1F 1 tableTop        view=name
+  $21 1 tableColumn     view=name
+  $22 1 tableRow        view=name
+  $23 1 namePlace       view=name
+  $27 2 tableScrollDone view=name
+  $29 2 tableScroll     view=name
+  $2D 1 fromStatus      view=name
+  $3F 2 nameLength      view=name
+  $1F 1 spellColumn     view=skills
+  $27 2 skillScroll     view=skills
+  $29 2 skillScrollRest view=skills
+  $2B 1 skillTop        view=skills
+  $2C 1 artButton       view=skills
+  $2D 1 skillRow        view=skills
+  $2E 1 skillTextWait   view=skills
+  $30 1 otherCursorY    view=skills
+  $3F 2 oldArts         view=skills
+  $41 2 oldArtsUp       view=skills
+  $43 2 spellCost       view=skills
+  $45 1 namesWait       view=skills
+  $46 1 targetAll       view=skills
+  $4C 2 spellRoutine    view=skills
+  $1D 2 shopList        view=shop
+  $1F 1 confirmPicture  view=shop
+  $20 1 selling         view=shop
+  $21 2 shopScroll      view=shop
+  $23 2 shopScrollRest  view=shop
+  $25 1 shopTextWait    view=shop
+  $26 1 targetPicture   view=shop
+  $27 2 shopCount       view=shop
+  $29 2 shopRow         view=shop
+  $2B 2 shopTop         view=shop
+  $2D 1 shopKind        view=shop
+  $2E 1 messageShown    view=shop
+  $35 1 shopPicture     view=shop
+  $45 1 dealt           view=shop
+end
