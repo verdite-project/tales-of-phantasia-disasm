@@ -1,0 +1,491 @@
+C0:458E head Lets the computer-led members act, once a frame: the places 1 to 3, in the opening battle (battleMode 1)
+C0:458E head all four. Each kind has its own routine (Battle_MemberRoutines, by the kind less 2). Stops while a bit of
+C0:458E head $47 of battlePause is set. A 16-bit, index 16-bit. Clobbers A, X, Y. What it calls by a table is not
+C0:458E head counted.
+C0:45D4 head Routine of each kind of member, the kind less 2 (Battle_RunMembers). A word each.
+C0:45E8 head Moves a member by a speed. In: Y = member, $0A and $0C = speed across and down in 256ths of a pixel. The
+C0:45E8 head place stays within 0 to $1E0 across and above the ground $58. A 16-bit, index 16-bit. Clobbers A; keeps X,
+C0:45E8 head Y.
+C0:468B head Routine of each action of member 2.
+C0:469F head One frame of member 2: afflictions, poison, values, a hit that was taken, then the routine of its action
+C0:469F head (Battle_HealerStates). In: Y = member. One who is dead goes to Battle_HealerDead. A 16-bit, index 16-bit.
+C0:469F head Clobbers A, X, Y, $00-$07, $10-$11, $20-$25, $85, $88-$8A, $A2-$A7, $B7-$B8. What it calls by a table is
+C0:469F head not counted.
+C0:46D5 head Action 0: goes to the place its formation gives it, turns to the side where an enemy is, strikes when one
+C0:46D5 head is less than $24 pixels away, and then looks for a spell. In: Y = member. A 16-bit, index 16-bit. Clobbers
+C0:46D5 head A, X, $00-$11, $20-$31, $85, $88-$8A, $A2-$A7, $E7-$F0; keeps Y.
+C0:4878 head Begins a blow: action 3, frame counter 0. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C0:4889 head Looks for a spell for member 2, once a frame while it is idle. In: Y = member. Nothing while spellRest
+C0:4889 head runs. First the spell that the player ordered (orderedSpell); nothing in the frames in which the player
+C0:4889 head has asked for this member. Then by the strategy: 3 none; 2 heal, cure; 1 cure, heal, with a chance of $200
+C0:4889 head in $10000 support; 0 with a chance of $2000 in $10000 support, then cure, heal. A 16-bit, index 16-bit.
+C0:4889 head Clobbers A, X, $00-$09, $0E-$0F, $85; keeps Y.
+C0:4913 head Begins to cast. In: A = spell, Y = member. Kind and time from Spell_Kinds and Spell_CastFrames; with bit 1
+C0:4913 head of powers4 half the time. Action 4. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
+C0:495C head Chooses who is healed and with what. In: Y = member. Counts those who have at most 1/3 of the greatest HP
+C0:495C head (strategy 2: 2/3) and takes the one with fewest HP. Out: carry set: A = spell, and target is set. A
+C0:495C head 16-bit, index 16-bit. Clobbers A, X, $00-$09, $0E-$0F; keeps Y.
+C0:4A44 head Looks for somebody dead ($30), petrified or paralysed ($28), poisoned ($23) or weakened (bits 0-4 of
+C0:4A44 head effects, bit 1 of effects2: $2A), in this order, and takes the spell if it can be paid. In: Y = member.
+C0:4A44 head Out: carry set: A = spell, and target is set. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0E-$0F;
+C0:4A44 head keeps Y.
+C0:4B20 head In: X = enemy. Out: carry set when nobody is there or it is petrified, paralysed or dead. A 16-bit, index
+C0:4B20 head 16-bit. Clobbers A; keeps X, Y.
+C0:4B34 head X = record of the next enemy. Out: zero flag set behind the last of the eight. A 16-bit, index 16-bit.
+C0:4B34 head Clobbers A, X; keeps Y.
+C0:4B3E head Chooses a spell that helps or weakens. In: Y = member. An enemy three levels or more above the hero: $2E;
+C0:4B3E head one of at least the hero's level: $21; one with a speed of $280 or more: $2D; with bit 0 of supportWanted
+C0:4B3E head (an enemy struck hard) $29 and with bit 1 (the hero struck weakly) $27, both for the hero and only when
+C0:4B3E head they do not work already. Out: carry set: A = spell, and target is set. A 16-bit, index 16-bit. Clobbers
+C0:4B3E head A, X, $00-$05, $0E-$0F; keeps Y.
+C0:4C11 head Out: A = 32 times the place of the member Y, its row in knownSkills. A 16-bit, index 16-bit. Clobbers A;
+C0:4C11 head keeps X, Y.
+C0:4C1D head Can the member cast it now? In: A = spell, Y = member. Out: carry set when it knows the spell, has not
+C0:4C1D head switched it off (bit 7) and has more TP than it costs. A 16-bit, index 16-bit. Clobbers A, $00-$03,
+C0:4C1D head $0E-$0F; keeps X, Y.
+C0:4C5C head What a hit does to a computer-led member. In: Y = member. dying 1: Battle_KillMember; 2:
+C0:4C5C head Battle_StopMember. A push (knockX) ends what it does: action 6 or 7, and a picture spell that is being
+C0:4C5C head cast; bit 7 of powers4 halves it. Out: carry set when nothing else is to be done in this frame. A 16-bit,
+C0:4C5C head index 16-bit. Clobbers A, X, Y, $00-$05, $10-$11, $20-$21, $85, $A2-$A7. What it calls by a table is not
+C0:4C5C head counted.
+C0:4D29 head Draws a computer-led member by its kind. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05,
+C0:4D29 head $10-$11, $A2-$A7; keeps Y.
+C0:4D52 head Moves a member by the distance in its fields $21 and $23. In: Y = member. A 8-bit, index 16-bit. Clobbers
+C0:4D52 head A; keeps X, Y.
+C0:4D6B head One of the voices of a member who is hit, by its kind and by chance. Nothing when the voices are off. In:
+C0:4D6B head Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $85. What it calls by a table is not counted.
+C0:4E5A head A member dies: bit 3 of ailments, no action, no spell. Then the count of those who can fight and the
+C0:4E5A head voice. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$03, $20-$21. What it calls by a
+C0:4E5A head table is not counted.
+C0:4EFA head The same for one who drops out without a sound (dying 2). In: Y = member. A 16-bit, index 16-bit. Clobbers
+C0:4EFA head A, X, $20-$21; keeps Y.
+C0:4F33 head Action 3: a blow with the weapon. In: Y = member. From frame 10 on striking is 1. Until it has hit
+C0:4F33 head something, hits are looked for in each frame. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$0B,
+C0:4F33 head $10-$11, $20-$31, $85, $88-$8A, $A2-$A7. What it calls by a table is not counted.
+C0:50B5 head Actions 6 and 7: slides back with knockX, which loses $80 a frame. In: Y = member. A 16-bit, index 16-bit.
+C0:50B5 head Clobbers A, X, $00-$05, $0A-$0D, $10-$11, $20-$31, $88-$8A, $A2-$A7, $E7-$EE; keeps Y.
+C0:51A1 head Action 4: castFrames runs down; at 0 the action is 8 plus spellKind and the name of the spell is shown.
+C0:51A1 head In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$07, $0A-$11, $20-$23, $2E-$31, $88-$8A,
+C0:51A1 head $A2-$A7, $B3-$B9; keeps Y. What it calls by a table is not counted.
+C0:521B head Action 8: at frame 9 the TP are paid and the spell begins (Battle_BeginSpell); without enough TP a
+C0:521B head message. Ends at frame $20 with spellRest $3C. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y,
+C0:521B head $00-$07, $0A-$11, $20-$23, $2E-$31, $88-$8A, $A2-$A7, $B3-$B9. What it calls by a table is not counted.
+C0:52D3 head Action 9: the same for a spell that has a picture of its own; the battle stands still (bit 7 of
+C0:52D3 head battlePause). In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$11, $20-$23,
+C0:52D3 head $2E-$31, $88-$8A, $A2-$A7, $B3-$B9, $C5. What it calls by a table is not counted.
+C0:5410 head Sound of each spell of member 2, from $1F on.
+C0:5422 head The blow of member 2 or 4 hits everybody in the list hitList. In: Y = member, $20 = push in pixels a
+C0:5422 head frame, with its sign. Each may evade (Battle_CheckEnemyEvades): pushed half as far, $2A counts them.
+C0:5422 head Otherwise damage with attack and elements, never critical. Out: A = how many evaded. A 16-bit, index
+C0:5422 head 16-bit. Clobbers A, $00-$07, $20-$23, $2A-$2B, $2E-$31, $85; keeps X, Y. What it calls by a table is not
+C0:5422 head counted.
+C0:550C head One who cannot move (bit 7 of effects). In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05,
+C0:550C head $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C0:552B head One who is petrified or paralysed. In: Y = member. Bit 5 of powers5 takes the petrifaction away. A 8-bit,
+C0:552B head index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C0:5559 head One who is dead. In: Y = member. Goes on with Battle_WaitForRevival. A 8-bit, index 16-bit. Clobbers A, X,
+C0:5559 head $00-$07, $10-$11, $20-$23, $85, $88-$8A, $A2-$A7, $B7-$B8; keeps Y. What it calls by a table is not
+C0:5559 head counted.
+C0:556D head After $3C frames bit 1 of powers6 brings a dead member back with a quarter of the HP, as long as the
+C0:556D head battle runs, in each frame with a chance of $FD6F in $10000; the thing $11E is gone then. In: Y = member.
+C0:556D head A 8-bit, index 16-bit. Clobbers A, X, $00-$07, $20-$23, $85, $B7-$B8; keeps Y. What it calls by a table is
+C0:556D head not counted.
+C0:560F head The end of the battle: glad after a victory, runs away in the direction fleeSide after an escape. In: Y =
+C0:560F head member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C0:5697 head Routine of each action of member 3.
+C0:56AB head One frame of member 3. In: Y = member. Unless it is petrified it goes to the height $38, a pixel a frame.
+C0:56AB head Poison takes nothing from it: only the members 1 and 2 call for that. A 16-bit, index 16-bit. Clobbers A,
+C0:56AB head X, Y, $00-$07, $10-$11, $20-$25, $85, $88-$8A, $A2-$A7, $B7-$B8. What it calls by a table is not counted.
+C0:574B head Action 0 of member 3; as Battle_HealerIdle. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y,
+C0:574B head $00-$11, $20-$31, $85, $88-$8A, $A2-$A7, $E7-$F0. What it calls by a table is not counted.
+C0:5920 head Begins a blow. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C0:5931 head Looks for a spell for member 3. In: Y = member. An order comes first. Strategy 3: none. In each frame with
+C0:5931 head a chance of $4B0 in $10000 (strategy 0) or $180 in $10000 the spell that Battle_ChooseWitchSpell finds. A
+C0:5931 head 8-bit, index 16-bit. Clobbers A, X, Y, $00-$11, $20-$27, $85, $88-$8A. What it calls by a table is not
+C0:5931 head counted.
+C0:59E7 head Sound of each spell of member 3, from 1 on.
+C0:59FF head The nearest and the farthest enemy in front of the member; target = the farthest with strategy 2, else the
+C0:59FF head nearest. In: Y = member. Out: A = target; when nobody is there A = 0, the zero flag set, and target is as
+C0:59FF head before. A 16-bit, index 16-bit. Clobbers A, X, $20-$27; keeps Y.
+C0:5A81 head In: A = target, or 0 when nobody is in front (then the kind is read from 7E:0001, a fault), Y = member.
+C0:5A81 head Out: $0E = 4 times the kind of the target, $0A = level, $08 = TP, Y = row in knownSkills, $10 = where the
+C0:5A81 head values go, [$88] = Battle_WitchPowers. A 16-bit, index 16-bit. Clobbers A, X, Y, $04-$05, $08-$0B,
+C0:5A81 head $0E-$11, $88-$8A.
+C0:5AB2 head Picks from the values at 7E:1C00. In: $00 = what is wanted, $06 = bytes of the list. The smallest value
+C0:5AB2 head that is enough, or the greatest when none is; of equal ones the later. Out: carry set: A = its number from
+C0:5AB2 head 1. A 16-bit, index 16-bit. Clobbers A, $02-$05; keeps X, Y.
+C0:5AF8 head Reckons a value for each of the 24 spells of member 3 (and for one place more, which is no spell) that it
+C0:5AF8 head knows and can pay: n * 2^n + base (Battle_WitchPowers); the level is loaded into $0A and not used. Base
+C0:5AF8 head $FFFF: with a chance of $4000 in $10000 3000, else 0. By what was learned about the kind of the target
+C0:5AF8 head (knownElements) half, 0 or double; with nobody in front that of another kind counts
+C0:5AF8 head (Battle_PrepareSpellChoice). What is wanted: the HP of the target with strategy 0, else half. In: Y =
+C0:5AF8 head member. Out: carry set: A = spell. What makes spells cheaper does not count here: Battle_GetSpellCost is
+C0:5AF8 head called with the row of knownSkills in Y, and so looks for the powers near 7E:00F3. A 16-bit, index 16-bit.
+C0:5AF8 head Clobbers A, X, $00-$11, $20-$27, $85, $88-$8A; keeps Y. What it calls by a table is not counted.
+C0:5BC3 head The same for the 12 spells from $37 on of member 6. In: Y = member. Out: carry set: A = spell. A 16-bit,
+C0:5BC3 head index 16-bit. Clobbers A, X, $00-$11, $20-$27, $85, $88-$8A; keeps Y. What it calls by a table is not
+C0:5BC3 head counted.
+C0:5C9C head Remembers in knownElements how the target takes the element of the spell that member 3 begins. In: Y =
+C0:5C9C head member. A 16-bit, index 16-bit. Clobbers A, X, Y, $0E-$0F. What it calls by a table is not counted.
+C0:5CBF head The same for member 6. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $0E-$0F. What it calls by
+C0:5CBF head a table is not counted.
+C0:5CE5 head Routine that looks at one element of a target and remembers it, by the number of the element of the spell.
+C0:5CE5 head A word each.
+C0:5EDE head Routine that takes what is known about one element out of knownElements, by the number of the element. A
+C0:5EDE head word each.
+C0:5F54 head Action 3 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$0B, $10-$11,
+C0:5F54 head $20-$31, $85, $88-$8A, $A2-$A7. What it calls by a table is not counted.
+C0:606D head Actions 6 and 7 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0A-$0D,
+C0:606D head $10-$11, $20-$31, $88-$8A, $A2-$A7, $E7-$EE; keeps Y.
+C0:611B head Action 4 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$07, $0A-$11, $20-$23,
+C0:611B head $2E-$31, $88-$8A, $A2-$A7, $B3-$B9; keeps Y. What it calls by a table is not counted.
+C0:6195 head Action 8 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$11, $20-$23,
+C0:6195 head $2E-$31, $88-$8A, $A2-$A7, $B3-$B9. What it calls by a table is not counted.
+C0:6243 head Action 9 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$11, $20-$23,
+C0:6243 head $2E-$31, $88-$8A, $A2-$A7, $B3-$B9, $C5. What it calls by a table is not counted.
+C0:638D head One who cannot move. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:638D head $88-$8A, $A2-$A7; keeps Y.
+C0:63AC head Petrified or paralysed: sinks to the ground. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X,
+C0:63AC head $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C0:63FE head Dead: sinks to the ground, then Battle_WaitForRevival. In: Y = member. A 8-bit, index 16-bit. Clobbers A,
+C0:63FE head X, $00-$07, $10-$11, $20-$23, $85, $88-$8A, $A2-$A7, $B7-$B8; keeps Y. What it calls by a table is not
+C0:63FE head counted.
+C0:6442 head The end of the battle. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:6442 head $88-$8A, $A2-$A7; keeps Y.
+C0:64E6 head How far member 3 swings while floating: a word for each half frame2, added to floatY.
+C0:64F6 head Routine of each action of member 4.
+C0:6508 head One frame of member 4. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $10-$11,
+C0:6508 head $20-$25, $85, $88-$8A, $A2-$A7, $B7-$B8. What it calls by a table is not counted.
+C0:6532 head Action 0 of member 4. In: Y = member. Standing in its place, with an enemy in front that is nearer than
+C0:6532 head reach (strategies other than 1: plus $40), and with no arrow in the air, it shoots with a chance of 1/4 a
+C0:6532 head frame. Strategy 3: never; 2: only while the hero does something. This with a weapon of kind 4; with any
+C0:6532 head other a blow, when the enemy is nearer than $24 pixels. A 16-bit, index 16-bit. Clobbers A, X, $00-$05,
+C0:6532 head $08, $0A-$11, $20-$31, $85, $88-$8A, $A2-$A7, $E7-$F0; keeps Y.
+C0:6707 head Action 3 begins. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C0:6718 head Action 4 begins. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C0:6729 head Action 3: the arrow leaves at frame $22, with bit 7 of powers2 a second one at $26, as a missile of kind 1
+C0:6729 head that flies reach pixels. In: Y = member. With bit 2 of powers3 each costs 10 HP. A 16-bit, index 16-bit.
+C0:6729 head Clobbers A, X, Y, $00-$07, $10-$11, $20-$25, $88-$8A, $A2-$A7, $B7. What it calls by a table is not
+C0:6729 head counted.
+C0:6816 head Action 4: a blow. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$0B, $10-$11,
+C0:6816 head $20-$31, $85, $88-$8A, $A2-$A7. What it calls by a table is not counted.
+C0:6924 head Actions 6 to 8 of member 4. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0A-$0D,
+C0:6924 head $10-$11, $20-$31, $88-$8A, $A2-$A7, $E7-$EE; keeps Y.
+C0:6A05 head One who cannot move. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:6A05 head $88-$8A, $A2-$A7; keeps Y.
+C0:6A1C head Petrified or paralysed. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:6A1C head $88-$8A, $A2-$A7; keeps Y.
+C0:6A4A head Dead, then Battle_WaitForRevival. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$07, $10-$11,
+C0:6A4A head $20-$23, $85, $88-$8A, $A2-$A7, $B7-$B8; keeps Y. What it calls by a table is not counted.
+C0:6A61 head The end of the battle. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:6A61 head $88-$8A, $A2-$A7; keeps Y.
+C0:6AEC head Bits 0 to 2 of effects each take $1E HP every 64 frames, half of it with a resistance of 2 in the against0
+C0:6AEC head to against2. In: Y = member. Not after the end, not while the battle stands still. A 8-bit, index 16-bit.
+C0:6AEC head Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y. What it calls by a table is not counted.
+C0:6B76 head A poisoned member loses 10 HP every 128 frames (battleFrame). Only member 2 calls for it. In: Y = member.
+C0:6B76 head A 8-bit, index 16-bit. Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y. What it calls by a table is not
+C0:6B76 head counted.
+C0:6BB1 head Reckons what changes for a while: attack while strongFrames runs +30 %, the bits 4 to 6 of effects and 0
+C0:6BB1 head to 2 of effects2; HP by bit 3 of effects2 or bit 7 of powers3 (5 % each 128 frames), TP by bit 5 of
+C0:6BB1 head powers6 (1 each 128 frames). In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$07, $20-$25, $B7;
+C0:6BB1 head keeps Y. What it calls by a table is not counted.
+C0:6D2E head Routine of each action of the members 5, 6 and 7.
+C0:6D42 head One frame of the members 5, 6 and 7. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07,
+C0:6D42 head $10-$11, $20-$25, $85, $88-$8A, $A2-$A7, $B7-$B8. What it calls by a table is not counted.
+C0:6D75 head Action 0 of the members 5, 6 and 7. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$11,
+C0:6D75 head $20-$31, $85, $88-$8A, $A2-$A7, $E7-$F0. What it calls by a table is not counted.
+C0:6F48 head Looks for a spell for member 6, as Battle_WitchChooseSpell; with the strategies 1 and 2 only while the
+C0:6F48 head enemy that is its target can still be hit. In: Y = member. Kind and time come from Spell_Kinds and
+C0:6F48 head Spell_CastFrames. A 8-bit, index 16-bit. Clobbers A, X, Y, $00-$11, $20-$27, $85, $88-$8A. What it calls
+C0:6F48 head by a table is not counted.
+C0:700D head Action 3 of member 6. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$07, $0A-$0B, $10-$11,
+C0:700D head $20-$31, $85, $88-$8A, $A2-$A7; keeps Y. What it calls by a table is not counted.
+C0:70D5 head Actions 6 and 7 of member 6. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0A-$0D,
+C0:70D5 head $10-$11, $20-$31, $88-$8A, $A2-$A7, $E7-$EE; keeps Y.
+C0:71C1 head Action 4 of member 6. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$07, $0A-$11, $20-$23,
+C0:71C1 head $2E-$31, $88-$8A, $A2-$A7, $B3-$B9; keeps Y. What it calls by a table is not counted.
+C0:723B head Actions 8 and 9 of member 6. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$11,
+C0:723B head $20-$23, $2E-$31, $88-$8A, $A2-$A7, $B3-$B9, $C5. What it calls by a table is not counted.
+C0:7384 head The blow of member 6 hits everybody in hitList; as Battle_StrikeEnemies, with another effect for those who
+C0:7384 head evade. In: Y = member, $20 = push. Out: A = how many evaded. A 16-bit, index 16-bit. Clobbers A, $00-$07,
+C0:7384 head $20-$23, $2A-$2B, $2E-$31, $85; keeps X, Y. What it calls by a table is not counted.
+C0:746E head One who cannot move. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:746E head $88-$8A, $A2-$A7; keeps Y.
+C0:748D head Petrified or paralysed. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:748D head $88-$8A, $A2-$A7; keeps Y.
+C0:74BB head Dead, then Battle_WaitForRevival. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$07, $10-$11,
+C0:74BB head $20-$23, $85, $88-$8A, $A2-$A7, $B7-$B8; keeps Y. What it calls by a table is not counted.
+C0:74D2 head The end of the battle. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
+C0:74D2 head $88-$8A, $A2-$A7; keeps Y.
+C0:7885 head Element of each of the 24 spells of member 3 as twice its number (Battle_LearnRoutines).
+C0:789D head The same for the 12 spells of member 6 from $37 on.
+C0:78A9 head What the computer takes for the strength of a spell: three bytes for each of the 24 spells of member 3: n,
+C0:78A9 head base (a word); the value is n * 2^n + base (C0:5B1C).
+C0:78F1 head The same for the 12 spells of member 6 from $37 on.
+C1:2CE9 head The hero begins a blow: with an enemy at hand action 1 or 2 first (steps nearer or back), else 3, with
+C1:2CE9 head "Up" held 8. blowType: 0 slash, 1 thrust. Bit 6 of powers6 costs 1 TP. A 16-bit, index 16-bit. Clobbers A,
+C1:2CE9 head X, Y, $00-$07, $20-$23, $B7-$B8.
+C1:2E46 head The hero begins the art of a button. The one for near or far by the distance to the enemy enemyChosen ($80
+C1:2E46 head pixels), the first two or with "Up" held the last two of artButtons. None with bit 7 of powers1, bit 1 of
+C1:2E46 head powers7 or bit 2 of powers6, nor from $1D6 on across: a sound. A 16-bit, index 16-bit. Clobbers A, X, Y,
+C1:2E46 head $00-$07, $0E-$0F, $20-$23, $2E-$31, $88-$8A, $B3-$B9. What it calls by a table is not counted.
+C1:2EBC head Starts an art. In: $0E = art from 1, X = enemy. Pays its TP (Battle_GetArtCost) or refuses with a sound;
+C1:2EBC head counts its use in artUses up to 101 (the first $13 only); turns the hero to the enemy; action 9 and the
+C1:2EBC head routine of Battle_ArtRoutines. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0E-$0F, $20-$23,
+C1:2EBC head $2E-$31, $88-$8A, $B3-$B9. What it calls by a table is not counted.
+C1:2F79 head Routine of each art of the hero. A word each, 37.
+C1:2FC3 head Sound of each art of the hero, 0 none.
+C1:3BD3 head A blow of the hero hits everybody in hitList. In: Y = 7E:6A91, $20 = push, $22 = factor (0 plain, 1 one
+C1:3BD3 head and a half), blowType: 0 attack, 1 thrust, 2 the value in $28 instead. Each may evade. The factor is one
+C1:3BD3 head more with a chance of criticalChance in 256, and then half the time the enemy is dazed for $3C frames.
+C1:3BD3 head Damage of 1/16 of the greatest HP or less, but not healing, sets bit 1 of supportWanted. Out: A = how many
+C1:3BD3 head evaded or took nothing. A 16-bit, index 16-bit. Clobbers A, $00-$07, $10-$13, $20-$25, $2A-$2B, $2E-$31,
+C1:3BD3 head $85; keeps X, Y. What it calls by a table is not counted.
+C1:3D7B head Takes $02 HP from X; a negative number heals, up to hpMax. At 0 dying becomes 1. Nothing for one who has
+C1:3D7B head no HP. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:3DB8 head Adds the damage $02 of the monsters $1F, $97 and $98 to damageCount, up to $FFFF. In: X = enemy. A 16-bit,
+C1:3DB8 head index 16-bit. Clobbers A; keeps X, Y.
+C1:3DE0 head No push for damage of 0 or less. In: X = fighter, $02 = damage. A 16-bit, index 16-bit. Clobbers A; keeps
+C1:3DE0 head X, Y.
+C1:440F head The hero while he cannot move (bit 7 of effects). A 8-bit, index 16-bit. Clobbers A, X, Y, $00-$05,
+C1:440F head $0A-$0D, $10-$11, $20-$21, $88-$8A, $A2-$A7. What it calls by a table is not counted.
+C1:4446 head The hero petrified or paralysed; bit 5 of powers5 takes the petrifaction away. A 8-bit, index 16-bit.
+C1:4446 head Clobbers A, X, Y, $00-$05, $0A-$0D, $10-$11, $20-$21, $88-$8A, $A2-$A7. What it calls by a table is not
+C1:4446 head counted.
+C1:4494 head The hero dead: after $3C frames bit 1 of powers6 brings him back with a quarter of the HP; the thing $11E
+C1:4494 head is gone then with a chance of $FD6F in $10000. The pad still moves the view and starts an escape. A 8-bit,
+C1:4494 head index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$11, $20-$25, $2E-$31, $85, $88-$8A, $92, $A2-$A7, $B7-$B8,
+C1:4494 head $CA. What it calls by a table is not counted.
+C1:4680 head The end of the battle: the hero is glad, or runs away in the direction fleeSide. A 16-bit, index 16-bit.
+C1:4680 head Clobbers A, X, Y, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7. What it calls by a table is not counted.
+C1:472C head Shows a victory, step by step (endStep, Battle_VictorySteps). A step that returns with the carry set is
+C1:472C head followed by the next one in the same frame. The first 16 frames only count. A 16-bit, index 16-bit.
+C1:472C head Clobbers A, X, Y, $B2. What it calls by a table is not counted.
+C1:4760 head Routine of each step after a victory, by endStep. A word each, 33.
+C1:47A2 head Victory step: fades the music out, unless the group is one with its own. A 16-bit, index 16-bit. Clobbers
+C1:47A2 head A, X, Y, $36-$37. What it calls by a table is not counted.
+C1:4DE4 head Shows a defeat, step by step (Battle_DefeatSteps). A 16-bit, index 16-bit. Clobbers A, X, Y. What it calls
+C1:4DE4 head by a table is not counted.
+C1:4DFF head Routine of each step after a defeat, by endStep.
+C1:4E97 head Defeat step: battleResult 1, battleEnd 2. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:4EA4 head Shows an escape, step by step (Battle_EscapeSteps). A 8-bit, index 16-bit. Clobbers A, X, Y. What it calls
+C1:4EA4 head by a table is not counted.
+C1:4EBF head Routine of each step after an escape, by endStep.
+C1:4EE1 head Escape step: battleResult 2, battleEnd 2. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:5576 head Who is asked for with a use of a thing: 0 a member neither dead nor petrified, 1 an enemy, 2 nobody, 3 a
+C1:5576 head member dead or petrified, 4 one poisoned, petrified or paralysed, 5 a dead one (C1:582E).
+C1:6406 head Shows the number $02 above the fighter X (Battle_AddNumber). A 16-bit, index 16-bit. Clobbers A, $00-$07;
+C1:6406 head keeps X, Y. What it calls by a table is not counted.
+C1:6423 head Shows the TP $02 above the fighter X. A 16-bit, index 16-bit. Clobbers A, $00-$07; keeps X, Y. What it
+C1:6423 head calls by a table is not counted.
+C1:6449 head Shows the word for "missed" above the fighter X, unless it is dead. A 16-bit, index 16-bit. Clobbers A,
+C1:6449 head $00-$07; keeps X, Y. What it calls by a table is not counted.
+C1:6611 head L held: the hero runs to the left edge: fleeSide $FF, and the others come after him. While one direction
+C1:6611 head holds the other one does nothing. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0E-$11, $A2-$A7; keeps
+C1:6611 head Y.
+C1:66A2 head R held: the same to the right edge: fleeSide 1. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0E-$11,
+C1:66A2 head $A2-$A7; keeps Y.
+C1:672D head At the edge of the field (0 or $1DE) every second frame fleeCount goes up; at fleeNeeded one of seven
+C1:672D head marks is full, and with the seventh the escape has worked (battleOutcome 2, battleEnd 3). fleeNeeded $FF:
+C1:672D head never. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $0E-$11, $A2-$A7; keeps Y.
+C1:6A36 head Picture for each number of full marks of the escape, an address in this bank each, seven.
+C1:6CA1 head Victory step: starts the look at the levels with the hero. A 16-bit, index 16-bit. Clobbers X; keeps A, Y.
+C1:6CB1 head Victory step: looks for somebody whose experience is enough for the next level (Level_Experience; the
+C1:6CB1 head greatest level is 99, not for the petrified, paralysed or dead), raises it by one with the routine of its
+C1:6CB1 head kind and shows it. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01, $06-$07, $0A-$0F, $20-$23, $2E-$31,
+C1:6CB1 head $88-$8A, $B3-$B9. What it calls by a table is not counted.
+C1:6DA1 head Routine that raises the level, by the kind of the member less 1.
+C1:6DAD head A level for member 1. In: Y = member. HP: rand(50) + 26 + level + level/2, and what is missing to 80 *
+C1:6DAD head (level - 1); TP rand(5) + 8; the own values by chance. Level: the one before. A 16-bit, index 16-bit.
+C1:6DAD head Clobbers A, $00-$05, $85; keeps X, Y.
+C1:6E62 head A level for member 2. In: Y = member. HP: rand(30) + 16 + level + level/2, and what is missing to 70 *
+C1:6E62 head (level - 1); TP rand(5) + 8. Level: the one before. A 16-bit, index 16-bit. Clobbers A, $00-$05, $85;
+C1:6E62 head keeps X, Y.
+C1:6F11 head A level for member 3. In: Y = member. HP: rand(40) + 16 + level, and what is missing to 50 * (level +
+C1:6F11 head level/2 - 1). A 16-bit, index 16-bit. Clobbers A, $00-$04, $85; keeps X, Y.
+C1:6FC5 head A level for the members 4 and 5. In: Y = member. HP: rand(50) + 21 + level + level/2, and what is missing
+C1:6FC5 head to 70 * (level - 1); no TP. A 16-bit, index 16-bit. Clobbers A, $00-$05, $85; keeps X, Y.
+C1:7055 head A level for member 6. In: Y = member. HP: rand(40) + 21 + level + level/2, and what is missing to 60 *
+C1:7055 head (level - 1); TP rand(5) + 8. A 16-bit, index 16-bit. Clobbers A, $00-$05, $85; keeps X, Y.
+C1:7109 head Adds $00 to hpOwn, hpMax and hp, each up to 9999. In: Y = member. A 16-bit, index 16-bit. Clobbers A;
+C1:7109 head keeps X, Y.
+C1:713B head Adds $00 to tpOwn, tpMax and tp, each up to 999. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps
+C1:713B head X, Y.
+C1:716D head Adds A to strength. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:7175 head Adds A to defenceOwn, up to 255. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:7185 head Adds A to agilityOwn, up to 255. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:7195 head Adds A to accuracyOwn, up to 255. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:71A5 head Adds A to evadeOwn, up to 255. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:71B5 head Victory step: the members 1 and 2 learn what Level_HeroArts and Level_HealerSpells have for the new level.
+C1:71B5 head A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01. What it calls by a table is not counted.
+C1:71FD head Routine that looks for what is learned: hero, member 2.
+C1:7201 head Looks in Level_HeroArts for the level of the hero. Out: carry clear when he has learned something, which
+C1:7201 head is shown. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01, $06-$07, $0A-$0F, $20-$23, $2E-$31, $88-$8A,
+C1:7201 head $B3-$B9. What it calls by a table is not counted.
+C1:7289 head Looks in Level_HealerSpells for the level of Y. Out: carry clear when it has learned something, which is
+C1:7289 head shown. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01, $06-$07, $0A-$0F, $20-$23, $2E-$31, $88-$8A,
+C1:7289 head $B3-$B9. What it calls by a table is not counted.
+C1:733D head Victory step: everybody who is not petrified or dead gets 5 % of the greatest TP. A 16-bit, index 16-bit.
+C1:733D head Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y. What it calls by a table is not counted.
+C1:73B9 head Victory step: starts the look at the loot with the first enemy. A 16-bit, index 16-bit. Clobbers A; keeps
+C1:73B9 head X, Y.
+C1:73D0 head Out: $00 = average luck of the members that are there / 16 - 7, also with the dead. A 16-bit, index
+C1:73D0 head 16-bit. Clobbers A, X, $00-$03; keeps Y.
+C1:741E head Victory step for one enemy: loot1 with a chance of loot1Chance plus the luck (0 to 255) in 256; if not,
+C1:741E head loot2 in the same way. Puts it into the bag and shows it. A 16-bit, index 16-bit. Clobbers A, X, Y,
+C1:741E head $00-$07, $0A-$0F, $20-$23, $2E-$31, $85, $88-$8A, $B3-$B9. What it calls by a table is not counted.
+C1:7519 head Empties the list of the eight things that were got last, when bit 6 of 7E:137D is set, and clears that
+C1:7519 head bit. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:753B head Puts one of the thing A into the bag, 15 at most, and at the head of the list of the things that were got
+C1:753B head last. In: $04 = thing. A 16-bit, index 16-bit. Clobbers A, X, $00-$01; keeps Y.
+C1:75C1 head Victory step: goes on with the next enemy. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
+C1:760A head Victory step: an art that is marked in Level_Masterable and has been used 100 times is mastered: bit 7 of
+C1:760A head knownArts. It is shown. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01, $06-$07, $0A-$0F, $20-$23,
+C1:760A head $2E-$31, $88-$8A, $B3-$B9. What it calls by a table is not counted.
+C1:76FB head Victory step: an art of the second list whose two parts (Level_Pairs) are mastered is mastered too. A
+C1:76FB head 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01, $06-$07, $0A-$0F, $20-$23, $2E-$31, $88-$8A, $B3-$B9.
+C1:76FB head What it calls by a table is not counted.
+C1:77EE head Level and art, two bytes each, 14 pairs: what the hero learns by his level.
+C1:780B head Level and number in the list of member 2, two bytes each, 18 pairs, 0 behind the last.
+C1:7830 head Victory step: the money of all enemies, $7FFF at most, with bit 0 of partyPowers +20 %, else with bit 4
+C1:7830 head +10 %. gold holds 9,999,999 at most. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$07, $0A-$0F, $20-$27,
+C1:7830 head $2E-$31, $88-$8A, $B3-$B9. What it calls by a table is not counted.
+C1:7950 head Victory step: the experience of all enemies divided by ableMembers (neither petrified nor dead) and
+C1:7950 head rounded up; the paralysed count, but get nothing; with the bonus of Battle_GiveMoney. The hero gets twice
+C1:7950 head as much with bit 7 of powers1, one and a half with bit 2 of powers6. 9,999,999 at most. A 16-bit, index
+C1:7950 head 16-bit. Clobbers A, X, Y, $00-$07, $0A-$0F, $20-$27, $2E-$31, $88-$8A, $B3-$B9. What it calls by a table
+C1:7950 head is not counted.
+C1:7AE5 head A byte for each of the first 19 arts: 1 when it can be mastered by use.
+C1:7AF8 head For each of the 18 arts of two parts the numbers of its parts, from 0.
+C1:7B1C head Experience that a level needs, three bytes each, from level 2 to 99.
+C1:A7CD head TP of each art of the hero, 37 bytes.
+C1:A7F2 head Looks for a free small object (7E:BFA0, 64 of $20 bytes) and clears it. Out: carry clear: X = object. A
+C1:A7F2 head 16-bit, index 16-bit. Clobbers A, X; keeps Y.
+C1:A853 head Makes a number that jumps up. In: $02 = damage, a negative one is shown as healing, $2710 as the word for
+C1:A853 head "missed"; $04, $06 = place. Up to eight at a time. A 16-bit, index 16-bit. Clobbers A, $00-$03; keeps X,
+C1:A853 head Y. What it calls by a table is not counted.
+C1:A9F0 head The same for TP; $3E8 is the word for "missed". In: $02 = TP, $04, $06 = place. A 16-bit, index 16-bit.
+C1:A9F0 head Clobbers A, $00-$03; keeps X, Y. What it calls by a table is not counted.
+C1:B556 head Which enemies does the weapon of the member Y touch? The box of the weapon is part of its picture (list
+C1:B556 head $29 or $2B). Those who are petrified, dead or bit 4 of ailments has hidden do not count. Out: hitList, a
+C1:B556 head word each with 0 behind the last; hitX and hitY. A 16-bit, index 16-bit. Clobbers A, X, $20-$31, $88-$8A;
+C1:B556 head keeps Y.
+C1:B72E head The middle of what two boxes have in common. In: $20-$26 and $28-$2E = boxes, Y = offset in the list. Out:
+C1:B72E head hitX, hitY. A 16-bit, index 16-bit. Clobbers A, $00-$07; keeps X, Y.
+C1:B791 head The same for a blow of the enemy Y against the members. Out: hitList, hitX, hitY. A 16-bit, index 16-bit.
+C1:B791 head Clobbers A, X, $20-$31, $88-$8A; keeps Y.
+C1:B935 head The same for the missile Y against the enemies. Out: hitList, hitX, hitY. A 16-bit, index 16-bit. Clobbers
+C1:B935 head A, X, $20-$31, $88-$8A; keeps Y.
+C1:BADC head The same for the missile Y against the members. Out: hitList, hitX, hitY. A 16-bit, index 16-bit. Clobbers
+C1:BADC head A, X, $20-$31, $88-$8A; keeps Y.
+C1:BE08 head The nearest fighter in the direction $0E, members and, on the same level as Y, enemies. In: Y = fighter,
+C1:BE08 head $0E = 1 or $FF. Out: X = record or 0, $22 = distance. Up to $400 pixels. A 16-bit, index 16-bit. Clobbers
+C1:BE08 head A, X, $00-$01, $0E-$0F, $20-$23; keeps Y.
+C1:BEDC head The same, and the members count only when they are on the same level too (airborne). In: Y, $0E. Out: X,
+C1:BEDC head $22. A 16-bit, index 16-bit. Clobbers A, X, $00-$01, $0E-$0F, $20-$23; keeps Y.
+C1:BFB8 head The nearest enemy in the direction $0E. In: Y = member, $0E = 1 or $FF. Out: X = record or 0, $22 =
+C1:BFB8 head distance. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F, $20-$23; keeps Y.
+C1:C02A head The nearest member in the direction $0E, nobody after a defeat. In: Y = enemy, $0E. Out: X = record or 0,
+C1:C02A head $22 = distance. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F, $20-$23; keeps Y.
+C1:C0AC head A member in the direction $0E. To the left ($FF) each further one takes the place of the one before with a
+C1:C0AC head chance of 1/2; to the right always the first one: C1:C101 has an `and` where the other side compares, and
+C1:C0AC head the carry of the comparison before is still set. In: Y, $0E. Out: X = record or 0. A 16-bit, index 16-bit.
+C1:C0AC head Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C1:C12E head One element of an attack. In: $00 = damage, $02 = how the target takes it: 0 as it is, 1 double, 2 half, 3
+C1:C12E head nothing, more: heals as much. Out: $20 = damage; unchanged with 0. A 16-bit, index 16-bit. Clobbers A,
+C1:C12E head $20-$21; keeps X, Y.
+C1:C160 head Damage of a blow at an enemy. In: X = enemy, $00 = attack, $02 = elements, a bit for each field from
+C1:C160 head against0 on, $04 = factor. Attack less 4 times the defence, 0 to 9999; the first element of the attack
+C1:C160 head that the target takes in its own way; + 1/8, 1/16 or 1/32 by chance; factor 0 as it is, 1 one and a half,
+C1:C160 head 2 double. Out: A = damage, -9999 to 9999. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$23, $2E-$2F,
+C1:C160 head $85; keeps X, Y.
+C1:C248 head The same at a member. In: X = member, $00, $02, $04. The last element that the target takes in its own way
+C1:C248 head counts, not the first. Out: A = damage. What heals comes out as -9999: the part that is added by chance is
+C1:C248 head an eighth of the number as if it had no sign (C1:C2A9). A 16-bit, index 16-bit. Clobbers A, $00-$03,
+C1:C248 head $20-$23, $2E-$2F, $85; keeps X, Y.
+C1:C329 head Damage of a spell or a shot at an enemy: as Battle_ReckonBlowAtEnemy, without the defence. In: X = enemy,
+C1:C329 head $00 = power, $02 = elements, $04 = factor. Out: A = damage. A 16-bit, index 16-bit. Clobbers A, $00-$02,
+C1:C329 head $20-$23, $2E-$2F, $85; keeps X, Y.
+C1:C3FE head The same at a member. In: X = member, $00, $02, $04. Out: A = damage. A 16-bit, index 16-bit. Clobbers A,
+C1:C3FE head $00-$02, $20-$23, $2E-$2F, $85; keeps X, Y.
+C1:D0A3 head Where a sound comes from. In: A = x in the battle. Out: $00 = place for Sound_PlayEffect. A 16-bit, index
+C1:D0A3 head 16-bit. Clobbers A, $00; keeps X, Y.
+C1:DA5A head Does an enemy evade a blow? In: X = enemy, Y = member, $02 = direction of the blow. Chance in 256: evade +
+C1:DA5A head agility/4 - accuracy of the member, 0 to 255. Never from behind, in the air (on another level than its
+C1:DA5A head ground, unless it always flies), when it cannot move or is petrified, paralysed or dead. Out: carry set:
+C1:DA5A head it evades. A 16-bit, index 16-bit. Clobbers A, $00-$01, $85; keeps X, Y.
+C1:DAB1 head Does a member evade? In: X = member, Y = enemy, $02 = direction of the blow. Chance in 256: agility/4 +
+C1:DAB1 head evade, one and a half times while it stands or is in action 7, - accuracy of the enemy. Bit 1 of powers1
+C1:DAB1 head and bit 3 of powers4: always; the thing $51 breaks then with a chance of 1/2, the thing $117 with $FD6F in
+C1:DAB1 head $10000. Out: carry set: it evades. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$21, $85; keeps X, Y.
+C1:DAB1 head What it calls by a table is not counted.
+C1:DCB5 head X cannot move for $00 frames: a missile of kind 5. One who is dazed already gets the new time. A 16-bit,
+C1:DCB5 head index 16-bit. Clobbers A; keeps X, Y.
+C1:DD0F head Poisons X, unless it is: a missile of kind $0E, which sets bit 0 of ailments and makes the bubbles
+C1:DD0F head (CA:2AC9). A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:DD45 head Paralyses X: a missile of kind $0D, bit 2 of ailments. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:E05F head Takes $00 TP from Y, down to 0. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
+C1:E06E head Out: A = $00 = TP of the spell A for Y: Spell_Costs, half with bit 0 of powers1, 2/3 with bit 2 of
+C1:E06E head powers4, at least 1. A 16-bit, index 16-bit. Clobbers A, X, $00-$01; keeps Y.
+C1:E07C head The same for a cost in $00. In: Y = member. Out: A = $00. A 16-bit, index 16-bit. Clobbers A, $00-$01;
+C1:E07C head keeps X, Y.
+C1:E0A2 head Out: A = $00 = TP of the art A of the hero: Art_Costs, with bit 6 of powers6 4 more, then as
+C1:E0A2 head Battle_GetSpellCost. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$01.
+C1:E0DE head Do the things that X wears keep a state away? In: X = member, $00 = bits as in ailments, $02 = spell. The
+C1:E0DE head things $52 and $118 keep all away and may break; by chance bit 3 of powers1 the states $05 (30 %), bit 4
+C1:E0DE head the states $12 (30 %), bit 6 the state 4 (50 %), and bit 0 of powers7 the state 4 (30 %); bits 0 to 3 of
+C1:E0DE head powers5 the spells $42, $15, 9, and 8, $A and $C. Out: carry set: kept away. A 16-bit, index 16-bit.
+C1:E0DE head Clobbers A, $00-$03, $20-$21, $85; keeps X, Y. What it calls by a table is not counted.
+C1:E221 head Uses a thing on somebody. In: A = its use from 1, thingTarget = record. Runs the routine of
+C1:E221 head Battle_ThingRoutines, takes one out of the bag at bagPlace, and thingRest is $96: until then no other one
+C1:E221 head can be used. A 8-bit, index 16-bit. Clobbers A, Y; keeps X. What it calls by a table is not counted.
+C1:E25C head Routine of each use of a thing, from 1 on. A word each, 17.
+C1:E40D head Use 4: the enemies stand still for $12D frames. Used while they stand still already the time begins anew,
+C1:E40D head without the change of the sound. A 16-bit, index 16-bit. Clobbers A, X, Y, $36-$38. What it calls by a
+C1:E40D head table is not counted.
+C1:E4C4 head Use 7: the same for $97 frames. A 16-bit, index 16-bit. Clobbers A, X, Y, $36-$38. What it calls by a
+C1:E4C4 head table is not counted.
+C1:E50A head Use 9: strongFrames of the target = $1C2. A 16-bit, index 16-bit. Clobbers A, X, Y, $00. What it calls by
+C1:E50A head a table is not counted.
+C1:E53A head Use 10: attack and thrust of the target are 80 % until the end of the battle, and the bits 4 to 6 of
+C1:E53A head powers5 are set. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$03, $20-$25. What it calls by a table is
+C1:E53A head not counted.
+C1:E828 head Use 6: puts the enemy into the list of those whose values are shown (Battle_RunLens). A 16-bit, index
+C1:E828 head 16-bit. Clobbers A, X, Y, $00-$01. What it calls by a table is not counted.
+C1:E84C head Shows the values of an enemy, step by step. A 16-bit, index 16-bit. Clobbers A, X, Y. What it calls by a
+C1:E84C head table is not counted.
+C1:EA49 head Begins a spell. In: A = spell, Y = who casts it, $00 = side: 0 the members, 1 the enemies. Runs the
+C1:EA49 head routine of Battle_SpellRoutines. A 16-bit, index 16-bit. Clobbers A; keeps X, Y. What it calls by a table
+C1:EA49 head is not counted.
+C1:EA71 head Routine of each spell, from 1 on. A word each.
+C1:0000 head A whole battle. battleGroup, battleBackground and battleMode say which. Sets everything up, then goes
+C1:0000 head round once a frame until battleEnd is 2. Out: battleResult: 0 won, 1 lost, 2 fled. A 16-bit, index 16-bit.
+C1:0000 head Clobbers A, X, Y, $00-$17, $1A-$31, $36-$38, $85, $88-$8A, $8C-$92, $A2-$AF, $B2-$B9, $BE-$C1, $C3-$C8,
+C1:0000 head $CA, $DD-$E1, $E7-$F0. What it calls by a table is not counted.
+C1:0C73 head Counts down once a frame: the time that the enemies stand still (timeStop), the wait after a thing
+C1:0C73 head (thingRest), a message. A 8-bit, index 16-bit. Clobbers A, X, Y, $00-$01, $36-$38, $B7-$B8, $C5-$C6. What
+C1:0C73 head it calls by a table is not counted.
+C8:0000 head Makes the enemies of battleGroup: unpacks the monsters to 7F:8000 and the groups to 7F:C000, fills a
+C8:0000 head record for each enemy, and reckons fleeNeeded: half of the sum of their levels less a quarter of the sum
+C8:0000 head of the levels of the party, 0 to $F4, half of that plus 4; half with bit 1 of partyPowers, 70 % with bit
+C8:0000 head 5; $FF when the group does not let go. A group that surprises moves the members $50 pixels. A 8-bit, index
+C8:0000 head 16-bit. Clobbers A, X, Y, $00-$03, $20-$25, $28-$29, $2E-$31. What it calls by a table is not counted.
+C8:044B head Fills the record Y of an enemy with the values of its kind, a record of $3C bytes from 7F:8000 on. The
+C8:044B head attack is doubled when enemiesDoubled is not 0; kind $97 begins with a quarter of its HP. A 16-bit, index
+C8:044B head 16-bit. Clobbers A, $28-$29, $30-$31; keeps X, Y.
+C8:8094 head Makes the members ready: clears what the battle before has left, looks for the things $4E and $111 in the
+C8:8094 head bag (partyPowers), makes the names of the things, and reckons the values of each member. A 8-bit, index
+C8:8094 head 16-bit. Clobbers A, X, Y, $00-$07, $10-$11, $20-$25, $28-$2B, $2E-$31, $88-$8A, $B7. What it calls by a
+C8:8094 head table is not counted.
+C8:87EE head Places a member and clears what belongs to one battle. In: X = member, Y = twice its place. Poison and
+C8:87EE head paralysis that it brings along get their missiles again. A 16-bit, index 16-bit. Clobbers A, $30-$31;
+C8:87EE head keeps X, Y.
+C8:8913 head Speed of each kind of member at the start of a battle.
+CA:737D head Does an attack that kills or petrifies at once take hold of the target? In: X = target, $00 = chance in
+CA:737D head 256. Less againstDeath; $FF is never, and an enemy with keepsStates never. Out: carry clear: it does. A
+CA:737D head 16-bit, index 16-bit. Clobbers A, $00, $85; keeps X, Y.
+CA:73AC head Does a state take hold of the target? In: X = target, $00 = chance in 256. Less againstStates; $FF is
+CA:73AC head never. Out: carry clear: it does. A 16-bit, index 16-bit. Clobbers A, $00, $85; keeps X, Y.
+CA:73D0 head TP of each spell, 82 bytes, from 1 on.
+CA:7422 head Frames that a member takes to cast a spell, 76 bytes, from 1 on.
+CA:746E head 1: the spell has a picture of its own and the battle stands still, else 0. 76 bytes, from 1 on.

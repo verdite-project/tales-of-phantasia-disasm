@@ -32,6 +32,9 @@ def parts(build):
     yield "packing-forms", [py, "tools/formats/packing_forms.py", "verify"]
     yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
     yield "sound-errors", [py, "tools/formats/sound/selftest.py", "errors"]
+    yield "stats", [py, "tools/formats/stats/cli.py", "verify", "--build-dir", build + "-stats"]
+    yield "stats-errors", [py, "tools/formats/stats/stattest.py", "errors"]
+    yield "stats-mod", [py, "tools/formats/stats/stattest.py", "mod", "--build-dir", build + "-stats-mod"]
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
     yield "maps-errors", [py, "tools/formats/maps/cli.py", "errors"]
@@ -49,7 +52,7 @@ def parts(build):
 
 
 # These copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"packed-mod", "sound-errors", "script-mod"}
+AFTER_BUILD = {"packed-mod", "sound-errors", "script-mod", "stats-mod"}
 
 
 def test_classes():

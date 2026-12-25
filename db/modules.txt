@@ -1,12 +1,20 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-C0:0000-C0:0508  unsorted  unsorted/bank_c0_nmi.s
+C0:0000-C0:0508  unsorted  unsorted/bank_c0.s
 C0:0508-C0:1C68  sound  sound/stream.s
 C0:1C68-C0:1F54  sound  sound/script.s
 C0:1F54-C0:283D  sound  sound/command.s
 C0:283D-C0:458E  sound  sound/tables.s
-C0:458E-C1:0000  unsorted  unsorted/bank_c0.s
-C1:0000-C2:0000  unsorted  unsorted/bank_c1.s
+C0:458E-C0:7915  battle  battle/members.s
+C0:7915-C1:0000  unsorted  unsorted/bank_c0_7915.s
+C1:0000-C1:32AD  battle  battle/main.s
+C1:32AD-C1:472C  battle  battle/hero.s
+C1:472C-C1:7C42  battle  battle/end_and_windows.s
+C1:7C42-C1:A7F2  battle  battle/arts.s
+C1:A7F2-C1:C12E  battle  battle/objects.s
+C1:C12E-C1:E221  battle  battle/damage.s
+C1:E221-C1:FDE8  battle  battle/things_and_spells.s
+C1:FDE8-C2:0000  unsorted  unsorted/bank_c1.s
 C2:0000-C2:B54B  unsorted  unsorted/bank_c2.s
 C2:B54B-C2:B6E2  text  text/menu.s
 C2:B6E2-C3:0000  unsorted  unsorted/bank_c2_b6e2.s
@@ -47,7 +55,10 @@ C6:DDF4-C7:0000  unsorted  unsorted/bank_c6_ddf4.s
 C7:0000-C7:F4CF  unsorted  unsorted/bank_c7.s
 C7:F4CF-C7:F724  packing  packing/unpack.s
 C7:F724-C8:0000  unsorted  unsorted/bank_c7_f724.s
-C8:0000-C8:C73E  unsorted  unsorted/bank_c8.s
+C8:0000-C8:061A  battle  battle/enemies.s
+C8:061A-C8:8094  unsorted  unsorted/bank_c8.s
+C8:8094-C8:8929  battle  battle/set_up.s
+C8:8929-C8:C73E  stats  stats/members.s
 C8:C73E-C8:D237  text  text/end_names.s
 C8:D237-C8:EFEA  text  text/windows.s
 C8:EFEA-C9:0000  unsorted  unsorted/bank_c8_efea.s
@@ -55,7 +66,8 @@ C9:0000-C9:CEF2  unsorted  unsorted/bank_c9.s
 C9:CEF2-C9:D974  text  text/small.s
 C9:D974-C9:DA44  packing  packing/tile_words.s
 C9:DA44-CA:0000  unsorted  unsorted/bank_c9_da44.s
-CA:0000-CA:74BA  unsorted  unsorted/bank_ca.s
+CA:0000-CA:737D  unsorted  unsorted/bank_ca.s
+CA:737D-CA:74BA  battle  battle/costs.s
 CA:74BA-CA:7CF9  worldmap  worldmap/load.s
 CA:7CF9-CA:8204  worldmap  worldmap/enter.s
 CA:8204-CA:9209  worldmap  worldmap/travel.s
@@ -67,7 +79,8 @@ CA:A226-CA:A671  worldmap  worldmap/camera.s
 CA:A671-CB:0000  unsorted  unsorted/bank_ca_a671.s
 CB:0000-CB:0068  worldmap  worldmap/records.s
 CB:0068-CB:16B5  map  map/change_lists.s
-CB:16B5-CC:0000  unsorted  unsorted/bank_cb.s
+CB:16B5-CB:29E9  stats  stats/encounters.s
+CB:29E9-CC:0000  unsorted  unsorted/bank_cb.s
 CC:0000-CD:0000  unsorted  unsorted/bank_cc.s
 CD:0000-CE:0000  unsorted  unsorted/bank_cd.s
 CE:0000-CF:0000  unsorted  unsorted/bank_ce.s

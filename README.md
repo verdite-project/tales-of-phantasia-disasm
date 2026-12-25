@@ -65,5 +65,5 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
 | Maps | 544 maps and 4 worlds for the editor Tiled, their tilesets, 282 files of other graphics: rebuilt byte-identical | `python tools/formats/maps/cli.py verify`, `python tools/formats/gfx/cli.py verify` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
-| Run in the emulator | 70.2 % of the code bytes, 1,718 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
+| Run in the emulator | 70.2 % of the code bytes, 1,719 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Names | begun | `python tools/lint.py` |
