@@ -1347,10 +1347,10 @@ CA:13E0 head with jsl. Needs 16-bit index. Clobbers A, X, Y and in what it calls
 CA:1424 head Routine of each kind of missile, by the kind less 1.
 CA:150A head Moves a missile by a speed. In: Y = missile, $0A and $0C = speed across and down in 256ths of a pixel. Called
 CA:150A head with jsr. Needs 16-bit A and index. Clobbers A.
-CA:1573 head Kind $01. In: Y = missile. Arrow of the archer. Aims once at its target, sinks when it has flown its reach, and
-CA:1573 head leaves two pictures behind it with power bit 2 of powers3. It sticks for 10 frames in the one it struck
-CA:1573 head (Missile_StrikeEnemy). Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $06-$0D, $20-$23 and in what
-CA:1573 head it calls more of the direct page; keeps Y.
+CA:1573 head Kind $01. In: Y = missile. Arrow of the archer. Aims once at its target, sinks when it has flown its reach,
+CA:1573 head and leaves two pictures behind it with bit 1 of powers3. It sticks for 10 frames in the one it struck
+CA:1573 head (Missile_StrikeEnemy). Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $06-$0D, $20-$23 and in
+CA:1573 head what it calls more of the direct page; keeps Y.
 CA:171C head An arrow or the hurled weapon meets the first enemy in hitList. In: Y = missile, $20 = push. It may be evaded
 CA:171C head unless bit 0 of powers3 is set. Damage from thrust of the owner (20 more with bit 2 of powers3) and its
 CA:171C head elements. Out: A and $2A = enemy or 0; $2C = 1 when it did no damage; Z by A. Called with jsr. Needs 16-bit

@@ -1,2 +1,40 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
 C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B
+# The level of the one who casts: X = effectCaster, a record of members or enemies
+C5:02E0 $7E0000+Fighter::level
+C5:1A5A $7E0000+Fighter::level
+C5:1E03 $7E0000+Fighter::level
+C5:24BB $7E0000+Fighter::level
+C5:290E $7E0000+Fighter::level
+C5:2BDB $7E0000+Fighter::level
+C5:3163 $7E0000+Fighter::level
+C5:3D1D $7E0000+Fighter::level
+C5:3FF4 $7E0000+Fighter::level
+C5:44C9 $7E0000+Fighter::level
+C5:5161 $7E0000+Fighter::level
+C5:58E4 $7E0000+Fighter::level
+C5:5D35 $7E0000+Fighter::level
+C5:6912 $7E0000+Fighter::level
+C5:8AA5 $7E0000+Fighter::level
+C5:9473 $7E0000+Fighter::level
+C5:9712 $7E0000+Fighter::level
+C5:9848 $7E0000+Fighter::level
+C5:9CD5 $7E0000+Fighter::level
+C5:9FBA $7E0000+Fighter::level
+C5:A32A $7E0000+Fighter::level
+C5:A61F $7E0000+Fighter::level
+C5:A91E $7E0000+Fighter::level
+C5:AB7D $7E0000+Fighter::level
+C5:B0CC $7E0000+Fighter::level
+C5:B4DF $7E0000+Fighter::level
+C5:B8F2 $7E0000+Fighter::level
+C5:BBE4 $7E0000+Fighter::level
+C5:C01D $7E0000+Fighter::level
+C5:C2CF $7E0000+Fighter::level
+C5:C750 $7E0000+Fighter::level
+C5:CA0D $7E0000+Fighter::level
+C5:D44F $7E0000+Fighter::level
+C5:E241 $7E0000+Fighter::level
+C5:E597 $7E0000+Fighter::level
+C5:EA2E $7E0000+Fighter::level
+C5:ED7E $7E0000+Fighter::level
