@@ -10,6 +10,7 @@ import soundlayout as L
 import soundrecords as records
 import soundsamples as samples
 import soundsong as song
+import textfile
 from snesdis.c816 import to_off
 from soundevents import SoundError, at_place
 
@@ -24,11 +25,7 @@ def _write(path, text):
 
 
 def _read(path):
-    try:
-        with open(path, encoding="utf-8") as f:
-            return f.read()
-    except OSError:
-        raise SoundError("%s is missing" % path) from None
+    return textfile.read(path, SoundError)
 
 
 def _side_by_side(function, jobs):

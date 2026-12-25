@@ -13,6 +13,7 @@ for _p in (os.path.dirname(HERE), HERE):
 
 import packed_list              # noqa: E402
 import packing                  # noqa: E402
+import textfile                 # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import to_off     # noqa: E402
 from snesdis.codec import png, tiles    # noqa: E402
@@ -126,6 +127,8 @@ def from_picture(s, path, length):
         width, height, pixels, _colours, _ = png.read(path)
     except FileNotFoundError:
         raise GfxError("%s is missing" % path) from None
+    except OSError as e:
+        raise GfxError("%s cannot be read: %s" % (path, e.strerror)) from None
     except ValueError as e:
         raise GfxError(str(e) if path in str(e) else "%s: %s" % (path, e)) from None
     size, out = tiles.TILE_BYTES[s.form], bytearray()
@@ -159,11 +162,7 @@ def show_map(s, data):
 
 def read_map(path, length):
     out = bytearray()
-    try:
-        with open(path, encoding="utf-8") as f:
-            text = f.read().split("\n")
-    except FileNotFoundError:
-        raise GfxError("%s is missing" % path) from None
+    text = textfile.read(path, GfxError).split("\n")
     for n, line in enumerate(text, 1):
         for word in line.split("#")[0].split():
             m = TILE.fullmatch(word)
@@ -196,4 +195,8 @@ def read_one(s, top, length):
 def read(top, rom, packed):
     """{name: bytes} of the packed sheets or of the others. A picture has as many tiles as in the ROM: the loaders copy a fixed number."""
     lengths = {b.number: b.length for b in packed_list.blocks(rom)}
+    files = [s.file for s in sheets()]
+    for folder in sorted({os.path.dirname(f) for f in files}):
+        for ending in (".png", ".txt"):
+            textfile.only(os.path.join(top, folder), [os.path.basename(f) for f in files if os.path.dirname(f) == folder], ending, GfxError, "picture")
     return {s.name: read_one(s, top, lengths[s.block] if s.block is not None else s.length) for s in sheets() if (s.block is not None) == packed}

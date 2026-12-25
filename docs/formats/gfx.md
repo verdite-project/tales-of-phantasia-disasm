@@ -26,7 +26,10 @@ python tools/formats/gfx/cli.py list         every file with its source, form an
 
 ## The pixels
 
-The index in a PNG **is the value of the pixel in the game**, whatever the palette shows; only the index is read back. A picture may be changed in any program that keeps an indexed palette. Index 255 fills the place behind the last tile.
+The index in a PNG **is the value of the pixel in the game**, whatever the palette shows; only the index is read back. A picture may be changed in any program that keeps an indexed palette. Index 255 fills the place behind the last tile. Size and number of the tiles stay
+as they are: the loaders copy a fixed number. A `.png` or `.txt` file with a name that `sheets.txt` does not have is refused.
+
+A changed block of 16 x 16 pixels in `portraits/person_1.png` stood at the same place in the portrait on the status page of the menu, in the emulator.
 
 The palette is:
 
@@ -38,6 +41,6 @@ The palette is:
 - The pictures of persons and fighters are cut into tiles, and the lists that put them together are not decoded; the sheets show the tiles as they lie in the ROM.
 - Packed blocks that hold no plain tiles, or whose form is not known: `0000`, `0306` and others; `cli.py list` names them all. Known among them are the kinds of ground of the maps' metatiles (in `assets/maps/metatiles`), the matrix tables of the world maps
   (`0185`, `0191`), an attribute for each tile of the near backgrounds of fights (`0304`, `0305`, `C3:B838`), the program of the sound CPU (`0215`), scripts and samples.
-- Rests of tiles between the ranges, which nothing names: `D9:E8B0-FFAF`, `E0:6A62-7001`, `E0:FE3C` on, `EF:2E78-3077`, `EF:360C-370B`, `FF:9E0F` on, `4B:A429` on, and the leftover `4B:C000-FFFF`.
+- Rests of tiles between the ranges, which nothing names: `D9:E8B0-FFAF`, `E0:6A62-7001`, `E0:FE3C` on, `EF:2E78-3077`, `FF:9E0F-9EEE`, `4B:A429` on, and the leftover `4B:C000-FFFF`.
 
 A change of a packed picture has to fit into its bank ([packing.md](packing.md)); plain tiles keep their size.

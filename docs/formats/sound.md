@@ -160,6 +160,7 @@ and plays slot 0 or 1 (`instrument=4D`: from $48 on bit 0 of the number is the s
 The record begins with sample 00, which does not exist: for two frames the first 300 bytes from 00:0009 on, work RAM, go into a ring buffer that nothing plays.
 
 **The other streams** are the effects 0A-10, 62-71, 76 and A3-126, at rates 0, 1 and 3. The code of a battle calls them by number as any other effect; a stream takes the place of one that is not more important.
+Seen in battles with the skills $00, $69 and $80: all 346, 167, 295 and 383 blocks of the samples A1, 64, 6E and 82 came into the ring buffer as they are in the ROM, and one voice played slot 0 or 1 at the pitch $58F (A1) or $34E while they came.
 
 One sample (EA) has its end bits after every 100th block, but is sent with rate 1, whose buffer has 102: in each round its voice leaves out two blocks. That is so in the original.
 
@@ -217,9 +218,10 @@ begins behind them. So it also sends the two bytes that follow in the ROM. A who
 | `program/*.s` | the program |
 
 The head of each module in `tools/formats/sound/` describes its format. An unedited tree gives the bytes of the ROM: 335 ranges (`cli.py verify`; `python tools/build.py --strict-assets`). Of a changed WAV each block that no longer
-fits its shift and filter gets the nearest the format can do; the build says how many. A WAV of a stream has to have the rate of its effect. When it replaces another, delete the line `flags`, if there is one.
+fits its shift and filter gets the nearest the format can do; the build says how many. A WAV of a stream has to have the rate of its effect; the rate in any other WAV is not looked at, the notes say the pitch. When it replaces another, delete the line `flags`, if there is one.
 
-Changed files go into a build with `python tools/build.py --mod`. What is behind them in the bank moves, and all tables follow.
+Changed files go into a build with `python tools/build.py --mod`. What is behind them in the bank moves, and all tables follow. Seen in the emulator: song 06 with `tempo 120` instead of 60 and one note an octave higher starts its
+notes in half the time, and the pitch of that note alone is doubled.
 
 **More room.** The banks are full. A build packs the songs of a bank that gets too full as short as possible, the edited ones first; that is worth 65 to 740 bytes in the banks F9 to FF. For more, make the cartridge larger: cut the line of the bank in `db/modules.txt`
 at the start of an object and move the second half,

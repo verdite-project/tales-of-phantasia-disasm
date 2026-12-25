@@ -12,6 +12,7 @@ import zlib
 from xml.sax.saxutils import quoteattr
 
 import packing_forms as F
+import textfile
 from mapbase import At, MapError, number, write
 
 LAYERS, OWN = ("front", "ground", "third"), "thirdOwn"
@@ -194,10 +195,6 @@ def save(path, *args):
 
 
 def load(path):
-    try:
-        with open(path, encoding="utf-8") as f:
-            text = f.read()
-    except FileNotFoundError:
-        raise MapError("%s is missing" % path) from None
+    text = textfile.read(path, MapError)
     with At(path):
         return parse(text.encode("utf-8"))
