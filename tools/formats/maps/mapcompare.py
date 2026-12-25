@@ -13,6 +13,9 @@ corner comes from 7E:132E-1338 and 7E:12EF-12FF, the picture that each set of mo
 every 14 bytes behind it. The 8 columns at each side are black in the game. Compared are the colours as the game
 has them, 15 bits. Pixels that differ are counted, and what differs is written as OUT/NNN_diff.png: game, files,
 difference.
+
+The world maps on foot are compared too: OUT/world_NNNN_XX_YY. There the sprites cannot be switched off, so the party and the small map in the
+corner are left out (HIDDEN).
 """
 import argparse
 import glob
@@ -31,6 +34,8 @@ FIRST, SIZE = 0x12E0, 0x220                             # the part of the work R
 # background: cell of the party on it (x, y), what is shown of it (x, y), 24 bits each with 8 behind the point
 CELLS = ((0x132E, 0x1330, 0x12EF, 0x12F2), (0x1332, 0x1334, 0x12F5, 0x12F8), (0x1336, 0x1338, 0x12FB, 0x12FE))
 MOVING = 0x13EB
+WORLD, PERSPECTIVE = 0x400, 0xECD000                    # number of the first world map; the matrix table
+HIDDEN = ((116, 88, 140, 120), (182, 146, 248, 222))    # left, top, right, bottom: the party, the small map
 NAMES = ("front", "ground", "third")
 
 
@@ -178,12 +183,46 @@ def compare(t, m, out):
     return m, best[0], " ".join("%s %d,%d" % (NAMES[bg], *xy) for bg, xy in sorted(best[1].items())), kind
 
 
+def compare_world(t, rom, shot):
+    """(world map, square, pixels that differ of how many)"""
+    import mapcolours
+    import maprender
+    import mapworld
+    import packing
+    from snesdis.c816 import to_off
+    with open(shot[:-4] + ".ram", "rb") as f:
+        ram = f.read()[:-512]
+    seen = [ram[i:i + SIZE] for i in range(0, len(ram), SIZE)]
+    width, height, game = picture_words(shot)
+    game = game[(height - 224) // 2:][:224]
+
+    def g(w, a):
+        return word(w, a - FIRST)
+    i = g(seen[-3], 0x1380) - WORLD
+    square = g(seen[-3], 0x132E), g(seen[-3], 0x1330)
+    if not 0 <= i < mapworld.COUNT or seen[-3][0x142C - FIRST] != 15 or seen[-3][0x1466 - FIRST]:
+        return i + WORLD, square, None, 0
+    colours = mapcolours.at(t.colours, mapworld.record(rom, i)["colours"], 128)
+    words = maprender.haze_colours(colours, mapcolours.at(t.colours, maprender.HAZE, 128), square)
+    scales = maprender.walk_scales(packing.unpack(rom, to_off(PERSPECTIVE))[0])
+    shown = [(x, y) for y in range(224) for x in range(256) if not any(a <= x < c and b <= y < d for a, b, c, d in HIDDEN)]
+    best = len(shown)
+    for w in seen[1:-1]:
+        mine = maprender.world_screen(t.world, i, words, scales, (g(w, 0x132E), g(w, 0x1330)), (signed(g(w, 0x1305), 16), signed(g(w, 0x1308), 16)),
+                                      (g(w, 0x12EF) + 0x80, g(w, 0x12F2) + 0x70), w[0x13E7 - FIRST])
+        best = min(best, sum(mine[y][x] & 0x7FFF != game[y][x] for x, y in shown))
+        if not best:
+            break
+    return i + WORLD, square, best, len(shown)
+
+
 def work(args):
     maps, assets, out = args
     import maptree as T
     from snesdis import profile
-    t = T.read(assets, profile.current().read_rom())
-    return [compare(t, m, out) for m in maps]
+    rom = profile.current().read_rom()
+    t = T.read(assets, rom)
+    return [compare(t, m, out) if isinstance(m, int) else compare_world(t, rom, m) for m in maps]
 
 
 def main():
@@ -206,8 +245,10 @@ def main():
                 for line in f:
                     job = json.loads(line)
                     m = int((job.get("action") or {}).get("warp", "FFFF"), 16)
-                    if m < 544 and m not in jobs and (not a.maps or m in a.maps):
-                        jobs[m] = {"id": "%03d" % m, "state": os.path.abspath(a.state), "action": job["action"], "set": "forced"}
+                    world = WORLD <= m < WORLD + 4
+                    name = "world_%d_%03d_%03d" % (m, *job["action"].get("at", (0, 0))) if world else "%03d" % m
+                    if (m < 544 or world) and (m, name) not in jobs and (not a.maps or m in a.maps):
+                        jobs[m, name] = {"id": name, "state": os.path.abspath(a.state), "action": job["action"], "set": "forced"}
         if not jobs:
             raise SystemExit("mapcompare: no job goes to these maps")
         os.makedirs(out, exist_ok=True)
@@ -217,12 +258,20 @@ def main():
         print("mapcompare: %d maps played" % len(jobs))
         return 0
     maps = sorted(int(os.path.basename(p)[:3]) for p in glob.glob(os.path.join(out, "[0-9][0-9][0-9].ram")))
-    maps = [m for m in maps if not a.maps or m in a.maps]
+    maps += sorted(glob.glob(os.path.join(out, "world_[0-9][0-9][0-9][0-9]_*_[0-9][0-9][0-9].png")))
+    maps = [m for m in maps if not a.maps or (m if isinstance(m, int) else int(os.path.basename(m)[6:10])) in a.maps]
     if not maps:
         raise SystemExit("mapcompare: nothing was played yet")
     n = min(a.workers, len(maps))
     with ProcessPoolExecutor(n) as pool:
         found = sorted(sum(pool.map(work, [(maps[i::n], os.path.abspath(a.assets), out) for i in range(n)]), []), key=lambda r: r[0])
+    worlds, found = [r for r in found if isinstance(r[1], tuple)], [r for r in found if not isinstance(r[1], tuple)]
+    for m, square, wrong, size in worlds:
+        print("world map %d at %d,%d: %s" % (m, *square, "no picture of the walk" if wrong is None else "%d of %d pixels differ" % (wrong, size)))
+    if worlds:
+        print("mapcompare: %d pictures of world maps; %d without a different pixel" % (len(worlds), sum(r[2] == 0 for r in worlds)))
+    if not found:
+        return 0
     for m, wrong, note, kind in found:
         if wrong != 0:
             print("map %03d: %s" % (m, note if wrong is None else "%d pixels differ (%s): %s" % (wrong, note, KINDS[kind])))

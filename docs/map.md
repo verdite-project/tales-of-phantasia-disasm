@@ -47,7 +47,7 @@ at 256 half as far. A layer can also have a motion of its own, added in every fr
 | 4 | `speedGround` | the same of the ground layer, 512 on every map | `C6:72B5` |
 | 2 | `flags` | `mapFlags`, below | `C6:72C3` |
 | 2 | `colourMath`, `flags` | `mapColourMath`, below | `C6:72CA` |
-| 1 | `mirrorDistance` | how far the picture in a mirror wall is from the person (`C6:CF81`) | `C6:72D3` |
+| 1 | `mirrorDistance` | how far below a person its picture in a floor that is a mirror stands, in steps of 2 pixels (`C2:0588`) | `C6:72D3` |
 | 1 | `battleGround` | background of a fight that begins here | `C6:72DA` |
 | 1 | `battleSteps` | steps to the next fight: this number, + 0 to 31 by chance (0 to 63 from 44 on), + an eighth of a value of the party (`C6:942D`), - 16 (`C6:ACAD`); 0: no fights by chance | `C6:72E6` |
 | 2 | `enemies` | number of the list of enemies (`C6:94A6`) | `C6:72EF` |
@@ -92,7 +92,7 @@ The low byte goes to `CGADSUB` when the third layer is added.
 | 8, 12, 13 | | the parts `thirdLayout`, `thirdFrom`, `enemiesLater` are there |
 | 9 | `lights` | the map is dark, and three things that the party can use make it lighter, one colour each (`C6:E97E`, `C6:EA31`, `C6:EA5B`: `7E:14B1`) |
 | 10 | `unread10` | set on 250 maps; no code reads it: all instructions that name `7E:139D` or `7E:139E` were looked through (`python tools/show.py 7E:139D`) |
-| 11 | `mirrorsAbove` | the picture in a mirror gets another priority (`C6:CF9D`) |
+| 11 | `mirrorsAbove` | a person before a mirror wall gets priority 3 when less than two cells of mirror are above it, else 2, and the picture stands 32 pixels lower than without the bit (`C6:CF9D`) |
 | 14, 15 | `unread14`, `unread15` | set on no map |
 
 ### Metatiles, tiles, colours
@@ -183,7 +183,7 @@ and near square (64, 240) the whole land takes them. A take-off (`CA:88DE`) and 
 **Fights.** `World_BattleSquares` (`CB:20B5`): a number for each 16 x 16 squares of the first three worlds; 21 words lead to lists of five bytes: kind of ground, background, enemies (word), and a byte that nothing reads. The steps to the next
 fight are taken from the high byte of the word of the enemies (`CA:8867`), 56 after loading.
 
-**The small map** (`SmallMap_Run`, `CA:9C64`) shows a part of the world with 25 sprites of 16 x 16 pixels and moves by one pixel for two squares; in flight a compass turns beside it.
+**The small map** (`SmallMap_Run`, `CA:9C64`) shows a part of the world with 25 sprites of 16 x 16 pixels and moves by one pixel for two squares; in flight a compass turns in the upper left corner.
 
 ## Maps from the files and in the running game
 
@@ -201,5 +201,8 @@ python tools/formats/maps/mapcompare.py compare OUT
 | 178 | a script had something on the screen: a window, a text, a fade, a moved view |
 | 8 | something else that the program adds: 47 the light of a lamp, 70 a colour that pulses, 257, 270 and 436 cells that a script changed, 267 and 342 the name of a place, 405 a drawn seal |
 | 1 | 108: the game shows it black |
+
+The world maps on foot (`maprender.world_screen`, with the PPU's way to cut off numbers) came out the same in all 39 pictures of 39 places on the four worlds, haze included. Left out are the party and the small map, sprites that cannot be switched off there;
+51,560 pixels are compared. The flight and the far view were read in the code, but not drawn.
 
 `play` needs a state of the emulator and lists of jobs, which hold content of the game and are not in the repository, and the action `warp` of `tools/game/emu.py`.

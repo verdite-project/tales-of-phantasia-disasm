@@ -72,7 +72,7 @@
 7E:1397 2 groundPlace         note=offset of the ground layer in mapLayers
 7E:1399 2 thirdPlace
 7E:139B 2 mapFlags            note=bit 0 third layer, 1/2 front, 3/4 ground, 5/6 third layer move by themselves, 7 front repeats, 8 steps, 9 third repeats, 10 third added, 11 third covers, 12 sprites in front, 14 moving tiles, 15 all covered
-7E:139D 2 mapColourMath       note=low byte for CGADSUB; bit 8 third layer has own cells, 9 lights, 11 mirror pictures in front, 12 third tiles begin farther on, 13 second list of enemies
+7E:139D 2 mapColourMath       note=low byte for CGADSUB; bit 8 third layer has own cells, 9 lights, 11 priority of a person before a mirror wall by its height, 12 third tiles begin farther on, 13 second list of enemies
 7E:13B5 1 mainScreen          note=for TM
 7E:13B6 1 subScreen
 7E:13B7 1 mainScreenWindow

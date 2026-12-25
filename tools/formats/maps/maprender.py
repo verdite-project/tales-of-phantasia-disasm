@@ -171,6 +171,57 @@ def screen(s, places, width=256, height=224):
     return s.words_of(found)
 
 
+def walk_scales(block):
+    """The number that each two lines of the walk on a world map have for M7A and M7D, from the block EC:D000 (World_BuildWalkTables, CA:958C)."""
+    line, place, out = 0x1300, 0x26, []
+    for _ in range(0x71):
+        line += 0xE0
+        out.append(int.from_bytes(block[0x2400 + place:0x2402 + place], "little"))
+        place = (line >> 8) * 2
+    return out[::-1]
+
+
+HAZE = 0x420C90                         # 128 colours
+
+
+def haze_colours(full, haze, square):
+    """The 256 colours of a world map while the party stands on this square: near 64,240 the land goes over to the haze in 16 steps (World_MakeFade, CA:7C04; World_RunParty, CA:8250)."""
+    across, down = (abs((v & 255) - 128) for v in (square[0] + 64, square[1] - 112))
+    far = max(across, down) + min(across, down) // 4
+    if far >= 32:
+        return [0] * 16 + list(full) + [0] * 112
+    step, out = 15 - max(0, far - 16), []
+    for a, b in zip(full, haze):
+        if step == 15:
+            out.append(b)
+            continue
+        c = 0
+        for mask, up in ((0x001F, 8), (0x03E0, 0), (0x7C00, 0)):
+            x, y = (a & mask) << up, (b & mask) << up
+            c |= (x - step * (x - y >> 4)) >> up & mask
+        out.append(c)
+    return [out[100 - 16]] + [0] * 15 + out + [0] * 112
+
+
+def world_screen(world, i, words, scales, square, moved, middle, water):
+    """The screen of world map i on foot, a list of 224 lines of 256 colours, 15 bits. words: the colours; square: that of the party; moved: pixels since that square; middle: M7X, M7Y;
+    water: number of the picture of the tiles 240 to 255. The numbers are cut off as the PPU does it."""
+    cells, out, (cx, cy) = world.cells[i], [], middle
+    left, top = square[0] * 16 + 8 + moved[0] - cx, square[1] * 16 + 8 + moved[1] - cy
+    for y in range(1, 225):
+        a = scales[(y - 1) // 2]
+        down, row = (((cy << 8) + (a * -112 & ~63) + (a * y & ~63)) >> 8) + top, []
+        start = (cx << 8) + (a * -128 & ~63)
+        for x in range(256):
+            right = (start + a * x >> 8) + left
+            tile = world.metatiles[cells[(down >> 4 & 255) * 256 + (right >> 4 & 255)]][(down >> 3 & 1) * 2 + (right >> 3 & 1)]
+            at = (down & 7) * 8 + (right & 7)
+            value = world.water[(water * 16 + tile - 240) * 64 + at] if tile >= 240 else world.tiles[tile * 64 + at]
+            row.append(words[value] if value else 0)
+        out.append(row)
+    return out
+
+
 # ---- pictures for Tiled -------------------------------------------------------------------------------------------------------------------------------
 def tsx(name, title, kinds=None):
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<tileset version="1.10" name="%s" tilewidth="16" tileheight="16" tilecount="256" columns="%d">' % (title, SHEET),

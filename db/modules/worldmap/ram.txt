@@ -29,7 +29,7 @@
 7E:1382 3 worldRowTable        in=CA:74BA-CA:A671   note=address of the table of packed rows of this world map
 7E:13DE 3 waterPicture         in=CA:74BA-CA:A671   note=address of the picture of the moving tiles
 7E:13E7 1 waterCurrent         in=CA:74BA-CA:A671   note=0 to 7
-7E:1460 1 smallMapFlags        note=bit 0 closed, bit 1 the needle of the compass is shown
+7E:1460 1 smallMapFlags        note=bit 0 closed, bit 1 the compass is shown
 7E:1461 1 compassRadius        note=grows to 32 pixels and shrinks
 7E:1462 2 slideStep            note=how far the party goes to the side at a corner of the land
 7E:1464 2 walkTable            note=address of the first entry of the matrix table of the walk
