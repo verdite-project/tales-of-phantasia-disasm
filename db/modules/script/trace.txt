@@ -1,0 +1,25 @@
+# Scripts that name colours in the ROM: written as source, so that the addresses follow, and packed by the build (docs/script.md, "Colours").
+# Written by `python tools/formats/script/cli.py fields`.
+overlay 61:0000 script05 EC:1B92
+overlay 62:0000 script07 EB:5C7F
+overlay 63:0000 script12 EB:E819
+overlay 64:0000 script13 E8:3C36
+overlay 65:0000 script15 EB:6965
+overlay 66:0000 script16 E9:56CA
+overlay 67:0000 script17 EB:0D95
+overlay 68:0000 script18 EA:7130
+overlay 69:0000 script21 E8:B743
+overlay 6A:0000 script23 EB:0000
+overlay 6B:0000 script24 EB:763E
+overlay 6C:0000 script25 EA:3110
+overlay 6D:0000 script26 EA:8FFE
+overlay 6E:0000 script27 EB:2837
+overlay 6F:0000 script35 EA:AD55
+overlay 70:0000 script38 EC:3CAB
+overlay 71:0000 script43 EA:CA33
+overlay 72:0000 script44 EB:F1CA
+overlay 73:0000 script46 E9:A77D
+
+# Unused space behind the last block of the scripts. The table E8:0000 and the lists of the blocks name nothing in it, and no instruction does. In every other 128
+# bytes more bits are set, as in a chip that was never written.
+filler EC:C031-EC:D000

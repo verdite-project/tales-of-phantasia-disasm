@@ -113,7 +113,7 @@ class Script:
 
 class Reader:
     def __init__(self, code, texts):
-        self.code, self.texts, self.at = code, texts, 0
+        self.code, self.texts, self.at, self.addresses = code, texts, 0, []
 
     def byte(self):
         self.at += 1
@@ -146,6 +146,7 @@ class Reader:
         if where is not None:
             where.append(size)
         if size == 2 and 0x400000 <= n < 0x1000000 - 0x800000 // 0x100:
+            self.addresses.append((self.at - 3, n))
             return Address(n)
         return n - (1 << 8 * size + 8) if size and n >> 8 * size + 7 else n
 
@@ -266,7 +267,8 @@ def targets(op):
     return op.args[:2] if op.code == 7 else []
 
 
-def decode(events, texts):
+def decode(events, texts, addresses=None):
+    """addresses: a list that gets the place in `events` of every address of the ROM, with the address."""
     word = lambda at: int.from_bytes(events[at:at + 2], "little")       # noqa: E731
     s, base, at = Script(), word(0), 4
     if word(2):
@@ -281,6 +283,8 @@ def decode(events, texts):
     r, ops, seen = Reader(events[base:], texts), [], []
     while r.at < len(r.code):
         ops.append(r.command(seen))
+    if addresses is not None:
+        addresses += [(base + at, n) for at, n in r.addresses]
     count = int.from_bytes(texts[:2], "little") // 2 if texts[:2] != b"\xff\xff" else 0
     if len(seen) != count:
         raise ScriptError("%d of %d texts are shown" % (len(seen), count))

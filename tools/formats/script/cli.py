@@ -8,6 +8,7 @@
     python tools/formats/script/cli.py uses     [COMMAND ...]               how often each command stands in the scripts, and in which
     python tools/formats/script/cli.py handlers                             compares commands.txt with the code of the commands
     python tools/formats/script/cli.py docs     [--check]                   writes docs/formats/script-commands.md
+    python tools/formats/script/cli.py fields   [--check]                   writes db/script_colours/data.txt, prints the other lines of db/
 """
 import argparse
 import os
@@ -35,9 +36,23 @@ def verify(rom, build_dir):
     return int(bool(bad))
 
 
+def fields(check):
+    import scriptcolours as C
+    if not check:
+        data, trace, modules = C.lines()
+        os.makedirs(os.path.dirname(C.FIELDS), exist_ok=True)
+        with open(C.FIELDS, "w", encoding="utf-8", newline="\n") as f:
+            f.write(data)
+        print("\n".join(["db/modules/script/trace.txt:"] + trace + ["", "db/modules.txt:"] + modules))
+        return 0
+    missing = C.check()
+    print("\n".join(missing + ["script fields: %d scripts hold addresses of colours, %d lines missing in db/" % (len(C.scripts()), len(missing))]))
+    return int(bool(missing))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("extract", "build", "verify", "stats", "flags", "uses", "handlers", "docs"))
+    ap.add_argument("command", choices=("extract", "build", "verify", "stats", "flags", "uses", "handlers", "docs", "fields"))
     ap.add_argument("what", nargs="*")
     ap.add_argument("--assets", default=F.assets_dir())
     ap.add_argument("--build-dir", default=os.path.join(profile.current().root, "build", "script"))
@@ -53,6 +68,8 @@ def main():
             F.build(a.assets)
         elif a.command == "verify":
             return verify(rom, a.build_dir)
+        elif a.command == "fields":
+            return fields(a.check)
         else:
             import scriptdocs
             return getattr(scriptdocs, a.command)(rom, a.what, a.check)

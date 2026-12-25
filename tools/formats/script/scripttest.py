@@ -22,6 +22,7 @@ for _p in (_ROOT, os.path.join(_ROOT, "tools"), os.path.dirname(HERE), HERE, os.
         sys.path.append(_p)
 
 import packing                  # noqa: E402
+import scriptcolours            # noqa: E402
 import scriptfiles as F         # noqa: E402
 import scriptrom as R           # noqa: E402
 import textfiles                # noqa: E402
@@ -71,8 +72,35 @@ def errors():
         if not said or "there is room for" not in said:
             print("a script of %d bytes: %s" % (len(long), said))
             bad += 1
-    print("script errors: %d cases, %d wrong" % (len(WRONG) + len(RIGHT) + 1, bad))
+    bad += colours()
+    print("script errors: %d cases, %d wrong" % (len(WRONG) + len(RIGHT) + 2, bad))
     return int(bool(bad))
+
+
+def colours():
+    """A longer script in a build where the colours lie elsewhere: made-up linked images, in which bank 42 is 16 bytes farther on and bank DA 32 less."""
+    C, rom = scriptcolours, profile.current().read_rom()
+
+    def moved(address):
+        return address + (0x10 if address >> 16 == 0x42 else -0x20)
+    with tempfile.TemporaryDirectory() as top:
+        F.extract(rom, os.path.join(top, "script"))
+        for n in C.scripts():
+            linked = bytearray(R.unpacked(rom)[n][0])
+            for at, address in C.places(*R.unpacked(rom)[n]):
+                linked[at:at + 3] = moved(address).to_bytes(3, "little")
+            with open(os.path.join(top, C.image(n) + ".bin"), "wb") as f:
+                f.write(linked)
+        with open(os.path.join(top, "script", F.file_name(5)), "a", encoding="utf-8") as f:
+            f.write("\nadded:\n    colours 16, $4210F0\n    colours 16, $4210D0\n    colours 16, $DA6028\n    end\n")
+        built = F.build(os.path.join(top, "script"))[5]
+        out = C.edited(5, os.path.join(top, "script"), top)
+        good = [int.from_bytes(out[at:at + 3], "little") for at, _a in C.places(*built[:2])] == [moved(a) for _at, a in C.places(*built[:2])]
+        good = good and len(out) == len(built[0]) and C.edited(7, os.path.join(top, "script"), top) is None
+        good = good and C.moved(0x500010, {0x500000: 0x500000, 0x500020: 0x500040}) is None
+    if not good:
+        print("colours of a changed script in a build that moves them: wrong")
+    return int(not good)
 
 
 SCRIPT = 1                      # the village of the first map with control
@@ -128,9 +156,15 @@ def longer(to):
     replace(os.path.join(to, "text", "end.txt"), r'^(roll:\n)', lambda m: m[1] + '"A NEW LINE"\n')
 
 
+COLOURS = (5, 7, 13)
+
+
 def mod(build):
     tree, game = build + "-assets", profile.current()
     longer(tree)
+    for n in COLOURS:                       # a longer script with addresses of colours; the colours change places as well
+        with open(os.path.join(tree, "script", F.file_name(n)), "a", encoding="utf-8", newline="\n") as f:
+            f.write("\nadded:\n    colours 16, $4210F0\n    colours 16, $DA6028\n    end\n")
     shutil.rmtree(build, ignore_errors=True)
     r = subprocess.run([sys.executable, "tools/build.py", "--build-dir", build, "--mod", "--map", "--assets", tree], cwd=_ROOT, capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
@@ -139,7 +173,7 @@ def mod(build):
         new = f.read()
     with open(os.path.join(build, game.name + ".labels"), encoding="utf-8") as f:
         labels = {m[2]: int(m[1], 16) for m in re.finditer(r"^al ([0-9A-Fa-f]+) \.(\w+)", f.read(), re.M)}
-    old, wrong, moved = game.read_rom(), [], 0
+    old, wrong, moved, colours, away = game.read_rom(), [], 0, 0, 0
 
     def place(address, label):              # a changed build also names every range of a codec by its old address
         return labels.get(label) or labels["__mod_%06X" % address]
@@ -150,7 +184,14 @@ def mod(build):
         for k, was in enumerate((a, b)):
             now = pointer(to_off(R.TABLE) + 6 * i + 3 * k)
             moved += now != was
-            if packing.unpack(new, to_off(now))[0] != built[k]:
+            block = bytearray(packing.unpack(new, to_off(now))[0])
+            for at, address in scriptcolours.places(*built[:2]) if k == 0 else ():
+                there = int.from_bytes(block[at:at + 3], "little")
+                if new[to_off(there):][:32] != old[to_off(address):][:32]:
+                    wrong.append("script %d: the colours of %06X are not at %06X" % (i, address, there))
+                block[at:at + 3] = built[k][at:at + 3]
+                colours, away = colours + 1, away + (there != address)
+            if block != built[k]:
                 wrong.append("script %d, %s: the block at %06X has other bytes" % (i, "texts" if k else "events", now))
     made = textfiles.build(old, os.path.join(tree, "text"))
     now = {label: place(a, label) for a, _e, _n, label in textfiles.ranges()}
@@ -169,7 +210,8 @@ def mod(build):
             if new[site:site + 2] != (now[label] & 0xFFFF).to_bytes(2, "little"):
                 wrong.append("the instruction at offset %06X does not name %s" % (site, label))
     print("\n".join(wrong[:20]))
-    print("scripttest mod: %d blocks and %d ranges read back, %d of them at another address, %d wrong" % (2 * R.COUNT, len(textfiles.ranges()), moved, len(wrong)))
+    print("scripttest mod: %d blocks and %d ranges read back, %d of them at another address; %d addresses of colours, %d of them changed; %d wrong" % (
+        2 * R.COUNT, len(textfiles.ranges()), moved, colours, away, len(wrong)))
     return int(bool(wrong) or not moved)
 
 
@@ -221,7 +263,8 @@ def main():
         if not a.to:
             ap.error("longer needs a directory")
         return longer(a.to)
-    return (mod if a.command == "mod" else play)(os.path.join(_ROOT, a.build_dir))
+    build = os.path.join(_ROOT, a.build_dir)
+    return mod(build) if a.command == "mod" else play(build)
 
 
 if __name__ == "__main__":

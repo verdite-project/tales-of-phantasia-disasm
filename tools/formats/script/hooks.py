@@ -32,6 +32,18 @@ def packed_blocks(top):
     return out
 
 
+def source_blocks():
+    """The numbers of the blocks that are written as source, because they hold addresses of the ROM"""
+    import scriptcolours
+    return scriptcolours.blocks()
+
+
+def packings():
+    """{name in the `overlay` lines: how it is packed} of the scripts that hold addresses of the ROM"""
+    import scriptcolours
+    return scriptcolours.packings()
+
+
 def change_block(top, number, random):
     """For the test of the packed blocks: a change of the script that has this block."""
     script = next(i for i, (n, _a, m, _b) in enumerate(R.blocks(profile.current().read_rom())) if number in (n, m))
