@@ -1284,10 +1284,10 @@ C1:91D1 head Action $17: art 10. A light (missile $1E) after 18 frames; after 62
 C1:91D1 head as long as the missile $56 lives. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y and in what it
 C1:91D1 head calls more of the direct page.
 C1:9249 head Action $18: art 11. A leap with sparks (kind $20) below him; when he is on the ground again bit 5 of effects
-C1:9249 head (defence +25 %) for as long as the missile $56 lives. Fault of the original, seen by reading: when no small
-C1:9249 head object is free the branch at C1:9295 takes a stack apart that was never built (plx, plp, rtl in a routine called
-C1:9249 head with jsr). DB = $7E. Called with jsl/jsr. Needs 16-bit index. Clobbers A, X, Y, $0A-$0D and in what it calls
-C1:9249 head more of the direct page.
+C1:9249 head (defence +25 %) for as long as the missile $56 lives. Fault of the original (played, with all 64 set to be in
+C1:9249 head use: the game stops): when no small object is free the branch at C1:9295 takes a stack apart that was never
+C1:9249 head built (plx, plp, rtl in a routine called with jsr). DB = $7E. Called with jsl/jsr. Needs 16-bit index. Clobbers
+C1:9249 head A, X, Y, $0A-$0D and in what it calls more of the direct page.
 C1:931B head Action $19: art 12, he crouches; at frame $28 he leaps off (action $1A). DB = $7E. Called with jsr. Needs 16-bit
 C1:931B head index. Clobbers A, X, Y, $0A-$0B and in what it calls more of the direct page.
 C1:935B head Action $1A: rises until his speed is used up; then the picture flashes, the bird of fire flies (missile $24, 12

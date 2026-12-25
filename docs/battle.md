@@ -246,7 +246,7 @@ The arts 20 to 37 are pairs: the actions $23 to $36 are those of their parts wit
 **Arts by the pad** (C1:DD9C). With `artCommandsOn` a sequence of directions and then the cancel button begins an art, wherever it lies. `Battle_ArtCommands` (C1:DEBD) has 37 offsets and the sequences, each ended by 0. A step is one byte: bits 0 to 3 the directions, of which one is enough, with bit 4
 exactly these; $1F in front lets the step behind it fail once. There are 15 frames for each step. Of several that are complete the longest wins. The arts 1 to 19 must be known, 20 to 37 mastered. At the right edge ($1D6 and more) nothing begins.
 
-**After a hit** some blows and arts set `holdFrames` and `slowBlows`: all but the hero stand still for the first number of frames, and then run only in each fourth frame for the second (C1:00B6). The end of a battle does it too (C1:0087).
+**After a hit** many blows, arts, missiles and spells set `holdFrames` and `slowBlows`: all fighters stand still for the first number of frames, and then act only in each fourth frame for the second (C1:00B6, C1:0F8C). The menu, what burns and heals the hero and a hit on him go on in each frame. The death of the last enemy does it too, with 20 and 45 (C1:0087).
 
 ## What the other members do
 
@@ -330,7 +330,7 @@ eight limits of the set, the first that is not less.
 ## Faults of the original
 
 - **Registers through the wrong bank.** Where the darkness of an art is ended early, $2123 to $2132 are written with DB = $7E and so go into memory: C1:1354, C1:4B55 and on, C1:CC2C and on.
-- C1:9249 (art 11): when no small object is free, the branch at C1:9295 pulls X and P, which nobody pushed, and ends with `rtl` in a routine called by `jsr`. Read, not played: 64 objects would have to be in use.
+- C1:9249 (art 11): when no small object is free, the branch at C1:9295 pulls X and P, which nobody pushed, and ends with `rtl` in a routine called by `jsr`. Played with all 64 objects set to be in use: the game stops there.
 - C1:EEA3 and C1:F033 (healing spells) look up the target and then ask whether the *caster* is petrified or dead.
 - C1:EF4D takes the place of its sound from the field $02 of the target, not from `xPos`. C1:EFD3 adds a byte of the missile where the width of the caster was meant. C1:E5DD writes the variant into the record of the target and not of the missile, which has the right value already.
 - C1:AFDE reckons the lower edge of the body of a walking member with $02 and not with its way (C1:B066); its sister C1:B2AF has it right.
@@ -363,5 +363,7 @@ So it is not the time that decides but whether a name was shown before in this b
 `fightlog.py check` plays nineteen battles and one walk, notes the inputs, the random numbers and the results in the running game, and reckons the same from the formulas above. In one run the elements of each blow and what the target has
 against them are set by chance (all of 0 to 5, up to nine elements). Others: an escape, four things from the menu, members who die and come back, members with what keeps states away. `fightlog.py mod` changes twelve values in the files and
 says beforehand what HP, defence, attack, money, experience, loot and TP must be.
+
+Also played, by writing the number of the action into the record of the hero: 33 actions of the arts, each to its end, with the frames at which they end or go over into the next one as the routines have them.
 
 Also played, by changed cells of a battle and not by the tool: each use of a thing from 4 to 17 but 12 to 15, the things that break, the curing of member 2 (all four spells) and the help (all five), the escape with each of the two powers of the party (needed 12: 6 and 8).

@@ -155,8 +155,8 @@
 
 # The course of the battle
 7E:00C8 1 quakeShift           scope=battle   note=lines by which the picture is shifted now
-7E:00DD 1 slowBlows            scope=battle   note=frames of slow motion after some hits: only the hero runs, all others every 4th frame
-7E:00DE 1 holdFrames           scope=battle   note=frames before it in which all but the hero stand still
+7E:00DD 1 slowBlows            scope=battle   note=frames of slow motion after some hits: all fighters act only in every 4th frame
+7E:00DE 1 holdFrames           scope=battle   note=frames before it in which all fighters stand still
 7E:03C3 1 enemyPan             scope=battle   note=the camera goes to the enemies; frames that it rests there
 7E:060B 1 nextSprite           scope=battle   note=small object looked at last (Battle_FindSprite)
 7E:060C 1 nextNumber           scope=battle   note=number for damage looked at last (Battle_AddNumber)
