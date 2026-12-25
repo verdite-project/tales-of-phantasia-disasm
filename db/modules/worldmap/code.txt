@@ -1,0 +1,47 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code CA:74BE-CA:7CF9 m16 x16 t1
+code CA:7CF9-CA:7E04 m8 x16 t1
+code CA:7E04-CA:8204 m8 x16 t1
+code CA:8204-CA:830A m16 x16 t1
+code CA:830A-CA:83BC m8 x16 t1
+code CA:83BC-CA:83BD m16 x16 t1
+code CA:83BD-CA:8400 m8 x16 t1
+code CA:8400-CA:842E m8 x16 t1
+code CA:842E-CA:8615 m8 x16 t1
+code CA:8615-CA:8631 m8 x16 t1
+code CA:8631-CA:8724 m8 x16 t1
+code CA:8724-CA:8754 m8 x16 t1
+code CA:8754-CA:8784 m8 x16 t1
+code CA:8784-CA:888F m8 x16 t1
+code CA:888F-CA:88DE m8 x16 t1
+code CA:88DE-CA:8B4E m16 x16 t1
+code CA:8B4E-CA:8E9E m8 x16 t1
+code CA:8E9E-CA:8EFE m16 x16 t1
+code CA:8EFE-CA:9068 m16 x16 t1
+code CA:9068-CA:906A m16 x16 t2
+code CA:906A-CA:90F0 m16 x16 t1
+code CA:90F0-CA:9209 m16 x16 t1
+code CA:9209-CA:92EF m16 x16 t1
+code CA:92EF-CA:958C m8 x16 t1
+code CA:958C-CA:95E6 m16 x16 t1
+code CA:95E6-CA:95F9 m8 x16 t1
+code CA:95F9-CA:9649 m8 x16 t1
+code CA:9649-CA:9790 m8 x16 t1
+code CA:9790-CA:9908 m8 x16 t1
+code CA:9908-CA:9BAC m8 x16 t1
+code CA:9C41-CA:9C64 m8 x16 t1
+code CA:9C64-CA:9DD4 m16 x16 t1
+code CA:9DD4-CA:A01F m8 x16 t1
+code CA:A226-CA:A273 m16 x16 t1
+code CA:A273-CA:A2EA m16 x16 t1
+code CA:A2EA-CA:A362 m16 x16 t1
+code CA:A362-CA:A3BE m16 x16 t1
+code CA:A3BE-CA:A565 m16 x16 t1
+code CA:A565-CA:A671 m16 x16 t1
