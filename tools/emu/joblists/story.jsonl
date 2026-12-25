@@ -1,0 +1,5 @@
+{"id": "input_start", "inputs": "inputs/start.inp", "frames": 9090, "set": "legit", "require": [{"control": "0004"}, {"not_exec": "40:F002"}]}
+{"id": "input_menu", "inputs": "inputs/menu.inp", "state": "build/cmp/states/base/control.mss", "frames": 2660, "set": "legit", "require": [{"menu": true}, {"control": "0004"}, {"runs": true}]}
+{"id": "input_walk", "inputs": "inputs/walk.inp", "state": "build/cmp/states/base/control.mss", "frames": 1560, "set": "legit", "require": [{"control": "0400"}, {"moved": 4}, {"runs": true}]}
+{"id": "input_battle", "inputs": "inputs/battle.inp", "state": "build/cmp/states/base/world.mss", "frames": 3020, "set": "legit", "require": [{"group": "4"}, {"struck": 1}, {"won": true}, {"runs": true}]}
+{"id": "input_save", "inputs": "inputs/save.inp", "state": "build/cmp/states/base/world.mss", "frames": 730, "set": "legit", "require": [{"exec": "C0:E53B"}, {"menu": true}, {"runs": true}]}

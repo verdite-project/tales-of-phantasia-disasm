@@ -1,0 +1,13 @@
+# From `world` north of the village until a battle comes ($143C counts the steps down); A and the cross to the monsters until it is won; back on the world map
+hold Left 40
+hold Up 130
+hold Right 60
+hold Left 60
+hold Up 60
+hold Down 60
+wait 330
+shot battle
+mash A 1600 12
+shot won
+mash A 600 12
+wait 60

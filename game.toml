@@ -20,6 +20,7 @@ size = 0x2000
 trap = []
 
 [plugins]
+emulator = "tools/game/emu.py"
 codecs = "tools/formats/plugin.py"              # docs/formats/README.md
 overlays = "tools/formats/packed/overlay.py"    # the directory of the maps, a packed block that is written as source
 

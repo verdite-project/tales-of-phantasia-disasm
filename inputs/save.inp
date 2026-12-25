@@ -1,0 +1,15 @@
+# On a world map with control: the menu, its last entry, the first slot, yes; back to the map. The menu saves on the world maps and at the places for it
+wait 20
+press X 4 60
+press Down 4 20
+press Right 4 20
+press Right 4 20
+press Right 4 20
+press A 4 80
+press A 4 80
+press A 4 60
+press A 4 120
+shot saved
+press B 4 60
+press B 4 60
+wait 60
