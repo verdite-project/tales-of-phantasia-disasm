@@ -50,7 +50,7 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 
 | | Routine | What it shows, what it changes, how it ends | Scripts |
 |---|---|---|---|
-| 0 | `Scene_SpreadPeople` `3E0A` | Gives the persons of the map that walk about (kind $0E, class 1, not in motion 4) different waiting times in field $2D: 1, 16, 31 and so on, so that they do not all step at once. | 1, 6, 17, 38 |
+| 0 | `Scene_SpreadPeople` `3E0A` | Gives the white birds of the map (kind $0E, behaviour 1) that are not flying (steps 4) different times until they fly off, in field $2D: 1, 16, 31 and so on, so that they do not all fly at once. | 1, 6, 17, 38 |
 | 1 | `Scene_OpenDoor` `3E52` | Puts an opening door over the cell that the player has checked (checkedX, checkedY) and plays its sound. The door is wide when the cell beside it belongs to the same zone (lastFloorZone), else narrow; doorPictureWide and doorPictureNarrow say which picture. | 6, 8, 10 (2), 12 (2), 13 (3), 14, 16, 18 (2), 21, 22, 23, 24, 25, 28, 29, 30, 32, 34, 35, 37, 39, 40, 41, 43, 45 |
 | 2 | `Scene_ShrinkingLight` `74C7` | The picture is dark but for a round light in its upper left, which shrinks from 128 to 40 pixels and stays until the map is left. | 3 |
 | 3 | `Scene_ShakeShort` `4004` | The picture shakes up and down for 8 frames. | 7 (2), 10, 13 (5), 15, 16 (2), 29 (2), 33 (11), 34 (11), 37 (2), 39 (4), 41, 43 |
@@ -65,20 +65,20 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 | 12 | `Scene_Lightning` `4E4C` | Lightning and thunder (effect 13) again and again: the colours 16 to 19 flash. For maps where only the sky shows it. The object stays until the map is left. | 5 (3) |
 | 13 | `Scene_Colours3` `507D` | The colours 16 to 111 become another set at once. | 10 (4) |
 | 14 | `Scene_ColoursCycle` `509C` | The same with a fourth set; the third layer is added, and the colours 17 to 30 run through three sets (Colours_CycleSets) back and forth, one every eighth frame. The object stays until the map is left. | 10 |
-| 15 | `Scene_RisingSparks` `5193` | For six seconds small sparks rise round the person 141 (objectsByNumber), with a sound. | 10 |
-| 16 | `Scene_PulsingLight` `527D` | A round light at the person 141 grows, then swells and shrinks while a window of text is open, 200 frames at least. | 10 |
+| 15 | `Scene_RisingSparks` `5193` | For six seconds small sparks rise round the person 13 (objectsByNumber), with a sound. | 10 |
+| 16 | `Scene_PulsingLight` `527D` | A round light at the person 13 grows, then swells and shrinks while a window of text is open, 200 frames at least. | 10 |
 | 17 | `Menu_RestAtInn` `53D5` | A night at an inn: Menu_RestParty, then the colours 16 to 127 of the map (fullColours) are kept at 7E:8169 and made dark, blue to a half, red and green to a quarter, and two objects ($2A in the first place of mapObjects behind the leader, $19 in a free one) do the rest. The place comes from the variables r2 and r3 of the script (7E:14BD, 7E:14BF); r4 (7E:14C1) becomes 0 here, and the scripts wait until it is not. The script has taken the money before. In: DB = $7E, 16-bit index. Out: A 8 or 16 bits wide. | 2, 8, 10, 12, 14, 16, 18, 20, 22 (2), 27 (2), 28, 30, 31, 32, 33, 36 (2), 38, 44 (2) |
 | 18 | `Menu_RestParty` `5393` | Everybody rests: for each of the six members who is there and not away luckOwn becomes a number by chance (0 to 255), the bits 0 to 3 of ailments go, HP and TP are at the most, and the values are reckoned anew (Menu_Reckon). Scene 18 of the scripts; no money is asked for here. In: DB = $7E, 16-bit index. | 6, 7 (2), 8, 10, 22, 24, 27, 28, 29 (2), 35, 38, 39, 42 (2), 43 (2) |
 | 19 | `Scene_LightGate` `5585` | A thin beam falls from above, opens to a ball of light with sparks and lightning, stays for 130 frames, closes to a line and bursts over the whole picture. The script stands still until the ball is open. Its sparks are block 201, at VRAM $6800; the third layer is off for it. | 13 (2), 14, 38 |
-| 20 | `Scene_MagicSeal` `5A96` | A flat star with three corners turns on the floor and opens, stops and stays as a sign of two triangles until r4; then it grows brighter, takes other colours (112 to 127) and shrinks. r4 = 2 at the end. The script stands still until it has opened. Its pictures are block 199. | 13 |
+| 20 | `Scene_MagicSeal` `5A96` | A flat star with three corners turns on the floor and opens, stops and stays as a sign of two triangles until r4; then it grows brighter, takes other colours (208 to 223) and shrinks. r4 = 2 at the end. The script stands still until it has opened. Its pictures are block 199. | 13 |
 | 21 | `Scene_PersonVanishes` `6065` | The person of the player's record is pulled upward, blinks more and more and is gone, with a flash and a sound; the script stands still. | 13, 29, 37 |
 | 22 | `Scene_Fog` `6192` | The third layer moves in waves, line by line (HDMA channel 7), and its colours 22 and 23 change back and forth. The object stays until the map is left. | 13 |
 | 23 | `Scene_IslandRises` `84CA` | The way over the sea to the sunken city: the view goes down from the sky to the water, a round light opens there and changes its colour, and in it an island comes up in mode 7 (block 310) until it is near. The program itself takes over the interrupt (irqMode $FF, NMI on), and the script stands still until all is over. | 49 |
 | 24 | `Scene_LoadCompass` `7F36` | Loads block 193 to VRAM $6200 and shows a needle in the middle of the picture that turns the way the object of the script moves (kind $13). The object stays until the map is left. | 49 (15) |
-| 25 | `Scene_SealShines` `5FF1` | The colours 112 to 127 become those of the seal and two of them blink; the sub screen is off. The object stays until the map is left. | none |
+| 25 | `Scene_SealShines` `5FF1` | The colours 208 to 223 become those of the seal and two of them blink; the sub screen is off. The object stays until the map is left. | none |
 | 26 | `Scene_ScreensOff` `635A` | All layers and sprites off in the next blank, fixed colour 0. | 4, 13 (3), 21, 28, 29, 43 |
 | 27 | `Scene_StoneSeal` `6385` | The long scene of the seal that breaks, led by r4: 1 the sign on the stone glows and four times stones burst from a person (128 to 131), 2 comes back; then a ball of light grows and shakes; 3 comes back; 4 and 5 shaking, 6 the light in the floor, 7 the picture goes dark with a ball of light, 8 comes back; a wide beam opens, 9 comes back; 10 the beam closes and the picture is as before with the third layer. Changes r4 itself after 1, 2, 7 and 9. | 13 |
-| 28 | `Scene_WorldBegins` `6D5B` | The world map appears out of the dark: its colours 16 to 143 fade in, the other half of the colours begin at 0. nmiMode 2 while it runs. | 49 (4) |
+| 28 | `Scene_WorldBegins` `6D5B` | The world map appears out of the dark: its colours 16 to 143 fade in, and the colours 208 to 223, a set of Map_ColoursDA, fade to black; 219 to 223 of them are first taken from flightColours, which is cleared. nmiMode 2 while it runs. | 49 (4) |
 | 29 | `Scene_SetFlag3` `6E86` | Sets bit 3 of modeFlags, which nothing reads. | none |
 | 30 | `Scene_LeaveIfAsked` `6E8E` | Ends the game loop when bit 1 of sceneFlags is set. No code sets that bit. | none |
 | 31 | `Scene_LightFalls` `6E9D` | A ball of light above grows brighter with sparks (r4 becomes 11); r4 = 13 makes it fall as a pillar to the ground, the third layer line by line, with flashes; then it goes out and r4 becomes 14. r4 = 15 ends it at once. | 13 |
@@ -90,7 +90,7 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 | 37 | `Scene_HeatWaves` `7E18` | The third layer waves up and down line by line (HDMA channel 1), as in hot air, until the map is left. A window of text is left out. | 16 (2), 21 (2), 23 (2), 34, 39, 43, 45, 46 (2) |
 | 38 | `Scene_SparksAbove` `8135` | For six seconds small sparks rise in the upper middle of the picture, with a sound. | 15 (2) |
 | 39 | `Scene_FireFlickers` `F7A4` | The colours 32 to 63 go out and flare up again at moments by chance, until the map is left. | 46 (2) |
-| 40 | `Scene_ThirdFadesOut` `81E9` | The colours 25 to 27 of the third layer fade to black, with a sound. The layer goes on being added until the map is loaded again: only then is Job_NoColourMath called. | 16 (2) |
+| 40 | `Scene_ThirdFadesOut` `81E9` | The colours 25 and 26 of the third layer fade to black (27 is set to 0 in fullColours too, but the range of the fade ends before it), with a sound. The layer goes on being added until the map is loaded again: only then is Job_NoColourMath called. | 16 (2) |
 | 41 | `Scene_NoColourMath` `8234` | No colour math from now on, also after a fight. | 16 (2) |
 | 42 | `Scene_HealFighters` `8248` | HP and TP full and the poison and the like away for the first four members, also for those who are away. | 4, 5, 13, 16 |
 | 43 | `Scene_LoadBlock200` `827A` | Loads block 200 to VRAM $6600, with the picture off. | 23 |
@@ -127,7 +127,7 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 | 74 | `Scene_WhiteOut` `A4F9` | Sparks spring from the middle for four seconds, then the picture is white with dark figures (r4 = 1), and the colours come back (r4 = 2). | 29 |
 | 75 | `Scene_SealBursts` `A721` | A flat star of light on the floor with twelve flames around it trembles for four seconds, turns, and bursts to a ball of light with an endless shake (r4 = 1). The object stays until the map is left. | 28 |
 | 76 | `Scene_FloatingLights` `A993` | 24 lights float in a band across the picture, until the map is left. | 21 (2) |
-| 77 | `Scene_StarFalls` `AAC9` | A beam falls from the upper right to the ground, bursts there with a shake that dies out, the colours turn to others and the light spreads. r4 = 1 two seconds after. The object stays until the map is left. | 21 (2) |
+| 77 | `Scene_StarFalls` `AAC9` | A beam falls from the upper right to the ground, bursts there with a shake that dies out, the colours turn to others and the light spreads. r4 = 1 two seconds after; then the colours 240 to 255, those of the hero, become white. The object stays until the map is left. | 21 (2) |
 | 78 | `Scene_LoadBlock190` `ACFE` | Loads block 190 to VRAM $6A00, with the picture off, now and after each fight on this map. | 16 (3), 45 |
 | 79 | `Scene_ThirdGreen` `AD2F` | The colours 21, 22 and 23 of the third layer become others, also after a fight, and it is mixed without halving. | 45 (3) |
 | 80 | `Scene_FloatingFigures` `AD74` | Two things float up and down in the picture (block 204 and four tiles of a person), until the map is left. | 49 |
@@ -143,12 +143,12 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 | 90 | `Scene_LightGrows` `B9A4` | In the darkened picture a flickering light grows in three pushes; r4 = 1 when it is full; r4 = 2 ends it, with the colours of the map. | 15 |
 | 91 | `Scene_LightBreathes` `BB60` | A band of light nearly as wide as the picture glows and fades twice, glows again, and narrows to a ball (r4 = 1) that stays until the map is left. | 15 |
 | 92 | `Scene_LastPicture` `BC87` | Words (block 341) open line by line over the picture; with r4 = 1 (it becomes 2) all goes dark, and a new picture (block 307) comes in mode 4. The object stays until the map is left. | 5 |
-| 93 | `Scene_WhiteFigure` `BF6F` | The front of the picture becomes a white figure for 70 frames, then a dark one mixed over the ground. | 39, 41 (2) |
-| 94 | `Scene_WhiteWave` `C016` | The front layer becomes white and moves in waves (HDMA channel 7), then dark; a light opens over it and closes slowly (r4 is one more at the end). The script stands still until the light is open. | 35 |
+| 93 | `Scene_WhiteFigure` `BF6F` | The colours 241 to 255 become white for 70 frames: the hero and whoever else has the palette 7 is a white figure. Then they fade to black while the sprites are added to the picture, so the figure vanishes. All persons take the palettes of the covered (bit 15 of mapFlags). | 39, 41 (2) |
+| 94 | `Scene_WhiteWave` `C016` | The hero and whoever else has the palette 7 becomes white (colours 241 to 255), then fades out, as in scene 93. The ground layer, now with the map at VRAM $5000, goes on the sub screen too and moves in waves (HDMA channel 7), and a light opens over it and closes slowly (r4 is one more at the end). The script stands still until the light is open. | 35 |
 | 95 | `Scene_LampsBlink` `C276` | The colour 46 changes between two tones, and 76 to 78 change places, every 34 frames, softly, until the map is left. | 35 |
 | 96 | `Scene_SealRing` `C315` | Flames run along the sides of a large triangle of 43 sprites for three seconds, the picture blinks; r4 = 1 at the end. | 37 |
 | 97 | `Scene_LightChanges` `C445` | The colours 32 to 111 become a second set, 32 frames later a third, after a second the second and after four seconds the third again, with sounds. | 15 |
-| 98 | `Scene_BlueMix` `CF59` | The colour math adds a fixed colour, half, with blue and green in it. | 12 |
+| 98 | `Scene_BlueMix` `CF59` | The colour math adds a fixed colour, half, of 31 parts blue, 15 red and 15 green. | 12 |
 | 99 | `Scene_TimeStorm` `C455` | The travel in the machine: colours as in scene 97 at first, then the picture is replaced by a storm of colours (three HDMA channels, blocks 207 and 208) with lightning; r4 not 0 ends it with a ball of light (r4 = 2). Removes scene 48. | 15 |
 | 100 | `Scene_Hologram` `CF73` | The picture of a speaker appears on the third layer, with lines that jump by chance (HDMA channel 7). Scene_HologramEnds takes it away. | 35 (4) |
 | 101 | `Scene_ShakeUntil` `401A` | The picture shakes up and down until the script sets r4. | 14 (2), 35 (2), 41 |
@@ -156,12 +156,12 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 | 103 | `Scene_RockComes` `D192` | The view goes up from the clouds to the sky with the sun, and a rock (block 353) comes out of the distance in mode 7 until it is near. The script stands still at first. | 49 |
 | 104 | `Scene_Bombs` `D5D6` | Burning stones fall from the sky all the time, each with a burst of light where it hits, until the map is left (block 296). | 49 |
 | 105 | `Scene_PoisonFog` `6173` | The waves of Scene_Fog, and the air hurts the party (PoisonAir_Run). The waves are only the changing colours then. | 13, 37 (14) |
-| 106 | `Scene_Creature` `D93C` | A light opens above, a creature appears out of it as a white figure on the ground layer, which moves in waves, with lightning around; then its colours come (r4 = 1). | 40 |
+| 106 | `Scene_Creature` `D93C` | A light opens above, and what is drawn with the sprite colours 224 to 239 (the creature, an object of the script), black until then, appears as a white figure, with lightning around, while the ground layer moves up and down in waves; then its colours come (r4 = 1). | 40 |
 | 107 | `Scene_BallRises` `DD1D` | A trembling ball of light grows for four seconds in the middle, shrinks (r4 = 1), rises and falls away. The object stays until the map is left. | 40 |
 | 108 | `Scene_BallFalls` `DE5E` | A bright ball falls from above to the middle (r4 = 1), then shrinks to nothing (r4 = 2). | 40, 41 |
 | 109 | `Scene_LampFlickers` `DF37` | Two colours of one of four palettes flicker like a broken lamp for a while, again and again, until the map is left. | 40 (5), 41 |
 | 110 | `Scene_BallLeaves` `DFFD` | A ball of light grows at the player (r4 = 1) and rises out of the picture (r4 = 2). | 41 |
-| 111 | `Scene_WhitePersons` `E0D1` | The persons and the player become white; with r4 not 0 their colours come back. | 37, 45 |
+| 111 | `Scene_WhitePersons` `E0D1` | The persons with the palettes 1, 2, 5 and 6 (colours 144 to 175, 208 to 239) become white, the hero with palette 7 does not; with r4 not 0 their colours come back. | 37, 45 |
 | 112 | `Scene_SparksGather` `E177` | Two clouds of 64 sparks burst; with r4 = 1 each flies to its place in a figure (SparksGather_Places), r4 = 2 ends them. | 30 |
 | 113 | `Scene_DarkenColours` `75AE` | FullColours 16 to 255: red 2 less, green 5 less, blue half. The colours fade there when something lets them. | 16, 36 |
 | 114 | `Scene_ThirdBySteps` `E495` | The third layer takes four sets of colours, one with each change of r4 (0, 1, 2, other), with a flash and thunder each time. | 13 |
@@ -182,7 +182,7 @@ A scene that must not be overtaken sets bit 3 of `scriptFlags`: the script then 
 | 129 | `Scene_LoadBlock346` `F201` | Loads block 346 to VRAM $6800, with the picture off. | 35 |
 | 130 | `Scene_BeamDarkness` `F228` | The picture trembles and is darkened; with r4 not 0 a light flashes, then a beam comes from the upper right to the middle, with sparks where it hits, and goes away. | 49 |
 | 131 | `Scene_LoadBlock323` `F584` | Loads block 323 to VRAM $6600, with the picture off. | 13 (2) |
-| 132 | `Scene_Explosions` `F5AB` | After a flash twelve explosions follow each other in the middle of the picture and go on burning, while it trembles, until the map is left (block 316). | 49 |
+| 132 | `Scene_Explosions` `F5AB` | After a flash nine explosions follow each other in the middle of the picture and go on burning, while it trembles, until the map is left (block 316). | 49 |
 | 133 | `Scene_GiveTitle` `F77E` | The hero gets the title r4 (heroTitles) and carries it. | 6 (6), 25 |
 | 134 | `Scene_CopyPlayer` `F876` | Leaves a second picture of the player where they stand (kind $4C, code of the maps). | 34 |
 | 135 | `Scene_WaterShines` `F8A1` | The colours 123 to 125 blink white as long as the script holds the player (bit 2 of windowFlags). | 40 |
