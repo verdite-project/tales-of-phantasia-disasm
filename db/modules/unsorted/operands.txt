@@ -25,3 +25,15 @@ CA:771D World_Records+17
 CA:7733 World_Records+19
 C1:EB2D Packing_NumberedBlocks
 C1:EB35 Packing_NumberedBlocks+2
+C2:C7F2 $FFE0   # a distance for the letters of a text (C9:D746), as at C2:2696, C4:9195 and other calls
+C2:81E0 data_420000   # X counts from 0
+C2:81E7 data_420000+1
+C2:884C data_420000   # X counts from 0
+C2:A910 data_420000   # X counts from 0
+CA:7A9C World_Records   # X from the list CB:0060, as at the other reads of the records
+CA:7AA9 World_Records+8
+CA:7AB1 World_Records+10
+CA:7EC7 World_Records
+CA:7ED6 World_Records+14
+C4:6DC6 World_Records+8
+C4:6DCC World_Records+10

@@ -1,0 +1,52 @@
+# From `control`: the menu, each page that can be opened there, and back to the map. Order on the screen: skills, things, order, settings / wear, tactics, state, saving
+wait 10
+press X 4 60
+shot menu
+press A 4 50
+press A 4 100
+shot skills
+press Down 4 40
+press Up 4 40
+press B 4 110
+press Right 4 26
+press A 4 100
+shot things
+press Down 4 40
+press B 4 40
+press B 4 110
+press Right 4 26
+press A 4 100
+shot order
+press B 4 110
+press Right 4 26
+press A 4 100
+shot settings
+press Down 4 40
+press Up 4 40
+press B 4 110
+press Down 4 26
+press Left 4 26
+press A 4 50
+press A 4 100
+shot state
+press R 4 40
+press L 4 40
+press B 4 110
+press Left 4 26
+press A 4 100
+shot tactics
+press Down 4 40
+press Up 4 40
+press B 4 110
+press Left 4 26
+press A 4 50
+press A 4 100
+shot wear
+press Down 4 40
+press Up 4 40
+press B 4 110
+shot last
+press B 4 60
+press B 4 60
+shot map
+wait 10

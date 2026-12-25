@@ -1,28 +1,28 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-C0:95A7 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95AB +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95AF +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95B3 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95B7 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95BB +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95BF +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95C3 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95C7 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95CB +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95CF +$2 ptr16 bank=C0  # ptrfield, seeds.txt:361
-C0:95D1 +$C ptr16 bank=C0  # ptrfield, seeds.txt:363
-C0:95DF +$A ptr16 bank=C0  # ptrfield, seeds.txt:364
-C0:95EB +$A ptr16 bank=C0  # ptrfield, seeds.txt:365
-C0:95F7 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:366
-C0:9601 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:367
-C0:960B +$8 ptr16 bank=C0  # ptrfield, seeds.txt:368
-C0:9615 +$C ptr16 bank=C0  # ptrfield, seeds.txt:369
-C0:9623 +$A ptr16 bank=C0  # ptrfield, seeds.txt:370
-C0:962F +$8 ptr16 bank=C0  # ptrfield, seeds.txt:371
-C0:9639 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:372
-C0:9643 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:373
-C0:9F88 +$2C ptr16 bank=C0  # ptrfield, seeds.txt:374
+C0:95A7 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95AB +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95AF +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95B3 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95B7 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95BB +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95BF +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95C3 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95C7 +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95CB +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95CF +$2 ptr16 bank=C0  # ptrfield, seeds.txt:366
+C0:95D1 +$C ptr16 bank=C0  # ptrfield, seeds.txt:368
+C0:95DF +$A ptr16 bank=C0  # ptrfield, seeds.txt:369
+C0:95EB +$A ptr16 bank=C0  # ptrfield, seeds.txt:370
+C0:95F7 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:371
+C0:9601 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:372
+C0:960B +$8 ptr16 bank=C0  # ptrfield, seeds.txt:373
+C0:9615 +$C ptr16 bank=C0  # ptrfield, seeds.txt:374
+C0:9623 +$A ptr16 bank=C0  # ptrfield, seeds.txt:375
+C0:962F +$8 ptr16 bank=C0  # ptrfield, seeds.txt:376
+C0:9639 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:377
+C0:9643 +$8 ptr16 bank=C0  # ptrfield, seeds.txt:378
+C0:9F88 +$2C ptr16 bank=C0  # ptrfield, seeds.txt:379
 C1:682C +$3 ptr24  # figures: pixels
 C1:6834 +$3 ptr24  # figures: pixels
 C1:683C +$3 ptr24  # figures: pixels
@@ -163,8 +163,8 @@ C1:EB3E +$102 ptr24  # ptrfield, trace.txt:30
 C2:8D57 +$18 ptr24  # loaded at C2:8CBD/C2:8CC9 as address and bank
 C2:8D57 +$18 ptr24  # ptrfield, trace.txt:31
 C2:BF0F +$F ptr24  # loaded at C2:BE14/C2:BE1C as address and bank
-C2:BF0F +$F ptr24  # ptrfield, seeds.txt:377
-C2:BF21 +$6 ptr24  # ptrfield, seeds.txt:378
+C2:BF0F +$F ptr24  # ptrfield, seeds.txt:382
+C2:BF21 +$6 ptr24  # ptrfield, seeds.txt:383
 C3:0400 +$2A ptr16 bank=C3  # figures: list
 C3:042C +$22 ptr16 bank=C3  # figures: list
 C3:0450 +$38 ptr16 bank=C3  # figures: list
@@ -5993,10 +5993,10 @@ C3:ABC7 +$3 ptr24  # figures: pixels
 C3:ABCF +$3 ptr24  # figures: pixels
 C3:ABD7 +$3 ptr24  # figures: pixels
 C3:ABDF +$3 ptr24  # figures: pixels
-C4:7D30 +$A ptr16 bank=C4  # ptrfield, seeds.txt:379
-C4:7D3C +$A ptr16 bank=C4  # ptrfield, seeds.txt:380
-C4:7D48 +$A ptr16 bank=C4  # ptrfield, seeds.txt:381
-C4:7D54 +$A ptr16 bank=C4  # ptrfield, seeds.txt:382
+C4:7D30 +$A ptr16 bank=C4  # ptrfield, seeds.txt:384
+C4:7D3C +$A ptr16 bank=C4  # ptrfield, seeds.txt:385
+C4:7D48 +$A ptr16 bank=C4  # ptrfield, seeds.txt:386
+C4:7D54 +$A ptr16 bank=C4  # ptrfield, seeds.txt:387
 C5:1B0E +$2 ptr16 bank=C5  # tile_pictures: a picture
 C5:1B16 +$2 ptr16 bank=C5  # tile_pictures: a picture
 C5:1B1E +$2 ptr16 bank=C5  # tile_pictures: a picture
@@ -6177,16 +6177,16 @@ C5:FE85 +$2 ptr16 bank=C5  # tile_pictures: its lines
 C5:FECA +$2 ptr16 bank=C5  # tile_pictures: its lines
 C5:FF20 +$2 ptr16 bank=C5  # tile_pictures: its lines
 C5:FFF2 +$2 ptr16 bank=C5  # tile_pictures: its lines
-C6:5CD7 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
-C6:5CDA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
-C6:5CDD +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
-C6:5CE0 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
+C6:5CD7 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:272
+C6:5CDA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:272
+C6:5CDD +$2 ptr16 bank=C6  # ptrfield, seeds.txt:272
+C6:5CE0 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:272
 C6:5DB4 +$8 ptr16 bank=C6  # loaded at C6:5DA3 into pointer $0010
 C6:603C +$8 ptr16 bank=C6  # loaded at C6:602C into pointer $0010
 C6:6463 +$6 ptr16 bank=C6  # loaded at C6:6442 into pointer $0010
-C6:689E +$2 ptr16 bank=C6  # ptrfield, seeds.txt:269
-C6:68A4 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:269
-C6:68AA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:269
+C6:689E +$2 ptr16 bank=C6  # ptrfield, seeds.txt:271
+C6:68A4 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:271
+C6:68AA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:271
 C6:6BEF +$24 ptr24  # loaded at C6:6BC6/C6:6BD3 as address and bank
 C6:6BEF +$24 ptr24  # ptrfield, trace.txt:32
 C6:6D12 +$C ptr16 bank=C6  # loaded at C6:6CFD into pointer $0010
@@ -20524,6 +20524,5 @@ CB:0050 +$3 ptr24  # ptrfield, trace.txt:36
 CB:0053 +$3 ptr24  # ptrfield, trace.txt:37
 CB:0056 +$3 ptr24  # ptrfield, trace.txt:38
 CB:0059 +$3 ptr24  # ptrfield, trace.txt:39
-CB:0060 +$8 ptr16 bank=CB  # loaded at C4:6DC1, used as the index of C4:6DC6
 E8:0000 +$12C ptr24  # loaded at C6:79D6/C6:79E4 as address and bank
 E8:0000 +$12C ptr24  # ptrfield, trace.txt:33

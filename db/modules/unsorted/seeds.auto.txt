@@ -6,15 +6,14 @@
 # to confirm one, add it to trace.txt as a t1 seed (see docs/database.md, "Tracing").
 seed C0:0269 m8 x16 t2 n=1
 seed C0:4912 m16 x16 t2 n=2
-seed C0:8599 m8 x16 t3 n=86
 seed C0:9A7D m16 x16 t2 n=3
 seed C0:A404 m16 x16 t2 n=4
 seed C0:A4A4 m16 x16 t2 n=5
 seed C0:AD1E m16 x16 t2 n=6
 seed C0:AD3C m16 x16 t2 n=7
 seed C0:DC79 m8 x16 t2 n=8
-seed C0:F01A m16 x16 t3 n=87
-seed C0:F0F0 m16 x16 t2 n=88
+seed C0:F01A m16 x16 t3 n=86
+seed C0:F0F0 m16 x16 t2 n=87
 seed C1:142B m16 x16 t2 n=9
 seed C1:272D m16 x16 t2 n=10
 seed C1:5C7D m8 x16 t2 n=11

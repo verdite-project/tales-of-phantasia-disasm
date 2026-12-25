@@ -279,6 +279,18 @@ def pack_tight(data):
     return min(_cheapest(data, RUNS), _cheapest(data, COPIES), raw(data), key=len)
 
 
+def pack_kind(data, kind, room):
+    """A block of this kind in at most `room` bytes, as the original's packer does it if that fits, or None. How long the game unpacks a block
+    depends on the kind, so a block of the same kind keeps the time of the original best."""
+    data = bytes(data)
+    _check(data)
+    if kind not in (COPIES, RUNS):
+        return None
+    out = encode(original_parts(data, kind), kind, len(data))
+    out = out if len(out) <= room else _cheapest(data, kind)
+    return out if len(out) <= room else None
+
+
 def _cheapest(data, kind):
     total, longest = len(data), LONGEST[kind]
     match = _longest_matches(data, longest)

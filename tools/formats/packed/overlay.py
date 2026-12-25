@@ -51,11 +51,10 @@ class Source:
 
     def pack(self, linked):
         """As the original's packer does it; other addresses pack to another length, and what then is too long for the place is packed
-        as short as possible."""
+        shorter: in the kind of the original if that is enough, for the time the game takes to unpack it, and else as short as possible."""
         data = self.edited(linked)
-        out = packing.pack(data)
-        rom = profile.current().read_rom()
-        return out if len(out) <= packing.unpack(rom, to_off(self.module.ADDRESS))[1] else min(out, packing.pack_tight(data), key=len)
+        rom, start = profile.current().read_rom(), to_off(self.module.ADDRESS)
+        return packing.pack_kind(data, rom[start], packing.unpack(rom, start)[1]) or packing.pack_tight(data)
 
 
 PACKINGS = {

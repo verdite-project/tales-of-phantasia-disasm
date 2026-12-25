@@ -6,7 +6,7 @@ C0:0269  code   sub_C00269
 C0:1F26  code   sub_C01F26
 C0:214E  code   sub_C0214E
 C0:4912  code   sub_C04912
-C0:8599  code   sub_C08599
+C0:85B1  code   sub_C085B1
 C0:9A7D  code   sub_C09A7D
 C0:A404  code   sub_C0A404
 C0:A4A4  code   sub_C0A4A4

@@ -1,0 +1,10 @@
+# Power-on with a save RAM that holds a game: slot 1 is loaded. (With an empty save RAM the title comes sooner: start.inp.)
+wait 260
+press Start 4 220
+press Start 4 60
+press A 4 100
+press A 4 60
+press A 4 60
+press A 4 260
+shot loaded
+wait 4

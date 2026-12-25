@@ -1,0 +1,13 @@
+# Power-on, a new game with the name that is offered, the opening battle, the ritual, the morning; first moment of control
+# in front of the house (map 0004, square 07,08): state `control`
+wait 100
+press Start 4 200
+press Start 4 30
+press A 4 60
+press A 4 26
+press A 4 20
+mash A 8560 8
+wait 60
+shot control
+save control
+wait 10
