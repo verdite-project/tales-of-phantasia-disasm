@@ -77,13 +77,13 @@ A value is a number, a variable, or for some commands a name (`up`, `right`, `do
 
 | | |
 |---|---|
-| `v0` to `v255` | 256 bytes at `7E:9D4B`, the same for all maps. `v0` to `v95` are saved with the game: 56 of them hold what the story has to remember. `v96` on are not saved and nobody clears them: for use within an event, set them first. `v96` is one byte, `v96.w` two, `v96.l` three, so `v96.w` is also `v97` |
+| `v0` to `v255` | 256 bytes at `7E:9D4B`, the same for all maps. `v0` to `v95` are saved with the game: the scripts keep 56 variables of one to three bytes there, up to `v87`. `v96` on are not saved and nobody clears them: for use within an event, set them first. `v96` is one byte, `v96.w` two, `v96.l` three, so `v96.w` is also `v97` |
 | `r1` to `r4` | words; the game uses them for what a command has answered: `test_flag 5 -> r1` |
 | `result` | what the last command with an answer has said |
 | `gald`, `map`, `battleGround`, `stepsToBattle`, `mapSong`, `worldHeight` ... | cells of the game: the table `C4:2DEF`, names in `tools/formats/script/scriptlang.py` |
 
 `v96 = v111.w - 1`, `v96 += 2`, `v96++` give a value; `* / | &` and brackets work as well. `if v96 == 3 and v97 >= 2 else L5` goes on in the next line if the
-conditions hold and to the label if not. `and` and `or` are taken from left to right. `if v97 else L5` asks if it is not 0. Values are compared without a sign.
+conditions hold and to the label if not. `and` and `or` are taken in their order, and the first part that decides ends the test: `a and b or c` is a and (b or c), `a or b and c` is a or (b and c). There are no brackets in conditions. `if v97 else L5` asks if it is not 0. Values are compared without a sign.
 
 ### Persons
 

@@ -8,3 +8,4 @@ C6:942D routine Encounter_AverageLuck
 C6:94A6 routine Encounter_ChooseGroup
 C6:98DD routine Food_Walk
 C6:ACAD routine Encounter_DrawSteps
+4B:A50E data Text_NoLineStart

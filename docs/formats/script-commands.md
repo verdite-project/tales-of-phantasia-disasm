@@ -34,10 +34,10 @@ A name with `:` behind it takes rows of values, one in a line: the command runs 
 | 04 | `goto label:to` | jumps | Goes on at the label |
 | 05 | `call label:to` | jumps | Goes on at the label; `return` comes back |
 | 06 | `return` | jumps | Back behind the last `call`. Without one it takes what lies on the stack of the events |
-| 07 | `if v96 == 3 and v97 else L5` | jumps | `if v96 == 3 and v97 else L5`: goes on, or at the label if the conditions do not hold |
+| 07 | `if v96 == 3 and v97 else L5` | jumps | `if v96 == 3 and v97 else L5`: goes on, or at the label if the conditions do not hold. `a and b or c` is a and (b or c) |
 | 08 | `create_person person, x, y, dir, figure, move, speed` | next | A person with this number, at x, y in dots (-1: where the leader stands). `move` is the kind of its steps (object +$17), `speed` in quarters of a dot |
 | 0A | `place_chest chest, x, y, content, figure` | next | A chest or a thing to take, at x, y in tiles (+128: half a tile further), if the flag of the chest is not set. 1023 has no flag and is always there. `figure` 250-252 are the pictures of a chest |
-| 0D | `caption text:byte` | waits | One line of text in the middle at the top, all letters at once; it goes away after 240 frames or with a button. In the middle only up to 16 letters. Waits while another text runs |
+| 0D | `caption text:byte` | waits | One line of text in the middle at the top, all letters at once; it goes away after 240 frames or with a button. In the middle only up to 16 letters. Waits while another text runs. One of the first 128 texts of the script only: the handler doubles the number in 8 bits |
 | 0E | `say text` | waits | Opens a window and starts the text; the script goes on at once, `wait_window` waits for the end. Waits while another text runs |
 | 0F | `start_scene scene` | next | Starts scene 0-141 of the table C4:9A4D: programs of their own |
 | 10 | `walk_to person, x, y, speed` | next, result | The person walks to x, y in dots (-1: to the leader), without a look at what stands in the way. `result` is -1 if the place cannot be walked on |
@@ -92,26 +92,26 @@ A name with `:` behind it takes rows of values, one in a line: the command runs 
 | 44 | `learn skill` | next | A member learns a technique or spell: 0-29 the third, 30-53 the second, 54-99 the sixth, from 100 on the first |
 | 45 | `count_item item` | next, result | `result` is the number of an item, or 1 if the key item is there |
 | 46 | `join member` | next | The member comes into the first free place of the party |
-| 47 | `leave member` | next | The member goes: to place 5 or 6 behind the party, if one is free; members 5 and 7 and those written with +128 keep their place, which counts as empty until `swap_members` calls them back. 255 puts member 3 behind the party and brings the one of place 5 back, 254 only brings that one back |
+| 47 | `leave member` | next | The member goes: to place 5 or 6 behind the party, if one is free; members 5 and 7 and those written with +128 keep their place, which counts as empty until `swap_members` calls them back. 255 puts member 3 behind the party and brings the one of place 6 back, 254 only brings that one back |
 | 48 | `swap_members member, other:member` | next | Two members change places; `other` 0: the member goes to an empty place. +64: the member whose place counts as empty is back; +128: a new member in place `other` (0-5) |
-| 49 | `in_party member` | next, result | `result` = 1 if the member is in the party; 0: how many are in it |
+| 49 | `in_party member` | next, result | `result` = 1 if the member is in the party; 0: how many are in it. Only the first four places count, all five while `storyPlace` is $402 |
 | 4A | `equip member, item` | next | The member gets the item on, and the old one goes to the items |
-| 4B | `unequip member, place` | next | The item in this place (0-6) goes to the items |
+| 4B | `unequip member, place` | next | The item in this place (0-6) goes to the items; it is lost if they are full, and with it the others of its kind if there are 15 |
 | 4C | `equipped member, place` | next, result | The item in this place; member 0: how many have the item `place` on |
 | 4D | `colours first, source:colours` | next | 112 colours from the ROM from colour `first` on, 16 if `first` is 128 or more |
-| 4E | `wait_window` | waits | Waits until no window is open |
+| 4E | `wait_window` | waits | Waits until no window is open, four frames at least |
 | 4F | `wait_person person` | waits | Waits until the person stands |
 | 50 | `wait_text` | waits | Waits until the text has ended; the window stays |
 | 51 | `random mask` | next, result | A random number and the mask |
-| 52 | `lookup table, index` | next, result | A number of a table (C4:3066, C4:30D6) |
+| 52 | `lookup table, index` | next, result | A word of a table: `ScriptLookups` (C4:3066) tells where each table begins, counted from C4:30D6; `index` counts bytes |
 | 53 | `remove person` | next | The person goes away |
 | 54 | `turn person, dir` | waits | Waits until the person stands, then it looks into this direction |
 | 55 | `remove_standing person` | waits | Waits until the person stands, then it goes away |
 | 56 | `move_person person, x, y` | next | Puts the person to x, y in dots |
 | 57 | `face_up person` | next | The person looks up |
-| 58 | `face_right person` | next | right |
-| 59 | `face_down person` | next | down |
-| 5A | `face_left person` | next | left |
+| 58 | `face_right person` | next | The person looks to the right |
+| 59 | `face_down person` | next | The person looks down |
+| 5A | `face_left person` | next | The person looks to the left |
 | 5B | `test_chest chest` | next, result | `result` = 1 if the chest is open |
 | 5C | `knows skill` | next, result | `result` is not 0 if the technique or spell was learned |
 | 5D | `person_and person, cell, mask` | next | A byte of the object of a person and the mask |
