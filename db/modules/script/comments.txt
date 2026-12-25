@@ -172,7 +172,7 @@ C4:0D47 head at once; `frames` between two steps. Waits while another one runs. 
 C4:0D47 head $20-$23.
 C4:0E88 head Script command $16 `close_window`, goes on at once. Closes the window of the text. Clobbers A.
 C4:0E96 head Script command $0D `caption`, waits. One line of text in the middle at the top, all letters at once; it goes
-C4:0E96 head away after 240 frames or with a button. In the middle only up to 16 letters. Waits while another text runs. The
+C4:0E96 head away after 240 frames or with a button. 15 letters at most: more are not drawn. Waits while another text runs. The
 C4:0E96 head number of the text is doubled in 8 bits, so only the first 128 texts can be shown. Operands: text. Clobbers A,
 C4:0E96 head X, $10-$12, $20-$25, $91.
 C4:0ED4 head Script command $24 `go_map`, goes on at once. Leaves for another map, at x, y in tiles. `way`: 0, 1 or 2, how

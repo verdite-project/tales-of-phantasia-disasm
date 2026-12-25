@@ -70,4 +70,4 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | Figures and effects | 53 figures of enemies, 10 of members and guests, 115 kinds of missiles, 58 pictures of spells: poses, films and pictures as text, rebuilt byte-identical; 227,875 pictures of running battles against the files, 5 not as in them | [docs/figure.md](docs/figure.md), [docs/effect.md](docs/effect.md), `python tools/game/figureview.py battle GROUP...`, `spell SKILL...` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes, 1,719 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
-| Names | 5,312, nearly all code outside the engine core and the persons on maps | `python tools/lint.py` |
+| Names | 5,314, nearly all code outside the engine core, the persons on maps and the battles, where two of three routines have a header but no name yet | `python tools/lint.py` |

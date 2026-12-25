@@ -173,7 +173,7 @@ the loss of the thing goes by chance.
 |---|---|
 | 1, 2, 3 | 60 % of the greatest HP, TP, both (CA:378F, CA:3814) |
 | 4, 7 | the enemies stand still for 301, 151 frames, counted anew when they do already (C1:E40D, C1:E4C4) |
-| 5 | five missiles of strength 2000 without element (CA:5861) |
+| 5 | five missiles of strength 2000 without element (CA:5861), thrown up to 32 pixels beside the enemy at random (C1:E453), so some may miss |
 | 6 | shows the values of an enemy (C1:E84C) |
 | 8, 17 | brings back with a quarter, half of the HP (CA:5CB9, CA:5B93) |
 | 9 | attack +30 % for 450 frames (C0:6BBA) |
@@ -207,7 +207,7 @@ Member 4 shoots with a weapon of kind 4 only; with any other it strikes. Member 
 
 **Curing** (C0:4A44): the dead $30, petrified or paralysed $28, poisoned $23, weakened $2A.
 
-**Help** (C0:4B3E): $2E when an enemy is three levels above the hero, $21 when one has his level, $2D for a fast one, $29 for the hero after a hard blow of an enemy, $27 after a weak one of his own.
+**Help** (C0:4B3E): $2E when an enemy is at least three levels above the hero, else $21 when one has at least his level, $2D for a fast one, $29 for the hero after a hard blow of an enemy, $27 after a weak one of his own. Nothing asks whether the help still works, so the same spell comes again.
 
 **Spells of the members 3 and 6** (C0:5AF8, C0:5BC3). A value for each spell that is known, on, and cheaper than the TP left: n x 2^n + base (`Battle_WitchPowers`), base $FFFF: 3000 with rnd < $4000, else 0. By what was learned about this kind
 of enemy (`knownElements`, written when such a spell was cast before): half, nothing, twice. Wanted: the HP of the enemy, half of it with strategy 1 and 2. The smallest value that is enough wins, or the greatest when
@@ -285,4 +285,4 @@ So it is not the time that decides but whether a name was shown before in this b
 against them are set by chance (all of 0 to 5, up to nine elements). Others: an escape, four things from the menu, members who die and come back, members with what keeps states away. `fightlog.py mod` changes twelve values in the files and
 says beforehand what HP, defence, attack, money, experience, loot and TP must be.
 
-Not played, read from the code only: the uses 4 to 10, 16 and 17 of things, the loss of a thing that breaks, the help and the curing of member 2, flight with a power of the party.
+Also played, by changed cells of a battle and not by the tool: each use of a thing from 4 to 17 but 12 to 15, the things that break, the curing of member 2 (all four spells) and the help (all five), the escape with each of the two powers of the party (needed 12: 6 and 8).

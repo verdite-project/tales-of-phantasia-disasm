@@ -550,7 +550,7 @@ C2:C89D routine Menu_DescribeThing
 C2:C8E2 local otherKind
 C2:C956 local words
 C2:C979 local values
-C2:C99C local jewelElements
+C2:C99C local armourElements
 C2:CA03 local labels
 C2:CB6D local food
 C2:CB97 local done

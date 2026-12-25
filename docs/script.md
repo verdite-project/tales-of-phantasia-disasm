@@ -14,7 +14,8 @@ python tools/formats/script/cli.py uses battle go_map    where commands stand
 python tools/formats/script/cli.py handlers              the table of the commands against the code of their handlers
 python tools/formats/script/scripttest.py errors         wrong files and the messages for them
 python tools/formats/script/scripttest.py longer DIR     a copy of assets/ with a longer script and longer texts
-python tools/formats/script/scripttest.py play           a new scene in the village of the beginning, played beside the original
+python tools/formats/script/scripttest.py mod            builds such a copy and reads the new ROM back
+python tools/formats/script/scripttest.py play           a new scene in the village of the beginning, played beside the original (after `mod`)
 python tools/build.py --build-dir build/x --mod --assets DIR          a ROM from changed files
 ```
 
@@ -23,11 +24,11 @@ commands are used.
 
 ## How to change a scene
 
-1. `cp -r assets mine` (with its hidden files; `make` has written `assets/`).
-2. Find the script. A file `mine/script/NN.txt` says in its first line which maps it belongs to. Search for the Japanese line that the game shows.
-3. Change it, then `python tools/build.py --build-dir build/mine --mod --assets mine`. A mistake is reported with file, line and reason.
+1. `cp -r assets build/my-files` (with its hidden files; `make` has written `assets/`). Keep the copy below `build/`, which git ignores: it is the content of the game.
+2. Find the script. A file `build/my-files/script/NN.txt` says in its first line which maps it belongs to. Search for the Japanese line that the game shows.
+3. Change it, then `python tools/build.py --build-dir build/mine --mod --assets build/my-files`. A mistake is reported with file, line and reason.
 
-A person who talks, asks and remembers the answer:
+A person who talks, asks and remembers the answer. The first line goes to the other `on` lines at the top, the rest to the end of the file, and the person has to stand on the map: a row `130, 288, 240, down, 10, 0, 2` below a `create_person:` that `main` runs (number, x, y, direction, figure, move, speed; here for the village of map 4, script 1).
 
 ```
 on person 130 guard
@@ -63,7 +64,7 @@ again:
 - `on person N label` and `on zone N label` stand at the top: the event that starts when the player talks to person N, or steps on a tile of zone N.
   `main:` is what runs when the map is entered.
 - A command stands with its values on a line. A label belongs to its file. What follows a `#` is a comment; the names of items there are only for the reader.
-- Behind `say`, `say_open`, `say_low`, `caption` and `show_letters` follow strings, one for each line of the window: 16 letters, a longer one is broken without regard to words. `{page}` ends a string: the player presses a
+- Behind `say`, `say_open`, `say_low`, `caption` and `show_letters` follow strings, one for each line of the window: 16 letters, a longer one is broken without regard to words (`caption`: one line of 15). `{page}` ends a string: the player presses a
   button, and a new page begins. The other codes: [formats/text.md](formats/text.md#texts-of-the-maps).
 - `say` does not wait for the text: the script goes on while it runs. `wait_window` waits until the player has closed it. For `choose` the window has to stay: `say_open`, then `wait_text`.
 - A command followed by `:` takes several rows, one below the other: `set_person:` with the lines `33, 23, 1` and `34, 23, 1`. That saves a byte for each command and
@@ -107,7 +108,7 @@ commands of the scripts touch those of the story; `python tools/formats/script/c
 - Tested, but never set or cleared by a number: 122-123, 134, 207-210, 213-214. Set, but never tested: 136, 161, 163, 179.
 
 `names.txt` in `assets/script/` gives names to flags, chests, changes and persons: with the line `flag 500 = guard_paid` a script can say `set_flag guard_paid`. `extract` writes the
-names of `tools/formats/script/names.txt` into all scripts; it has none so far.
+names of `tools/formats/script/names.txt` into all scripts: 187 flags whose meaning the scripts show plainly. The others stay numbers.
 
 ## Which script runs when
 
@@ -151,7 +152,8 @@ through the code of each handler and compares the number of operands and bytes t
 - **RAM.** Events and texts of a script have 16,224 bytes together (`7E:BFA0-FF00`); the build refuses more. The largest, script 30, has 15,957. `$100` bytes behind them are for the text of a chest.
 - **The bank.** The blocks are packed and lie one behind the other in the banks `$E8` to `$EC`. A longer one moves those behind it, and the addresses in the list follow. The build packs tighter than the original did, and that is all the room there is:
   `room` prints 794, 717, 774, 629 and 476 bytes, packed, for the five banks. A letter is one or two bytes before it is packed, and packing takes a quarter off (411,596 bytes make 310,969). The 4 KB behind `EC:C030`, which nothing reads, give no room yet: the toolkit does not take them.
-- 126 rows for a command; 65,535 bytes for a jump; 32,768 texts for a script.
+- 126 rows for a command; 65,535 bytes for a jump; 32,768 texts for a script. `caption` reaches only the first 128 of them: its number is doubled in 8 bits (`C4:0EC2`).
+- The build refuses numbers for which the game has nothing: scenes, maps, songs, groups of enemies, items, skills, letters, names of members, texts in `{item N}`. It does not know whether a line is too wide for its window or a place lies on the map.
 
 ## Colours
 

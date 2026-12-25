@@ -23,9 +23,14 @@
 7E:00C5 1 battlePause          scope=battle   note=bits, any of them stops something; bit 7 a spell with a picture of its own
 7E:00C7 1 battleFrame          scope=battle note=steps of the battle, two pictures of the screen each
 7E:03C7 1 otherVoices          note=1: the other voices of a battle; 0 skips the call that plays them
+7E:05BC 1 nameFrames           note=how long the window with the name of a spell or an art still stays
+7E:05BD 1 battleMenu           note=0 none; else which window of the menu of a battle is open
 7E:08A7 1 selfPlay             note=not 0: the battle presses the buttons itself, by chance, and ends after $E10 frames; nothing sets it
 7E:08C3 2 timeStop             scope=battle   note=frames in which the enemies stand still
 7E:08C5 1 thingRest            scope=battle   note=frames until the next thing can be used
+7E:08E9 1 lensStep             note=step of Battle_RunLens from 1 on; 0 nothing to show
+7E:093A 1 onPegasus            note=not 0: the hero rides, his poses and those of the Pegasus are shown together
+7E:0945 1 victoryFrames        note=counts to $10 before the victory is shown
 
 # The party
 7E:064F 8 battlePlaces         scope=battle   note=x of each place, a word
@@ -53,6 +58,7 @@
 7E:068C 1 fleeMarks            scope=battle   note=full marks, seven are needed
 7E:068D 1 fleeCount            scope=battle
 7E:068E 1 fleeNeeded           scope=battle   note=what a mark needs; $FF: no escape
+7E:068F 1 fleeing              note=not 0: the members run to an edge of the field
 7E:0690 1 fleeSide             scope=battle   note=1 or $FF
 
 # Levels, experience, loot

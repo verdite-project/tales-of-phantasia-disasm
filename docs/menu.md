@@ -443,5 +443,4 @@ Played in `menuplay.py faults` and `load`, if nothing else is said.
 | `Menu_FoodConfirm` `C2:1CB5` | What does not fit into the bags is lost without a word | put food into a bag with little room |
 | `Menu_BattlesConfirm` `C2:23DA` | `$10E` on a map without battles does not clear the steps of `$F9` or `$FA`: the choice ends with them (`menuplay.py things`) | use `$F9`, then `$10E` in a town |
 | `Shop_SellFilters` `C2:34B8` | Every shop buys everything; five routines for kinds of shops are there and unused | sell a weapon where food is sold |
-| `Menu_DescribeThing` `C2:C9AB`, `C9C9`, `C9F4` | "At least 2" is asked of the upper half of a byte without moving it down, so 1, which means double harm, would show the sign for protection. No thing has a 1 there: only with changed data; read, not played | |
-| `SoundTest_DrawLength` `C0:CB2E` | Two numbers of the clock are drawn, but nothing counts them; read, not played | they stay 0 |
+| `Menu_DescribeThing` `C2:C9AB`, `C9C9`, `C9F4` | "At least 2" is asked of the upper half of a byte without moving it down, so 1, which means double harm, shows the sign for protection. No thing has a 1 there; played with changed data | give a body armour `against1 = 1` in `things.toml` and look at its values among the things |
