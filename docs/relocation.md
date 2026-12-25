@@ -60,6 +60,12 @@ In `rot` the start states are a frame off, which shows in one picture (frame 11)
 
 All 151 jobs of `scenes.jsonl` on `lab`: 139 the same, 11 with one picture and `scene_091` with 47 in which 2 to 18 points of one line differ.
 
+A fifth layout that nothing was corrected for, `shuffle=7,labels` (4,291,977 bytes), was built when the database was finished: 0 differing pictures in the eight input scripts,
+and 66 other jobs drawn at random, 130,480 frames for both ROMs. 51 have all pictures the same, 4 have 1 to 7 others, 3 have 9 to 16 and 8 more. Skill `77` is the fault at `C1:B88C`. Eight of the others
+were played again without keys: 9 of 9,900 pictures are not in the original as well (a ring of light in group `111` with some lines a step ahead, a cloud of an explosion in group
+`159` a step ahead); all others are the original's pictures, some frames earlier or later. So are those of the six that were not
+played again, but for one picture each in `event_0E_2_8A` and groups `09B` and `0C7`.
+
 ## Differences that are no fault of the build
 
 | Where | What |
