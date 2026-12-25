@@ -74,4 +74,4 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | Stage of a battle | how it begins and ends, 45 backgrounds, what is sent in the blank | [docs/backdrop.md](docs/backdrop.md), `python tools/game/backdrops.py check` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes without the scenes; 1,870 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
-| Names | 6,869; all code stands in named modules, 515 routines, most of them of battles, have a header or an address but no name yet | `python tools/lint.py` |
+| Names | 7,480; every routine has a name and a header | `python tools/lint.py` |
