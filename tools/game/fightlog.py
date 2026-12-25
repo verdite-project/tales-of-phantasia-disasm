@@ -118,7 +118,7 @@ local function choice(s)
   for n = 0, 7 do foes[#foes + 1] = "x" .. record(0x8169 + 256 * n):sub(1, 130) end
   local all = {}
   for n = 0, 3 do all[#all + 1] = "x" .. record(0x6A91 + 256 * n):sub(1, 144) end
-  return {by = record(y), place = place, skills = hex(0x7E7096 + 32 * place, 24), known = hex(0x7E1800, 4 * 200), cells = hex(0x7E0000, 0x180), old = target,
+  return {by = record(y), place = place, skills = hex(0x7E7096 + 32 * place, 24), known = hex(0x7E1800, 4 * 256), cells = hex(0x7E0000, 0x180), old = target,
     foes = table.concat(foes, ","), all = table.concat(all, ",")}
 end
 local function chosen(s) return {result = s["cpu.ps"] % 2 == 1 and s["cpu.a"] % 256 .. ":" .. w(0x7E0016 + s["cpu.y"]) or "-"} end
@@ -300,8 +300,12 @@ def choose(o, draws, elements, powers, count, first):
         near, far = min(ahead, key=lambda e: e[0]), max(ahead, key=lambda e: e[0])
         near, far = (far, near) if by[0x12] & 0x80 else (near, far)
         target = (far if strategy == 2 else near)[1]
+    if not 0x8169 <= target < 0x8169 + 256 * len(foes):
+        return None                                         # no enemy yet: not reckoned, and so counted as a fault
     foe = foes[(target - 0x8169) // 256]
-    known = int.from_bytes(o["known"][4 * foe[1]:4 * foe[1] + 4], "little")
+    # with nobody in front the search leaves 0 in A, and the kind is read from 7E:0001 (C0:5A67, C0:5A82): what is known of some other kind
+    kind = foe[1] if ahead else o["cells"][1]
+    known = int.from_bytes(o["known"][4 * kind:4 * kind + 4], "little")
     values = []
     for n in range(count):
         mark = o["skills"][n]

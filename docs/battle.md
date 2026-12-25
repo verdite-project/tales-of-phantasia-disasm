@@ -211,7 +211,9 @@ Member 4 shoots with a weapon of kind 4 only; with any other it strikes. Member 
 
 **Spells of the members 3 and 6** (C0:5AF8, C0:5BC3). A value for each spell that is known, on, and cheaper than the TP left: n x 2^n + base (`Battle_WitchPowers`), base $FFFF: 3000 with rnd < $4000, else 0. By what was learned about this kind
 of enemy (`knownElements`, written when such a spell was cast before): half, nothing, twice. Wanted: the HP of the enemy, half of it with strategy 1 and 2. The smallest value that is enough wins, or the greatest when
-none is; of equal ones the later (C0:5AB2). For member 3 the search takes in one value more than there are spells (C0:5BBA), the word at 7E:1C30. The level counts for nothing: it is loaded and not used (C0:5A81). `Battle_GetSpellCost` is called here with the row of the spells in Y and not the member, so what makes spells cheaper is
+none is; of equal ones the later (C0:5AB2). For member 3 the search takes in one value more than there are spells (C0:5BBA), the word at 7E:1C30. With nobody in front the target stays the one of before,
+but its kind is lost: the search leaves 0 in A (C0:5A67), C0:5A82 takes that for the address of the enemy, and so the kind is the byte at 7E:0001. That was always $FF in the battles played (left from a count below 0), and the four bytes
+of such a kind (7E:1BFC) are 0: nothing is known, and a spell counts in full that the member knows to be weak. This is a fault of the original; for member 3 and member 6 alike. The level counts for nothing: it is loaded and not used (C0:5A81). `Battle_GetSpellCost` is called here with the row of the spells in Y and not the member, so what makes spells cheaper is
 looked for in other cells (C0:5B11).
 
 ## What the enemies do

@@ -105,19 +105,21 @@ C0:5931 head 8-bit, index 16-bit. Clobbers A, X, Y, $00-$11, $20-$27, $85, $88-$
 C0:5931 head counted.
 C0:59E7 head Sound of each spell of member 3, from 1 on.
 C0:59FF head The nearest and the farthest enemy in front of the member; target = the farthest with strategy 2, else the
-C0:59FF head nearest. In: Y = member. Out: zero flag set when nobody is there, and target is as before. A 16-bit, index
-C0:59FF head 16-bit. Clobbers A, X, $20-$27; keeps Y.
-C0:5A81 head In: A = target, Y = member. Out: $0E = 4 times the kind of the target, $0A = level, $08 = TP, Y = row in
-C0:5A81 head knownSkills, $10 = where the values go, [$88] = Battle_WitchPowers. A 16-bit, index 16-bit. Clobbers A, X,
-C0:5A81 head Y, $04-$05, $08-$0B, $0E-$11, $88-$8A.
+C0:59FF head nearest. In: Y = member. Out: A = target; when nobody is there A = 0, the zero flag set, and target is as
+C0:59FF head before. A 16-bit, index 16-bit. Clobbers A, X, $20-$27; keeps Y.
+C0:5A81 head In: A = target, or 0 when nobody is in front (then the kind is read from 7E:0001, a fault), Y = member.
+C0:5A81 head Out: $0E = 4 times the kind of the target, $0A = level, $08 = TP, Y = row in knownSkills, $10 = where the
+C0:5A81 head values go, [$88] = Battle_WitchPowers. A 16-bit, index 16-bit. Clobbers A, X, Y, $04-$05, $08-$0B,
+C0:5A81 head $0E-$11, $88-$8A.
 C0:5AB2 head Picks from the values at 7E:1C00. In: $00 = what is wanted, $06 = bytes of the list. The smallest value
 C0:5AB2 head that is enough, or the greatest when none is; of equal ones the later. Out: carry set: A = its number from
 C0:5AB2 head 1. A 16-bit, index 16-bit. Clobbers A, $02-$05; keeps X, Y.
 C0:5AF8 head Reckons a value for each of the 24 spells of member 3 (and for one place more, which is no spell) that it
 C0:5AF8 head knows and can pay: n * 2^n + base (Battle_WitchPowers); the level is loaded into $0A and not used. Base
 C0:5AF8 head $FFFF: with a chance of $4000 in $10000 3000, else 0. By what was learned about the kind of the target
-C0:5AF8 head (knownElements) half, 0 or double. What is wanted: the HP of the target with strategy 0, else half. In: Y
-C0:5AF8 head = member. Out: carry set: A = spell. What makes spells cheaper does not count here: Battle_GetSpellCost is
+C0:5AF8 head (knownElements) half, 0 or double; with nobody in front that of another kind counts
+C0:5AF8 head (Battle_PrepareSpellChoice). What is wanted: the HP of the target with strategy 0, else half. In: Y =
+C0:5AF8 head member. Out: carry set: A = spell. What makes spells cheaper does not count here: Battle_GetSpellCost is
 C0:5AF8 head called with the row of knownSkills in Y, and so looks for the powers near 7E:00F3. A 16-bit, index 16-bit.
 C0:5AF8 head Clobbers A, X, $00-$11, $20-$27, $85, $88-$8A; keeps Y. What it calls by a table is not counted.
 C0:5BC3 head The same for the 12 spells from $37 on of member 6. In: Y = member. Out: carry set: A = spell. A 16-bit,
