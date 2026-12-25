@@ -20,7 +20,7 @@ struct MapObject size=$50
   $10 1 exitDirection   view=mapExit
   $11 1 number note=that the script gives; $FF none, $FE a chest
   $11 2 exitMap         view=mapExit
-  $12 1 pictureWidth    note=in pixels, from the head of the picture; no reader is known
+  $12 1 pictureWidth    note=in pixels, from the head of the picture; C6:DF79 reads both, and nothing uses what it read
   $13 1 pictureHeight
   $13 1 exitWay         view=mapExit
   $14 1 direction note=0 up, 1 right, 2 down, 3 left

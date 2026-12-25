@@ -1,12 +1,13 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C6:0470 .loword(RippleRing_Start)  # ptrimm, trace.txt:3
-C6:071B .loword(Ripple_Start)  # ptrimm, trace.txt:4
-C6:239D .loword(Puff_Start)  # ptrimm, trace.txt:5
+C6:071B .loword(Ripple_Start)  # ptrimm, trace.txt:5
+C6:239D .loword(Puff_Start)  # ptrimm, trace.txt:6
 C6:3103 ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C6:3115
 C6:3107 .loword(Packed_Block0211)  # ptrarg $F1 of the call at C6:3115
-C6:3222 .loword(Puff_Start)  # ptrimm, trace.txt:6
-C6:4D57 .loword(Explosion_Start)  # ptrimm, trace.txt:7
+C6:3222 .loword(Puff_Start)  # ptrimm, trace.txt:7
+C6:4A56 .loword(ColourLines_HalfOutside)  # ptrimm, trace.txt:4
+C6:4D57 .loword(SmallExplosion_Start)  # ptrimm, trace.txt:8
 C6:4DF7 ^BigThing_Sprites  # ptr24 bank byte of the pointer at C6:4DFC
 C6:4DFC .loword(BigThing_Sprites)  # ptr24 low word to C6:4DFC, used by [$0010]
 C6:50DF ^Packed_Block0186  # ptrarg bank (DMA source bank register) of the call at C6:50F1
@@ -34,19 +35,19 @@ C6:5C68 .loword(Packed_Block0189)  # ptrarg $F1 of the call at C6:5C76
 C6:5FF6 ^Packed_Block0342  # ptrarg bank (DMA source bank register) of the call at C6:6008
 C6:5FFA .loword(Packed_Block0342)  # ptrarg $F1 of the call at C6:6008
 C6:6336 ^Blinking_Sprites2  # ptr24 bank byte of the pointer at C6:6348
-C6:6343 .loword(Blinking_Sprites1)  # ptrimm, trace.txt:9
+C6:6343 .loword(Blinking_Sprites1)  # ptrimm, trace.txt:10
 C6:6348 .loword(Blinking_Sprites2)  # ptr24 low word to C6:6348, used by [$0010]
 C6:6569 ^Packed_Block0364  # ptrarg bank (DMA source bank register) of the call at C6:657B
 C6:656D .loword(Packed_Block0364)  # ptrarg $F1 of the call at C6:657B
-C6:6659 .loword(RippleRing_Start)  # ptrimm, trace.txt:8
+C6:6659 .loword(RippleRing_Start)  # ptrimm, trace.txt:9
 C6:6A37 ^Packed_Block0340  # ptrarg bank (DMA source bank register) of the call at C6:6A49
 C6:6A3B .loword(Packed_Block0340)  # ptrarg $F1 of the call at C6:6A49
 C6:6AA7 .loword(Block0340_Sprites)  # ptr24 low word to C6:6AA7, used by [$0010]
 C6:6AAC ^Block0340_Sprites  # ptr24 bank byte of the pointer at C6:6AA7
 C6:6C36 .loword(PictureBlock_Sprites)  # ptr24 low word to C6:6C36, used by [$0010]
 C6:6C3B ^PictureBlock_Sprites  # ptr24 bank byte of the pointer at C6:6C36
-C6:C2E9 .loword(Flight_HeroSprites)  # ptrimm, trace.txt:11
-C6:C2F8 .loword(Flight_Member2Sprites)  # ptrimm, trace.txt:12
-C6:C307 .loword(Flight_Member4Sprites)  # ptrimm, trace.txt:13
+C6:C2E9 .loword(Flight_HeroSprites)  # ptrimm, trace.txt:12
+C6:C2F8 .loword(Flight_Member2Sprites)  # ptrimm, trace.txt:13
+C6:C307 .loword(Flight_Member4Sprites)  # ptrimm, trace.txt:14
 C6:C316 .loword(Flight_Member6Sprites)  # ptr24 low word to C6:C316, used by [$0010]
 C6:C364 ^Flight_Member6Sprites  # ptr24 bank byte of the pointer at C6:C316

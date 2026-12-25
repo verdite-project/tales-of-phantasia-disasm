@@ -143,6 +143,5 @@ C6:F891  table  data_C6F891
 
 # Small tables of colour mathematics that no address in the ROM leads to
 CA:A67E  raw    ColourLines_LessFront
-CA:A687  raw    ColourLines_HalfOutside
 CA:A68B  raw    ColourLines_HalfAllOutside
 CA:A68F  raw    ColourLines_MoreOutside

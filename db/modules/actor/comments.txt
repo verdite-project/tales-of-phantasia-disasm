@@ -10,8 +10,8 @@ C6:00DC head another kind. Does nothing when no record is free. The callers in t
 C6:00DC head parameters of the behaviour in $24 to $2E. Called with jsl. In: $00 = behaviour, $03 = direction, $04 = picture,
 C6:00DC head $05 = kind of steps, $06 = speed (64ths of a pixel), $07 = number, $FF for none, $08 and $0A = place, $FFFF for
 C6:00DC head that of the player, $88 = start routine or 0; DB = $7E; D = 0, 16-bit index registers, any width of A. Out: $30
-C6:00DC head = record, if there is a start routine. Clobbers A, DB, $20-$22, $30-$31 and what the start routine clobbers;
-C6:00DC head keeps X, Y and all flags.
+C6:00DC head = record, if there is a start routine. Clobbers A, $20-$22, $30-$31 and what the start routine clobbers; keeps
+C6:00DC head X, Y, DB and all flags.
 C6:01DB head Behaviour $01, a white bird that walks about. $24 = frames until it flies off, 0 for never. In: X = record, $03
 C6:01DB head = direction, $24 as told; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
 C6:01DB head Clobbers A; keeps X, Y and DB.
@@ -29,15 +29,15 @@ C6:02CB head Behaviour $03, a weathercock with a propeller. In: X = record; DB =
 C6:02CB head Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:02EA head Draws the cock, turned as the wind blows (7E:142D, now and then a direction beside it by chance), and the
 C6:02EA head propeller, turned faster with the strength 7E:1430. The step of behaviour $03. In: X = record; DB = $7E, D = 0,
-C6:02EA head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00-$0A, $0C, $0E-$17, $1E,
-C6:02EA head $20-$2C, $2E-$31, $85, $88-$89; keeps DB.
+C6:02EA head 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00-$0A, $0C, $0E-$17,
+C6:02EA head $1E, $20-$2C, $2E-$31, $85, $88-$89; keeps DB.
 C6:03B3 head Behaviour $04, a duck. With $24 not 0 it swims: hidden under a ripple until it dives. In: X = record, $03 =
 C6:03B3 head direction, $24 as told; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers
 C6:03B3 head A, $85; keeps X, Y and DB.
 C6:03DC head Walks faster and slower in turn; after some steps by chance it dives (steps 6) with a noise and a ring of
 C6:03DC head ripples (behaviour 5). The step of behaviour $04. In: X = record; DB = $7E, D = 0, 16-bit index registers, any
-C6:03DC head width of A. Out: A is 8 bits wide. Clobbers A, DB, $00-$01, $03-$05, $07-$0B, $20-$24, $26, $30-$31, $34-$38,
-C6:03DC head $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $85, $88-$89, $E7, $E9, $EB-$EC; keeps X and Y.
+C6:03DC head width of A. Out: A is 8 bits wide. Clobbers A, $00-$01, $03-$05, $07-$0B, $20-$24, $26, $30-$31, $34-$38,
+C6:03DC head $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $85, $88-$89, $E7, $E9, $EB-$EC; keeps X, Y and DB.
 C6:04CA head Behaviour $05, ripples that spread, 14 poses. $24 = how often the first six come again, $FF for ever; $26 =
 C6:04CA head priority. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A.
 C6:04CA head Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
@@ -53,18 +53,18 @@ C6:058B head what it does below: 0 a ripple, 1 a splash; $2A = pause, $2C and $2
 C6:058B head record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits
 C6:058B head wide. Clobbers A; keeps X, Y and DB.
 C6:05C9 head State $26: 0 waits, 1 falls faster and faster, lands higher on the player's head, 2 the splash. The step of
-C6:05C9 head behaviour $07. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide.
-C6:05C9 head Clobbers A, DB, $00, $03-$05, $07-$0B, $20-$22, $24-$27, $30-$31, $88-$89; keeps X and Y.
+C6:05C9 head behaviour $07. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits
+C6:05C9 head wide. Clobbers A, $00, $03-$05, $07-$0B, $20-$22, $24-$27, $30-$31, $88-$89; keeps X, Y and DB.
 C6:0718 head Makes a ripple (behaviour 6) with the picture $64. Called with jsl. In: $08 and $0A = place, $24 = priority, $26
 C6:0718 head = frames for each pose; DB = $7E; D = 0, 16-bit index registers, any width of A. Out: $30 = record. Clobbers A,
-C6:0718 head DB, $00, $03-$05, $07, $20-$22, $30-$31, $88-$89; keeps X, Y and all flags.
+C6:0718 head $00, $03-$05, $07, $20-$22, $30-$31, $88-$89; keeps X, Y, DB and all flags.
 C6:073A head Behaviour $08, a butterfly in a rectangle of cells. $24, $25 = column and row of the upper left cell, $26, $27 =
 C6:073A head the lower right one, $28, $2A, $2C, $2E = the metatiles of the ground on which it sits down. In: X = record, its
 C6:073A head parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
 C6:073A head Clobbers A; keeps X, Y and DB.
 C6:077B head Goes up and down by chance, turns at the edges (Butterfly_Edges), and sits for a while on one of its metatiles;
 C6:077B head then it does not move. The step of behaviour $08. In: X = record; DB = $7E, D = 0, 16-bit index registers, any
-C6:077B head width of A. Out: A is 8 bits wide. Clobbers A, $00-$03, $85, $88-$89; keeps X, Y and DB.
+C6:077B head width of A. Out: A is 8 or 16 bits wide. Clobbers A, $00-$03, $85, $88-$89; keeps X, Y and DB.
 C6:08A2 head By direction: whether the edge is reached.
 C6:08AA head Turns down at the upper edge. In: X = record, $02 = row, 8-bit A, DB = $7E; D = 0, 16-bit index registers.
 C6:08AA head Clobbers A; keeps X, Y, DB and all flags.
@@ -78,8 +78,8 @@ C6:08DC head Behaviour $09, a thing that falls down and hops to the side; no scr
 C6:08DC head before; the number is kept back until it lies. In: X = record, its parameters from $24 on; DB = $7E, D = 0,
 C6:08DC head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:0901 head State $23: 1 falls, 2 rolls in arcs of 32 frames to the side that is free, 3 lies and can be spoken to. The step
-C6:0901 head of behaviour $09. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
-C6:0901 head wide. Clobbers A, Y, $00-$01, $20-$28, $2E, $30, $88-$89; keeps X and DB.
+C6:0901 head of behaviour $09. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16
+C6:0901 head bits wide. Clobbers A, Y, $00-$01, $20-$28, $2E, $30, $88-$89; keeps X and DB.
 C6:09F6 head Heights of the arc of Faller_Run, 32 frames.
 C6:0A16 head Behaviour $0A as script command $14 makes it: a chest that can be opened. $0C = number of its flag, $0E = thing.
 C6:0A16 head In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A;
@@ -97,7 +97,8 @@ C6:0B64 head Behaviour $0B, a dog that falls asleep on its way unless $24 is 0. 
 C6:0B64 head DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $85; keeps X, Y and
 C6:0B64 head DB.
 C6:0B7B head State $27: 0 walks, 1 and 3 sits, 2 sleeps, for a time by chance. The step of behaviour $0B. In: X = record; DB
-C6:0B7B head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $85; keeps X, Y and DB.
+C6:0B7B head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $85; keeps X, Y
+C6:0B7B head and DB.
 C6:0C3B head Behaviour $0C, a thing that a person holds or wears. $24 = number of the person, $26 = distance before the
 C6:0C3B head person, $28 = to the side, $2A = height, $2C = 0 the pose is the direction, else fixed as seen from the front,
 C6:0C3B head $2E = added to the depth. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers,
@@ -107,13 +108,13 @@ C6:0C78 head $0C. In: X = record; DB = $7E, D = 0, 16-bit index registers, any w
 C6:0C78 head DB and all flags.
 C6:0CD7 head Routines of Held_Run by direction.
 C6:0CDF head Place of the thing for a person that looks up. In: X = record, Y = record of the person, 16-bit A, DB = $7E;
-C6:0CDF head 16-bit index registers. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:0CDF head 16-bit index registers. Out: A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:0D11 head For a person that looks down. In: X = record, Y = record of the person, 16-bit A, DB = $7E; 16-bit index
-C6:0D11 head registers. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:0D11 head registers. Out: A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:0D43 head For a person that looks to the left. In: X = record, Y = record of the person, 16-bit A, DB = $7E; 16-bit index
-C6:0D43 head registers. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:0D43 head registers. Out: A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:0D75 head For a person that looks to the right. In: X = record, Y = record of the person, 16-bit A, DB = $7E; 16-bit index
-C6:0D75 head registers. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:0D75 head registers. Out: A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:0DA7 head Behaviour $0D, a balloon over a person. $24 = number of the person, $26 = kind, 0 to 18, $28 = frames that it
 C6:0DA7 head stays, 0 for ever; $2A and $2C = moved by so much. In: X = record, its parameters from $24 on; DB = $7E, D = 0,
 C6:0DA7 head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $88-$89; keeps X, Y and DB.
@@ -122,8 +123,8 @@ C6:0E3D head Pose $18, else as Balloon_StartGrowing. In: X = record, 8-bit A, DB
 C6:0E3D head keeps X, Y, DB and all flags.
 C6:0E42 head The balloon grows out of nothing (bit 7 of stepFlags). In: X = record, 8-bit A, DB = $7E; 16-bit index
 C6:0E42 head registers. Clobbers A; keeps X, Y, DB and all flags.
-C6:0E53 head The first pose of kind 8; it does not grow, as all that follow. In: X = record, 8-bit A, DB = $7E; 16-bit index
-C6:0E53 head registers. Clobbers A; keeps X, Y, DB and all flags.
+C6:0E53 head The first pose of kind 8; it does not grow, and neither do kinds 9 and 12 to 18. In: X = record, 8-bit A, DB =
+C6:0E53 head $7E; 16-bit index registers. Clobbers A; keeps X, Y, DB and all flags.
 C6:0E59 head The first pose of kind 9. In: X = record, 8-bit A, DB = $7E; 16-bit index registers. Clobbers A; keeps X, Y, DB
 C6:0E59 head and all flags.
 C6:0E5F head The first pose of kind 12. In: X = record, 8-bit A, DB = $7E; 16-bit index registers. Clobbers A; keeps X, Y, DB
@@ -142,7 +143,7 @@ C6:0E83 head The first pose of kind 18. In: X = record, 8-bit A, DB = $7E; 16-bi
 C6:0E83 head and all flags.
 C6:0E89 head Puts the balloon above its person, calls the routine of its kind (Balloon_Kinds), and counts its time once it
 C6:0E89 head has grown. The step of behaviour $0D. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A.
-C6:0E89 head Out: A is 8 bits wide. Clobbers A, X, Y, $00-$0A, $0C, $0E-$17, $1E, $20-$2C, $2E-$31, $88-$89; keeps DB.
+C6:0E89 head Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00-$0A, $0C, $0E-$17, $1E, $20-$2C, $2E-$31, $88-$89; keeps DB.
 C6:0EE7 head A step of the growing by Balloon_Scales. In: X = record, DB = $7E; 16-bit index registers, any width of A.
 C6:0EE7 head Clobbers A; keeps X, Y, DB and all flags.
 C6:0F0C head Draws the empty balloon (pose $1D), so that only the sign on it is left to the caller's object. In: X = record,
@@ -202,19 +203,20 @@ C6:128F head $28 = what it does below: 0 ends, 1 lies, else floats on water for 
 C6:128F head record, 1 or 2 a small sprite of its own; $2C = the metatile that is water. In: X = record, its parameters from
 C6:128F head $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, $85; keeps
 C6:128F head X, Y and DB.
-C6:130C head Falls by $25 less in each frame, with the speed to the side of a swing; in water it makes ripples and blinks
-C6:130C head before it ends. With a small shadow. The step of behaviour $0E. In: X = record; DB = $7E, D = 0, 16-bit index
-C6:130C head registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y, DB, $00-$01, $03-$05, $07-$0B, $20-$27,
-C6:130C head $30-$31, $88-$89; keeps X.
-C6:1553 head Behaviour $0F, a door that opens or closes. $24 = 1 the narrow one of the map, else the wide one; $26 = 0 opens,
-C6:1553 head else closes; $28 = 0 goes to the other state and stays there, else goes back again. In: X = record, its
-C6:1553 head parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
-C6:1553 head Clobbers A, $00-$01, $20-$23, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9, $EB-$EC;
-C6:1553 head keeps X, Y and DB.
-C6:15C5 head A pose for each 3 frames; at the end the cells of the map are changed (C4:3FC1) and the record is free. The step
-C6:15C5 head of behaviour $0F. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
-C6:15C5 head wide. Clobbers A, $00-$01, $20-$23, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9,
-C6:15C5 head $EB-$EC; keeps X, Y and DB.
+C6:130C head Falls by $2B, which gets smaller by $31 in each frame until the next swing begins, with the speed to the side of
+C6:130C head the swing; in water it makes ripples and blinks before it ends. With a small shadow. The step of behaviour $0E.
+C6:130C head In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers
+C6:130C head A, Y, $00-$01, $03-$05, $07-$0B, $20-$27, $30-$31, $88-$89; keeps X and DB.
+C6:1553 head Behaviour $0F, a door that opens. $24 = 1 the narrow one of the map, else the wide one; $26 = 0 it is shut at
+C6:1553 head first and its noise is played at once (C4:3FC1), else it is open at first; $28 not 0: a shut one stays shut. A
+C6:1553 head script that sets $1E to 3 then makes it close. In: X = record, its parameters from $24 on; DB = $7E, D = 0,
+C6:1553 head 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $00-$01, $20-$23, $34-$38,
+C6:1553 head $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps X, Y and DB.
+C6:15C5 head A pose for each 3 frames until it is open; there it stops, sets bit 1 of $1D, and waits with $1E = 0. With bit 2
+C6:15C5 head of $1D it stops so while it is shut. When a script sets $1E to 3 it closes, with the noise in front of the first
+C6:15C5 head step, and the record is free when it is shut. The step of behaviour $0F. In: X = record; DB = $7E, D = 0, 16-bit
+C6:15C5 head index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $00-$01, $20-$23, $34-$38, $3A-$43, $4A-$4E,
+C6:15C5 head $51, $56-$57, $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps X, Y and DB.
 C6:1624 head Behaviour $10, something that glints, 4 poses. In: X = record; DB = $7E, 16-bit index registers, any width of A.
 C6:1624 head Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1634 head The poses, 4 frames each, once in 256 frames. The step of behaviour $10. In: X = record; DB = $7E, 16-bit index
@@ -222,9 +224,9 @@ C6:1634 head registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps
 C6:1662 head Behaviour $11, a floating thing. $24 = drawFlags, $26 = 0 it grows and shrinks in turn, $28 = 0 two poses in
 C6:1662 head turn. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out:
 C6:1662 head A is 16 bits wide. Clobbers A; keeps X, Y and DB.
-C6:1694 head Floats up and down by Pulsing_Offsets; with $29 not 0 it is pressed flat, and ends with the flash of C4:42A6.
+C6:1694 head Floats up and down by Pulsing_Offsets; with $29 not 0 it is pressed flat, and ends with eight sparks (C4:42A6).
 C6:1694 head The step of behaviour $11. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8
-C6:1694 head bits wide. Clobbers A, Y, $00, $12-$13, $20-$23; keeps X and DB.
+C6:1694 head or 16 bits wide. Clobbers A, Y, $00, $12-$13, $20-$23; keeps X and DB.
 C6:1749 head What is added to the height of Pulsing_Run, 48 steps of 2 frames.
 C6:1779 head Behaviour $12, a wall that breaks, 3 poses once. In: X = record; DB = $7E, 16-bit index registers, any width of
 C6:1779 head A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
@@ -237,8 +239,8 @@ C6:17D0 head of it, and an object of kind $1B is made every 4 frames. The step o
 C6:17D0 head = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00-$0A, $0C, $0E-$17,
 C6:17D0 head $1E, $20-$2C, $2E-$31, $85, $88-$89; keeps DB.
 C6:18B2 head The object of kind $1B: a spark that rises from the place to save and swings from side to side, until it is off
-C6:18B2 head the screen or 256 pixels high. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A.
-C6:18B2 head Out: A is 16 bits wide. Clobbers A, Y, DB, $20-$23, $26-$27; keeps X.
+C6:18B2 head the screen. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16
+C6:18B2 head bits wide. Clobbers A, Y, DB, $20-$23, $26-$27; keeps X.
 C6:1928 head Behaviour $14, somebody who practises with a sword. $24 = 0 to one side, else to the other. In: X = record, its
 C6:1928 head parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers
 C6:1928 head A; keeps X, Y and DB.
@@ -253,8 +255,8 @@ C6:1A25 head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clob
 C6:1A38 head Sets the pose again. The step of behaviour $16. In: X = record; DB = $7E, 16-bit index registers, any width of
 C6:1A38 head A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1A41 head Behaviour $17, a big figure that walks on the spot; it makes an object of kind $1F (C4:4F51) that knows it. In:
-C6:1A41 head X = record; DB = $7E, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y; keeps
-C6:1A41 head DB.
+C6:1A41 head X = record; DB = $7E, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y;
+C6:1A41 head keeps DB.
 C6:1A81 head Four poses, 6 frames each. The step of behaviour $17. In: X = record; DB = $7E, 16-bit index registers, any
 C6:1A81 head width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1AA5 head Behaviour $18, a block that the player pushes and pulls. $24 = pose. In: X = record, its parameters from $24 on;
@@ -262,16 +264,16 @@ C6:1AA5 head DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 
 C6:1AC3 head State $1D: 0 waits until the player stands behind it and presses the button for yes; 1 held, 2 moved together
 C6:1AC3 head with the player, with only the buttons of that direction left (7E:145E); 3 and more, set by the events of zones:
 C6:1AC3 head ends, or 4 stays as behaviour $16. The step of behaviour $18. In: X = record; DB = $7E, D = 0, 16-bit index
-C6:1AC3 head registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y, $20-$2E, $30, $88-$89; keeps X and DB.
+C6:1AC3 head registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y, $20-$2E, $30, $88-$89; keeps X and DB.
 C6:1C2D head By direction of the player: whether he pulls.
 C6:1C35 head The button down for a player who looks up. In: X = record, 16-bit A, DB = $7E; D = 0, 16-bit index registers.
-C6:1C35 head Out: $23 of the record = 1 if so; A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:1C35 head Out: $23 of the record = 1 if so; A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1C44 head The button to the left for one who looks to the right. In: X = record, 16-bit A, DB = $7E; D = 0, 16-bit index
-C6:1C44 head registers. Out: $23 of the record = 1 if so; A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:1C44 head registers. Out: $23 of the record = 1 if so; A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1C53 head The button up for one who looks down. In: X = record, 16-bit A, DB = $7E; D = 0, 16-bit index registers. Out:
-C6:1C53 head $23 of the record = 1 if so; A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:1C53 head $23 of the record = 1 if so; A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1C62 head The button to the right for one who looks to the left. In: X = record, 16-bit A, DB = $7E; D = 0, 16-bit index
-C6:1C62 head registers. Out: $23 of the record = 1 if so; A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:1C62 head registers. Out: $23 of the record = 1 if so; A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1C71 head By direction of the player: whether he stands behind the block.
 C6:1C79 head The player looks up at the block: $1F, $21 = place of the block from the player, 7E:145E = the buttons that do
 C6:1C79 head not count. In: X = record, 16-bit A, DB = $7E; 16-bit index registers. Out: carry clear if so. Clobbers A; keeps
@@ -286,7 +288,7 @@ C6:1D2A head Behaviour $19, a line from a person to two points; no script uses i
 C6:1D2A head $2A, $2C = the points. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any
 C6:1D2A head width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:1D55 head Draws the line to the first of the points that is less than 64 pixels away: the angle from C3:E3DB chooses one
-C6:1D55 head of 36 routines (Rope_Sectors). The step of behaviour $19. In: X = record; DB = $7E, D = 0, 16-bit index
+C6:1D55 head of 16 routines (Rope_Sectors). The step of behaviour $19. In: X = record; DB = $7E, D = 0, 16-bit index
 C6:1D55 head registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y, $00-$0F, $20-$30, $88-$89; keeps X and DB.
 C6:1DF5 head A small sprite of 16x16. In: A = tile word, 16 bits; $20 and $22 = place, $26 = depth, $30 = bits for the high
 C6:1DF5 head byte of the tile word; D = 0, 16-bit index registers, 16-bit A. Clobbers A, Y, $21-$23, $27; keeps X, DB and all
@@ -330,11 +332,11 @@ C6:2294 head 0 always, else only from speed $200 on. In: X = record, its paramet
 C6:2294 head index registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y; keeps X and DB.
 C6:22DA head Every 16 pixels of the person's way a puff: its own picture first, then a new object (behaviour $1B) while that
 C6:22DA head is still shown. The step of behaviour $1A. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of
-C6:22DA head A. Out: A is 8 bits wide. Clobbers A, Y, DB, $00-$01, $03-$05, $07-$0B, $20-$22, $24-$26, $30-$31, $88-$89;
-C6:22DA head keeps X.
+C6:22DA head A. Out: A is 8 bits wide. Clobbers A, Y, $00-$01, $03-$05, $07-$0B, $20-$22, $24-$26, $30-$31, $88-$89; keeps X
+C6:22DA head and DB.
 C6:2388 head Makes a puff (behaviour $1B) with the picture $71. In: $08 and $0A = place, $24 = record of a person or 0, $26 =
-C6:2388 head depth; DB = $7E; D = 0, 16-bit index registers, any width of A. Out: $30 = record. Clobbers A, Y, DB, $00,
-C6:2388 head $03-$05, $07, $20-$22, $30-$31, $88-$89; keeps X and all flags.
+C6:2388 head depth; DB = $7E; D = 0, 16-bit index registers, any width of A. Out: $30 = record. Clobbers A, Y, $00, $03-$05,
+C6:2388 head $07, $20-$22, $30-$31, $88-$89; keeps X, DB and all flags.
 C6:23A8 head Behaviour $1B, a puff of dust, made by code only. $24 = record whose place it takes, or 0, $26 = depth. In: X =
 C6:23A8 head record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits
 C6:23A8 head wide. Clobbers A, Y; keeps X and DB.
@@ -348,7 +350,7 @@ C6:2405 head index registers, any width of A. Out: A is 16 bits wide. Clobbers A
 C6:2448 head Behaviour $1D, a flame that falls. $24 = y at which it ends. In: X = record, its parameters from $24 on; DB =
 C6:2448 head $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:246C head 6 pixels in each frame, two poses. The step of behaviour $1D. In: X = record; DB = $7E, 16-bit index registers,
-C6:246C head any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:246C head any width of A. Out: A is 8 or 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:248E head Behaviour $1E, an open door of the map, an object of kind 8 (C4:3F3A). $24 = 0 the narrow one, else the wide
 C6:248E head one; $26 = goes to $21 of the record. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index
 C6:248E head registers, any width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
@@ -389,8 +391,8 @@ C6:28CB head The way of the second, 23 steps.
 C6:2955 head Behaviour $25, a person that makes ripples; nothing to begin. In: X = record; any width of A. Keeps A, X, Y, DB
 C6:2955 head and all flags.
 C6:2956 head While it walks a ripple every 32 frames. The step of behaviour $25. In: X = record; DB = $7E, D = 0, 16-bit
-C6:2956 head index registers, any width of A. Out: A is 16 bits wide. Clobbers A, DB, $00, $03-$05, $07-$0B, $20-$22,
-C6:2956 head $24-$27, $30-$31, $88-$89; keeps X and Y.
+C6:2956 head index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $00, $03-$05, $07-$0B, $20-$22,
+C6:2956 head $24-$27, $30-$31, $88-$89; keeps X, Y and DB.
 C6:2985 head Behaviour $26, an insect that flies at height 32 and goes everywhere. In: X = record; DB = $7E, 16-bit index
 C6:2985 head registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:29A2 head Pose by direction, two in turn, 2 frames each. The step of behaviour $26. In: X = record; DB = $7E, D = 0,
@@ -402,18 +404,18 @@ C6:29EB head Compares 7E:1473, which the song sets, with the next time, and chan
 C6:29EB head step of behaviour $27. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
 C6:29EB head wide. Clobbers A, Y, $10-$11; keeps X and DB.
 C6:2A47 head Behaviour $29, a thing thrown up that falls down again. $24 = speed up, 256 for a pixel, $26 = height: with 0
-C6:2A47 head its place moves, else only the height, and it ends on the ground; $28 = depth or 0, $2A = priority. In: X =
-C6:2A47 head record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
-C6:2A47 head wide. Clobbers A; keeps X, Y and DB.
+C6:2A47 head its place moves until it is off the screen, else only the height falls, and it stays on the ground; $28 = depth
+C6:2A47 head or 0, $2A = priority. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any
+C6:2A47 head width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:2A8A head Moves it, 48 faster downwards in each frame. The step of behaviour $29. In: X = record; DB = $7E, D = 0, 16-bit
-C6:2A8A head index registers, any width of A. Out: A is 16 bits wide. Clobbers A, $00-$01, $20-$23; keeps X, Y and DB.
+C6:2A8A head index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $00-$01, $20-$23; keeps X, Y and DB.
 C6:2AF8 head Behaviour $2A, the picture of a person in a mirror wall, as an object. $24 = number of the person, $26 and $28 =
 C6:2AF8 head moved by so much, $2A = height. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index
 C6:2AF8 head registers, any width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:2B30 head Shown, in every other frame, only while the person stands before a mirror wall (kind of ground 4);
 C6:2B30 head Ground_PlaceMirrorImage gives the place, Object_FloatHeights the height. The step of behaviour $2A. In: X =
-C6:2B30 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y, $00-$01,
-C6:2B30 head $20-$23; keeps X and DB.
+C6:2B30 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y,
+C6:2B30 head $00-$01, $20-$23; keeps X and DB.
 C6:2BE0 head Behaviour $2B, 3, 2, 1 before a race. In: X = record; DB = $7E, 16-bit index registers, any width of A. Out: A
 C6:2BE0 head is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:2C08 head Three numbers for a second each, with a noise, and the start: then the script variable at scriptR + 6 is 1. The
@@ -425,8 +427,8 @@ C6:2C95 head rows, $28 = palette. In: X = record, its parameters from $24 on; DB
 C6:2C95 head width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:2CBC head Two sprites in each row, half the length apart, that go along 8 pixels in each frame, and from side to side by
 C6:2CBC head Jet_Offsets. Set $27 to end it: a row less every 8 frames. The step of behaviour $28. In: X = record; DB = $7E,
-C6:2CBC head D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y, $00-$09, $0C-$0F, $20-$23;
-C6:2CBC head keeps X and DB.
+C6:2CBC head D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y, $00-$09, $0C-$0F,
+C6:2CBC head $20-$23; keeps X and DB.
 C6:2F16 head Tile word, depth and flags of a sprite: behind or before by the half of the swing. In: Y = place in
 C6:2F16 head smallSprites, $04 = row, $06 = offset in Jet_Offsets, $0E = palette for the tile word; DB = $7E; D = 0, 16-bit
 C6:2F16 head index registers, any width of A. Out: Y = the next place. Clobbers A, X; keeps DB and all flags.
@@ -442,16 +444,16 @@ C6:305F head Behaviour $2D: nothing to see. In: X = record; DB = $7E, 16-bit ind
 C6:305F head bits wide. Clobbers A; keeps X, Y and DB.
 C6:3067 head While a direction is held the party loses life (Ground_HurtParty) every 16 frames where the third layer is not
 C6:3067 head empty. The step of behaviour $2D. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out:
-C6:3067 head A is 8 bits wide. Clobbers A, X, $00-$01, $20-$21, $2E-$2F, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61,
-C6:3067 head $64-$67, $DA, $E7, $E9, $EB-$EC; keeps Y and DB.
+C6:3067 head A is 8 or 16 bits wide. Clobbers A, X, $00-$01, $20-$21, $2E-$2F, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57,
+C6:3067 head $5E-$61, $64-$67, $DA, $E7, $E9, $EB-$EC; keeps Y and DB.
 C6:30CC head Behaviour $2E, four columns that shoot up one after the other. $24 = depth. Loads Packed_Block0211 to VRAM
 C6:30CC head $6800. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out:
 C6:30CC head A is 16 bits wide. Clobbers A, X, Y, $00-$01, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$6D,
 C6:30CC head $7B-$80, $E7, $E9, $EB-$EC, $F1-$F6; keeps DB.
 C6:3132 head Raises the columns faster and faster, then four poses of 10 frames, with puffs (behaviour $1B) by chance; ends
 C6:3132 head when all four are through. The step of behaviour $2E. In: X = record; DB = $7E, D = 0, 16-bit index registers,
-C6:3132 head any width of A. Out: A is 8 bits wide. Clobbers A, Y, DB, $00-$05, $07-$0B, $20-$25, $30-$31, $85, $88-$89;
-C6:3132 head keeps X.
+C6:3132 head any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y, $00-$05, $07-$0B, $20-$25, $30-$31, $85, $88-$89;
+C6:3132 head keeps X and DB.
 C6:3251 head Behaviour $2F, a light that gathers and bursts. $24 = kind of the figure that C0:AF5B makes. In: X = record, its
 C6:3251 head parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers
 C6:3251 head A; keeps X, Y and DB.
@@ -466,13 +468,13 @@ C6:33D4 head $5E-$61, $64-$67, $DA, $E7, $E9, $EB-$EC; keeps X, Y and DB.
 C6:3473 head State $22: 0 grows to 24 pixels, 1 stays 360 frames, 2 shrinks and sets the registers back. A triangle, another
 C6:3473 head and a band of both in turn, as window by HDMA channel 3. While an effect of the script waits effectScriptState
 C6:3473 head becomes 2 when it is full. The step of behaviour $30. In: X = record; DB = $7E, D = 0, 16-bit index registers,
-C6:3473 head any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00-$09, $10-$17, $1A-$31, $5E, $88-$8A, $92, $DA;
-C6:3473 head keeps DB.
+C6:3473 head any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00-$09, $10-$17, $1A-$31, $5E, $88-$8A, $92,
+C6:3473 head $DA; keeps DB.
 C6:3641 head Behaviour $31, the feet of a person in the third layer. $24 = number of the person. In: X = record, its
 C6:3641 head parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
 C6:3641 head Clobbers A; keeps X, Y and DB.
 C6:3658 head Two small sprites at the feet while the third layer is not empty there. The step of behaviour $31. In: X =
-C6:3658 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y,
+C6:3658 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y,
 C6:3658 head $10-$11, $20-$23; keeps DB.
 C6:36EF head Behaviour $32, a big arrow in the direction of the object. In: X = record; DB = $7E, 16-bit index registers, any
 C6:36EF head width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
@@ -481,32 +483,33 @@ C6:36F7 head 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. 
 C6:36F7 head keeps DB.
 C6:37A1 head Six tile words for each direction.
 C6:37D1 head Behaviour $33: the colours become half as bright, and two lights turn. Another object fades (kind $19), with a
-C6:37D1 head noise. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers
-C6:37D1 head A, X, $00-$01, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps Y and DB.
+C6:37D1 head noise. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide.
+C6:37D1 head Clobbers A, X, $00-$01, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps Y
+C6:37D1 head and DB.
 C6:3827 head State $1D: 0 the lights come down from above to the place, 1 they stay there until an event changes the state,
-C6:3827 head else back up; then the colours of the map come back. The lights lose sparks (Spark_Create). The step of
-C6:3827 head behaviour $33. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide.
-C6:3827 head Clobbers A, X, Y, $00-$03, $10-$12, $20-$23, $5E, $85; keeps DB.
+C6:3827 head else back up; then the colours of the map come back. The lights lose sparks (ZigzagSpark_Create). The step of
+C6:3827 head behaviour $33. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits
+C6:3827 head wide. Clobbers A, X, Y, $00-$03, $10-$12, $20-$23, $5E, $85; keeps DB.
 C6:3967 head The object of kind $3F: a spark that falls from a place and goes to one side and the other in turn, in 30
-C6:3967 head frames. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
-C6:3967 head Clobbers A, Y, DB, $85; keeps X.
+C6:3967 head frames. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits
+C6:3967 head wide. Clobbers A, Y, DB, $85; keeps X.
 C6:39E4 head Makes a spark. In: $20 and $21 = place on the screen, DB = $7E; D = 0, 16-bit index registers, any width of A.
 C6:39E4 head Clobbers A, X, $85; keeps Y, DB and all flags.
-C6:3A21 head Behaviour $34, a sign that shrinks to its size and then sinks out of the picture. $24 = pose, $26 = frames that
-C6:3A21 head it stays. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A.
-C6:3A21 head Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
+C6:3A21 head Behaviour $34, a sign that grows from a quarter of its height to all of it and then rises out of the picture.
+C6:3A21 head $24 = pose, $26 = frames that it stays. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit
+C6:3A21 head index registers, any width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:3A58 head State $1D: 0 the scale goes from 1024 to 256, 1 stays, 2 rises off the screen and loses sparks. The step of
-C6:3A58 head behaviour $34. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide.
-C6:3A58 head Clobbers A, $20-$23, $85; keeps X, Y and DB.
+C6:3A58 head behaviour $34. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits
+C6:3A58 head wide. Clobbers A, $20-$23, $85; keeps X, Y and DB.
 C6:3AC4 head Behaviour $35, three triangles of light that make a star. $24 = for CGADSUB, $26 = colour, $28 = size, $2A =
 C6:3AC4 head frames that it stays. Makes three tables for a window at 7E:6180, 924B and 9A4B. In: X = record, its parameters
 C6:3AC4 head from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y,
-C6:3AC4 head DB, $00-$01, $04-$05, $10-$13, $16-$17, $1A-$31, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67,
-C6:3AC4 head $88-$8A, $E7, $E9, $EB-$EC.
+C6:3AC4 head $00-$01, $04-$05, $10-$13, $16-$17, $1A-$31, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $88-$8A,
+C6:3AC4 head $E7, $E9, $EB-$EC; keeps DB.
 C6:3CCD head A table in turn by HDMA channel 1. State $20: 0 the light comes a step in 2 frames, 1 stays, 2 goes, sets the
 C6:3CCD head registers back and tells the script (effectScriptState). The step of behaviour $35. In: X = record; DB = $7E, D
-C6:3CCD head = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y, $00, $5E, $92; keeps X and
-C6:3CCD head DB.
+C6:3CCD head = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y, $00, $5E, $92; keeps X
+C6:3CCD head and DB.
 C6:3DF5 head Behaviour $36, a person that floats. $24 = height. In: X = record, its parameters from $24 on; DB = $7E, D = 0,
 C6:3DF5 head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:3E08 head The height by Object_FloatHeights; the pose is the direction. The step of behaviour $36. In: X = record; DB =
@@ -543,7 +546,8 @@ C6:432A head ahead, $2A = speed up, $2C = priority, $2E = bits: 0 bounces once, 
 C6:432A head record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
 C6:432A head wide. Clobbers A, Y; keeps X and DB.
 C6:4380 head Flies in an arc in its direction, 32 less up in each frame. The step of behaviour $3A. In: X = record; DB = $7E,
-C6:4380 head D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $88-$89; keeps X, Y and DB.
+C6:4380 head D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $88-$89; keeps X, Y and
+C6:4380 head DB.
 C6:43FB head Routines of Tossed_Run by direction.
 C6:4403 head A step up by the speed $1D. In: X = record, 16-bit A, DB = $7E; 16-bit index registers. Out: A is 8 bits wide.
 C6:4403 head Clobbers A; keeps X, Y and DB.
@@ -557,16 +561,16 @@ C6:4457 head Behaviour $3B, the other player of a game in which each takes one t
 C6:4457 head number of things, $26 = how well he plays, 0 to 2, $28 = 1 he begins. The variable at scriptR + 6 tells the
 C6:4457 head result. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A.
 C6:4457 head Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
-C6:4482 head After the player has taken some ($1D, set by the script), or at the beginning: takes a number by chance or one,
-C6:4482 head or the rest by 4, less one. scriptR + 6 = 1 when the player took the last one, 2 when he did himself. The step
-C6:4482 head of behaviour $3B. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
-C6:4482 head wide. Clobbers A, $85; keeps X, Y and DB.
+C6:4482 head After the player has taken some ($1D, set by the script), or at the beginning: takes one by chance, else as many
+C6:4482 head as leave a number that is 1 more than a multiple of 4 (one if there are such already). scriptR + 6 = 1 when the
+C6:4482 head player took the last one, 2 when he did himself. The step of behaviour $3B. In: X = record; DB = $7E, D = 0,
+C6:4482 head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $85; keeps X, Y and DB.
 C6:44D3 head Behaviour $3C, seconds that run down over the player. $24 = seconds. In: X = record, its parameters from $24 on;
 C6:44D3 head DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:44E5 head Draws the number, with a noise each second, another in the last three; at the end it presses the button for yes.
 C6:44E5 head The step of behaviour $3C. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8
-C6:44E5 head bits wide. Clobbers A, Y, $00-$01, $04-$06, $10-$11, $20-$23, $26-$28, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57,
-C6:44E5 head $5E-$61, $64-$67, $A2-$A3, $E7, $E9, $EB-$EC; keeps X and DB.
+C6:44E5 head or 16 bits wide. Clobbers A, Y, $00-$01, $04-$06, $10-$11, $20-$23, $26-$28, $34-$38, $3A-$43, $4A-$4E, $51,
+C6:44E5 head $56-$57, $5E-$61, $64-$67, $A2-$A3, $E7, $E9, $EB-$EC; keeps X and DB.
 C6:4558 head Draws a number of up to three digits with small sprites, without zeros in front. Called with jsl. In: $28 =
 C6:4558 head number, 8 bits, $20 and $21 = place on the screen; DB = $7E; D = 0, 16-bit index registers, any width of A.
 C6:4558 head Clobbers A, X, Y, $00, $04-$06, $10-$11, $20, $22-$23, $26-$28; keeps DB and all flags.
@@ -574,13 +578,13 @@ C6:45F8 head Behaviour $3D, a light that bursts out of a place, by a window and 
 C6:45F8 head $7E, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
 C6:464D head State $1D: 0 the sum of the colours grows in 9 steps, 1 a figure grows for 24 frames (tables at 7E:924B by HDMA
 C6:464D head channel 1), 2 stays, else the sum goes back. The step of behaviour $3D. In: X = record; DB = $7E, D = 0, 16-bit
-C6:464D head index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00-$0B, $10-$17, $1A-$31, $88-$8A,
-C6:464D head $92; keeps DB.
+C6:464D head index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00-$0B, $10-$17, $1A-$31,
+C6:464D head $88-$8A, $92; keeps DB.
 C6:478F head Behaviour $3E, a flame that hurts; no script uses it. In: X = record; DB = $7E, D = 0, 16-bit index registers,
 C6:478F head any width of A. Out: A is 16 bits wide. Clobbers A, $85; keeps X, Y and DB.
 C6:47AD head 4 poses of 8 frames, two sprites. When the player is less than 9 pixels away the party loses life, with a noise.
 C6:47AD head The step of behaviour $3E. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8
-C6:47AD head bits wide. Clobbers A, X, Y, $00-$03, $20-$23, $2E-$2F, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61,
+C6:47AD head or 16 bits wide. Clobbers A, X, Y, $00-$03, $20-$23, $2E-$2F, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61,
 C6:47AD head $64-$67, $DA, $E7, $E9, $EB-$EC; keeps DB.
 C6:4889 head For each pose two times: low byte of the tile word, and y.
 C6:4899 head Behaviour $3F, a glint. $24 = depth. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index
@@ -592,22 +596,23 @@ C6:48E9 head watches, $28 = 0 he starts his event when he reaches the player. In
 C6:48E9 head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:4939 head While the player is in the area the steps are 3 (follows person 0); within 16 pixels the event of his number
 C6:4939 head starts once. Else he goes back to his place and direction. Stands while a script holds the player. The step of
-C6:4939 head behaviour $40. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide.
-C6:4939 head Clobbers A, $0E, $D5-$D6; keeps X, Y and DB.
-C6:49EA head Behaviour $41, a cone of light that moves to a point of the screen. $24 and $26 = the point, $28 = colour. It
-C6:49EA head prepares HDMA channel 5 for window 2, but gives the address of the table to channel 6, here and in
-C6:49EA head Searchlight_Run (docs/actor.md, "Faults"). In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit
-C6:49EA head index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:4939 head behaviour $40. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits
+C6:4939 head wide. Clobbers A, $0E, $D5-$D6; keeps X, Y and DB.
+C6:49EA head Behaviour $41, a cone of light that moves to a point of the screen. $24 and $26 = the point, $28 = colour. For
+C6:49EA head world maps only: there hdmaTables+8 is the table of HDMA channel 5 (World_CopyFrame), which it prepares for
+C6:49EA head window 2; channel 6 gets ColourLines_HalfOutside. In: X = record, its parameters from $24 on; DB = $7E, D = 0,
+C6:49EA head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:4A94 head The colour gets brighter up to white and back, the place goes $17 pixels in each frame, and a triangle from the
-C6:4A94 head upper edge to the place is the window, by HDMA channel 5 with tables in turn at 7E:924B. The step of behaviour
-C6:4A94 head $41. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers
-C6:4A94 head A, X, Y, $00, $10-$13, $16-$17, $1A-$31, $88-$8A, $92; keeps DB.
-C6:4C00 head Behaviour $42: the colours 157, 158 and 159 glow. $24 = frames for each step, $26 = how bright. An event starts
-C6:4C00 head it by its $25, a step. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any
+C6:4A94 head upper edge to the place is the window, by HDMA channel 5 with the table 7E:924B. A second one at 7E:9A4B is
+C6:4A94 head meant to be used in turn, but bit 1 of modeFlags is changed and bit 0 looked at. The step of behaviour $41. In:
+C6:4A94 head X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y,
+C6:4A94 head $00, $10-$13, $16-$17, $1A-$31, $88-$8A, $92; keeps DB.
+C6:4C00 head Behaviour $42: the colours 29, 30 and 31 glow. $24 = frames for each step, $26 = how bright. An event starts it
+C6:4C00 head by its $25, a step. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any
 C6:4C00 head width of A. Out: A is 16 bits wide. Clobbers A, $DA; keeps X, Y and DB.
 C6:4C3F head The brightness rises by $25 up to $27, then falls; the three colours are made of it by GlowingColours_Mix, each
 C6:4C3F head darker than the one before. After a fight or a map they are set again. The step of behaviour $42. In: X =
-C6:4C3F head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, $00,
+C6:4C3F head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $00,
 C6:4C3F head $02-$07, $DA; keeps X, Y and DB.
 C6:4D01 head Makes a colour of two brightnesses. In: $04 = red and green, $06 = blue, 0 to 31 each, 16-bit A; D = 0. Out: $02
 C6:4D01 head = colour. Clobbers A, $02-$03; keeps X, Y, DB and all flags.
@@ -615,9 +620,9 @@ C6:4D18 head Behaviour $43, explosions about a place. $24 = frames between them,
 C6:4D18 head record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
 C6:4D18 head wide. Clobbers A; keeps X, Y and DB.
 C6:4D34 head Makes explosions (behaviour $1F, picture $7E) up to 16 pixels away, by chance. The step of behaviour $43. In: X
-C6:4D34 head = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y, DB,
+C6:4D34 head = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y,
 C6:4D34 head $00-$01, $04, $07-$0B, $20-$22, $30-$31, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $85,
-C6:4D34 head $88-$89, $E7, $E9, $EB-$EC; keeps X.
+C6:4D34 head $88-$89, $E7, $E9, $EB-$EC; keeps X and DB.
 C6:4D8D head Behaviour $44, a thing as large as six cells, made of sprites. $24 = 0: the four cells that it stands on become
 C6:4D8D head closed (groundKinds). In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any
 C6:4D8D head width of A. Out: A is 8 bits wide. Clobbers A, X; keeps Y and DB.
@@ -626,7 +631,8 @@ C6:4DF3 head registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y
 C6:4DF3 head keeps DB.
 C6:4E0B head Sprite_DrawList form: count, depth, then x, y and tile word for each sprite.
 C6:4E31 head Draws a block of two by three sprites; nothing calls it. In: $20 and $22 = place on the screen, 16-bit A, D = 0,
-C6:4E31 head DB = $7E; D = 0, 16-bit index registers. Out: A is 8 bits wide. Clobbers A, Y, $00-$05, $22-$23; keeps X and DB.
+C6:4E31 head DB = $7E; D = 0, 16-bit index registers. Out: A is 8 or 16 bits wide. Clobbers A, Y, $00-$05, $22-$23; keeps X
+C6:4E31 head and DB.
 C6:4EC9 head Behaviour $45: an event that starts when the player is near. In: X = record; DB = $7E, 16-bit index registers,
 C6:4EC9 head any width of A. Out: A is 8 bits wide. Keeps A, X, Y and DB.
 C6:4ECF head Starts the event of its number once when the player is 20 pixels away or less, and again after he has gone; not
@@ -640,7 +646,7 @@ C6:4F2B head $24 = place in VRAM. In: X = record, its parameters from $24 on; DB
 C6:4F2B head A. Out: A is 16 bits wide. Clobbers A, X, $00-$01, $04-$05, $24-$25; keeps Y and DB.
 C6:4F37 head Copies the first four poses of the record's picture that are $18 bytes apart, one for each direction, 256 bytes
 C6:4F37 head each, with the screen off. In: X = record, $24 = place in VRAM, 8-bit A, 16-bit index registers, DB = $7E. Out:
-C6:4F37 head 16-bit A. Clobbers A, X, $00, $01, $04, $05.
+C6:4F37 head 16-bit A. Clobbers A, X, $00, $01, $04, $05, $24, $25.
 C6:4FC8 head Behaviour $47, a person that is drawn from the tiles which behaviour $46 has loaded. $24 = low byte of its first
 C6:4FC8 head tile word. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A.
 C6:4FC8 head Out: A is 8 bits wide. Clobbers A, X, Y; keeps DB.
@@ -650,15 +656,16 @@ C6:50C4 head Behaviour $48, a machine from Packed_Block0186, at VRAM $6800. $24 
 C6:50C4 head it. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A
 C6:50C4 head is 16 bits wide. Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6; keeps DB.
 C6:5102 head The body, then the part (Machine_Parts). The step of behaviour $48. In: X = record; DB = $7E, D = 0, 16-bit
-C6:5102 head index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y, $00, $02-$09, $10-$13, $20-$23,
+C6:5102 head index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00, $02-$09, $10-$13, $20-$23,
 C6:5102 head $88-$89; keeps DB.
 C6:515D head Part 0: none. In: any width of A. Keeps A, X, Y, DB and all flags.
 C6:515E head Draws a list of sprites of 16x16 with 6 bytes each: x, y, low byte of the tile word, depth. Those outside of the
 C6:515E head screen are left out. In: X = place in smallSprites, $10-$12 = address of the list, $02 = count, $06 = high byte
 C6:515E head of the tile words, $20 and $22 = place on the screen, DB = $7E; D = 0, 16-bit index registers, any width of A.
 C6:515E head Out: X = the next place, $10 behind the list, 8-bit A. Clobbers A, Y, $02, $04-$05, $08-$09, $10-$11; keeps DB.
-C6:51D0 head One sprite. In: as Sprites_DrawBytes; 16-bit index registers, 16-bit A. Out: A is 8 bits wide. Clobbers A, X, Y,
-C6:51D0 head $02-$05, $08-$09, $10-$13; keeps DB.
+C6:51D0 head Four sprites, though its list has only one: the other three are the first of the list after it. In: as
+C6:51D0 head Sprites_DrawBytes; 16-bit index registers, 16-bit A. Out: A is 8 bits wide. Clobbers A, X, Y, $02-$05, $08-$09,
+C6:51D0 head $10-$13; keeps DB.
 C6:51E3 head A small sprite and seven of 16x16 in palette 7. In: as Sprites_DrawBytes; 16-bit index registers, 16-bit A. Out:
 C6:51E3 head A is 8 bits wide. Clobbers A, X, Y, $02-$09, $10-$13; keeps DB.
 C6:524C head Eight sprites. In: as Sprites_DrawBytes; 16-bit index registers, 16-bit A. Out: A is 8 bits wide. Clobbers A, X,
@@ -674,8 +681,8 @@ C6:52EB head registers, any width of A. Out: A is 16 bits wide. Clobbers A, $00-
 C6:52EB head $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps X, Y and DB.
 C6:5324 head State $1D: 0 grows, then the script variable at scriptR + 6 is $10; 1 waits until the script makes it $11; 2
 C6:5324 head shrinks and sets the registers back. With lightning and sparks by chance. The step of behaviour $49. In: X =
-C6:5324 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y, $00-$09,
-C6:5324 head $10-$13, $1E-$31, $85, $92, $DA; keeps X and DB.
+C6:5324 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y,
+C6:5324 head $00-$09, $10-$13, $1E-$31, $85, $92, $DA; keeps X and DB.
 C6:53D9 head Behaviour $4A, a glint once. $24 = depth. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit
 C6:53D9 head index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:53F3 head Poses 1 to 9, 2 frames each. The step of behaviour $4A. In: X = record; DB = $7E, 16-bit index registers, any
@@ -695,8 +702,8 @@ C6:55D1 head Behaviour $4D, a figure of 10 sprites from Packed_Block0352, at VRA
 C6:55D1 head 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6;
 C6:55D1 head keeps DB.
 C6:5602 head Draws it from Block0352_Sprites. When an event has set $1D it rises a pixel in 2 frames, 39 times, and is gone.
-C6:5602 head The step of behaviour $4D. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16
-C6:5602 head bits wide. Clobbers A, X, Y, $00-$01, $20-$25; keeps DB.
+C6:5602 head The step of behaviour $4D. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8
+C6:5602 head or 16 bits wide. Clobbers A, X, Y, $00-$01, $20-$25; keeps DB.
 C6:567F head 10 sprites of three words: x, y, tile word.
 C6:56BB head Behaviour $4E, a platform that goes between three places. $24, $25 and $26, $27 and $28, $29 = column and row of
 C6:56BB head the places, $2A = priority, $2C and $2E = numbers of the zones on it. In: X = record, its parameters from $24
@@ -705,8 +712,8 @@ C6:56BB head DB.
 C6:57A3 head State $30: at the first and the third place it waits 120 frames; there the four cells under it are open, else
 C6:57A3 head closed (groundKinds). While the player stands on it (lastFloorZone) it does not go. It sinks and swings when he
 C6:57A3 head steps on it (7E:1470). Draws itself and a shadow of four sprites. The step of behaviour $4E. In: X = record; DB
-C6:57A3 head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00-$0A, $0C,
-C6:57A3 head $0E-$17, $1E, $20-$2C, $2E-$31, $88-$89; keeps DB.
+C6:57A3 head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00-$0A,
+C6:57A3 head $0C, $0E-$17, $1E, $20-$2C, $2E-$31, $88-$89; keeps DB.
 C6:5A67 head Behaviour $4F, a figure of four by six sprites from Packed_Block0315 that fades towards the ground. In: X =
 C6:5A67 head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00,
 C6:5A67 head $68-$6D, $7B-$80, $92, $F1-$F6; keeps DB.
@@ -719,13 +726,13 @@ C6:5B02 head $00-$05, $20-$23, $68-$6D, $7B-$80, $92, $F1-$F6; keeps DB.
 C6:5BBC head Behaviour $50, an animal that sits down now and then. In: X = record; DB = $7E, D = 0, 16-bit index registers,
 C6:5BBC head any width of A. Out: A is 16 bits wide. Clobbers A, $85; keeps X, Y and DB.
 C6:5BCD head Walks for 1 to 35 seconds by chance, then sits (pose 8, bit 5 of drawFlags) for 2 or 10 seconds. The step of
-C6:5BCD head behaviour $50. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide.
-C6:5BCD head Clobbers A, $85; keeps X, Y and DB.
+C6:5BCD head behaviour $50. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits
+C6:5BCD head wide. Clobbers A, $85; keeps X, Y and DB.
 C6:5C26 head Behaviour $51, one of four things from Packed_Block0189, at VRAM $6600. $24 = which. In: X = record, its
 C6:5C26 head parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
 C6:5C26 head Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6; keeps DB.
 C6:5C59 head Draws it from Block0189_Things; loads the tiles again after a fight. The step of behaviour $51. In: X = record;
-C6:5C59 head DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, X, Y, $00-$02,
+C6:5C59 head DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $00-$02,
 C6:5C59 head $04-$06, $08-$09, $10-$12, $20-$23, $68-$6D, $7B-$80, $F1-$F6; keeps DB.
 C6:5CD7 head For each thing the address of its list and the number of sprites, 3 bytes.
 C6:5CE3 head For Sprites_DrawBytes, thing 0.
@@ -750,9 +757,9 @@ C6:5F5A head Behaviour $53, sparks that gather at a place. $24 = frames until it
 C6:5F5A head at scriptR + 6 is 1. With a noise. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index
 C6:5F5A head registers, any width of A. Out: A is 16 bits wide. Clobbers A, $00-$01, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57,
 C6:5F5A head $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps X, Y and DB.
-C6:5F81 head Makes an object of kind $5C (C4:AA27) every 2 frames, with a direction by chance and a speed that grows. The
-C6:5F81 head step of behaviour $53. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16
-C6:5F81 head bits wide. Clobbers A, X, Y, $85; keeps DB.
+C6:5F81 head Makes an object of kind $5C (C4:A680) every 2 frames, with a direction by chance and a speed that grows. The
+C6:5F81 head step of behaviour $53. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or
+C6:5F81 head 16 bits wide. Clobbers A, X, Y, $85; keeps DB.
 C6:5FEB head Behaviour $54, something that turns, from Packed_Block0342 at VRAM $6800. In: X = record; DB = $7E, D = 0,
 C6:5FEB head 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6;
 C6:5FEB head keeps DB.
@@ -773,7 +780,7 @@ C6:62E9 head Behaviour $56, something on a person. $24 = number of the person. I
 C6:62E9 head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y; keeps X and DB.
 C6:6312 head Two lists of sprites in turn, 4 frames each, at the place of the person; ends when the person gets another
 C6:6312 head picture. The step of behaviour $56. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A.
-C6:6312 head Out: A is 16 bits wide. Clobbers A, X, Y, $02, $04-$05, $08-$0A, $10-$12, $20-$23; keeps DB.
+C6:6312 head Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $02, $04-$05, $08-$0A, $10-$12, $20-$23; keeps DB.
 C6:6357 head For Sprites_DrawList, the first picture.
 C6:6383 head The second.
 C6:63AF head Behaviour $57, a thing that falls and swings, made of sprites. In: X = record; DB = $7E, D = 0, 16-bit index
@@ -789,7 +796,7 @@ C6:64C9 head Behaviour $58, a thing that falls at height 64, faster and faster t
 C6:64C9 head $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, $00-$01, $85; keeps X, Y
 C6:64C9 head and DB.
 C6:6511 head Two poses, 8 frames each; ends off the screen. The step of behaviour $58. In: X = record; DB = $7E, D = 0,
-C6:6511 head 16-bit index registers, 16-bit A. Out: A is 8 bits wide. Clobbers A, $20-$23; keeps X, Y and DB.
+C6:6511 head 16-bit index registers, 16-bit A. Out: A is 8 or 16 bits wide. Clobbers A, $20-$23; keeps X, Y and DB.
 C6:655E head Behaviour $59, a figure of 14 sprites from Packed_Block0364, at VRAM $6800. In: X = record; DB = $7E, D = 0,
 C6:655E head 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6;
 C6:655E head keeps DB.
@@ -801,8 +808,8 @@ C6:6611 head Behaviour $5A, a splash, with a noise. In: X = record; DB = $7E, D 
 C6:6611 head Out: A is 8 bits wide. Clobbers A, $00-$01, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9,
 C6:6611 head $EB-$EC; keeps X, Y and DB.
 C6:6639 head 7 poses, 4 frames each, then a ring of ripples (behaviour 5). The step of behaviour $5A. In: X = record; DB =
-C6:6639 head $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, DB, $00, $03-$05,
-C6:6639 head $07-$0B, $20-$22, $24, $26, $30-$31, $88-$89; keeps X and Y.
+C6:6639 head $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $00, $03-$05, $07-$0B,
+C6:6639 head $20-$22, $24, $26, $30-$31, $88-$89; keeps X, Y and DB.
 C6:668D head Behaviour $5B, one of six things of a few sprites. $24 = which. In: X = record, its parameters from $24 on; DB =
 C6:668D head $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X, Y; keeps DB.
 C6:66AB head Draws it. The step of behaviour $5B. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A.
@@ -821,22 +828,22 @@ C6:68B0 head For Sprites_DrawList, form 0.
 C6:68FA head Form 1.
 C6:6914 head Form 2.
 C6:691C head The object of kind $8C, a piece of a rock: flies in an arc, bounces once and is gone. One of two sizes, shown in
-C6:691C head every other frame. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 16
-C6:691C head bits wide. Clobbers A, Y, DB, $20-$23; keeps X.
+C6:691C head every other frame. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8
+C6:691C head or 16 bits wide. Clobbers A, Y, DB, $20-$23; keeps X.
 C6:6A1B head Behaviour $5D, a figure from Packed_Block0340, at VRAM $6800, with colours of Map_Colours for palette 0 of the
 C6:6A1B head sprites. In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
 C6:6A1B head Clobbers A, X, Y, $68-$6D, $7B-$80, $DA, $F1-$F6; keeps DB.
 C6:6A70 head It blinks faster and faster, then in every other frame for a second, then it stays. The step of behaviour $5D.
-C6:6A70 head In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, X,
-C6:6A70 head Y, $02, $04-$05, $08-$0A, $10-$13, $20-$23; keeps DB.
+C6:6A70 head In: X = record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers
+C6:6A70 head A, X, Y, $02, $04-$05, $08-$0A, $10-$13, $20-$23; keeps DB.
 C6:6ABB head For Sprites_DrawList.
 C6:6B1D head Behaviour $5E, puffs round a person for 30 frames. $24 = number of the person, $26 = noise or 0. In: X = record,
 C6:6B1D head its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide.
 C6:6B1D head Clobbers A, X, Y, $00-$01, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $E7, $E9, $EB-$EC; keeps
 C6:6B1D head DB.
 C6:6B5B head Makes a puff (behaviour $1B) every 2 frames up to 8 pixels away, by chance. The step of behaviour $5E. In: X =
-C6:6B5B head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 16 bits wide. Clobbers A, Y, DB, $00,
-C6:6B5B head $03-$05, $07, $20-$22, $24-$27, $30-$31, $85, $88-$89; keeps X.
+C6:6B5B head record; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y,
+C6:6B5B head $00, $03-$05, $07, $20-$22, $24-$27, $30-$31, $85, $88-$89; keeps X and DB.
 C6:6BA2 head Behaviour $5F, a figure of 16 sprites from one of twelve packed blocks, at VRAM $6800. $24 = which. In: X =
 C6:6BA2 head record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
 C6:6BA2 head wide. Clobbers A, X, $00, $68-$6D, $7B-$80, $F1-$F6; keeps Y and DB.
@@ -850,7 +857,8 @@ C6:6C4A head For Sprites_DrawList.
 C6:6CAC head Behaviour $60, a burst of 12 frames. $24 = 0 or 1: which of two. In: X = record, its parameters from $24 on; DB
 C6:6CAC head = $7E, D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:6CC1 head 3 pictures, 4 frames each. The step of behaviour $60. In: X = record; DB = $7E, D = 0, 16-bit index registers,
-C6:6CC1 head any width of A. Out: A is 16 bits wide. Clobbers A, X, Y, $02, $04-$05, $08-$0A, $10-$13, $20-$23; keeps DB.
+C6:6CC1 head any width of A. Out: A is 8 or 16 bits wide. Clobbers A, X, Y, $02, $04-$05, $08-$0A, $10-$13, $20-$23; keeps
+C6:6CC1 head DB.
 C6:6D12 head Addresses of the lists, three for each of the two.
 C6:6D1E head For Sprites_DrawList, the first burst, picture 0.
 C6:6D50 head Picture 1.
@@ -903,8 +911,8 @@ C6:9741 head For up to 16 persons, 6 bytes each: x and y from the place of the p
 C6:97A1 head The object of kind $29, the end after a defeat: turns those who have come to the player, lays him down after 2
 C6:97A1 head seconds, opens the window with the text, plays its song, and after a button or a while makes the screen dark in
 C6:97A1 head 15 steps; then it leaves to C7:FC4A if one of the three saved games can be read, else to C0:BFDE. Called with
-C6:97A1 head jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y, DB and
-C6:97A1 head most cells of the direct page; keeps X.
+C6:97A1 head jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, Y,
+C6:97A1 head DB and most cells of the direct page; keeps X.
 C6:98DD head At the end of a frame of walking, every 32 frames: a member with bit 0 of ailments loses a point of life, but
 C6:98DD head not the last, and the picture shakes (PoisonMosaic_Run); then the others get life from the food that the party
 C6:98DD head carries, 25, 15 or 10 points from the bag with the most. Called with jsl. In: DB = $7E; D = 0, 16-bit index
@@ -917,19 +925,19 @@ C6:9A39 head waits so long (scriptWait). In: X = record, DB = $7E; D = 0, 16-bit
 C6:9A39 head bits wide. Clobbers A, $00-$0D, $22-$25, $90; keeps X, Y and DB.
 C6:A765 head The object of kind 7, in the record behind the player (7E:2190): changes the map. Its way ($13) chooses the
 C6:A765 head routine: 0 and 1 with a fade, 2 at once. Called with jsl. In: X = record; D = 0, 16-bit index registers, any
-C6:A765 head width of A. Out: A is 16 bits wide. Clobbers A, Y, DB, $00-$19, $1E-$23, $2E-$31, $34-$38, $68-$6D, $79,
-C6:A765 head $7B-$80, $85, $88-$89, $8C-$92, $A2-$A7, $B0, $D5-$DC, $F1-$F6; keeps X.
+C6:A765 head width of A. Out: A is 8 bits wide. Clobbers A, Y, DB, $00-$19, $1E-$23, $2E-$31, $34-$38, $68-$6D, $79, $7B-$80,
+C6:A765 head $85, $88-$89, $8C-$92, $A2-$A7, $B0, $D5-$DC, $F1-$F6; keeps X.
 C6:A784 head Routines of MapExit_Run.
 C6:A78A head Loads the map that the record names: $11 number of the map (from $400 on a world map), $14 and $15 the cell, $10
 C6:A78A head the direction of the player, $FF as it is. The record gets kind 1, the player kind $0C, the hand of the windows
 C6:A78A head goes away. For a world map the song is faded out when it is another one. Called with jsl. In: X = record, DB =
 C6:A78A head $7E; D = 0, 16-bit index registers, any width of A. Clobbers A, Y, $00-$19, $1E-$23, $2E-$31, $34-$38, $68-$6D,
 C6:A78A head $79, $7B-$80, $85, $8C-$92, $A2-$A7, $B0, $D5-$DC, $F1-$F6; keeps X, DB and all flags.
-C6:A804 head The change of a map with a fade: waits until no fade runs and $1B frames have gone, begins one (on a world map
-C6:A804 head in flight one of three steps for each frame), and calls MapExit_Go when it is over. Bit 1 of $1A says that the
-C6:A804 head fade has begun. Called with jsl. In: X = record, DB = $7E; D = 0, 16-bit index registers, any width of A. Out: A
-C6:A804 head is 8 bits wide. Clobbers A, Y, $00-$19, $1E-$23, $2E-$31, $34-$38, $68-$6D, $79, $7B-$80, $85, $8C-$92, $A2-$A7,
-C6:A804 head $B0, $D5-$DC, $F1-$F6; keeps X and DB.
+C6:A804 head The change of a map with a fade: waits until no fade runs and as many frames as $1B says have gone, begins one
+C6:A804 head (on a world map in flight one of three steps for each frame), and calls MapExit_Go when it is over. Bit 1 of $1A
+C6:A804 head says that the fade has begun. Called with jsl. In: X = record, DB = $7E; D = 0, 16-bit index registers, any
+C6:A804 head width of A. Out: A is 8 bits wide. Clobbers A, Y, $00-$19, $1E-$23, $2E-$31, $34-$38, $68-$6D, $79, $7B-$80,
+C6:A804 head $85, $8C-$92, $A2-$A7, $B0, $D5-$DC, $F1-$F6; keeps X and DB.
 C6:A85B head The change of a map without a fade. Called with jsl. In: X = record, DB = $7E; D = 0, 16-bit index registers,
 C6:A85B head any width of A. Out: A is 8 bits wide. Clobbers A, Y, $00-$19, $1E-$23, $2E-$31, $34-$38, $68-$6D, $79, $7B-$80,
 C6:A85B head $85, $8C-$92, $A2-$A7, $B0, $D5-$DC, $F1-$F6; keeps X and DB.
@@ -947,11 +955,12 @@ C6:AD15 head most cells of the direct page; keeps X, Y, DB and all flags.
 C6:AEFA head Whether the hero knows all of the arts: the first 19 at all, without the numbers 3 and 17, and the next 18 in
 C6:AEFA head full (bit 7). In: 16-bit index registers, any width of A. Out: carry set if one is missing. Clobbers A, X; keeps
 C6:AEFA head Y, DB and all flags but the carry.
-C6:AF28 head The change from a map to a fight: 32 pictures in which the lines of all three layers go apart and the picture
-C6:AF28 head gets brighter, then black. Each picture makes three HDMA tables for the vertical scroll (7E:8C4B, 8E4B, 904B)
-C6:AF28 head and two for the edges of windows 1 and 2 (7E:BFA0 and 7E:C7A0), in one of two halves that change with bit 1 of
-C6:AF28 head modeFlags. Leaves the screen off. Called with jsl. In: DB = $7E; D = 0, 16-bit index registers, any width of A.
-C6:AF28 head Clobbers A, X, $00-$03, $06-$08, $0A-$17, $20-$27, $2A-$2B, $2E; keeps Y, DB and all flags.
+C6:AF28 head The change from a map to a fight: 32 pictures in which the lines of all three layers go apart while window 1
+C6:AF28 head closes in; the last seven get darker. Each picture makes three HDMA tables for the vertical scroll (7E:8C4B,
+C6:AF28 head 8E4B, 904B) and two for the left and the right edge of window 1 (7E:BFA0 and 7E:C7A0), in one of two halves that
+C6:AF28 head change with bit 1 of modeFlags. Leaves the screen off. Called with jsl. In: DB = $7E; D = 0, 16-bit index
+C6:AF28 head registers, any width of A. Clobbers A, X, $00-$03, $06-$08, $0A-$17, $20-$27, $2A-$2B, $2E; keeps Y, DB and all
+C6:AF28 head flags.
 C6:B50A head BattleWipe_RunMap for the world maps: the tables of the windows and the scale of the view. Called with jsl. In:
 C6:B50A head DB = $7E; D = 0, 16-bit index registers, any width of A. Clobbers A, X, $00-$03, $08-$0F, $12-$17, $24-$27,
 C6:B50A head $2A-$2B, $2E, $DA; keeps Y, DB and all flags.
@@ -970,9 +979,9 @@ C6:BBBE head 4 pixels down. In: X = record, DB = $7E; 16-bit index registers, 16
 C6:BBBE head flags.
 C6:BBC9 head 4 pixels to the left. In: X = record, DB = $7E; 16-bit index registers, 16-bit A. Clobbers A; keeps X, Y, DB and
 C6:BBC9 head all flags.
-C6:BBD4 head The object of kind $4D, a spark behind the shot: a small sprite that stays for $07 frames. Called with jsl. In:
-C6:BBD4 head X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y, DB, $20-$23;
-C6:BBD4 head keeps X.
+C6:BBD4 head The object of kind $4D, a spark behind the shot: a small sprite that stays for as many frames as $07 says.
+C6:BBD4 head Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide.
+C6:BBD4 head Clobbers A, Y, DB, $20-$23; keeps X.
 C6:BC16 head Adds to the gold of the party, or takes from it; not above 9,999,999 and not below 0. Called with jsl. In:
 C6:BC16 head $00-$03 = the amount, negative to take; DB with the low RAM; D = 0, any width of A. Clobbers A; keeps X, Y, DB
 C6:BC16 head and all flags.
@@ -1004,11 +1013,11 @@ C6:C12B head $02-$04, $10-$12, $20-$29; keeps X.
 C6:C178 head The object of kind $45, another member that flies beside the hero. Its place ($22, $24) follows the one that it
 C6:C178 head wants ($02, $05), taken from the height and the turn of the hero, a pixel in each frame, two in a turn; the
 C6:C178 head picture goes up and down on a sine and is made by the routine in $27 (Flight_Riders). With a shadow in every
-C6:C178 head other frame. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 16 bits
-C6:C178 head wide. Clobbers A, Y, DB, $00, $02-$04, $10-$12, $20-$29, $88-$89, $91; keeps X.
-C6:C2E6 head Pictures of a flying machine and its rider, one routine for each member: eight sprites, two of the machine
-C6:C2E6 head (another picture of them in turn while the button for yes is held) and six that are the same for all, in the
-C6:C2E6 head member's palette. This one for the hero. In: $00 = 0 straight on, 1 to the left, 2 to the right; $20 and $22 =
+C6:C178 head other frame. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16
+C6:C178 head bits wide. Clobbers A, Y, DB, $00, $02-$04, $10-$12, $20-$29, $88-$89, $91; keeps X.
+C6:C2E6 head Pictures of a flying machine and its rider, one routine for each member: eight sprites, two of the rider
+C6:C2E6 head (another picture of them in turn while the button for yes is held) and six of the machine, the same for all but
+C6:C2E6 head for the palette. This one for the hero. In: $00 = 0 straight on, 1 to the left, 2 to the right; $20 and $22 =
 C6:C2E6 head place, $24 = depth; DB = $7E; D = 0, 16-bit index registers, any width of A. Clobbers A, X, Y, $02-$04, $10-$12,
 C6:C2E6 head $21, $23, $25-$29; keeps DB and all flags.
 C6:C2F5 head Flight_DrawHero for member 2. In: as Flight_DrawHero; 16-bit index registers, any width of A. Clobbers A, X, Y,
@@ -1017,8 +1026,9 @@ C6:C304 head Flight_DrawHero for member 4. In: as Flight_DrawHero; 16-bit index 
 C6:C304 head $02-$04, $10-$12, $21, $23, $25-$29; keeps DB and all flags.
 C6:C313 head Flight_DrawHero for member 6. In: as Flight_DrawHero; 16-bit index registers, any width of A. Clobbers A, X, Y,
 C6:C313 head $02-$04, $10-$12, $21, $23, $25-$29; keeps DB and all flags.
-C6:C320 head The common end of these four. In: $10 = address in bank C6 of the two sprites of the machine, $28 = the palette
-C6:C320 head for the tile words; P on the stack.
+C6:C320 head The common end of these four. In: $10 = address in bank C6 of the sprites of the rider, $28 = the palette for
+C6:C320 head the tile words of the machine, else as Flight_DrawHero; the caller's P on the stack, 16-bit index registers.
+C6:C320 head Out: P as it was pushed. Clobbers A, X, Y, $02-$04, $10-$12, $21, $23, $25-$27.
 C6:C3EE head The picture of member 3, who flies on a broom: five sprites of an own table. In: as Flight_DrawHero; 16-bit
 C6:C3EE head index registers, any width of A. Clobbers A, X, Y, $02-$04, $21, $23, $25, $91; keeps DB and all flags.
 C6:C494 head Routines for the picture of each member in flight, by number of the member - 1; member 5 has none.
@@ -1033,10 +1043,10 @@ C6:C5A8 head The five sprites of member 3 on the broom in three positions, 4 byt
 C6:C5E4 head The object of kind $0D, a person without a behaviour of its own, and the player in scenes. Moves by its kind of
 C6:C5E4 head steps ($17, Person_StepKinds) unless bit 1 of moveFlags or bit 5 of drawFlags forbids it, or steps aside; walks
 C6:C5E4 head on the spot by the frames of its speed (Person_StepFrames), treads on the ground, and shows the pose: a step of
-C6:C5E4 head its animation, the pose of floating, or (direction + $4B) * 4 + step. A person that stands still or has the
-C6:C5E4 head animation $FF keeps its pose. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A.
-C6:C5E4 head Clobbers A, Y, DB, $00-$17, $1E, $20-$31, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $85,
-C6:C5E4 head $88-$89, $8D, $8F-$90, $DA, $E7, $E9, $EB-$EC; keeps X and all flags.
+C6:C5E4 head its animation, the pose of floating, or (direction + $4B) * 4 + step. A person with steps 0 or the animation $FF
+C6:C5E4 head keeps its pose. Called with jsl. In: X = record; D = 0, 16-bit index registers, any width of A. Clobbers A, Y,
+C6:C5E4 head DB, $00-$17, $1E, $20-$31, $34-$38, $3A-$43, $4A-$4E, $51, $56-$57, $5E-$61, $64-$67, $85, $88-$89, $8D,
+C6:C5E4 head $8F-$90, $DA, $E7, $E9, $EB-$EC; keeps X and all flags.
 C6:C77B head The object of kind $0E: as Person_Run, but the routine of its behaviour ($18, Behaviours) runs after the steps,
 C6:C77B head and there are no animations. Outside of the screen it moves, but is not drawn. Called with jsl. In: X = record;
 C6:C77B head D = 0, 16-bit index registers, any width of A. Clobbers A, Y, DB and most cells of the direct page; keeps X and
@@ -1152,12 +1162,12 @@ C6:E3A4 head X = record, DB = $7E; 16-bit index registers, any width of A. Out: 
 C6:E3A4 head DB.
 C6:E3E8 head Steps 4: a bird in flight, 3 pixels in each frame at height $60. $31 is the state: 0 to the right until it is
 C6:E3E8 head off the map, 1 back to the left and 2 to the right, as often as $33 says, 3 down to its place $39, $3B, where it
-C6:E3E8 head walks about again. In: X = record, DB = $7E; D = 0, 16-bit index registers, any width of A. Out: A is 8 bits
-C6:E3E8 head wide. Clobbers A, $00-$01, $85; keeps X, Y and DB.
+C6:E3E8 head walks about again. In: X = record, DB = $7E; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16
+C6:E3E8 head bits wide. Clobbers A, $00-$01, $85; keeps X, Y and DB.
 C6:E603 head Steps 5: another bird in flight. $23 is the state: 0 rises to the left and off the map, 1 flies from side to
 C6:E603 head side as often as $2F says, 2 comes down to its place $39, $3B and gets back the steps in $37. In: X = record, DB
-C6:E603 head = $7E; D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, $00-$01; keeps X, Y and
-C6:E603 head DB.
+C6:E603 head = $7E; D = 0, 16-bit index registers, any width of A. Out: A is 8 or 16 bits wide. Clobbers A, $00-$01; keeps X,
+C6:E603 head Y and DB.
 C6:E836 head Steps 7: hops of 32 frames, 1 pixel in each, the height a sine; direction and number of the hops by chance. In:
 C6:E836 head X = record, DB = $7E; D = 0, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A, Y,
 C6:E836 head $20-$2E, $30, $85, $88-$89; keeps X and DB.

@@ -91,8 +91,8 @@ What the jobs met:
 - Voices: ten skills send a sample to the sound CPU that no other skill sends (`VOICES` in `make.py`); their jobs ask for it with the requirement `voice`.
 - The menu and the shops use 7E:BFA0 on for themselves, and the game unpacks the script of the map again behind them. What the plug-in wrote behind the script is lost then, and is written anew (`keep`).
 - The skills 22 and 27 can only be chosen for a member with bit 0 of the state set, 2F with bit 1 or 3 (C1:55C6).
-- On map 010F the hero can sit; his direction is then $12, and A before the first step stops the game: C6:DC16 takes the way from a table of four with the direction as its index and
-  jumps into data. Seen after the way out of 0110, 0114 and 0119 with a story that was not there yet, not shown to happen in a game played from the start.
+- A way out of the forest (maps 0110 to 011D) after a warp into it leads to map 010F, and the player has the direction $12 there; A before the first step stops the game. The scripts of the forest find the next room from `v9`, the
+  number of this one, which only the two entrances set: with 0 they read beside their tables. It cannot happen in a game played from the start ([actor.md](actor.md), "Faults of the original").
 - The skills 67 and 75 on the hero's button stop the game when he begins one in the first 160 frames of a battle: the routine C9:D4CB (its stores C9:D569, C9:D610) writes over the records of the monsters
   (7E:8169 on), and the program jumps into data (BRK at C7:9907). From about 190 frames on they work. The two have no name, and the game draws what stands there instead:
   [battle.md](battle.md), "Two arts that do not exist".

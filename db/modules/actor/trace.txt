@@ -1,6 +1,7 @@
 # Addresses that a routine hands over in $88 to Object_CreatePerson (`jmp ($88)` in bank C6, C6:01D1), or in $10-$12 to the routines that
 # draw lists of sprites
 ptrimm C6:0470 bank=C6
+ptrimm C6:4A56 bank=CA
 ptrimm C6:071B bank=C6
 ptrimm C6:239D bank=C6
 ptrimm C6:3222 bank=C6
@@ -11,3 +12,7 @@ ptrimm C6:6343 bank=C6
 ptrimm C6:C2E9 bank=C6
 ptrimm C6:C2F8 bank=C6
 ptrimm C6:C307 bank=C6
+# Room: behind the last record of the pictures, and behind the program in bank C6. The bytes are the state of an erased chip (docs/survey.md,
+# "Ends of the banks"); no code names one of them and none was read in the runs of the original.
+filler CA:F24F-CB:0000
+filler C6:FCD7-C7:0000
