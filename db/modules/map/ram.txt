@@ -2,6 +2,7 @@
 
 # Asked for by any code, done and cleared by the vertical interrupt
 7E:0090 1 stepLeft            note=pixels that the player still has to go in this step
+7E:0090 1 padStillFrames      in=C0:7915-C0:A309,C1:0000-C1:FDE8   note=title and battle: frames since the pad changed, up to 10; then a held direction repeats
 7E:0091 1 vramCopies          note=on maps: 1 row and 2 column of the front layer, 4 and 8 of the ground, $10 and $20 of the third, $40 part of a window, $80 texts
 7E:0092 1 hdmaChannels        note=for HDMAEN in this frame
 7E:00DA 1 frameCopies         note=1 moving tiles, 2 colours from shownColours, 4 four rows of text
@@ -41,7 +42,7 @@
 7E:133B 1 frontHeight
 7E:133C 2 groundWidth         note=in cells of 16 pixels; also the width of a world map
 7E:133E 2 groundHeight
-7E:1340 1 thirdWidth          note=on world maps two bytes, width * height - 1
+7E:1340 1 thirdWidth          note=on world maps two bytes, width * 64 - 1: the last offset in worldCells
 7E:1341 1 thirdHeight
 7E:1342 2 centreX             note=pixels of the ground layer
 7E:1344 2 centreY
@@ -64,9 +65,9 @@
 
 # What is in memory: a block that is still there is not unpacked again
 7E:1382 3 lowTiles            in=C6:6E4A-C6:DDF4   note=address of the packed tiles in VRAM $0000-$1FFF
-7E:138E 3 mapColours          in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4   note=address of the colours of the backgrounds
-7E:1391 3 highTiles           in=C6:6E4A-C6:DDF4   note=the same for VRAM $2000 on
-7E:1394 3 thirdTiles          in=C6:6E4A-C6:DDF4
+7E:138E 3 mapColours          in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=address of the colours of the backgrounds
+7E:1391 3 highTiles           in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=the same for VRAM $2000 on
+7E:1394 3 thirdTiles          in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671
 
 # From the record of the map
 7E:1397 2 groundPlace         note=offset of the ground layer in mapLayers
