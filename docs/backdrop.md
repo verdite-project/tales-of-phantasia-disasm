@@ -1,6 +1,6 @@
 # The stage of a battle: how it begins, its background, what is sent when
 
-Code: module `backdrop` (`C3:ABE2-E3A6`); the loop itself is `Battle_Run` (`C1:0000`, module `battle`). The rules are in [battle.md](battle.md), the figures in [figure.md](figure.md), the frame of a battle and its interrupts in
+Code: module `backdrop` (`C3:ABE2-E3A6`, the camera and the bands `C1:0707-0A45`, the scroll registers `C1:AEFF`); the loop itself is `Battle_Run` (`C1:0000`, module `battle`). The rules are in [battle.md](battle.md), the figures in [figure.md](figure.md), the frame of a battle and its interrupts in
 [engine.md](engine.md#in-a-battle).
 
 ```

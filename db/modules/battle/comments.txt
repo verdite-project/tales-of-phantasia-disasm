@@ -20,6 +20,8 @@ C0:4889 head runs. First the spell that the player ordered (orderedSpell); nothi
 C0:4889 head has asked for this member. Then by the strategy: 3 none; 2 heal, cure; 1 cure, heal, with a chance of $200
 C0:4889 head in $10000 support; 0 with a chance of $2000 in $10000 support, then cure, heal. A 16-bit, index 16-bit.
 C0:4889 head Clobbers A, X, $00-$09, $0E-$0F, $85; keeps Y. On return A is 16- or 8-bit.
+C0:4912 head Returns at once. Nothing leads here (no jump, table or far address; tools/unrefcheck.py); it stands before
+C0:4912 head Battle_HealerBeginSpell. DB = $7E. Called with jsr. Any widths. Keeps A, X, Y.
 C0:4913 head Begins to cast. In: A = spell, Y = member. Kind and time from Spell_Kinds and Spell_CastFrames; with bit 1
 C0:4913 head of powers4 half the time. Action 4. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
 C0:495C head Chooses who is healed and with what. In: Y = member. Counts those who have at most 1/3 of the greatest HP
@@ -62,6 +64,11 @@ C0:4EFA head carry set. A 16-bit, index 16-bit. Clobbers A, X, $20-$21; keeps Y.
 C0:4F33 head Action 3: a blow with the weapon. In: Y = member. From frame 10 on striking is 1. Until it has hit
 C0:4F33 head something, hits are looked for in each frame. A 16-bit, index 16-bit. Clobbers A, X, $00-$07, $0A-$0B,
 C0:4F33 head $10-$11, $20-$31, $85, $88-$8A, $A2-$A7, cells of the sound; keeps Y. On return A is 16- or 8-bit.
+C0:5073 head A light at the staff in frame 7 of a blow (bit 3 of powers3): 32 pixels to the right of the place of a member
+C0:5073 head that looks to the right, else at its place. In: Y = member. DB = $7E. Called with jsr. Needs 16-bit A and index.
+C0:5073 head Clobbers A, $00-$03, $85; keeps X, Y.
+C0:5090 head The same for the frames 9 to 11: 4 pixels higher, and 6 pixels further out. In: Y = member. DB = $7E. Called
+C0:5090 head with jsr. Needs 16-bit A and index. Clobbers A, $00-$03, $85; keeps X, Y.
 C0:50B5 head Actions 6 and 7: slides back with pushSpeed, which loses $80 a frame; an enemy that it runs into is pushed
 C0:50B5 head on with what is left. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0A-$0D, $10-$11,
 C0:50B5 head $20-$31, $88-$8A, $A2-$A7, $E7-$EE; keeps Y.
@@ -98,6 +105,8 @@ C0:56AB head One frame of member 3. In: Y = member. Unless it is petrified it go
 C0:56AB head Poison takes nothing from it: only the members 1 and 2 call for that. A 16-bit, index 16-bit. Clobbers A,
 C0:56AB head X, $00-$11, $20-$31, $85, $88-$8A, $A2-$A7, $B3-$B9, $C5, $E7-$F0, cells of the sound; keeps Y. On return
 C0:56AB head A is 16- or 8-bit.
+C0:570E head A spark of kind $1B 20 pixels below member 3, in the frame in which it leaves the ground. In: Y = member. DB =
+C0:570E head $7E. Called with jsr. Needs 16-bit index. Clobbers A; keeps X, Y.
 C0:574B head Action 0 of member 3; as Battle_HealerIdle. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X,
 C0:574B head $00-$11, $20-$31, $85, $88-$8A, $A2-$A7, $E7-$F0; keeps Y. On return A is 16- or 8-bit.
 C0:5920 head Begins a blow. In: Y = member. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
@@ -131,8 +140,59 @@ C0:5C9C head member. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F; keeps Y.
 C0:5CBF head The same for member 6. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F; keeps Y.
 C0:5CE5 head Routine that looks at one element of a target and remembers it, by the number of the element of the spell.
 C0:5CE5 head A word each.
+C0:5CFB head Notes in the bits 0 and 1 of knownElements how the target takes the element 0 of a spell along the ground: 1
+C0:5CFB head half (value 2 in against0), 2 nothing (3 and more, or a target in the air), 3 double (value 1). Nothing for
+C0:5CFB head value 0. In: Y = member, $0E = four times the kind of monster. DB = $7E. Called with jsr. Needs 16-bit A and
+C0:5CFB head index. Clobbers A, X; keeps Y.
+C0:5D29 head Sets the bits A in the first word of knownElements for a kind. In: A = bits, $0E = place. Reached by a jump, not
+C0:5D29 head called, with 16-bit A and 16-bit index; stack and registers as in the routine it belongs to.
+C0:5D32 head The same for against8, in the bits 2 and 3. In: Y = member, $0E = place in knownElements. DB = $7E. Called with
+C0:5D32 head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5D5A head The same for against7, in the bits 4 and 5. In: Y = member, $0E = place in knownElements. DB = $7E. Called with
+C0:5D5A head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5D82 head The same for againstStates, in the bits 6 and 7: from $C0 on 2, from $68 on 1, below 8 3. In: Y = member, $0E =
+C0:5D82 head place in knownElements. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5DAB head The same for againstDeath, in the bits 8 and 9, with the limits of Battle_LearnAgainstStates. In: Y = member,
+C0:5DAB head $0E = place in knownElements. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5DD6 head The same for against4, in the bits 10 and 11. In: Y = member, $0E = place in knownElements. DB = $7E. Called
+C0:5DD6 head with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5E01 head The same for against3, in the bits 12 and 13. In: Y = member, $0E = place in knownElements. DB = $7E. Called
+C0:5E01 head with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5E2C head The same for against2, in the bits 14 and 15. In: Y = member, $0E = place in knownElements. DB = $7E. Called
+C0:5E2C head with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5E57 head The same for against1, in the bits 0 and 1 of the second word. In: Y = member, $0E = place in knownElements. DB
+C0:5E57 head = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5E7D head Sets the bits A in the second word of knownElements for a kind. In: A = bits, $0E = place. Reached by a jump,
+C0:5E7D head not called, with 16-bit A and 16-bit index; stack and registers as in the routine it belongs to.
+C0:5E86 head The same for against0, wherever the target is, in the bits 2 and 3 of the second word. In: Y = member, $0E =
+C0:5E86 head place in knownElements. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C0:5EAE head The same for against8 of a spell along the ground (a target in the air takes nothing), in the bits 4 and 5 of
+C0:5EAE head the second word. In: Y = member, $0E = place in knownElements. DB = $7E. Called with jsr. Needs 16-bit A and
+C0:5EAE head index. Clobbers A, X; keeps Y.
 C0:5EDE head Routine that takes what is known about one element out of knownElements, by the number of the element. A
 C0:5EDE head word each.
+C0:5EF4 head What Battle_LearnAgainst0Ground has noted. In: $00 to $02 = record of knownElements. Out: A = 0 not known, 1
+C0:5EF4 head half, 2 nothing, 3 double. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5EFA head What Battle_LearnAgainst8 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5EFA head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F02 head What Battle_LearnAgainst7 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5F02 head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F0C head What Battle_LearnAgainstStates has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with
+C0:5F0C head jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F18 head What Battle_LearnAgainstDeath has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with
+C0:5F18 head jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F1E head What Battle_LearnAgainst4 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5F1E head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F26 head What Battle_LearnAgainst3 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5F26 head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F30 head What Battle_LearnAgainst2 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5F30 head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F3C head What Battle_LearnAgainst1 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5F3C head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F42 head What Battle_LearnAgainst0 has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called with jsr.
+C0:5F42 head Needs 16-bit A. Clobbers A; keeps X, Y.
+C0:5F4A head What Battle_LearnAgainst8Ground has noted. In: $00 to $02 = record of knownElements. Out: A = 0 to 3. Called
+C0:5F4A head with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
 C0:5F54 head Action 3 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$07, $0A-$0B, $10-$11,
 C0:5F54 head $20-$31, $85, $88-$8A, $A2-$A7, cells of the sound; keeps Y. On return A is 16- or 8-bit.
 C0:606D head Actions 6 and 7 of member 3. In: Y = member. A 16-bit, index 16-bit. Clobbers A, X, $00-$05, $0A-$0D,
@@ -218,13 +278,41 @@ C0:74BB head Dead, then Battle_WaitForRevival. In: Y = member. A 8-bit, index 16
 C0:74BB head $20-$23, $85, $88-$8A, $A2-$A7, $B7-$B8; keeps Y. On return A is 16- or 8-bit.
 C0:74D2 head The end of the battle. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
 C0:74D2 head $88-$8A, $A2-$A7; keeps Y.
+C0:755A head One frame of the member of kind 8, who is only in the opening battle (battleMode 1), by openingStep: 2 and 5
+C0:755A head stands; 3 lifts the staff for $3C frames (pose 9 from then on until frame $1B), pays the TP and begins spell $13
+C0:755A head at the first enemy with the sign of the spell above it (openingStep 5); 6 stands, starts a white flash of 120
+C0:755A head frames, and when $1E of them are left openingStep is $FFFF; else pose 4. Nothing in other battles. In: Y =
+C0:755A head member. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $B7-$B8, $C5 and in what it calls
+C0:755A head more of the direct page; keeps Y.
+C0:76B3 head One frame of the member of kind 9 in the opening battle, by its action (Battle_Guest8States). In: Y = member. DB
+C0:76B3 head = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C0:76C0 head Routine of each action of Battle_RunGuest8. A word each.
+C0:76CA head Action 0: stands for $5A frames, then runs to the right, 6 pixels a frame, with dust each second frame; from x =
+C0:76CA head $106 on action 1. In: Y = member. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C0:76CA head A, X, $00-$05, $0A-$0D, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C0:773E head Action 1: slides on, a pixel a frame slower each frame, and strikes: until it has hit, everybody in reach is
+C0:773E head looked for each frame (Battle_StrikeEnemies, no damage of its own number, push 4), with sound $1E. After frame
+C0:773E head $16 action 2. In: Y = member. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $0A-$0B,
+C0:773E head $20-$23, $26-$27 and in what it calls more of the direct page; keeps Y.
+C0:77DE head Action 2: waits for a push (knockX); then Battle_TakeHit and action 3. In: Y = member. DB = $7E. Called with
+C0:77DE head jsr. Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C0:77F7 head Action 3: slides back, half a pixel slower each frame, then action 4. Out: openingFrames = 0. In: Y = member. DB
+C0:77F7 head = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $0A-$0D, $10-$11, $20-$21, $88-$8A, $A2-$A7;
+C0:77F7 head keeps Y.
+C0:7839 head Action 4: lies; with openingStep 1 it counts $64 frames and sets openingStep 2. In: Y = member. DB = $7E. Called
+C0:7839 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7;
+C0:7839 head keeps Y.
+C0:7865 head One frame of the member of kind 10: it only stands. In: Y = member. DB = $7E. Called with jsr. Needs 16-bit
+C0:7865 head index; returns with 8-bit A. Clobbers A, X, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C0:7875 head One frame of the member of kind 11: it only stands. In: Y = member. DB = $7E. Called with jsr. Needs 16-bit
+C0:7875 head index; returns with 8-bit A. Clobbers A, X, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
 C0:7885 head Element of each of the 24 spells of member 3 as twice its number (Battle_LearnRoutines).
 C0:789D head The same for the 12 spells of member 6 from $37 on.
 C0:78A9 head What the computer takes for the strength of a spell: three bytes for each of the 24 spells of member 3: n,
 C0:78A9 head base (a word); the value is n * 2^n + base (C0:5B1C).
 C0:78F1 head The same for the 12 spells of member 6 from $37 on.
 C1:2CE9 head The hero begins a blow: near the enemy (enemyChosen) at once with action 3, with "Up" held or on the
-C1:2CE9 head flying horse action 8; else he runs there first, action 1. Action 2 is asked for too, but sub_C12D94 never
+C1:2CE9 head flying horse action 8; else he runs there first, action 1. Action 2 is asked for too, but Battle_AimBlow never
 C1:2CE9 head gives it. blowType: 0 slash, 1 thrust. Bit 6 of powers6 costs 1 TP. A 16-bit, index 16-bit. Clobbers A, X,
 C1:2CE9 head Y, $00-$07, $20-$23, $B7-$B8.
 C1:2E46 head The hero begins the art of a button. The one for near or far by the distance to the enemy enemyChosen ($80
@@ -476,22 +564,1218 @@ C1:0000 head selfPlay not 0 the pad is played by chance and the enemies are take
 C1:0000 head selfPlay. A 16-bit, index 16-bit. Clobbers A, X, Y, $00-$17, $1A-$31, $36-$38, $85, $88-$8A, $8C-$92,
 C1:0000 head $A2-$AF, $B2-$B9, $BE-$C1, $C3-$C8, $CA, $DD-$E1, $E7-$F0. What it calls by a table is not counted. On
 C1:0000 head return A is 16- or 8-bit.
+C1:058E head What a battle that plays itself presses, one of eight by chance: left, confirm, right, confirm, confirm, cancel,
+C1:058E head confirm, cancel with "Up" (C1:0508). A word each.
+C1:059E head Presses "Left" in this frame and the ones that follow. Out: ownPlayButtons, ownPlayNext. Called with jsr. Needs
+C1:059E head 16-bit A. Clobbers A; keeps X, Y.
+C1:05A8 head Presses "Right" in this frame and the ones that follow. Out: ownPlayButtons, ownPlayNext. Called with jsr. Needs
+C1:05A8 head 16-bit A. Clobbers A; keeps X, Y.
+C1:05B2 head Presses the confirm button once. Out: ownPlayButtons, ownPlayNext = 0. Called with jsr. Needs 16-bit A. Clobbers
+C1:05B2 head A; keeps X, Y.
+C1:05BB head Presses the cancel button once: an art. Out: ownPlayButtons, ownPlayNext = 0. Called with jsr. Needs 16-bit A.
+C1:05BB head Clobbers A; keeps X, Y.
+C1:05C4 head Presses the cancel button and "Up" once: an art of the second pair. Out: ownPlayButtons, ownPlayNext = 0. Called
+C1:05C4 head with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C1:05E0 head One frame of the two flashes, both with HDMA channel 2: while whiteFlashFrames runs the picture is added to
+C1:05E0 head itself, the table of the layers (layerBands) going to TS as well; while flashFrames runs flashColour is added to
+C1:05E0 head all lines above the windows (table 7E:9A4B for COLDATA) and grows by flashChange. When one ends its registers
+C1:05E0 head are 0 again. While an art has darkened the picture (artDarkens) nothing is shown, only counted. In: DB = 0.
+C1:05E0 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $92; keeps Y.
+C1:0A45 head Writes the element D of the matrix of mode 7 (artMatrixD), and copies the 256 bytes of the window table from
+C1:0A45 head 7E:904B to the place that HDMA reads (7E:924B). For the time between two pictures. In: DB = 0. Out:
+C1:0A45 head windowTableReady = 0, DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB.
+C1:0A67 head Empties the map of the third layer at 7E:5180: 1152 bytes with the tile word $0044, the lower 896 with $04FC.
+C1:0A67 head Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+C1:0AC5 head Battle_DrawMembersFrame for other banks. Called with jsl. Needs 16-bit index. Clobbers A, $30-$31; keeps X, Y.
+C1:0AC9 head Draws the frame of the window of the members, empty, into the map at 7E:5180: rows 18 to 27, columns 0 to 18,
+C1:0AC9 head colours 1 at the edge. Called with jsr. Needs 16-bit index. Clobbers A, $30-$31; keeps X, Y.
+C1:0B40 head Opens the window at the top, 32 wide and 4 high, with large letters. Nothing while a spell with a picture runs
+C1:0B40 head (bit 7 of battlePause). In: $00 = number of a long text, or $FFFF for the frame alone (then nothing is set or
+C1:0B40 head sent), $22 = colours of the window. Out: messageShown = 1, layerBandsShown and battleCopies so that it is sent.
+C1:0B40 head Called with jsl. Needs 16-bit index. Clobbers A, $06-$07, $30-$31, $B7-$B8 and in what it calls more of the
+C1:0B40 head direct page; keeps X, Y.
+C1:0BFF head Takes the window at the top away. Nothing when there is none, or while a text runs letter by letter (tellStep).
+C1:0BFF head Out: messageShown and nameFrames = 0. Called with jsl. Needs 16-bit index. Clobbers A, $B7-$B8; keeps X, Y.
+C1:0C5D head In the blank, switches HDMA channels 5 to 7 on and sets battleBrightness to 0: the picture is then brought up
+C1:0C5D head step by step. Out: battleBrightness = 0. DB = 0. Called with jsr. Any widths. Clobbers A, $92, $B2; keeps X, Y.
 C1:0C73 head Counts down once a frame: the time that the enemies stand still (timeStop), the wait after a thing
 C1:0C73 head (thingRest), a message; and $C6, the frames after which battlePause is cleared. DB is 0 afterwards, but
 C1:0C73 head not when one of the bits 0 to 2 of battlePause is set. A 8-bit, index 16-bit. Clobbers A, $00-$01,
 C1:0C73 head $B7-$B8, $C5-$C6, cells of the sound; keeps X, Y.
+C1:0CFE head Moves the last ten places, facings and pictures of the hero on by one, for arts that draw doubles behind him
+C1:0CFE head (trailX, trailY, trailFacing, trailPicture); the first place is written by Battle_RunHero. Called with jsr. Any
+C1:0CFE head widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:0DDB head Routine of each action of the hero, from 1 to $36. A word each. 1 and 2 running, 3, 4, 5 and 8 blows, 6 and 7
+C1:0DDB head pushed, 9 running up for an art, $0A fetching the weapon, from $0B on the arts; an art made of two has two or
+C1:0DDB head more numbers.
+C1:0E47 head One frame of the hero. First the open menu (battleMenu, one routine for each), then what hurts him and changes
+C1:0E47 head his values, and a hit; then by the pad: another target, flight, and his action (Battle_HeroActions) or, without
+C1:0E47 head one, a blow, an art, walking, and jumping over the ground with the camera behind him. At the end the picture and
+C1:0E47 head the first place of the trail. In the opening battle nothing: another part leads him. Out: $1E is not 0 when a
+C1:0E47 head menu was open. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $1E and in what it calls
+C1:0E47 head more of the direct page.
+C1:11D1 head What a hit does to the hero. dying 1 and 2: his death (Battle_KillHero, Battle_StopHero). A push (knockX) takes
+C1:11D1 head everything that he began, half as far with bit 7 of powers4, and begins action 6 or 7, one of two voices for
+C1:11D1 head action 6, three lights for action 7 with bit 6 of powers3. While shakeFrames runs he is shown shaking by 3
+C1:11D1 head pixels, and moved by shiftX and shiftY at its end if shifts is set. Out: carry set: nothing else is to be done
+C1:11D1 head in this frame (he dies or shakes). DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+C1:11D1 head $00-$03, $0E-$0F, $20-$21 and in what it calls more of the direct page.
+C1:133B head Moves the hero by shiftX and shiftY. DB = $7E. Called with jsr. Any widths; returns with 8-bit A. Clobbers A;
+C1:133B head keeps X, Y.
+C1:1354 head Ends the darkness of an art: colour math and the windows off, battleTint $E0. Nothing when artDarkens is 0. All
+C1:1354 head that call it have DB = $7E, so what is meant for the registers $2123 to $2132 goes to 7E:2123 to 7E:2132: a
+C1:1354 head fault; COLDATA is written from battleTint all the same, and HDMA channels 3 and 4 are off. Called with jsr. Any
+C1:1354 head widths. Clobbers A, $92, $CA; keeps X, Y.
+C1:1393 head The hero dies (dying 1): dead in ailments, a spark, his voice, the weapon and the shadow out of the picture, the
+C1:1393 head darkness of an art ended, and the count of those who can fight. Reached by a jump from Battle_TakeHeroHit, whose
+C1:1393 head P is on the stack. Out: carry set. DB = $7E. Reached by a jump, not called; ends with rts. Needs 16-bit index.
+C1:1393 head Clobbers A, X, $00-$03, $20-$21 and in what it calls more of the direct page; keeps Y.
+C1:13F1 head The same without a spark and a voice (dying 2). Reached by a jump from Battle_TakeHeroHit, whose P is on the
+C1:13F1 head stack. Out: carry set. DB = $7E. Reached by a jump, not called; ends with rts. Needs 16-bit index. Clobbers A,
+C1:13F1 head X, $00-$01, $20-$21, $92, $A4-$A5, $CA; keeps Y.
+C1:142B head Lets the camera go after the first of the places 1 to 3 who is there and neither petrified nor dead
+C1:142B head (Battle_FollowWithCamera, with the facing of the hero). Nothing leads here (no jump, table or far address;
+C1:142B head tools/unrefcheck.py). DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, Y, $02-$03; keeps X.
+C1:1464 head Battle_FollowWithCamera for other banks. DB = $7E. Called with jsl. Any widths. Clobbers A, $02-$03; keeps X, Y.
+C1:1468 head Moves cameraTarget so that the hero stays in the part of the picture before which he has room: at 72 pixels when
+C1:1468 head he looks to the right, at 152 when he looks to the left. While he goes ($0A not 0) by what he goes, 8 pixels at
+C1:1468 head most; standing by 4 a frame until he is there. Stays within 0 to $100. Nothing while cameraHeld. In: $02 = his x
+C1:1468 head in the picture, $0A = his speed in 256ths. Out: $02, cameraTarget. DB = $7E. Called with jsr. Any widths.
+C1:1468 head Clobbers A, $02-$03; keeps X, Y.
+C1:156E head Opens the row of four icons above the hero (battleMenu 1): spells, strategies, formation, things. An icon that
+C1:156E head cannot be used now gets a mark: spells while a picture of a spell runs or when nobody can cast, spells and
+C1:156E head strategies for a hero who is alone, things while thingRest runs. Nothing after the end of the battle or without
+C1:156E head a free picture. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03 and in what it calls more of the
+C1:156E head direct page; keeps Y.
+C1:16EB head Gives a shown picture the mark for the icon of the spells or the strategies. In: X = shown picture. Called with
+C1:16EB head jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
+C1:170F head Gives a shown picture the mark for the icon of the things. In: X = shown picture. Called with jsr. Needs 16-bit
+C1:170F head A and index. Clobbers A; keeps X, Y.
+C1:1733 head Menu 1: the row of icons. The battle stands still (bits 0 to 2 of battlePause); left and right move the cursor,
+C1:1733 head three frames for a step; the confirm or the menu button opens what lies under it: 0 who casts, 1 whose strategy,
+C1:1733 head 2 the formation, 3 the things, or gives the sound $04; the cancel button closes. In: menuColumn = icon. DB =
+C1:1733 head $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $8E, $C5 and in what it calls more of the
+C1:1733 head direct page.
+C1:19EC head Takes the pictures 1 to 6 of the row of icons away. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C1:19EC head Clobbers A, $00-$01, $A4-$A5; keeps X, Y.
+C1:1A27 head The last top row of the list of spells, by spellListKind.
+C1:1A2B head Opens the list of the spells of a member (battleMenu 2) with the cursor where it was: frames, TP and the
+C1:1A2B head greatest TP, nine spells, sent row by row. In: menuMember = place. Out: spellListKind (1 member 3, 2 member 2, 3
+C1:1A2B head member 6), listLast, shownTp. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+C1:1A2B head X, Y, $00-$01, $04-$07, $2E-$31, $B7-$B8, $C3-$C5 and in what it calls more of the direct page.
+C1:1B45 head Opens "who casts" (battleMenu 3): the names of the four members, dark for those who cannot be asked for a spell
+C1:1B45 head (Battle_CheckCanCast). Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02-$03,
+C1:1B45 head $06-$07, $22-$25, $30-$31, $B7.
+C1:1B73 head Opens "whom" for a spell on a member (battleMenu 8), with the names dark for whom it would do nothing: by
+C1:1B73 head askedSpell those who are neither dead nor petrified for spell $30, those without a state for $28, those not
+C1:1B73 head poisoned for $23, and the dead and petrified for all others. DB = $7E. Called with jsr. Needs 16-bit index;
+C1:1B73 head returns with 8-bit A. Clobbers A, X, Y, $02-$03, $06-$07, $22-$25, $30-$31, $B7.
+C1:1B8C head The names of the four members, dark for those who are petrified or dead (Battle_DrawMemberNames). DB = $7E.
+C1:1B8C head Reached by a jump, not called; ends with rts. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C1:1B8C head $02-$03, $06-$07, $22-$25, $30-$31, $B7.
+C1:1BB9 head The names of the four members, dark for those who are neither petrified nor dead. DB = $7E. Reached by a jump,
+C1:1BB9 head not called; ends with rts. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02-$03, $06-$07,
+C1:1BB9 head $22-$25, $30-$31, $B7.
+C1:1BE6 head The names of the four members, dark for those who are neither poisoned, petrified nor paralysed. DB = $7E.
+C1:1BE6 head Reached by a jump, not called; ends with rts. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C1:1BE6 head $02-$03, $06-$07, $22-$25, $30-$31, $B7.
+C1:1C13 head The names of the four members, dark for those who are not dead. Reached by a jump, not called, with 8-bit A and
+C1:1C13 head 16-bit index; stack and registers as in the routine it belongs to.
+C1:1C40 head The names of the four members, dark for those who are not poisoned. DB = $7E. Reached by a jump, not called;
+C1:1C40 head ends with rts. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02-$03, $06-$07, $22-$25, $30-$31,
+C1:1C40 head $B7.
+C1:1C6D head Opens "whom" for a thing (battleMenu $0A), with the names dark for whom it would do nothing, by thingTargetKind:
+C1:1C6D head 1 Battle_DrawNamesGone, 2 Battle_DrawNamesIll, 3 Battle_DrawNamesDead, else Battle_DrawNamesAble. DB = $7E.
+C1:1C6D head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $02-$03, $06-$07, $22-$25, $30-$31,
+C1:1C6D head $B7.
+C1:1C8C head Opens the window of the formation (battleMenu 7) and keeps the places for the way back (placesBefore). Out:
+C1:1C8C head formationCursor = 0, heldPlace = 0. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C1:1C8C head $06-$07, $20-$25, $2E-$31, $B7, $C3-$C5; keeps Y.
+C1:1CF2 head Opens the four strategies of a member (battleMenu 6); the texts go by its kind. In: strategyMember = place. Out:
+C1:1CF2 head strategyRow = the strategy that holds. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C1:1CF2 head Clobbers A, X, Y, $02-$03, $06-$07, $20-$25, $2A-$31, $B7, $C3-$C5.
+C1:1D81 head Opens "whose strategy" (battleMenu 9): the names of the members, dark for the hero and for those who are
+C1:1D81 head petrified or dead. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C1:1D81 head $02-$03, $06-$07, $22-$25, $30-$31, $B7, $C5.
+C1:1DBC head Draws nine spells of the list, three in a row, from the row listTop on; what is not known stays empty, what
+C1:1DBC head costs more than the TP is dark. In: menuMember, listTop, spellListKind. DB = $7E. Called with jsr. Needs 16-bit
+C1:1DBC head A and index. Clobbers A, Y, $00-$0B, $10-$13, $20-$25; keeps X.
+C1:1EDD head Reads the pad for a list with rows: begins a step of the cursor in cursorStepsX or cursorStepsY, and in both at
+C1:1EDD head the edge of a row. In: $00 = last column. Nothing while the cursor moves or the list scrolls. A direction counts
+C1:1EDD head when it is new, or held for 10 frames. Called with jsr. Needs 16-bit A and index. Clobbers A, $00-$01 and in
+C1:1EDD head what it calls more of the direct page; keeps X, Y.
+C1:1FB0 head Menu 2: the list of spells. The pad moves the cursor, L and R turn three rows; TP and list are drawn anew when
+C1:1FB0 head the TP change; the cost of the spell under the cursor stands at the top. The confirm button takes a spell that
+C1:1FB0 head is known and can be paid and opens the choice of the enemy (battleMenu 4) or of the member (8,
+C1:1FB0 head Battle_MemberTargetSpells). The cancel button, or a member who can no longer cast, leads back to who casts. In:
+C1:1FB0 head menuMember. Out: askedSpell = spell less 1, spellCost. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers
+C1:1FB0 head A, X, Y, $00-$07, $1E-$1F, $8E-$8F, $B7-$B8, $C5 and in what it calls more of the direct page.
+C1:2427 head A byte for each spell, by its number less 1: 1, its target is a member; 0, an enemy.
+C1:2475 head Closes the list of spells: its pictures, the windows of the members and the enemies again, and cursor and rows
+C1:2475 head are kept for the member. In: menuMember. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+C1:2475 head X, Y, $00-$01, $30, $B7, $C3-$C4 and in what it calls more of the direct page.
+C1:24F0 head The same when the target, a member, is chosen next: without the window of the enemies. Called with jsr. Needs
+C1:24F0 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $30, $B7, $C3-$C4 and in what it calls more of
+C1:24F0 head the direct page.
+C1:255B head Menu 3: the cursor before the four members. The confirm button opens the spells of one who can cast, unless a
+C1:255B head spell with a picture runs or begins; the cancel button closes. In: menuMember. Out: menuMember. DB = $7E. Called
+C1:255B head with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F, $8E-$8F and in what it calls more of the
+C1:255B head direct page.
+C1:272D head Returns at once. Nothing leads here (no jump, table or far address; tools/unrefcheck.py); it stands behind
+C1:272D head Battle_RunCasters. Called with jsr. Any widths. Keeps A, X, Y.
+C1:272E head Battle_SendEffectTiles for other banks. DB = 0. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
+C1:272E head $02; keeps Y.
+C1:2732 head Sends the tiles of the picture of a spell to VRAM $4C00 in the blank, by one of thirteen routines for the size.
+C1:2732 head In: $BB and $BD = place, $B9 = bytes, from $0400 on. DB = 0. Called with jsr. Needs 8-bit A and 16-bit index.
+C1:2732 head Clobbers A, X, $02; keeps Y.
+C1:2766 head Routine for each size of Battle_SendEffectTiles: the number of the page of $100 bytes less 4. They do the same.
+C1:2780 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2780 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 0. Called with jsr. Needs 8-bit A.
+C1:2780 head Clobbers A, $02; keeps X, Y.
+C1:2794 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2794 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 1. Called with jsr. Needs 8-bit A.
+C1:2794 head Clobbers A, $02; keeps X, Y.
+C1:27AA head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:27AA head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 2. Called with jsr. Needs 8-bit A.
+C1:27AA head Clobbers A, $02; keeps X, Y.
+C1:27C0 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:27C0 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 3. Called with jsr. Needs 8-bit A.
+C1:27C0 head Clobbers A, $02; keeps X, Y.
+C1:27D6 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:27D6 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 4. Called with jsr. Needs 8-bit A.
+C1:27D6 head Clobbers A, $02; keeps X, Y.
+C1:27EC head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:27EC head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 5. Called with jsr. Needs 8-bit A.
+C1:27EC head Clobbers A, $02; keeps X, Y.
+C1:2802 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2802 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 6. Called with jsr. Needs 8-bit A.
+C1:2802 head Clobbers A, $02; keeps X, Y.
+C1:2818 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2818 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 7. Called with jsr. Needs 8-bit A.
+C1:2818 head Clobbers A, $02; keeps X, Y.
+C1:282E head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:282E head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 8. Called with jsr. Needs 8-bit A.
+C1:282E head Clobbers A, $02; keeps X, Y.
+C1:2844 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2844 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 9. Called with jsr. Needs 8-bit A.
+C1:2844 head Clobbers A, $02; keeps X, Y.
+C1:285A head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:285A head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 10. Called with jsr. Needs 8-bit A.
+C1:285A head Clobbers A, $02; keeps X, Y.
+C1:2870 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2870 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 11. Called with jsr. Needs 8-bit A.
+C1:2870 head Clobbers A, $02; keeps X, Y.
+C1:2886 head Waits for the next line and starts the DMA that Battle_SendEffectTiles has set up. Thirteen of them differ only
+C1:2886 head in what they leave in $02, which nothing reads. In: DB = 0. Out: $02 = 12. Called with jsr. Needs 8-bit A.
+C1:2886 head Clobbers A, $02; keeps X, Y.
+C1:289C head Sends the upper 20 rows of the map of the third layer (7E:5180, 1280 bytes) to VRAM $5C00 in the next line of
+C1:289C head the blank. In: DB = 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:28D9 head The same for 12 rows from row 18 on (7E:5600, 768 bytes, to VRAM $5E40). In: DB = 0. Called with jsr. Needs
+C1:28D9 head 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+C1:2914 head Sends two rows of the map of the third layer and goes on downwards, so that a window grows from above; at row 28
+C1:2914 head it ends (bit 3 of battleCopies). In: windowRow = first row in words, DB = 0. Called with jsr. Needs 8-bit A.
+C1:2914 head Clobbers A, $B7-$B8, $C3-$C4; keeps X, Y.
+C1:2968 head The same upwards, until row 16 (bit 4 of battleCopies). In: windowRow = first row in words, DB = 0. Called with
+C1:2968 head jsr. Any widths; returns with 8-bit A. Clobbers A, $B7-$B8, $C3-$C4; keeps X, Y.
+C1:29D4 head Sends the four rows of the window at the top so that it is seen from the column messageInset on, narrower by
+C1:29D4 head that number on the right too: it opens from its middle. In: DB = 0. Called with jsr. Needs 8-bit A. Clobbers A,
+C1:29D4 head $00-$03; keeps X, Y.
+C1:2AC3 head The button for the target. The first press shows the mark over enemyChosen and lets the camera look there, with
+C1:2AC3 head sound $27; the next ones go on to the next enemy, with sound $28, but not when the hero chooses his enemy
+C1:2AC3 head himself (targetMode 2) and not after a spell has been ordered (bit 2 of targetShow). Nothing without enemies. DB
+C1:2AC3 head = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, $00-$01 and in what it calls more
+C1:2AC3 head of the direct page; keeps X, Y.
+C1:2B1A head enemyChosen = the nearest living enemy to the right of the one it was, or the leftmost one. When there is none,
+C1:2B1A head the number is what comes of record 0 ($7E). DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A, $00-$05;
+C1:2B1A head keeps X, Y.
+C1:2BBA head One frame of the mark over enemyChosen, while targetShow is not 0: another picture when the enemy is nearer than
+C1:2BBA head 128 pixels to the hero, as the arts for near and far have it. With bit 1 or 3 of targetShow the camera also goes
+C1:2BBA head to the enemy, rests 15 frames and comes back to the hero; then the mark goes. Nothing while a spell with a
+C1:2BBA head picture runs. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$27, $A2-$A7; keeps Y.
+C1:2D94 head Where the hero runs for a blow at enemyChosen: heroGoal = 48 pixels to the left of the enemy, or twice its width
+C1:2D94 head to the right of it, within 0 to $1E0. Without enemies his own place. Out: A = 0 he has to run, 1 the enemy is at
+C1:2D94 head hand (on the right side 16 pixels more are near enough). The way out with 2 is never taken: what it asks has
+C1:2D94 head been asked before. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$03; keeps Y.
+C1:2E30 head Moves heroGoal a pixel on in the way in which the hero looks (bit 7 of facing: back), when it is the place where
+C1:2E30 head he began (heroStart). DB = $7E. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C1:2FE8 head Art 1, the double cut: the hero runs up first (action 9), to 36 pixels before the enemy, and then goes on by
+C1:2FE8 head number $01 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:2FE8 head A. Clobbers A; keeps X, Y.
+C1:2FF8 head Art 2, the wave of the sword: action $0C at once. DB = $7E. Called with jsr. Any widths; returns with 8-bit A.
+C1:2FF8 head Clobbers A; keeps X, Y.
+C1:3000 head Art 3, the field round the planted sword: action $0D; nothing without a weapon (weaponKind 0). DB = $7E. Called
+C1:3000 head with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:3011 head Art 4, an art without a name (docs/battle.md): the hero runs up first (action 9), to 36 pixels before the enemy,
+C1:3011 head and then goes on by number $02 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths;
+C1:3011 head returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:3021 head Art 5, the many thrusts: the hero runs up first (action 9), to 48 pixels before the enemy, and then goes on by
+C1:3021 head number $03 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:3021 head A. Clobbers A; keeps X, Y.
+C1:3031 head Art 6, the cut through the air: the hero runs up first (action 9), to 64 pixels before the enemy, and then goes
+C1:3031 head on by number $04 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with
+C1:3031 head 16-bit A. Clobbers A; keeps X, Y.
+C1:3041 head Art 7, the roar of the lion: action $12 at once, with a glow at the weapon (missile $1B). DB = $7E. Called with
+C1:3041 head jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:3068 head Art 8, the hurled sword: runs up as Battle_Art1, to 36 pixels, number $05; nothing without a weapon. Out:
+C1:3068 head artAfterRun, artReach. DB = $7E. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+C1:3081 head Art 9, which gathers force and heals: action $16 at once. DB = $7E. Called with jsr. Any widths; returns with
+C1:3081 head 16-bit A. Clobbers A; keeps X, Y.
+C1:308E head Art 10, which raises the attack: action $17 at once. DB = $7E. Called with jsr. Any widths; returns with 16-bit
+C1:308E head A. Clobbers A; keeps X, Y.
+C1:309B head Art 11, which raises the defence: action $18 at once, with a jump (dropSpeed $F400, 12 pixels a frame). DB =
+C1:309B head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:30AE head Art 12, the bird of fire: action $19 at once, with the light round the hero (missile $23). DB = $7E. Called with
+C1:30AE head jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:30D8 head Art 13, the kicks: the hero runs up first (action 9), to 24 pixels before the enemy, and then goes on by number
+C1:30D8 head $06 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit A.
+C1:30D8 head Clobbers A; keeps X, Y.
+C1:30E8 head Art 14, the claw with lightning: the hero runs up first (action 9), to 96 pixels before the enemy, and then goes
+C1:30E8 head on by number $07 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with
+C1:30E8 head 16-bit A. Clobbers A; keeps X, Y.
+C1:30F8 head Art 15, the burst of light: action $1E at once, with the ring of light (missile $29). DB = $7E. Called with jsr.
+C1:30F8 head Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:311C head Art 16, the cut out of nothing: action $1F at once. DB = $7E. Called with jsr. Any widths; returns with 16-bit
+C1:311C head A. Clobbers A; keeps X, Y.
+C1:312C head Art 17, which lets the hero vanish and fall on the enemy from above: action $20 at once, with sound $37. Out:
+C1:312C head vanishX = his x. DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A and in what it
+C1:312C head calls more of the direct page; keeps X, Y.
+C1:3133 head The common end of the arts 17 and 37: counters 0, vanishX = x, sound $37. Reached by a jump, not called, with
+C1:3133 head 8-bit A and 16-bit index; stack and registers as in the routine it belongs to.
+C1:3153 head Art 18, which has no name and does nothing here (docs/battle.md, "Two arts that do not exist"). Called with jsr.
+C1:3153 head Any widths. Keeps A, X, Y.
+C1:3154 head Art 19, the cut in a circle of darkness: the hero runs up first (action 9), to 32 pixels before the enemy, and
+C1:3154 head then goes on by number $08 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths;
+C1:3154 head returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:3164 head Art 20, demon sword, then art 13: the hero runs up first (action 9), to 48 pixels before the enemy, and then
+C1:3164 head goes on by number $09 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns
+C1:3164 head with 16-bit A. Clobbers A; keeps X, Y.
+C1:3174 head Art 21, demon sword, then art 1: the hero runs up first (action 9), to 64 pixels before the enemy, and then goes
+C1:3174 head on by number $0A of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with
+C1:3174 head 16-bit A. Clobbers A; keeps X, Y.
+C1:3184 head Art 22, demon sword, then art 5: the hero runs up first (action 9), to 40 pixels before the enemy, and then goes
+C1:3184 head on by number $0B of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with
+C1:3184 head 16-bit A. Clobbers A; keeps X, Y.
+C1:3194 head Art 23, demon sword, then art 15: the hero runs up first (action 9), to 40 pixels before the enemy, and then
+C1:3194 head goes on by number $0C of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns
+C1:3194 head with 16-bit A. Clobbers A; keeps X, Y.
+C1:31A4 head Art 24, lion, then art 13: the hero runs up first (action 9), to 28 pixels before the enemy, and then goes on by
+C1:31A4 head number $0D of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:31A4 head A. Clobbers A; keeps X, Y.
+C1:31B4 head Art 25, lion, then art 1: the hero runs up first (action 9), to 32 pixels before the enemy, and then goes on by
+C1:31B4 head number $0E of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:31B4 head A. Clobbers A; keeps X, Y.
+C1:31C4 head Art 26, lion, then art 5: the hero runs up first (action 9), to 48 pixels before the enemy, and then goes on by
+C1:31C4 head number $0F of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:31C4 head A. Clobbers A; keeps X, Y.
+C1:31D4 head Art 27, lion, then art 15: the hero runs up first (action 9), to 40 pixels before the enemy, and then goes on by
+C1:31D4 head number $10 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:31D4 head A. Clobbers A; keeps X, Y.
+C1:31E4 head Art 28, claw, then art 13: the hero runs up first (action 9), to 28 pixels before the enemy, and then goes on by
+C1:31E4 head number $11 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:31E4 head A. Clobbers A; keeps X, Y.
+C1:31F4 head Art 29, claw, then art 1: the hero runs up first (action 9), to 32 pixels before the enemy, and then goes on by
+C1:31F4 head number $12 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:31F4 head A. Clobbers A; keeps X, Y.
+C1:3204 head Art 30, claw, then art 5: the hero runs up first (action 9), to 24 pixels before the enemy, and then goes on by
+C1:3204 head number $13 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:3204 head A. Clobbers A; keeps X, Y.
+C1:3214 head Art 31, claw, then art 15: the hero runs up first (action 9), to 40 pixels before the enemy, and then goes on by
+C1:3214 head number $14 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns with 16-bit
+C1:3214 head A. Clobbers A; keeps X, Y.
+C1:3224 head Art 32, the bird of fire and then art 13: as Battle_Art12 with artPart 1, and the trail starts at his place. DB
+C1:3224 head = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:3236 head The common end of the arts 32 to 35: fills the trail with his place and makes the light round the hero (missile
+C1:3236 head $23). Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine it
+C1:3236 head belongs to.
+C1:3254 head Art 33, the bird of fire and then art 1: artPart 2. Goes on in Battle_Art32. DB = $7E. Called with jsr. Needs
+C1:3254 head 16-bit index. Clobbers A, X; keeps Y.
+C1:3269 head Art 34, the bird of fire and then art 5: artPart 3. Goes on in Battle_Art32. DB = $7E. Called with jsr. Needs
+C1:3269 head 16-bit index. Clobbers A, X; keeps Y.
+C1:327E head Art 35, the bird of fire and then art 15: artPart 4. Goes on in Battle_Art32. DB = $7E. Called with jsr. Needs
+C1:327E head 16-bit index. Clobbers A, X; keeps Y.
+C1:3293 head Art 36, the dark circle, then art 16: the hero runs up first (action 9), to 32 pixels before the enemy, and then
+C1:3293 head goes on by number $15 of Battle_ArtsAfterRun. Out: artAfterRun, artReach. Called with jsr. Any widths; returns
+C1:3293 head with 16-bit A. Clobbers A; keeps X, Y.
+C1:32A3 head Art 37, art 17 and then art 16: action $36, else as Battle_Art17. DB = $7E. Called with jsr. Needs 16-bit index;
+C1:32A3 head returns with 16-bit A. Clobbers A and in what it calls more of the direct page; keeps X, Y.
+C1:32AD head Moves the hero, across within 0 to $1DE and down not above 0. In: $0A and $0C = speed across and down in 256ths
+C1:32AD head of a pixel. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A and in what it calls more of the
+C1:32AD head direct page; keeps X, Y.
+C1:32B4 head The same, and cameraTarget goes with him, within 0 to $100. In: $0A and $0C = speed across and down in 256ths of
+C1:32B4 head a pixel. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A and in what it calls more of the direct
+C1:32B4 head page; keeps X, Y.
+C1:32BB head Moves the hero across, within 0 to $1DE. In: $0A = speed in 256ths of a pixel. DB = $7E. Called with jsr. Needs
+C1:32BB head 16-bit A. Clobbers A; keeps X, Y.
+C1:3309 head Moves the hero up or down, not above 0; when he comes down to groundY from above, sound $2E. His place may lie
+C1:3309 head below the ground afterwards: who calls puts it right. In: $0C = speed in 256ths of a pixel. DB = $7E. Called
+C1:3309 head with jsr. Needs 16-bit A and index. Clobbers A and in what it calls more of the direct page; keeps X, Y.
+C1:3372 head Battle_MoveHeroAcross with cameraTarget going by as many pixels, within 0 to $100. In: $0A = speed in 256ths of
+C1:3372 head a pixel. DB = $7E. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C1:33F0 head Actions 1 and 2: he runs with dust to heroGoal, three times as fast as he walks, and strikes there: action 3, or
+C1:33F0 head 8 with blowType 1. The confirm button on the way asks for a leap: far away a falling blow (4), near one that
+C1:33F0 head goes up (5). After the blow action 1 leads back to heroStart, or a pad held against his way stops him: he turns
+C1:33F0 head and slides out. At heroStart he looks as at the beginning (heroStartFacing). With bit 7 of effects, or petrified
+C1:33F0 head or paralysed, Battle_HeroFrozen or Battle_HeroStopped. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers
+C1:33F0 head A, X, Y, $00-$03, $0A-$0D and in what it calls more of the direct page.
+C1:37BA head Action 3: a blow with the edge. He slides on, a pixel a frame slower each frame, with dust. From frame 10 on
+C1:37BA head striking is 1; until it has hit, everybody in reach is looked for (Battle_HeroStrike, push pushPower). Who hits
+C1:37BA head rests 12 + blowRest frames (hitPause). At frame $13 back to heroStart by action 1, or 0 when he is there. In an
+C1:37BA head art of blows (blowChain) the thrust follows at frame $0B. DB = $7E. Called with jsr. Needs 16-bit index.
+C1:37BA head Clobbers A, X, Y, $00-$03, $0A-$0B, $20-$23, $26-$27 and in what it calls more of the direct page.
+C1:39B5 head Action 8: a blow with the point; as Battle_HeroSlash, but striking from frame $14 on, end at frame $20, rest 12
+C1:39B5 head + blowRestAir. In an art of blows (blowChain) the leap of action 5 follows at frame $10. Out: blowType = 0 at
+C1:39B5 head the end. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0B, $20-$23, $26-$27 and
+C1:39B5 head in what it calls more of the direct page.
+C1:3DF3 head Ends what an art has begun when the hero is struck: the darkness, with the registers of windows and colour math,
+C1:3DF3 head blowChain, and the count of hits (Battle_ShowCombo). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+C1:3DF3 head A, $00-$01, $04-$07, $20-$25, $2E-$31, $92, $B7, $CA; keeps X, Y.
+C1:3E3D head Actions 6 and 7: the hero is struck and pushed; 7 slides on his feet with dust, with blinks = 0. Ends his art
+C1:3E3D head (Battle_EndHeroArt). His speed pushSpeed falls by half a pixel a frame; the camera goes along. Whom he runs into
+C1:3E3D head gets the speed that is left and he stops. When he stands still, he rests 4 frames, 8 after running into someone,
+C1:3E3D head and may act again (action 0). DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A,
+C1:3E3D head X, Y, $00-$03, $0A-$0B and in what it calls more of the direct page.
+C1:3F62 head Action 4: a leap at the enemy with a blow from above, begun on the run from afar: rises with $1200 less $0300 a
+C1:3F62 head frame, across 5 pixels a frame, 6.9 with blowType 1. striking is 1 from frame $12 on; the blow has half as much
+C1:3F62 head push again and the factor 1. At frame $26 he is on the ground and runs back to heroStart (action 1). DB = $7E.
+C1:3F62 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $20-$23, $26-$27 and in what it calls
+C1:3F62 head more of the direct page.
+C1:4185 head Action 5: a leap with a blow upwards close to the enemy; as Battle_HeroLeapDown, but across 1 or 2 pixels a
+C1:4185 head frame, striking from frame $0B on, end at frame $25. In an art of blows (blowChain) he flickers from frame 6 on
+C1:4185 head and at frame $0C he vanishes and falls from 40 pixels above the picture at vanishX: action $20 from its frame
+C1:4185 head $24 on. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $20-$23, $26-$27 and
+C1:4185 head in what it calls more of the direct page.
+C1:4628 head One frame of falling: down with dropSpeed, $C0 faster each frame, until groundY; there bit 2 of poses goes.
+C1:4628 head Rising (dropSpeed below 0) ends at once. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, $0A-$0D and
+C1:4628 head in what it calls more of the direct page; keeps X, Y.
+C1:47BC head Starts the song $24 of a victory, unless the group is $152 or battleKeepsSong is set. Called with jsr. Needs
+C1:47BC head 16-bit index. Clobbers A, X, Y, $02, $04 and in what it calls more of the direct page.
+C1:47DC head The voices of a victory: the common one (sound $103) when all four can act, else that of the hero alone (sound
+C1:47DC head $102) unless he is dead or petrified. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01 and in what it
+C1:47DC head calls more of the direct page; keeps Y.
+C1:481F head First step of victory, defeat and escape: waits until no sign of a spell is shown (signShown), then hides the
+C1:481F head message, closes the menu that is open (Battle_CloseMenuRoutines), quietens the song (sound command $08) unless
+C1:481F head battleKeepsSong is set, and sends the sixteen colours of the large text. Out: DB = 0, carry clear, endStep one
+C1:481F head more when done. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $36-$37, $C5 and in what it calls
+C1:481F head more of the direct page.
+C1:4878 head Routine that closes each menu, by battleMenu less 1.
+C1:488E head Closes menu 1, the icons. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01,
+C1:488E head $10-$11, $20-$21, $A2-$A7, $C5.
+C1:489F head Closes menu 2, the list of the spells. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C1:489F head Y, $B7, $C5 and in what it calls more of the direct page.
+C1:48B0 head Closes menus 3, 8 and $0A with their cursor and mark, and shows the names of the members as they are. Called
+C1:48B0 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$03, $06-$07, $22-$25, $30, $A4-$A5,
+C1:48B0 head $B7.
+C1:48D4 head Closes menu 9, whose strategy, and lets the battle go on. Called with jsr. Needs 16-bit index; returns with
+C1:48D4 head 8-bit A. Clobbers A, X, Y, $00-$03, $06-$07, $22-$25, $30, $A4-$A5, $B7, $C5.
+C1:48DD head Closes menu 4, the choice of an enemy for a spell. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C1:48DD head Clobbers A, X, Y, $B7 and in what it calls more of the direct page.
+C1:48ED head Closes menu 5, 6, $0A or $0B: the things, or the strategies, which lie in the same window. Called with jsr.
+C1:48ED head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $B7 and in what it calls more of the direct page.
+C1:48FA head Closes menu 7, the formation. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $B7
+C1:48FA head and in what it calls more of the direct page.
+C1:4904 head Closes menu 8, the choice of a member for a spell. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C1:4904 head Clobbers A, X, Y, $B7 and in what it calls more of the direct page.
+C1:4914 head Victory step: waits for one of the six buttons beside Start and Select, or 150 frames. Out: carry clear,
+C1:4914 head endFrames = 0 when done. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+C1:4937 head Victory step: hides the message. Out: carry clear. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C1:4937 head Clobbers A, $B7-$B8; keeps X, Y.
+C1:4942 head Victory step: opens the window at the top from the middle to both sides: messageInset less 4 a frame until it is
+C1:4942 head 0. Out: carry clear. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, $B7; keeps X, Y.
+C1:495A head Victory step: when endFrames has come to 30, battleEnd 2 and battleResult 0. Out: carry clear. Called with jsr.
+C1:495A head Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:496F head Menu 4: the enemy for the spell askedSpell. Left and right, or the target button, move the cursor from one
+C1:496F head living enemy to the next, and the camera goes with it; so it does by itself when the enemy dies. The confirm
+C1:496F head button gives the order (orderedSpell = askedSpell + 1, orderedTarget) and closes; the cancel button leads back
+C1:496F head to the list of the spells, and so to who casts when the member can no longer cast. While a spell with a picture
+C1:496F head runs the cursor only blinks. In: menuMember. Out: cursorTarget. DB = $7E. Called with jsr. Needs 16-bit index.
+C1:496F head Clobbers A, X, Y, $00-$03, $20-$25, $C5 and in what it calls more of the direct page.
+C1:4B3B head Menu $0B: the enemy for the thing thingUse, as Battle_RunSpellEnemy. The confirm button uses it
+C1:4B3B head (Battle_UseThing, thingTarget); the cancel button leads back to the things. The darkness of an art is ended
+C1:4B3B head first. DB = $7E, so that the registers that it writes there are not reached (C1:4B55 and on go to 7E:2123 to
+C1:4B3B head 7E:2132). Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$03, $20-$25, $92,
+C1:4B3B head $C5, $CA and in what it calls more of the direct page.
+C1:4CE6 head cursorTarget = the next living enemy to the left, or the one that stands farthest to the right. DB = $7E. Called
+C1:4CE6 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $00-$05; keeps Y.
+C1:4D63 head cursorTarget = the next living enemy to the right, or the leftmost one. DB = $7E. Called with jsr. Needs 16-bit
+C1:4D63 head A and index. Clobbers A, X, $00-$05; keeps Y.
+C1:4E0B head Defeat step: when no spell with a picture runs, shows large text 3 in the window at the top. Called with jsr.
+C1:4E0B head Needs 16-bit index. Clobbers A, X, Y, $00-$01, $06-$07, $22-$23, $B7-$B8, $C5 and in what it calls more of the
+C1:4E0B head direct page.
+C1:4E56 head Defeat step: hides the message, stepFrames = 30. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C1:4E56 head Clobbers A, $B7-$B8; keeps X, Y.
+C1:4E65 head Defeat step: 30 frames. Called with jsr. Any widths; returns with 8-bit A. Keeps A, X, Y.
+C1:4E71 head Defeat step: 60 frames, then for one of the six buttons beside Start and Select, or 30 frames more. Out:
+C1:4E71 head endFrames = 0 when done. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+C1:4EC7 head Escape step: stepFrames = 0. Called with jsr. Any widths; returns with 8-bit A. Keeps A, X, Y.
+C1:4ED0 head Escape step: 60 frames. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:4EEE head While enemyPan is set, the camera goes to the right by 16 pixels a frame, up to $100, rests there for enemyPan
+C1:4EEE head frames and goes back to the hero. A spell with a picture ends it. Called with jsr. Any widths. Clobbers A; keeps
+C1:4EEE head X, Y.
+C1:4F22 head Opens the bag (battleMenu 5) in a window over the whole width at the bottom, with the cursor where it was:
+C1:4F22 head menuColumn, menuRow. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C1:4F22 head $2E-$31, $B7-$B8, $C3-$C4 and in what it calls more of the direct page; keeps Y.
+C1:4F84 head Draws eight things of the bag, two in a row, from the row thingsTop on, with their numbers; a mark before the
+C1:4F84 head name says whether it can be used in battle (bit 1 of field $1C). Called with jsr. Needs 16-bit A and index.
+C1:4F84 head Clobbers A, $00-$0B, $20-$25; keeps X, Y.
+C1:5093 head Menu 5: the bag. The pad moves the cursor, L and R turn four rows of 160. The confirm or the menu button takes a
+C1:5093 head thing with a use in battle, and by Thing_TargetKinds asks for its target: 0, 3, 4 or 5 a member (menu $0A with
+C1:5093 head thingTargetKind 0 to 3), 1 an enemy (menu $0B), or uses it at once (2). The cancel button closes. Out: bagPlace,
+C1:5093 head thingUse. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$07, $8E-$8F, $B7, $C5 and in
+C1:5093 head what it calls more of the direct page.
+C1:54BC head Closes the bag: its pictures, the windows of the members and the enemies again, thingsColumn and thingsRow kept.
+C1:54BC head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $30, $B7, $C3-$C4 and in
+C1:54BC head what it calls more of the direct page.
+C1:551D head The same when a member is chosen next: without the window of the enemies. Called with jsr. Needs 16-bit index;
+C1:551D head returns with 8-bit A. Clobbers A, X, Y, $00-$01, $30, $B7, $C3-$C4 and in what it calls more of the direct page.
+C1:5587 head Menu 8: the member for the spell askedSpell. Up and down move the cursor (spellTarget); the confirm button gives
+C1:5587 head the order (orderedSpell, orderedTarget) to one for whom the spell does something, as Battle_ShowSpellTargets
+C1:5587 head shows them, else sound $04; the cancel button leads back to the list, and so to who casts when the member can no
+C1:5587 head longer cast. In: menuMember. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F,
+C1:5587 head $B7, $C5 and in what it calls more of the direct page.
+C1:57F9 head Menu $0A: the member for the thing thingUse. Up and down move the cursor (thingMember); the confirm button uses
+C1:57F9 head it (Battle_UseThing, thingTarget) for one for whom it does something, by thingTargetKind; the cancel button
+C1:57F9 head leads back to the bag. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F,
+C1:57F9 head $8E-$8F, $B7, $C5 and in what it calls more of the direct page.
+C1:5A1F head Menu 7: the formation. A small picture for each member at its place battlePlaces, higher for who is in the air,
+C1:5A1F head the cursor and the sign of the one that is held. Battle_PickPlace takes one, Battle_MovePlace moves it. DB =
+C1:5A1F head $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $1C-$1F, $2E-$2F and in what it calls more
+C1:5A1F head of the direct page.
+C1:5B7D head Formation, nobody held: left and right go to the next member, up and beyond the ends to the sign for the end
+C1:5B7D head ("4"). The confirm button takes the member (heldPlace = place + 1, the places kept in placesHeld) or, at the
+C1:5B7D head sign, closes, as the cancel button does. Out: carry set when closed. DB = $7E. Called with jsr. Needs 16-bit A
+C1:5B7D head and index. Clobbers A, X, Y, $00-$01 and in what it calls more of the direct page.
+C1:5C7D head Gives the places back that Battle_OpenFormation has kept (placesBefore), and closes the formation with the sound
+C1:5C7D head $03. Out: carry set. Nothing leads here (no jump, table or far address; tools/unrefcheck.py): the cancel button
+C1:5C7D head closes and keeps the new places. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C1:5C7D head $00-$01, $8E-$8F and in what it calls more of the direct page.
+C1:5CAC head Closes the window of the formation, with the windows of the members and the enemies again; the battle goes on.
+C1:5CAC head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $30, $B7, $C3-$C5 and in
+C1:5CAC head what it calls more of the direct page.
+C1:5D13 head Battle_ClearEmptyPlaces for other banks. DB = $7E. Called with jsl. Needs 16-bit A and index. Clobbers A; keeps
+C1:5D13 head X, Y.
+C1:5D17 head battlePlaces = $FFFF for each place of the party that nobody holds. DB = $7E. Called with jsr. Needs 16-bit A
+C1:5D17 head and index. Clobbers A; keeps X, Y.
+C1:5D3D head formationCursor = the member with the next place to the right, or 4 behind the last one; from 4, the leftmost
+C1:5D3D head member. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C1:5DB4 head formationCursor = the member with the next place to the left, or 4 before the first one; from 4, the rightmost
+C1:5DB4 head member. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C1:5E23 head Formation with a member held: left and right move its place by two pixels, within $20 to $E0. When it comes
+C1:5E23 head nearer than 32 pixels to another who stands on the same height (airborne), the two pass each other in eight
+C1:5E23 head frames of four pixels. The confirm button lets it go, the cancel button too, with all places as they were when
+C1:5E23 head it was taken (placesHeld). In: heldPlace. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+C1:5E23 head $00-$05 and in what it calls more of the direct page.
+C1:5FD3 head Menu 9: whose strategy. Up and down move the cursor (strategyMember); the confirm button opens the strategies of
+C1:5FD3 head one who is there and neither petrified nor dead, not of the hero (sound $04); the cancel button closes. DB =
+C1:5FD3 head $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F, $8E-$8F and in what it calls more
+C1:5FD3 head of the direct page.
+C1:6195 head Menu 6: the four strategies. Up and down move the cursor (strategyRow); the confirm button gives the member the
+C1:6195 head strategy and closes; the cancel button leads back to whose strategy. In: strategyMember. DB = $7E. Called with
+C1:6195 head jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0E-$0F, $8E-$8F and in what it calls more of the direct
+C1:6195 head page.
+C1:62F6 head Closes the window of the strategies, with the windows of the members and the enemies again; the battle goes on.
+C1:62F6 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $30, $B7, $C3-$C5 and in
+C1:62F6 head what it calls more of the direct page.
+C1:6339 head Every 64 frames (afflictionFrame of the hero) the bits 0 to 2 of effects take 30 HP each, 15 when against0,
+C1:6339 head against1 or against2 is 2, through Enemy_TakeMemberHp, with the number shown. Nothing while the battle stands
+C1:6339 head still, after its end, or for a hero who is petrified or dead. DB = $7E. Called with jsr. Needs 16-bit index.
+C1:6339 head Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y.
+C1:63C9 head A poisoned hero loses 10 HP every 128 frames of the battle, with the number shown. Nothing while the battle
+C1:63C9 head stands still, after its end, or when he is petrified or dead. DB = $7E. Called with jsr. Needs 16-bit index.
+C1:63C9 head Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y.
+C1:6474 head The values of the hero that count now, from the full ones: attack and thrust +30 % while strongFrames runs; by
+C1:6474 head effects bit 4 defence halved, 5 defence +25 %, 6 attack and thrust +50 % (instead of the 30), by effects2 bit 0
+C1:6474 head speed +25 % ($0400 at most), 1 speed halved, 2 accuracy halved. Every 128 frames bit 3 of effects2 or bit 7 of
+C1:6474 head powers3 gives 5 % of the greatest HP, bit 5 of powers6 one TP, with the number shown. DB = $7E. Called with jsr.
+C1:6474 head Needs 16-bit index. Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y.
+C1:6807 head Shows large text 4 in the window at the top. Nothing leads here (no jump, table or far address;
+C1:6807 head tools/unrefcheck.py). Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $06-$07, $20-$23, $2E-$30,
+C1:6807 head $B3-$B8.
+C1:6824 head Sprites of the four icons side by side.
+C1:6847 head Sprites of the word for the icon of the spells.
+C1:686A head Sprites of the word for the icon of the strategies.
+C1:6885 head Sprites of the word for the icon of the formation.
+C1:68A8 head Sprites of the word for the icon of the things.
+C1:68C3 head Sprite of the arrow above a list.
+C1:68CE head Sprite of the arrow below a list.
+C1:68D9 head Sprites of the word above the choice of a member.
+C1:68F4 head The hand that points at a line, an enemy or a place. A picture for Figure_Show: three bytes and the address of
+C1:68F4 head its sprites.
+C1:68F9 head Sprite of it.
+C1:6903 head The mark of the icons for spells and strategies when they cannot be used. A picture for Figure_Show: three bytes
+C1:6903 head and the address of its sprites.
+C1:6908 head Sprite of it.
+C1:6912 head The mark of the icon for the things when none can be used. A picture for Figure_Show: three bytes and the
+C1:6912 head address of its sprites.
+C1:6917 head Sprite of it.
+C1:6921 head The sign of the member that is held in the formation. A picture for Figure_Show: three bytes and the address of
+C1:6921 head its sprites.
+C1:6926 head Sprite of it.
+C1:6930 head The mark over enemyChosen when the arts for far count. A picture for Figure_Show: three bytes and the address of
+C1:6930 head its sprites.
+C1:6935 head The mark over enemyChosen when the arts for near count. A picture for Figure_Show: three bytes and the address
+C1:6935 head of its sprites.
+C1:693A head Sprite of it.
+C1:6944 head Sprite of it.
+C1:694E head The row of icons as it opens: four pictures of 5 bytes, by iconStep; the last one is the open row.
+C1:6962 head The arrow above a list that has more. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6967 head The arrow below a list that has more. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:696C head The words for the four icons, a picture of 5 bytes each, by menuColumn. The first one also stands above who
+C1:696C head casts.
+C1:6971 head The second of them; it also stands above whose strategy.
+C1:6980 head Sprites of step 0 of Battle_IconRowSteps.
+C1:69A3 head Sprites of step 1 of Battle_IconRowSteps.
+C1:69C6 head Sprites of step 2 of Battle_IconRowSteps.
+C1:69E9 head The cursor over an enemy while a spell with a picture runs, first picture. A picture for Figure_Show: three
+C1:69E9 head bytes and the address of its sprites.
+C1:69EE head The second one; they change every four frames. A picture for Figure_Show: three bytes and the address of its
+C1:69EE head sprites.
+C1:69F3 head Sprite of it.
+C1:69FD head Sprite of it.
+C1:6A07 head The word above the choice of a member for a spell or a thing. A picture for Figure_Show: three bytes and the
+C1:6A07 head address of its sprites.
+C1:6A0C head Picture of each kind of member in the formation, by its number less 1.
+C1:6A18 head Member kind 1 in the formation. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A1D head Member kind 2 in the formation. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A22 head Member kind 3 in the formation. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A27 head Member kind 4 in the formation. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A2C head Member kind 5 in the formation. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A31 head Member kind 6 in the formation. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A44 head The sign of the escape with 0 full marks. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A49 head The sign of the escape with 1 full mark. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A4E head The sign of the escape with 2 full marks. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A53 head The sign of the escape with 3 full marks. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A58 head The sign of the escape with 4 full marks. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A5D head The sign of the escape with 5 full marks. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A62 head The sign of the escape with 6 full marks. A picture for Figure_Show: three bytes and the address of its sprites.
+C1:6A67 head The sign of an escape that is not possible (fleeNeeded $FF). A picture for Figure_Show: three bytes and the
+C1:6A67 head address of its sprites.
+C1:6A6C head Sprites of it.
+C1:6AA7 head Sprites of it.
+C1:6AE2 head Sprites of it.
+C1:6B1D head Sprites of it.
+C1:6B58 head Sprites of it.
+C1:6B93 head Sprites of it.
+C1:6BCE head Sprites of it.
+C1:6C09 head Sprites of it.
+C1:6C54 head Sprite of it.
+C1:6C5F head Sprite of it.
+C1:6C6A head Sprite of it.
+C1:6C75 head Sprite of it.
+C1:6C80 head Sprite of it.
+C1:6C8B head Sprite of it.
+C1:6C96 head A seventh sprite of the same form, tile place $FCE0. No picture of this file has its address; there are six
+C1:6C96 head kinds of members.
+C1:731D head Victory step: after the last member goes on, else six steps back, for the next one. In: levelMember. Out: carry
+C1:731D head clear, endFrames = 0. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
+C1:75FD head Victory step: starts the look at the arts with number 0. Out: lookedArt = 0, carry set. Called with jsr. Any
+C1:75FD head widths; returns with 8-bit A. Keeps A, X, Y.
+C1:76C7 head Victory step: the next art of the first list, three steps back, or on after number $12. Out: carry clear,
+C1:76C7 head endFrames = 0, DB = $7E. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, DB; keeps X, Y.
+C1:76EE head Victory step: starts the look at the second list of arts. Out: lookedArt = 0, carry set. Called with jsr. Any
+C1:76EE head widths; returns with 8-bit A. Keeps A, X, Y.
+C1:77C7 head Victory step: the next art of the second list, three steps back, or on after number $11. Out: carry clear,
+C1:77C7 head endFrames = 0, DB = $7E. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, DB; keeps X, Y.
+C1:7C42 head Action 9: the hero runs up to enemyChosen, three times as fast as he walks, with dust, until the distance is
+C1:7C42 head less than artReach; then Battle_ArtsAfterRun begins the art artAfterRun, and heroGoal is heroStart. When the
+C1:7C42 head enemy is dead or petrified, or at the edge of the field, he turns back (action 1). DB = $7E. Called with jsr.
+C1:7C42 head Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0B and in what it calls more of the direct page.
+C1:7D6B head Routine that begins an art after the run, by artAfterRun less 1.
+C1:7D95 head After the run, number $01: art 1 begins (action $0B): pushSpeed $0500 the way he looks. DB = $7E. Called with
+C1:7D95 head jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7D9F head After the run, number $02: art 4 begins (action $0F): pushSpeed $0500 the way he looks. DB = $7E. Called with
+C1:7D9F head jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7DA9 head After the run, number $03: art 5 begins (action $10): pushSpeed $0500 the way he looks. DB = $7E. Called with
+C1:7DA9 head jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7DB3 head After the run, number $04: art 6 begins (action $11): pushSpeed 0. DB = $7E. Called with jsr. Any widths;
+C1:7DB3 head returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7DC0 head After the run, number $05: art 8 begins (action $15): pushSpeed $0500 the way he looks. Makes the weapon that
+C1:7DC0 head flies (missile $1C). DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:7DF7 head After the run, number $06: art 13 begins (action $1C): pushSpeed $0500 the way he looks. DB = $7E. Called with
+C1:7DF7 head jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7E01 head After the run, number $07: art 14 begins (action $1D): pushSpeed $0500 the way he looks. DB = $7E. Called with
+C1:7E01 head jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7E0B head After the run, number $08: art 19 begins (action $22): the darkness begins (artDarkens, artDarkStep = 1). DB =
+C1:7E0B head $7E. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:7E21 head After the run, number $09: art 20 begins (action $23): the trail filled, counters 6 and 0, pushSpeed $0500 the
+C1:7E21 head way he looks. DB = $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7E39 head After the run, number $0A: art 21 begins (action $24): the trail filled, counters 6 and 0, pushSpeed $0500 the
+C1:7E39 head way he looks. DB = $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7E51 head After the run, number $0B: art 22 begins (action $25): the trail filled, counters 6 and 0, pushSpeed $0500 the
+C1:7E51 head way he looks. DB = $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7E69 head After the run, number $0C: art 23 begins (action $27): the trail filled, counters 0, the ring of light (missile
+C1:7E69 head $29). DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:7E90 head After the run, number $0D: art 24 begins (action $28): the trail filled, counters 0, pushSpeed $0500 the way he
+C1:7E90 head looks. DB = $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7EA5 head After the run, number $0E: art 25 begins (action $29): the trail filled, counters 0, pushSpeed $0500 the way he
+C1:7EA5 head looks. DB = $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7EBA head After the run, number $0F: art 26 begins (action $2A): the trail filled, pushSpeed $0500 the way he looks. DB =
+C1:7EBA head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7EC9 head After the run, number $10: art 27 begins (action $2B): the trail filled, pushSpeed $0500 the way he looks. DB =
+C1:7EC9 head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7ED5 head The common end of most of them: pushSpeed = $0500 the way he looks. Reached by a jump, not called, with 16-bit A
+C1:7ED5 head and 16-bit index; stack and registers as in the routine it belongs to.
+C1:7EEB head After the run, number $11: art 28 begins (action $2C): the trail filled, pushSpeed $0500 the way he looks. DB =
+C1:7EEB head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7EFA head After the run, number $12: art 29 begins (action $2D): the trail filled, pushSpeed $0500 the way he looks. DB =
+C1:7EFA head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7F09 head After the run, number $13: art 30 begins (action $2E): the trail filled, pushSpeed $0500 the way he looks. DB =
+C1:7F09 head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7F18 head After the run, number $14: art 31 begins (action $2F): the trail filled, pushSpeed $0500 the way he looks. DB =
+C1:7F18 head $7E. Called with jsr. Any widths; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:7F27 head After the run, number $15: art 36 begins (action $34): the darkness begins (artDarkens, artDarkStep = 1). DB =
+C1:7F27 head $7E. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:7F3D head Fills the trail of the hero with his place, facing and picture now. DB = $7E. Called with jsr. Needs 16-bit A.
+C1:7F3D head Clobbers A; keeps X, Y.
+C1:7FC6 head Actions $0B, $24, $29, $2D, $31: art 1, a cut upwards with a leap from frame 9 on and one downwards from frame
+C1:7FC6 head $10 on, a hit each, with half as much again. In a pair ($24, $31) the first cut is done twice; $2D sends the
+C1:7FC6 head light of the claw (missile $28) at frame $12, $29 the roar of the lion. A hit holds the battle back
+C1:7FC6 head (holdFrames). At frame $25 he runs back to heroStart. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A,
+C1:7FC6 head X, Y, $00-$03, $0A-$0D, $20-$23, $26-$27, $DD-$DE and in what it calls more of the direct page.
+C1:808C head The rest of a frame of art 1. In: $0A and $0C = speed. Reached from the actions $2D and $31 too. Reached by a
+C1:808C head jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine it belongs to.
+C1:832B head Actions $0C and $26: art 2, the wave of the sword (spell $47) with sound $56 at frame $10. At frame $1A he may
+C1:832B head act again; the second part of a pair ($26) runs back to heroStart first. DB = $7E. Called with jsr. Needs 16-bit
+C1:832B head index. Clobbers A, X, Y, $00-$03, $0A-$0B and in what it calls more of the direct page.
+C1:83EA head Action $0D: art 3. At frame $17 he plants the sword: weaponKind goes to hurledWeapon, a missile $17 stands for
+C1:83EA head it before him, fieldX = its place, and action $0E begins. DB = $7E. Called with jsr. Needs 16-bit index.
+C1:83EA head Clobbers A, X, Y, $00-$03, $0A-$0B and in what it calls more of the direct page.
+C1:84A2 head Action $0E: from frame $18 on a wave (missile $18) each frame rises within 32 pixels of fieldX. At frame $5A
+C1:84A2 head action 0. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y and in what it calls more of the
+C1:84A2 head direct page.
+C1:852B head Action $0A: the hero gets the weapon back that he has planted or hurled (hurledWeapon to weaponKind), falls, and
+C1:852B head waits until weaponBack is 2; at frame $13 action 0. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X
+C1:852B head and in what it calls more of the direct page; keeps Y.
+C1:857D head Action $0F: art 4, three cuts, at the frames $0B, $14 and $1F anew; from $0B to $1E the push is backwards. Ends
+C1:857D head at frame $38: back to heroStart. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03,
+C1:857D head $0A-$0D, $20-$23, $26-$27, $DD-$DE and in what it calls more of the direct page.
+C1:873F head Actions $10, $25, $2A, $2E, $32: art 5, many thrusts: a new hit at frame $0E and from $14 on every four frames,
+C1:873F head with half the thrust. In a pair: $25 goes on with the wave (action $26) at frame $34, $2E sends the light of the
+C1:873F head claw (missile $28) at frame $32, $2A slides only two pixels a frame. Ends at frame $35: back to heroStart. DB =
+C1:873F head $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $20-$23, $26-$27, $DD-$DE and in
+C1:873F head what it calls more of the direct page.
+C1:89AF head Action $11: art 6, one cut with three times the attack. Ends at frame $27: back to heroStart. DB = $7E. Called
+C1:89AF head with jsr. Needs 16-bit index. Clobbers A, X, Y, $0A-$0D, $20-$23, $26-$27, $DD-$DE and in what it calls more of
+C1:89AF head the direct page.
+C1:8AE9 head Action $12: art 7. He charges, three times as fast as he walks, and pushes the enemies before him
+C1:8AE9 head (Battle_PushChain). After 96 pixels of pushing, or when they can go no further, the roar follows (action $14);
+C1:8AE9 head an enemy of weight 3 or more, one of weight 2 or more further on in the row, or one that shakes, stops him
+C1:8AE9 head (action $13); at the edge of the field he turns back (action 1). frame2 counts the way that he pushes. DB = $7E.
+C1:8AE9 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0B and in what it calls more of the direct
+C1:8AE9 head page.
+C1:8C0E head Pushes the enemy X and everybody whom it runs into: half a pixel a frame slower than $0A, with a push of one
+C1:8C0E head pixel (knockX). In: X = enemy, $0A = speed. Out: hitList = the row; carry set when one of them, not the first,
+C1:8C0E head has a weight of 2 or more; $0A = 0 then or when the row is at the edge. DB = $7E. Called with jsr. Needs 16-bit
+C1:8C0E head A and index. Clobbers A, X, Y, $0A-$0B, $0E-$0F, $18-$19 and in what it calls more of the direct page.
+C1:8D1C head Action $13: the hero slides on the spot with dust for 32 frames and turns back to heroStart. DB = $7E. Called
+C1:8D1C head with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03 and in what it calls more of the direct page.
+C1:8DB8 head Action $14: the roar at frame 2 (Battle_BeginRoar), at frame $0B back to heroStart. DB = $7E. Called with jsr.
+C1:8DB8 head Needs 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+C1:8E17 head Begins the spell $49, the head of the lion, at the first enemy of hitList, and hides the message. Bit 7 of
+C1:8E17 head battlePause is set and taken away again at once. Reached by a jump, not called; ends with rts. Needs 16-bit
+C1:8E17 head index; returns with 16-bit A. Clobbers A, Y, $00, $C5 and in what it calls more of the direct page; keeps X.
+C1:8E3A head Action $15: art 8, a leap at frame 9 and a blow with element bit 2 added to his own. At frame $12 the sword
+C1:8E3A head flies away (missile $1D, weaponKind to hurledWeapon); at frame $1B back to heroStart without it. DB = $7E.
+C1:8E3A head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $20-$23, $26-$27, $DD-$DE and in what
+C1:8E3A head it calls more of the direct page.
+C1:90A0 head Action $16: art 9. Lights rise round him; after 71 frames he gets 1000 to 1031 HP and 8 for each level, up to
+C1:90A0 head hpMax, with the number shown. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $02-$07, $B7 and
+C1:90A0 head in what it calls more of the direct page.
+C1:91D1 head Action $17: art 10. A light (missile $1E) after 18 frames; after 62 frames bit 6 of effects (attack +50 %) for
+C1:91D1 head as long as the missile $56 lives. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y and in what it
+C1:91D1 head calls more of the direct page.
+C1:9249 head Action $18: art 11. A leap with sparks (kind $20) below him; when he is on the ground again bit 5 of effects
+C1:9249 head (defence +25 %) for as long as the missile $56 lives. Fault of the original, seen by reading: when no small
+C1:9249 head object is free the branch at C1:9295 takes a stack apart that was never built (plx, plp, rtl in a routine called
+C1:9249 head with jsr). DB = $7E. Called with jsl/jsr. Needs 16-bit index. Clobbers A, X, Y, $0A-$0D and in what it calls
+C1:9249 head more of the direct page.
+C1:931B head Action $19: art 12, he crouches; at frame $28 he leaps off (action $1A). DB = $7E. Called with jsr. Needs 16-bit
+C1:931B head index. Clobbers A, X, Y, $0A-$0B and in what it calls more of the direct page.
+C1:935B head Action $1A: rises until his speed is used up; then the picture flashes, the bird of fire flies (missile $24, 12
+C1:935B head pixels a frame) and he waits outside the picture (action $1B). DB = $7E. Called with jsr. Needs 16-bit index.
+C1:935B head Clobbers A, X, Y, $00-$01, $0A-$0D and in what it calls more of the direct page.
+C1:941C head Action $1B: outside the picture until birdDone is set; then he comes down, and by artPart goes on: 1 art 13
+C1:941C head (action $30), 2 art 1 ($31), 3 art 5 ($32), 4 art 15 ($33), else back to heroStart. DB = $7E. Called with jsr.
+C1:941C head Needs 16-bit index. Clobbers A, X, $00-$01, $0A-$0D and in what it calls more of the direct page; keeps Y.
+C1:9580 head Actions $1C, $28, $2C, $30: art 13, kicks in the air. A leap at frame 6; hits at the start, anew at the frames
+C1:9580 head $0D and $15, in a pair at $18 too, with the strength + 8 (blowType 2, $28); from $0D to $14 a thrust instead.
+C1:9580 head $2C sends the light of the claw (missile $28) at frame 9, $28 the roar of the lion at $16. At frame $25 back to
+C1:9580 head heroStart. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $20-$23, $26-$29,
+C1:9580 head $DD-$DE and in what it calls more of the direct page.
+C1:9653 head The rest of a frame of art 13. In: $0A and $0C = speed. Reached by a jump, not called, with 16-bit A and 16-bit
+C1:9653 head index; stack and registers as in the routine it belongs to.
+C1:9858 head Action $1D: art 14, a high leap at frame 6 with the claw, struck with the strength + 8 (blowType 2, $28); the
+C1:9858 head light of the claw (missile $28) at frame $0E, lightning (missile $27) at $16. At frame $21 back to heroStart. DB
+C1:9858 head = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D, $20-$23, $26-$29, $DD-$DE and in
+C1:9858 head what it calls more of the direct page.
+C1:9AC2 head Actions $1E, $27, $2B, $2F, $33: art 15, a blow with twice the attack; at frame $0F the ground quakes and the
+C1:9AC2 head shockwave runs (missile $2A). In a pair a second hit at frame $21, and $27 the wave of the sword at $14, $2F the
+C1:9AC2 head light of the claw at $1E, $2B the roar at $24. At frame $26 he may act again; the actions $2B, $2F and $33 run
+C1:9AC2 head back to heroStart first. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $0A-$0D,
+C1:9AC2 head $20-$23, $26-$27, $DD-$DE and in what it calls more of the direct page.
+C1:9CDA head Actions $1F and $35: art 16. The frame of the cuts is Battle_HeroArt16Cuts; at frame $35 action 0. DB = $7E.
+C1:9CDA head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $0A-$0D and in what it calls more of the direct
+C1:9CDA head page.
+C1:9D17 head Lets the hero run back to heroStart (action 1) as the other arts do, by the absolute addresses of his record,
+C1:9D17 head and goes on in Battle_HeroArt16Cuts. Nothing leads here (no jump, table or far address; tools/unrefcheck.py):
+C1:9D17 head Battle_HeroArt16 jumps over it. DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers
+C1:9D17 head A, X, $00-$01 and in what it calls more of the direct page; keeps Y.
+C1:9D49 head Up to frame $1E every fourth frame a cut from below (missile $2C) at his place, at $26 the great one (missile
+C1:9D49 head $2D). In the pair with art 17 (blowChain) he flickers from $26 on and vanishes at $30 (Battle_HeroArt16Vanish).
+C1:9D49 head Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine it belongs
+C1:9D49 head to.
+C1:9E21 head The end of art 16: action 0. DB = $7E. Reached by a jump, not called; ends with rts. Needs 16-bit index; returns
+C1:9E21 head with 16-bit A. Clobbers A, X, $00-$03, $0A-$0B, $10-$11, $20-$21, $88-$8A, $A4-$A5; keeps Y.
+C1:9E38 head In the pair of the arts 17 and 16 the hero goes back in the way he came: action $36 at its frame $24, 40 pixels
+C1:9E38 head above the picture at vanishX, sound $42. DB = $7E. Reached by a jump, not called; ends with rts. Needs 16-bit
+C1:9E38 head index; returns with 16-bit A. Clobbers A and in what it calls more of the direct page; keeps X, Y.
+C1:9E6E head Actions $20 and $36: art 17. Up to frame $23 he rises slowly, with waves of light (missile $18) until $17 and
+C1:9E6E head flickering from $18 on; at $24 he appears above enemyChosen on the side where he stood, 16 pixels to the left of
+C1:9E6E head it or twice its width to the right, and falls. Whoever he touches is hit as with a thrust. On the ground,
+C1:9E6E head blowChain = 1 and the art goes on: action 3 (slash, thrust, leap, and back), with $36 art 16 (action $35 from
+C1:9E6E head frame $20). When he comes down the second time, action 0 and blowChain = 0. DB = $7E. Called with jsr. Needs
+C1:9E6E head 16-bit index. Clobbers A, X, Y, $00-$01, $0A-$0D, $20-$23, $26-$27 and in what it calls more of the direct page.
+C1:A09B head Action $21: shows pose $27 until frame $39, with striking set from frame 4 on, but looks for nobody to hit;
+C1:A09B head probably left of art 18, which has no name either. No routine of the battle sets this action. DB = $7E. Called
+C1:A09B head with jsr. Needs 16-bit index. Clobbers A, X, Y, $0A-$0D and in what it calls more of the direct page.
+C1:A0F6 head Actions $22 and $34: art 19, a leap at frame 2 in the dark: a growing circle round him while he rises
+C1:A0F6 head (Battle_ShowDarkCircle), a beam while he falls (Battle_ShowDarkBeam); every eight frames a new hit. On the
+C1:A0F6 head ground the light is back. At frame $1D back to heroStart; $34 goes on with art 16 (action $35 from frame $20) at
+C1:A0F6 head $1C. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $02-$03, $0A-$0D, $20-$23, $26-$27, $92,
+C1:A0F6 head $CA, $DD-$DE and in what it calls more of the direct page.
+C1:A308 head Darkens everything but an ellipse round the hero, larger the higher he is, by the windows and the colour math
+C1:A308 head (HDMA channel 4). A message at the top stays bright. In: DB any. Out: artDarkens = 1. Called with jsr. Needs
+C1:A308 head 16-bit index. Clobbers A, $00-$09, $20-$27, $92, $B8-$B9, $CA-$CB and in what it calls more of the direct page;
+C1:A308 head keeps X, Y.
+C1:A410 head The same with the full ellipse and a rectangle from the hero upwards, whose light goes by his speed (HDMA
+C1:A410 head channels 3 and 4). Out: artDarkens = 1. Called with jsr. Needs 16-bit index. Clobbers A, $00-$09, $20-$27, $92,
+C1:A410 head $B8, $CA and in what it calls more of the direct page; keeps X, Y.
+C1:A58C head Action $23: the arts 2 and 13 in a row: the wave of the sword at frame $10, at $15 the leap into the kicks. Goes
+C1:A58C head on in Battle_HeroArt13Move. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $0A-$0D,
+C1:A58C head $20-$23, $26-$29, $DD-$DE and in what it calls more of the direct page.
+C1:A6A3 head Action $24: the arts 2 and 1 in a row: the wave of the sword at frame $10, at $11 the leap into the cut upwards.
+C1:A6A3 head Goes on in Battle_HeroArt1Move. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03,
+C1:A6A3 head $0A-$0D, $20-$23, $26-$27, $DD-$DE and in what it calls more of the direct page.
+C1:A9A8 head Routine by the number of digits less 1 that says how fast each digit of a number jumps up.
+C1:A9B0 head One digit: it does not move across. In: Y = number. DB = $7E. Called with jsr. Needs 16-bit A and index.
+C1:A9B0 head Clobbers A; keeps X, Y.
+C1:A9B7 head Two digits: apart by half a pixel a frame. In: Y = number. DB = $7E. Called with jsr. Needs 16-bit A and index.
+C1:A9B7 head Clobbers A; keeps X, Y.
+C1:A9C4 head Three digits. In: Y = number. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
+C1:A9D7 head Four digits. In: Y = number. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
+C1:AB3A head Takes the pictures of all sparks of the kind $18 (a hit at the window of the members) away for this frame.
+C1:AB3A head Called with jsl. Needs 16-bit index. Clobbers A, X, $00-$01, $A4-$A5; keeps Y.
+C1:AB69 head One frame of the 64 small objects (7E:BFA0). Nothing with bit 0 of battlePause. Called with jsl. Needs 16-bit
+C1:AB69 head index. Clobbers A, X, Y, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7.
+C1:AB94 head One frame of the eight numbers (7E:2F00). Nothing with bit 0 or 6 of battlePause. Called with jsl. Needs 16-bit
+C1:AB94 head index. Clobbers A, X, Y, $00-$05, $10-$11, $A2-$A7.
+C1:ABC1 head A byte for each kind of small object up to $26: 1, it goes on while bit 2 of battlePause is set.
+C1:ABE7 head One small object: moves it by its speed, adds the acceleration, shows it (Spark_Show), and takes it away when
+C1:ABE7 head its animation is at the end. The kinds $2D to $30 change their colours by chance. In: X = object. DB = $7E.
+C1:ABE7 head Called with jsr. Needs 16-bit index. Clobbers A, Y, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps X.
+C1:ACE2 head One number: for eight frames it rises by a pixel a frame and its digits go apart, each by its own speed; then it
+C1:ACE2 head stands, and goes at frame $18. In: X = number. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+C1:ACE2 head $00-$05, $10-$11, $A2-$A7.
+C1:AFA6 head While quakeFrames runs the picture jumps between 0 and quakeHeight lines (quakeShift), every quakePeriod frames.
+C1:AFA6 head Called with jsl. Any widths. Clobbers A, $C8; keeps X, Y.
+C1:AFDE head Would the member Y walk into somebody? The box of its body against those of the enemies and of the other
+C1:AFDE head members, who count only when their place (battlePlaces) lies on that side too. Nobody farther than 80 pixels,
+C1:AFDE head petrified, dead or hidden (bit 4 of ailments). In: Y = member, $0A = way across, $0C = way down. Out: carry set:
+C1:AFDE head yes. The lower edge of its own box is reckoned with $02 instead of the offset (C1:B066); Battle_CheckRunsInto
+C1:AFDE head has it right. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A, X and in what it calls more of the
+C1:AFDE head direct page; keeps Y.
+C1:B2AF head Would the fighter Y, moving by $0A or $0C, run into another one? The boxes of the bodies, enemies first, then
+C1:B2AF head members; not those who are petrified, dead or hidden (bit 4 of ailments), or farther than 80 pixels. In: Y =
+C1:B2AF head fighter, $0A = way across, $0C = way down. Out: carry set: yes, X = the other one. Called with jsl. Needs 16-bit
+C1:B2AF head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C1:BC83 head The same against the enemies only, and across only. In: Y = fighter, $0A = way across. Out: carry set: yes, X =
+C1:BC83 head the enemy. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A, X and in what it calls more of the direct
+C1:BC83 head page; keeps Y.
+C1:C4D8 head The spark (kind $18) at the line of the member X in the window of the members, when that is shown. In: X =
+C1:C4D8 head member. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A, $00-$01; keeps X, Y.
+C1:C51D head A spark (kind 3) where somebody has died. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit
+C1:C51D head index. Clobbers A; keeps X, Y.
+C1:C53B head A spark of the kind $16. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A;
+C1:C53B head keeps X, Y.
+C1:C559 head A spark of the kind $17, where somebody vanishes or appears. In: $00 and $02 = place. DB = $7E. Called with jsl.
+C1:C559 head Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:C577 head A stone (kind 8 or 9) that is thrown up by 8 pixels a frame, up to 4 to either side, and falls. In: $00 and $02
+C1:C577 head = place. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C1:C5BA head A spark of the kind $0C, behind the blades of a storm. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs
+C1:C5BA head 16-bit index. Clobbers A; keeps X, Y.
+C1:C5D8 head A spark of the kind $0D, behind the leaves of a storm. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs
+C1:C5D8 head 16-bit index. Clobbers A; keeps X, Y.
+C1:C5F6 head A light (kind $0E, $0F or $10) that sinks by a quarter to three quarters of a pixel a frame. In: $00 and $02 =
+C1:C5F6 head place. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C1:C635 head A light (kind $0E, $0F or $10) that flies in any direction, up to 4 pixels a frame. In: $00 and $02 = place. DB
+C1:C635 head = $7E. Called with jsl. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C1:C67C head A light that sinks, of a chosen kind. In: $00 and $02 = place, $04 = kind less $0E. DB = $7E. Called with jsl.
+C1:C67C head Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C1:C6B1 head A spark of the kind $12, left by acid and by the flames of a storm. In: $00 and $02 = place. DB = $7E. Called
+C1:C6B1 head with jsl. Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:C6CF head A spark of the kind $15 with chosen colours. In: $00 and $02 = place, $04 = palette. DB = $7E. Called with jsl.
+C1:C6CF head Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:C6F2 head A light (kind $0E) that stays where it is. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit
+C1:C6F2 head index. Clobbers A; keeps X, Y.
+C1:C710 head A missile of the kind $64, 16 pixels to the right of the place, thrown up by 6 pixels a frame and up to 4 to
+C1:C710 head either side: a thing that has been used up. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit
+C1:C710 head index. Clobbers A, $85; keeps X, Y.
+C1:C748 head Writes the layers for TM of both parts of the picture into the table of the bands (layerBands,
+C1:C748 head layerBandsWindow). In: A = layers (low byte). Called with jsl. Any widths. Keeps A, X, Y.
+C1:C756 head Can the member X be asked for a spell? It must have a list of spells (spellList) and TP, no order open, and be
+C1:C756 head neither petrified, paralysed nor dead, nor have bit 3 or 7 of effects or bit 1 of poses. In: X = member. Out:
+C1:C756 head carry clear: yes. Called with jsl. Needs 16-bit index; returns with 16-bit A. Clobbers A; keeps X, Y.
+C1:C78F head Start stops the battle (bit 6 of battlePause) and darkens it to $0A, Start again lets it go on; meanwhile left
+C1:C78F head and right move the camera (Battle_RunPaused). Nothing in the opening battle, while the camera goes to the
+C1:C78F head enemies (enemyPan), and after the end. Called with jsl. Any widths. Clobbers A, $B2, $C5; keeps X, Y.
+C1:C7D3 head Starts the viewer of the boxes (viewerOn) with the right button in the pause and runs it (Unused_ShowBoxes).
+C1:C7D3 head Nothing leads here (no jump, table or far address; tools/unrefcheck.py): Battle_RunPause jumps over it to
+C1:C7D3 head Battle_RunPaused. Called with jsl. Needs 16-bit A and index. Clobbers A, DB, $B2, $C5 and in what it calls more
+C1:C7D3 head of the direct page; keeps X, Y.
+C1:C7F3 head The pause: Start ends it, left and right move the camera by 16 pixels, not while a spell with a picture runs or
+C1:C7F3 head an art darkens the picture. Ends Battle_RunPause (plb, plp, rtl). Reached by a jump, not called, with 16-bit A
+C1:C7F3 head and 16-bit index; stack and registers as in the routine it belongs to.
+C1:C858 head A viewer for testing: lights up the box of the body, or of the weapon (viewerWeapon), of the fighter
+C1:C858 head viewerFighter by the windows; buttons change the fighter and the kind of box, L ends it. Only
+C1:C858 head Unused_RunBoxViewer calls it. Called with jsr. Needs 16-bit A and index. Clobbers A, $00-$01, $04-$05, $20-$27,
+C1:C858 head $88-$8A, $92, $CA, $E7-$E8, $EB-$EE; keeps X, Y.
+C1:CA6E head The box of the weapon of the fighter X in the picture, turned with its facing. In: X = fighter. Out: $20, $22,
+C1:CA6E head $24, $26 = left, upper, right, lower edge. Only Unused_ShowBoxes calls it. Called with jsr. Needs 16-bit index;
+C1:CA6E head returns with 16-bit A. Clobbers A, $00-$01, $04-$05, $20-$27, $88-$8A, $E7-$E8; keeps X, Y.
+C1:CB9C head HDMA table for TS while the sign of a spell is shown: layer 3 from line 16 to 144.
+C1:CBA4 head The sign that appears above the caster before a spell with a picture of its own (signShown = its number, 1 to
+C1:CBA4 head 3): the camera goes to signCaster, the tiles go to VRAM $48A0, 8 by 8 of them are written at signX, signY, and
+C1:CBA4 head in 15 frames the colours come up; then the pictures of the spell are unpacked and it begins (Battle_BeginSpell,
+C1:CBA4 head with signArgument). What ends the darkness of an art (C1:CC2C) is written with DB = $7E and does not reach the
+C1:CBA4 head registers $2123 to $2132, as in Battle_EndArtDarkness. When the battle has ended or another effect runs, it goes
+C1:CBA4 head away. In: signShown, signStep. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $20-$29, $92,
+C1:CBA4 head $B7, $BE-$C0, $C5, $CA and in what it calls more of the direct page.
+C1:CED8 head Tiles of the three signs, 1024 bytes each: a far address by signShown less 1.
+C1:CEE1 head Writes a rectangle of tiles that follow each other into the map of the third layer, cut off at the right edge
+C1:CEE1 head and after 16 rows. In: $20 and $22 = column and row, $24 and $26 = width and height, $28 = first tile word.
+C1:CEE1 head Called with jsl. Needs 16-bit index. Clobbers A, X, $00-$01, $22-$23, $26-$29; keeps Y.
+C1:CF3C head Shows the name of a spell in the window at the top for 20 frames (nameFrames), in the middle. Nothing after the
+C1:CF3C head end of the battle. In: $20 = number of a short text. Called with jsl. Needs 16-bit index. Clobbers A, X,
+C1:CF3C head $00-$01, $06-$07, $B7-$B8 and in what it calls more of the direct page; keeps Y.
+C1:CFA4 head Shows the name of an art or of what an enemy does in the window at the top for 20 frames (nameFrames), in the
+C1:CFA4 head middle. Nothing after the end of the battle. In: $20 = number of a long text. Called with jsl. Needs 16-bit
+C1:CFA4 head index. Clobbers A, X, $00-$01, $06-$07, $0E-$0F, $20-$23, $2E-$31, $88-$8A, $B3-$B9; keeps Y.
+C1:D01E head Shows a message in the window at the top for 20 frames (nameFrames). Nothing after the end of the battle. In:
+C1:D01E head $00 = number of a long text. Called with jsl. Needs 16-bit index. Clobbers A, $B7 and in what it calls more of
+C1:D01E head the direct page; keeps X, Y.
+C1:D042 head The speed from one place to another, one pixel a frame along the longer way. In: $20 and $22 = from, $24 and $26
+C1:D042 head = to. Out: $24 and $26 = speed across and down in 256ths of a pixel, 0 when both are the same. Called with jsl.
+C1:D042 head Needs 16-bit index. Clobbers A, $00-$05, $20-$27; keeps X, Y.
+C1:D0CD head Record of a place of the party. In: A = place, 0 to 3 (low byte). Out: A = record. Called with jsl. Needs 16-bit
+C1:D0CD head A. Clobbers A; keeps X, Y.
+C1:D0D6 head While retarget is set (Battle_AskRetarget) the nearest enemy the way the hero looks becomes enemyChosen, and the
+C1:D0D6 head mark with the camera shows it. Out: targetShow = 7 when it is a new one. Called with jsl. Needs 16-bit index.
+C1:D0D6 head Clobbers A, $00-$01, $0E and in what it calls more of the direct page; keeps X, Y.
+C1:D131 head An enemy has gone: with targetMode 1 the hero chooses his next enemy by the way he looks. Out: retarget = 1.
+C1:D131 head Called with jsl. Any widths. Clobbers A; keeps X, Y.
+C1:D144 head With linkedArts set, writes under the window at the top how often each enemy has been hit since the last time,
+C1:D144 head name and number, for those with two hits or more, four at most (comboFrames = 60), and sets the counts back to
+C1:D144 head 0. While the lens shows (lensStep) it only sets them back. Called with jsr. Needs 16-bit index. Clobbers A,
+C1:D144 head $00-$01, $04-$07, $20-$25, $2E-$31, $B7; keeps X, Y.
+C1:D1E5 head Takes that list away when comboFrames has run out. Nothing while the battle stands still. Called with jsr. Needs
+C1:D1E5 head 16-bit index. Clobbers A, X, $20-$21, $B7-$B8; keeps Y.
+C1:D256 head Opens a large window at the top and lets long text $3E8 be told in it, letter by letter, by Battle_RunTelling,
+C1:D256 head while the battle stands still. Nothing leads here (no jump, table or far address; tools/unrefcheck.py). Called
+C1:D256 head with jsl. Needs 16-bit index. Clobbers A, $0A-$0F, $20-$21, $30-$31, $B3-$B9, $C5, $DF-$E1; keeps X, Y.
+C1:D31C head Starts Battle_RunTelling. In: $20 = number of a long text. Out: tellStep = 1. Only Unused_TellText calls it.
+C1:D31C head Called with jsl. Needs 16-bit index. Clobbers A, X, $DF-$E1; keeps Y.
+C1:D34D head A text that is told letter by letter: two lines of large letters that scroll, codes $0B speed, $0C a name, $0D
+C1:D34D head next line, $0E waits for a button, $0F next page, $FFFF the end. Runs only while tellStep is set, which only
+C1:D34D head Unused_StartTelling does. In: DB = 0. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$03, $06-$07,
+C1:D34D head $20-$25, $B3-$B8, $DF-$E1 and in what it calls more of the direct page.
+C1:D5FC head Draws the frame of the window with the names of the enemies, 13 wide and 10 high, into the map at 7E:5180.
+C1:D5FC head Nothing while a menu stands there (Battle_CheckWindowsShown). Called with jsl. Needs 16-bit index. Clobbers A,
+C1:D5FC head $30-$31; keeps X, Y.
+C1:D67B head Writes the names of the living enemies, each kind once with its number when there are more. Nothing while a menu
+C1:D67B head stands there. Out: enemyNames = the list, three bytes each: text, how many more. Called with jsl. Needs 16-bit
+C1:D67B head index. Clobbers A, $00-$01, $04-$07, $10-$11, $20-$25, $2A-$2B; keeps X, Y.
+C1:D798 head Draws an empty frame into the map of the third layer. In: X = place in the map, $2E and $30 = width and height
+C1:D798 head with the frame. Called with jsl. Needs 16-bit A and index. Clobbers A, $2E-$31; keeps X, Y.
+C1:D812 head Writes the names of the members. Nothing while a menu stands there. In: $30 = bits of those who are dark, bit 3
+C1:D812 head the first place to bit 0 the fourth. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $02-$03, $06-$07,
+C1:D812 head $22-$25.
+C1:D8B4 head Writes the HP of the members, in the other colour when less than a quarter is left. Nothing while a menu stands
+C1:D8B4 head there. Called with jsl. Needs 16-bit index. Clobbers A, $00-$01, $04-$07, $20-$23; keeps X, Y.
+C1:D987 head Writes the TP of the members, in the other colour when less than a quarter is left. Nothing while a menu stands
+C1:D987 head there. Called with jsl. Needs 16-bit index. Clobbers A, $00-$01, $04-$07, $20-$23; keeps X, Y.
+C1:DBA7 head Dust (kind 1) at the feet. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A;
+C1:DBA7 head keeps X, Y.
+C1:DBC2 head The common end of three of the makers of small objects. Reached by a jump, not called, with 8-bit A and 16-bit
+C1:DBC2 head index; stack and registers as in the routine it belongs to.
+C1:DBC5 head The spark of a hit (kind 2). In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A;
+C1:DBC5 head keeps X, Y.
+C1:DBE3 head The spark of a hit that does nothing (kind $1F). In: $00 and $02 = place. DB = $7E. Called with jsl. Needs
+C1:DBE3 head 16-bit index. Clobbers A; keeps X, Y.
+C1:DC01 head The spark of a harder hit (kind 4): a blow with a factor of its own, an art. In: $00 and $02 = place. DB = $7E.
+C1:DC01 head Called with jsl. Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:DC1F head The spark of a critical hit (kind 5). In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit index.
+C1:DC1F head Clobbers A; keeps X, Y.
+C1:DC3D head A spark of the kind 6, where a stone or a cloud of fire ends. In: $00 and $02 = place. DB = $7E. Called with
+C1:DC3D head jsl. Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:DC5B head A spark of the kind 7, where a ball of fire or something thrown ends. In: $00 and $02 = place. DB = $7E. Called
+C1:DC5B head with jsl. Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:DC79 head A burst (kind $21), where a missile strikes. In: $00 and $02 = place. DB = $7E. Called with jsl. Needs 16-bit
+C1:DC79 head index. Clobbers A; keeps X, Y.
+C1:DC97 head A spark of the kind $25, where the bolt of Volt strikes. In: $00 and $02 = place. DB = $7E. Called with jsl.
+C1:DC97 head Needs 16-bit index. Clobbers A; keeps X, Y.
+C1:DD85 head Do the windows of the members and the enemies stand at the bottom, by battleMenu (0, 1, 3, 8 and above)? Out:
+C1:DD85 head carry clear: yes. Called with jsl. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C1:DD9C head With artCommandsOn an art is begun by a sequence on the pad (Battle_ArtCommands) and the cancel button. Each art
+C1:DD9C head counts its own steps, each to be made within 15 frames; of those that are complete the longest wins. The first
+C1:DD9C head list needs the art to be known, the second (from 20 on) to be mastered. Nothing at the right edge of the field.
+C1:DD9C head Out: carry set: an art was begun (Battle_StartArt). DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A,
+C1:DD9C head X, Y, $00-$01, $04-$05, $0C, $0E-$0F and in what it calls more of the direct page.
+C1:DEBD head 37 words, the offset of the sequence of each art from here, and the sequences, ended by 0: a byte for each step,
+C1:DEBD head bits 0 to 3 the directions as in the pad, any of them, with bit 4 exactly these; $1F, the step behind it may
+C1:DEBD head miss once.
+C1:E0C5 head A third of a number. In: A = number. Out: A = a third. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+C1:E27E head Use 1: the light round the target that gives 60 percent of the greatest HP (missile $37) and eight lights round
+C1:E27E head it ($1A), $10 of 144 steps of the circle apart, all 72 pixels away. Ends when no missile is free. In:
+C1:E27E head thingTarget, $00 = side for the missiles. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01,
+C1:E27E head $2E-$2F and in what it calls more of the direct page; keeps Y.
+C1:E301 head Use 2: as Battle_UseHpBottle for 60 percent of the TP (missile $38), with lights of another film. In:
+C1:E301 head thingTarget, $00 = side for the missiles. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01,
+C1:E301 head $2E-$2F and in what it calls more of the direct page; keeps Y.
+C1:E384 head Use 3: as Battle_UseHpBottle for 60 percent of both (missile $39); the lights have two films by turns. In:
+C1:E384 head thingTarget, $00 = side for the missiles. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01,
+C1:E384 head $2E-$2F and in what it calls more of the direct page; keeps Y.
+C1:E453 head Use 5: five missiles $3A, each within 32 pixels to both sides of the target and 1 to 64 pixels above the edge of
+C1:E453 head the picture, which fall on the enemies. The picture is one of three by chance. In: thingTarget. Called with jsr.
+C1:E453 head Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $0E-$0F and in what it calls more of the direct
+C1:E453 head page.
+C1:E591 head Use 11: the lights that take away poison, petrifaction and paralysis (missile $3D) and a light on the other side
+C1:E591 head of the circle ($3C). In: thingTarget. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+C1:E591 head $00-$01 and in what it calls more of the direct page; keeps Y.
+C1:E5DD head Use 12: lights that give 30 percent of the greatest HP (missile $3E, variant 0) at the right edge of the target.
+C1:E5DD head Writes 1 to the fields $1F and 0 to $20 of the target, not of the missile: a fault, which does nothing for the
+C1:E5DD head missile since its variant is 0 as it should be. In: thingTarget. DB = $7E. Called with jsr. Needs 16-bit A and
+C1:E5DD head index. Clobbers A, X, Y, $0E-$0F and in what it calls more of the direct page.
+C1:E620 head Use 13: as Battle_UseHpFood for the TP (variant 1). In: thingTarget. DB = $7E. Called with jsr. Needs 16-bit A
+C1:E620 head and index. Clobbers A, X, Y, $0E-$0F and in what it calls more of the direct page.
+C1:E665 head Use 14: as Battle_UseHpFood for both (variant 2). In: thingTarget. DB = $7E. Called with jsr. Needs 16-bit A and
+C1:E665 head index. Clobbers A, X, Y, $0E-$0F and in what it calls more of the direct page.
+C1:E6AE head Use 15: three lights ($3C), then the light that fills HP and TP and ends the states ($3F), then eight lights of
+C1:E6AE head two films ($1A) as in Battle_UseHpBottle. In: thingTarget, $00 = side for the missiles. DB = $7E. Called with
+C1:E6AE head jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $2E-$2F and in what it calls more of the direct page;
+C1:E6AE head keeps Y.
+C1:E777 head Use 17: the light that brings a dead member back with half of the HP (missile $40) and two more on the circle
+C1:E777 head ($41). In: thingTarget. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $2E-$2F and
+C1:E777 head in what it calls more of the direct page; keeps Y.
+C1:E7DB head Use 16: unpacks block $12 of Packing_NumberedBlocks to 7F:8000 and begins spell $12 with the hero as caster and
+C1:E7DB head thingTarget as target. In: thingTarget. Out: effectTarget, $BE and $C0 = 0. Called with jsr. Needs 16-bit index;
+C1:E7DB head returns with 16-bit A. Clobbers A, Y, $00, $BE-$C0 and in what it calls more of the direct page; keeps X.
+C1:E812 head Use 8: the feathers that bring a dead member back with a quarter of the HP (missile $42). In: thingTarget. DB =
+C1:E812 head $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C1:E883 head Routine of each step of Battle_RunLens (lensStep, from 1 on). A word each.
+C1:E889 head Step 1: name, HP and greatest HP of the enemy in the window of the names for $3C steps, then blanks and the next
+C1:E889 head step. In: lensQueue, lensFrames. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$01,
+C1:E889 head $04-$07, $20-$25, $B7-$B8.
+C1:E8E6 head Step 2: the same for the TP, with sound $48 at the beginning. In: lensQueue, lensFrames. DB = $7E. Called with
+C1:E8E6 head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$01, $04-$05, $B7-$B8 and in what it calls more of the
+C1:E8E6 head direct page.
+C1:E958 head Step 3: a line for each of six elements that hurt the enemy twice as much (value 1 in against0 to against4 and
+C1:E958 head against7), $3C steps each; the others are passed over, one a step. Then blanks, lensStep = 0, and the queue
+C1:E958 head moves on by one. In: lensQueue, lensElement, lensFrames. DB = $7E. Called with jsr. Needs 16-bit index. Clobbers
+C1:E958 head A, X, Y, $00-$01, $B7-$B8 and in what it calls more of the direct page.
+C1:EA31 head Writes the name of an enemy, eight letters, one line above the values. In: Y = enemy. DB = $7E. Called with jsr.
+C1:EA31 head Needs 16-bit A and index. Clobbers A, X, $00-$01, $06-$07, $20-$25; keeps Y.
+C1:EB1D head The routine of the numbers $19 to $1E and $31 to $36, which are no spells. Called with jsr. Any widths. Keeps A,
+C1:EB1D head X, Y.
+C1:EC40 head Spell $01: a fireball (missile $02) 16 pixels to the right of the caster and 12 below its upper edge, and what
+C1:EC40 head follows it (missile $03) in the place of the caster. In: Y = caster, $00 = side. DB = $7E. Called with jsr.
+C1:EC40 head Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C1:ECC5 head Spell $02: a lightning (missile $04) at the right edge of the caster less 24 pixels, 40 above it, that looks
+C1:ECC5 head towards the target, with sound $4C. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A and
+C1:ECC5 head index. Clobbers A, X, Y and in what it calls more of the direct page.
+C1:ED57 head Spell $03: a needle of ice (missile $06) 56 pixels above the caster, at its right edge, 24 pixels less when the
+C1:ED57 head target is on the right, that looks towards the target. In: Y = caster, $00 = side. DB = $7E. Called with jsr.
+C1:ED57 head Needs 16-bit A and index. Clobbers A, X, Y.
+C1:EDC5 head Spell $04: stones out of the ground (missile $07); a target in the air (airborne, or bit 2 of poses) is missed.
+C1:EDC5 head In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$07; keeps
+C1:EDC5 head Y.
+C1:EE03 head Spell $05: effectCaster = caster, and its picture begins (Eruption_Start). In: Y = caster. Called with jsr.
+C1:EE03 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE0B head Spell $06: effectCaster = caster, and its picture begins (Storm_Start). In: Y = caster. Called with jsr. Needs
+C1:EE0B head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE13 head Spell $07: effectCaster = caster, and its picture begins (IceTornado_Start). In: Y = caster. Called with jsr.
+C1:EE13 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE1B head Spell $08: effectCaster = caster, and its picture begins (StoneWall_Start). In: Y = caster. Called with jsr.
+C1:EE1B head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE23 head Spell $09: effectCaster = caster, and its picture begins (TractorBeam_Start). In: Y = caster. Called with jsr.
+C1:EE23 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE2B head Spell $0A: effectCaster = caster, and its picture begins (FireWall_Start). In: Y = caster. Called with jsr.
+C1:EE2B head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE33 head Spell $0B: effectCaster = caster, and its picture begins (ThunderBlade_Start). In: Y = caster. Called with jsr.
+C1:EE33 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE3B head Spell $0C: effectCaster = caster, and its picture begins (IceWall_Start). In: Y = caster. Called with jsr. Needs
+C1:EE3B head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE43 head Spell $0D: effectCaster = caster, and its picture begins (FlareTornado_Start). In: Y = caster. Called with jsr.
+C1:EE43 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE4B head Spell $0E: effectCaster = caster, and its picture begins (Ray_Start). In: Y = caster. Called with jsr. Needs
+C1:EE4B head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE53 head Spell $0F: effectCaster = caster, and its picture begins (FireStorm_Start). In: Y = caster. Called with jsr.
+C1:EE53 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE5B head Spell $10: effectCaster = caster, and its picture begins (GodBreath_Start). In: Y = caster. Called with jsr.
+C1:EE5B head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE63 head Spell $11: effectCaster = caster, and its picture begins (Distortion_Start). In: Y = caster. Called with jsr.
+C1:EE63 head Needs 16-bit index. Clobbers A, $00-$05, $C5; keeps X, Y.
+C1:EE6B head Spell $12: effectCaster = caster, and its picture begins (Explode_Start). In: Y = caster. Called with jsr. Needs
+C1:EE6B head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE73 head Spell $13: effectCaster = caster, and its picture begins (Indignation_Start). In: Y = caster. Called with jsr.
+C1:EE73 head Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C1:EE7B head Spell $14: effectCaster = caster, and its picture begins (TidalWave_Start). In: Y = caster. Called with jsr.
+C1:EE7B head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE83 head Spell $15: effectCaster = caster, and its picture begins (DeathCloud_Start). In: Y = caster. Called with jsr.
+C1:EE83 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE8B head Spell $16: effectCaster = caster, and its picture begins (MeteorSwarm_Start). In: Y = caster. Called with jsr.
+C1:EE8B head Needs 16-bit index. Clobbers A, $00-$05, $C5; keeps X, Y.
+C1:EE93 head Spell $17: effectCaster = caster, and its picture begins (BlackHole_Start). In: Y = caster. Called with jsr.
+C1:EE93 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EE9B head Spell $18: effectCaster = caster, and its picture begins (Extension_Start). In: Y = caster. Called with jsr.
+C1:EE9B head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EEA3 head Spell $1F: the lights that heal the target a little (missile $09), at its right edge, with sound $2B. Nothing
+C1:EEA3 head when the caster is petrified or dead: the target is loaded, but the caster is asked. In: Y = caster, $00 = side.
+C1:EEA3 head DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F and in what it calls more of the
+C1:EEA3 head direct page; keeps Y.
+C1:EF03 head Spell $20: effectCaster = caster, and its picture begins (DeepMist_Start). In: Y = caster. Called with jsr.
+C1:EF03 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:EF0B head Spell $21: a hammer (missile $0A) that flies from the caster. In: Y = caster, $00 = side. DB = $7E. Called with
+C1:EF0B head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C1:EF4D head Spell $23: the light that takes the poison away (missile $3B) and two more on the circle ($3C), with sound $2B.
+C1:EF4D head The place for the sound is read from the fields $02 and $03 of the target, which are its action and a fraction:
+C1:EF4D head a fault, xPos is $04. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers
+C1:EF4D head A, X, $0E-$0F, $2E-$2F and in what it calls more of the direct page; keeps Y.
+C1:EFD3 head Spell $24: missile $13 before the caster, 12 pixels to the right of its place or 16 to the left. For one who
+C1:EFD3 head looks to the right twice a byte of the missile (its shotTag) is added, where the width of the caster was meant:
+C1:EFD3 head the byte is 0. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X;
+C1:EFD3 head keeps Y.
+C1:F033 head Spell $22: as Battle_SpellFirstAid with missile $0B. In: Y = caster, $00 = side. DB = $7E. Called with jsr.
+C1:F033 head Needs 16-bit A and index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
+C1:F093 head Spell $25: effectCaster = caster, and its picture begins (AcidRain_Start). In: Y = caster. Called with jsr.
+C1:F093 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F09B head Spell $26: the light that heals the target (missile $19) and eight more round it ($1A), 72 pixels away, with
+C1:F09B head sound $43. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+C1:F09B head $0E-$0F, $2E-$2F and in what it calls more of the direct page; keeps Y.
+C1:F126 head Spell $28: effectCaster = caster, and its picture begins (Recover_Start). In: Y = caster. Called with jsr. Needs
+C1:F126 head 16-bit index. Clobbers A, X, $C5; keeps Y.
+C1:F12E head Spell $27: effectCaster = caster, and its picture begins (Valkyrie_Start). In: Y = caster. Called with jsr.
+C1:F12E head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F136 head Spell $29: effectCaster = caster, and its picture begins (Barrier_Start). In: Y = caster. Called with jsr. Needs
+C1:F136 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F13E head Spell $2A: effectCaster = caster, and its picture begins (Dispel_Start). In: Y = caster. Called with jsr. Needs
+C1:F13E head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F146 head Spell $2B: effectCaster = caster, and its picture begins (Nurse_Start). In: Y = caster. Called with jsr. Needs
+C1:F146 head 16-bit index. Clobbers A, $00-$05, $C5; keeps X, Y.
+C1:F14E head Spell $2C: effectCaster = caster, and its picture begins (Haste_Start). In: Y = caster. Called with jsr. Needs
+C1:F14E head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F156 head Spell $2D: effectCaster = caster, and its picture begins (Delay_Start). In: Y = caster. Called with jsr. Needs
+C1:F156 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F15E head Spell $2E: effectCaster = caster, and its picture begins (PicoPicoHammer_Start). In: Y = caster. Called with
+C1:F15E head jsr. Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F166 head Spell $2F: effectCaster = caster, and its picture begins (Resurrection_Start). In: Y = caster. Called with jsr.
+C1:F166 head Needs 16-bit index. Clobbers A, $00-$05, $C5; keeps X, Y.
+C1:F16E head Spell $30: effectCaster = caster, and its picture begins (RaiseDead_Start). In: Y = caster. Called with jsr.
+C1:F16E head Needs 16-bit index. Clobbers A, $C5; keeps X, Y.
+C1:F176 head Spell $37: effectCaster = caster, and its picture begins (Sylph_Start). In: Y = caster. Called with jsr. Needs
+C1:F176 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F17E head Spell $38: effectCaster = caster, and its picture begins (Undine_Start). In: Y = caster. Called with jsr. Needs
+C1:F17E head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F186 head Spell $39: effectCaster = caster, and its picture begins (Gnome_Start). In: Y = caster. Called with jsr. Needs
+C1:F186 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F18E head Spell $3A: effectCaster = caster, and its picture begins (Ifrit_Start). In: Y = caster. Called with jsr. Needs
+C1:F18E head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F196 head Spell $3B: effectCaster = caster, and its picture begins (Maxwell_Start). In: Y = caster. Called with jsr. Needs
+C1:F196 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F19E head Spell $3C: effectCaster = caster, and its picture begins (Luna_Start). In: Y = caster. Called with jsr. Needs
+C1:F19E head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F1A6 head Spell $3D: effectCaster = caster, and its picture begins (Shadow_Start). In: Y = caster. Called with jsr. Needs
+C1:F1A6 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F1AE head Spell $3E: effectCaster = caster, and its picture begins (Aska_Start). In: Y = caster. Called with jsr. Needs
+C1:F1AE head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F1B6 head Spell $3F: effectCaster = caster, and its picture begins (Volt_Start). In: Y = caster. Called with jsr. Needs
+C1:F1B6 head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F1BE head Spell $40: effectCaster = caster, and its picture begins (Origin_Start). In: Y = caster. Called with jsr. Needs
+C1:F1BE head 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F1C6 head Spell $41: effectCaster = caster, and its picture begins (GremlinLair_Start). In: Y = caster. Called with jsr.
+C1:F1C6 head Needs 16-bit index. Clobbers A, $00-$05, $C5; keeps X, Y.
+C1:F1CE head Spell $42: effectCaster = caster, and its picture begins (Chameleon_Start). In: Y = caster. Called with jsr.
+C1:F1CE head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F1D6 head Spell $43: missile $08 from the caster. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A
+C1:F1D6 head and index. Clobbers A, X; keeps Y.
+C1:F218 head Spell $44: missile $0C from the caster. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A
+C1:F218 head and index. Clobbers A, X; keeps Y.
+C1:F25A head Spell $45: missile $10 from the caster. In: Y = caster, $00 = side. DB = $7E. Called with jsr. Needs 16-bit A
+C1:F25A head and index. Clobbers A, X; keeps Y.
+C1:F29C head Spell $46: missile $11 before the caster, by the side to which it looks. In: Y = caster, $00 = side. DB = $7E.
+C1:F29C head Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C1:F2FE head Spell $47, the wave of the second art of the hero: missile $14 in the place of the caster, with its facing. In:
+C1:F2FE head Y = caster. DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C1:F33A head Spell $48: missile $58, 48 pixels above the picture. In: $02 = target, $04 = x. Out: X = missile. Called with
+C1:F33A head jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+C1:F370 head Spell $49: effectCaster = caster, and its picture begins (GroundWave_Start). In: Y = caster. Called with jsr.
+C1:F370 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F378 head Spell $4A: effectCaster = caster, and its picture begins (Charm_Start). In: Y = caster. Called with jsr. Needs
+C1:F378 head 16-bit index. Clobbers A, $00-$05, $C5; keeps X, Y.
+C1:F380 head Spell $4B: effectCaster = caster, and its picture begins (ManticoreBeam_Start). In: Y = caster. Called with jsr.
+C1:F380 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F388 head Spell $4C: effectCaster = caster, and its picture begins (HellMasterSpell_Start). In: Y = caster. Called with
+C1:F388 head jsr. Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F390 head Spell $4D: effectCaster = caster, and its picture begins (OriginBeam_Start). In: Y = caster. Called with jsr.
+C1:F390 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F398 head Spell $4E: effectCaster = caster, and its picture begins (MoneyBeams_Start). In: Y = caster. Called with jsr.
+C1:F398 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3A0 head Spell $4F: effectCaster = caster, and its picture begins (DhaosBeam_Start). In: Y = caster. Called with jsr.
+C1:F3A0 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3A8 head Spell $50: effectCaster = caster, and its picture begins (DhaosBurst_Start). In: Y = caster. Called with jsr.
+C1:F3A8 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3B0 head Spell $51: effectCaster = caster, and its picture begins (DhaosDaze_Start). In: Y = caster. Called with jsr.
+C1:F3B0 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3B8 head Spell $52: effectCaster = caster, and its picture begins (DhaosDim_Start). In: Y = caster. Called with jsr.
+C1:F3B8 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3C0 head Spell $53: effectCaster = caster, and its picture begins (DhaosUndim_Start). In: Y = caster. Called with jsr.
+C1:F3C0 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3C8 head Spell $54: effectCaster = caster, and its picture begins (DhaosRays_Start). In: Y = caster. Called with jsr.
+C1:F3C8 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3D0 head Spell $55: effectCaster = caster, and its picture begins (DhaosPoison_Start). In: Y = caster. Called with jsr.
+C1:F3D0 head Needs 16-bit index. Clobbers A, $00-$05, $20, $C5; keeps X, Y.
+C1:F3D8 head Spell $56: effectCaster = caster, and its picture begins (Collapse_Start). In: Y = caster. Called with jsr.
+C1:F3D8 head Needs 16-bit index. Clobbers A, $C5; keeps X, Y.
 C8:0000 head Makes the enemies of battleGroup: unpacks the monsters to 7F:8000 and the groups to 7F:C000, fills a
 C8:0000 head record for each enemy, and reckons fleeNeeded: half of the sum of their levels less a quarter of the sum
 C8:0000 head of the levels of the party, 0 to $F4, half of that plus 4; half with bit 1 of partyPowers, 70 % with bit
 C8:0000 head 5; $FF when the group does not let go, but a power of the party makes $7F or $B2 of that as well, and one
 C8:0000 head can flee then. A group that surprises moves the members $50 pixels. A 8-bit, index 16-bit. Clobbers A, X,
 C8:0000 head Y, $00-$03, $20-$25, $28-$29, $2E-$31, $68-$6D, $7B-$80.
+C8:023B head Far address of the routine that poses and shows each kind of enemy, from kind 1 on (drawRoutine).
 C8:044B head Fills the record Y of an enemy with the values of its kind, a record of $3C bytes from 7F:8000 on. The
 C8:044B head attack is doubled when enemiesDoubled is not 0; kind $97 begins with a quarter of its HP. A 16-bit, index
 C8:044B head 16-bit. Clobbers A, $28-$29, $30-$31; keeps X, Y.
 C8:8094 head Makes the members ready: clears what the battle before has left, looks for the things $4E and $111 in the
 C8:8094 head bag (partyPowers), makes the names of the things, and reckons the values of each member. A 8-bit, index
 C8:8094 head 16-bit. Clobbers A, X, Y, $00-$07, $10-$11, $20-$25, $28-$2B, $2E-$31, $68-$6D, $7B-$80, $88-$8A, $B7.
+C8:8266 head Puts fixed values into the record of the hero: place, speed $200, seven things, 100 TP, the four arts, a name
+C8:8266 head from the text $F234, and all 37 arts known and mastered. Nothing leads here (no jump, table or far address;
+C8:8266 head tools/unrefcheck.py); Battle_SetUpMembers does the work. In: battlePlaces, heroRides. DB = $7E. Called with jsr.
+C8:8266 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $20-$21, $88-$8A.
+C8:836C head The same for a member of kind 4 (name $F235), without skills. Nothing leads here (tools/unrefcheck.py). In: X =
+C8:836C head member, Y = twice its place. DB = $7E. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A,
+C8:836C head $20-$21, $88-$89; keeps X, Y.
+C8:8428 head The same for a member of kind 5 (name $F238), who knows 30 spells. The seven things are the numbers 0 and 2 to
+C8:8428 head 6. Nothing leads here (tools/unrefcheck.py). In: X = member, Y = twice its place. DB = $7E. Called with jsr.
+C8:8428 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $20-$21, $88-$89.
+C8:8510 head The same for a member of kind 6 (name $F239), who knows 12 spells and has 100 TP and strategy 3. Nothing leads
+C8:8510 head here (tools/unrefcheck.py). In: X = member, Y = twice its place. DB = $7E. Called with jsr. Needs 16-bit index;
+C8:8510 head returns with 8-bit A. Clobbers A, X, Y, $20-$21, $88-$89.
+C8:8605 head The same for a member of kind 3 (name $F236), who floats 32 pixels above the ground, knows 30 spells and has
+C8:8605 head strategy 3. Nothing leads here (tools/unrefcheck.py). In: X = member, Y = twice its place, heroRides. DB = $7E.
+C8:8605 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $0F-$10, $20-$21, $88-$8A.
+C8:8708 head The same for a member of kind 2 (name $F237), who knows 24 spells. Nothing leads here (tools/unrefcheck.py). In:
+C8:8708 head X = member, Y = twice its place. DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C8:8708 head A, X, Y, $20-$21, $88-$8A.
 C8:87EE head Places a member and clears what belongs to one battle. In: X = member, Y = twice its place, $30 = tag of
 C8:87EE head the next picture, which goes up by 3 for all but the hero. Poison and paralysis that it brings along get
 C8:87EE head their missiles again. A 16-bit, index 16-bit. Clobbers A, $30-$31; keeps X, Y. On return A is 8-bit.

@@ -29,7 +29,6 @@
 7E:08C3 2 timeStop             scope=battle   note=frames in which the enemies stand still
 7E:08C5 1 thingRest            scope=battle   note=frames until the next thing can be used
 7E:08E9 1 lensStep             note=step of Battle_RunLens from 1 on; 0 nothing to show
-7E:093A 1 onPegasus            note=not 0: the hero rides, his poses and those of the Pegasus are shown together
 7E:0945 1 victoryFrames        note=counts to $10 before the victory is shown
 
 # The party
@@ -80,3 +79,153 @@
 7E:7156 37 artUses             note=how often the hero has used an art, 100 at most
 7E:8969 320 bagThings          note=low byte of the number of the thing
 7E:8AA9 320 bagCounts          note=bits 0 to 3 how many, bit 7: bit 8 of the number of the thing
+
+# The menu of a battle (battleMenu says which window is open)
+7E:05BB 1 messageShown         scope=battle   note=not 0: the window at the top is open
+7E:05BE 1 menuColumn           scope=battle   note=column of the cursor: icons, spells, things
+7E:05BF 1 menuRow              scope=battle   note=row of the cursor in the part of the list that is seen
+7E:05C0 1 menuMember           scope=battle   note=place of the member whose spells are looked at
+7E:05C1 1 spellTarget          scope=battle   note=place of the member under the cursor, for a spell
+7E:05C2 1 thingMember          scope=battle   note=the same for a thing
+7E:05C3 1 strategyMember       scope=battle   note=place of the member whose strategy is looked at
+7E:05C4 1 strategyRow          scope=battle   note=strategy under the cursor
+7E:05C5 2 iconsX               scope=battle   note=place of the row of icons in the picture
+7E:05C7 2 iconsY               scope=battle
+7E:05C9 1 cursorStepsX         scope=battle   note=0, or the steps of the cursor to the next column, up to 3 or down to $FD
+7E:05CA 1 cursorStepsY         scope=battle   note=the same for the rows
+7E:05CB 1 listSpare            scope=battle   note=kept for each member like the next ones, but nothing uses it
+7E:05CC 1 listTop              scope=battle   note=first row of the spells that is seen
+7E:05CD 4 listSpareKept        scope=battle   note=listSpare of each member
+7E:05D1 4 listTopKept          scope=battle   note=listTop of each member
+7E:05D5 4 listColumnKept       scope=battle   note=menuColumn of each member
+7E:05D9 4 listRowKept          scope=battle   note=menuRow of each member
+7E:05DD 1 listLast             scope=battle   note=the last value of listTop
+7E:05DE 1 spellListKind        scope=battle   note=whose spells: spellList of the member; 1 member 3, 2 member 2, 3 member 6
+7E:05DF 1 formationCursor      scope=battle   note=place of a member, 4 the sign for the end
+7E:05E0 1 heldPlace            scope=battle   note=0, or 1 more than the place of the member that is held
+7E:05E1 8 placesHeld           scope=battle   note=battlePlaces when the member was taken
+7E:05E9 8 placesBefore         scope=battle   note=battlePlaces when the window was opened
+7E:05F1 1 swapPlace1           scope=battle   note=two members change places: the one that is held
+7E:05F2 1 swapPlace2           scope=battle   note=and the other one
+7E:05F3 1 swapWay              scope=battle   note=1 or $FF, the way of the held one; read as the high byte of swapPlace2 (C1:5E3C)
+7E:05F4 1 swapFrames           scope=battle
+7E:05F6 1 iconStep             scope=battle   note=step of the opening row of icons
+7E:0674 1 spellCost            scope=battle   note=TP of the spell under the cursor
+7E:0675 2 cursorTarget         scope=battle   note=record of the enemy under the cursor
+7E:0677 2 shownTp              scope=battle   note=TP for which the list of the spells is drawn
+7E:0689 1 thingsTop            scope=battle   note=first row of the bag that is seen, of 160
+7E:068A 1 thingsColumn         scope=battle   note=menuColumn of the bag, kept
+7E:068B 1 thingsRow            scope=battle   note=menuRow of the bag, kept
+7E:00C3 2 windowRow            scope=battle   note=row of the third layer that is sent next, in words
+7E:1CAB $280 thingOrder        scope=battle   note=address of the name of each thing of the bag, a word
+
+# The hero in a battle
+7E:05F7 1 restFrames           scope=battle   note=frames that the camera has stood still at its goal
+7E:05F8 1 targetShow           scope=battle   note=bits, not 0: the mark over enemyChosen; 1 and 3 the camera goes there; 2 it was chosen for him
+7E:05F9 1 leapWanted           scope=battle   note=the confirm button on the run: 1 a leap from afar, 2 one close by
+7E:05FC 1 retarget             scope=battle   note=1: the next enemy the way he looks is chosen
+7E:05FD 1 cameraHeld           scope=battle   note=1: the camera goes to cameraTarget and not after the hero
+7E:05FE 2 heroStart            scope=battle   note=x where he began, and runs back to
+7E:0600 2 heroStartFacing      scope=battle   note=facing then, low byte
+7E:0602 2 heroGoal             scope=battle   note=x he runs to
+7E:0605 2 formationX           scope=battle   note=x of the hero by which the others take their places
+7E:0607 2 birdX                scope=battle   note=place of the bird of fire (art 12), while the hero is outside the picture
+7E:0609 2 birdY                scope=battle
+7E:0725 2 artReach             scope=battle   part   note=behind the end of effectTargets, unless all eight are in it; distance at which the art begins
+7E:0727 1 artAfterRun          scope=battle   note=1 to $15: which art follows the run (Battle_ArtsAfterRun)
+7E:072C 1 birdDone             scope=battle   note=1: the bird of fire is gone, the hero comes back
+7E:072D 1 blowChain            scope=battle   note=1: the blows after the art 17 follow each other
+7E:072E 2 vanishX              scope=battle   note=x of the hero when he vanished
+7E:0730 8 hitCounts            scope=battle   note=hits at each enemy, for Battle_ShowCombo
+7E:0739 1 comboFrames          scope=battle   note=until the list of the hits is taken away
+7E:073B 2 doubleX              scope=battle   note=x of the double, where the hero was struck or died
+7E:0754 1 runFrames            scope=battle   note=frames of the run
+7E:06E6 1 hurledWeapon         scope=battle   note=weaponKind of a weapon that is planted or flies, 0 none
+7E:06E7 1 weaponBack           scope=battle   note=step of its way back; 2 the hero has it
+7E:06E8 2 fieldX               scope=battle   note=x of the planted weapon
+7E:08C6 1 artDarkens           scope=battle   note=1: an art has darkened the picture by the windows
+7E:08C7 1 artDarkStep          scope=battle   note=1: it grows darker
+7E:08F2 20 trailX              scope=battle   note=the last ten places of the hero, a word each
+7E:0906 20 trailY              scope=battle
+7E:091A 10 trailFacing         scope=battle
+7E:0924 20 trailPicture        scope=battle
+7E:0939 1 artCommandsOn        scope=battle   note=1: arts are begun by sequences on the pad too
+7E:1C3C 37 commandSteps        scope=battle   note=how many steps of its sequence each art has
+7E:1C61 37 commandFrames       scope=battle   note=frames since the last step, 15 at most
+
+# The course of the battle
+7E:00C8 1 quakeShift           scope=battle   note=lines by which the picture is shifted now
+7E:00DD 1 slowBlows            scope=battle   note=frames of slow motion after some hits: only the hero runs, all others every 4th frame
+7E:00DE 1 holdFrames           scope=battle   note=frames before it in which all but the hero stand still
+7E:03C3 1 enemyPan             scope=battle   note=the camera goes to the enemies; frames that it rests there
+7E:060B 1 nextSprite           scope=battle   note=small object looked at last (Battle_FindSprite)
+7E:060C 1 nextNumber           scope=battle   note=number for damage looked at last (Battle_AddNumber)
+7E:060D 1 missileTag           scope=battle   note=pictureTag that the last missile got
+7E:064E 1 arrowsFlying         scope=battle
+7E:065B 8 placesAtStart        scope=battle   note=battlePlaces before the battle, given back at its end
+7E:0665 1 endFrames            scope=battle   note=frames of the step of the end that runs
+7E:0666 1 stepFrames           scope=battle   note=a second counter for these steps
+7E:066A 1 messageInset         scope=battle   note=columns cut off at both sides of the window at the top
+7E:0679 1 windowTall           scope=battle   note=lines more for the window at the top
+7E:067E 1 signShown            scope=battle   note=1 to 3: the sign before a spell with a picture of its own (Battle_RunSign)
+7E:067F 1 signStep             scope=battle
+7E:0681 2 signCaster           scope=battle   note=record of the caster
+7E:0683 2 signX                scope=battle   note=column and row of the sign
+7E:0685 2 signY                scope=battle
+7E:0687 1 signArgument         scope=battle   note=what Battle_BeginSpell gets in $00
+7E:073A 1 brightnessKept       scope=battle   note=battleBrightness before the pause
+7E:0753 1 fallWanted           scope=battle   note=not 0: a spell with a picture is begun when nothing else runs
+7E:0757 1 frontOwnScroll       scope=battle   note=not 0: the layers scroll by frontX, frontY, groundX, groundY
+7E:0759 2 artMatrixD           scope=battle   note=element D of the matrix of mode 7
+7E:075B 1 windowTableReady     scope=battle   note=1: a table at 7E:944B is to be copied in the blank
+7E:075E 1 mode7Outside         scope=battle   note=not 0: written to M7SEL
+7E:075F 26 enemyNames          scope=battle   note=a list of three bytes each: text of the name, how many more of the kind; $FFFF the end
+7E:08CA 1 lootTaken            scope=battle   note=1: the message for the loot has begun
+7E:08EA 1 lensElement          scope=battle   note=element that the lens looks at
+7E:08EB 1 lensFrames           scope=battle
+7E:08EC 1 lookedArt            scope=battle   note=art that is looked at when arts are mastered
+7E:08ED 1 absentKind           scope=battle   note=kind of the member that is not there in this battle, given back at its end
+7E:08EE 2 absentMember         scope=battle   note=record of it, or 0
+7E:08F0 1 defeatChecks         scope=battle   note=calls of Stats_CheckDefeat in a row in which nobody could fight; at 4 the battle is lost
+
+# Texts that are told letter by letter (Battle_RunTelling); nothing starts them
+7E:0693 1 tellStep             scope=battle   note=1: a text is told
+7E:0694 2 tellPlace            scope=battle   note=letter of the line, twice
+7E:0696 1 tellLine             scope=battle   note=1: the second of the two buffers
+7E:0697 1 tellSecondLine       scope=battle   note=1: letters go to the second line
+7E:0698 1 tellScrolls          scope=battle   note=lines by which the window still scrolls
+7E:0699 1 tellScrollStep       scope=battle
+7E:069A 1 tellWaits            scope=battle   note=1: for a button
+7E:069B 3 tellReturn           scope=battle   note=where the text goes on after a name
+7E:069E 1 tellInName           scope=battle
+7E:069F 1 tellFrames           scope=battle
+7E:06A0 1 tellSpeed            scope=battle   note=frames for a letter
+7E:06A1 1 tellScrollsFast      scope=battle
+
+# The viewer for boxes, which nothing calls (Unused_ShowBoxes)
+7E:06A2 1 viewerOn             scope=battle
+7E:06A3 2 viewerFighter        scope=battle   note=record of the one that is looked at
+7E:06A5 1 viewerWeapon         scope=battle   note=1: the box of the weapon
+7E:06A6 20 viewerTable         scope=battle   note=HDMA table for the window
+7E:00DF 3 tellText             in=C1:D256-C1:D5FC   note=next word of the text
+7E:076B 34 tellLetters1        in=C1:D256-C1:D5FC   note=letters of the first line, words closed by $FFFF
+7E:078D 34 tellLetters2        in=C1:D256-C1:D5FC   note=of the second one
+7E:07AF 34 tellName            in=C1:D256-C1:D5FC   note=a name in words, while it is told
+
+# Cells of the zero page and tables
+7E:008C 2 padNow               in=C1:0000-C1:E221   note=JOY1L of this frame
+7E:008E 2 padBefore            in=C1:0000-C1:E221   note=and of the one before
+7E:00BE 2 packedTiles          in=C1:0000-C1:F3E0   note=address of a packed block that the next frame unpacks to 7F:8000, 0 none
+7E:00C0 1 packedTilesBank      in=C1:0000-C1:F3E0
+7E:00C6 1 pauseFrames          scope=battle   note=frames until battlePause is cleared; nothing in the battle sets it
+7E:00CB 1 tintSecond           scope=battle   note=written to COLDATA after battleTint, 0 not
+7E:00CC 1 tintThird            scope=battle   note=the same after tintSecond
+7E:00E7 2 boxLeft              in=C1:AFA6-C1:C12E   note=left edge of the box of a member
+7E:00E9 2 boxTop               in=C1:AFA6-C1:C12E   note=its upper edge; the place of the other member in battlePlaces
+7E:00EB 2 boxOwnX              in=C1:AFA6-C1:C12E   note=xPos of the one that walks or strikes
+7E:00ED 2 boxOwnY              in=C1:AFA6-C1:C12E   note=its yPos
+7E:00EF 2 boxOwnPlace          in=C1:AFA6-C1:C12E   note=its place in battlePlaces
+7E:0204 1 windowColoursKind    scope=battle   note=0 the colours of the window at the top, else those of the one at the bottom
+7E:5180 $800 battleWindowTiles scope=battle   note=map of the windows, sent to VRAM $5C00
+7E:9A4B 10 flashTable          scope=battle   note=HDMA table for COLDATA, two bytes for each band
+7E:D440 8 signColours          scope=battle   note=colours 16 to 19 while the sign grows brighter

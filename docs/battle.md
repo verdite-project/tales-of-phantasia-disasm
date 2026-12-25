@@ -72,26 +72,35 @@ Then the powers of what is worn (C8:94F4), each a use of $80 and more in the lis
 | hero powers1.7 | experience twice | C1:7A1B |
 | powers2.0 | defence +10 % | C8:9537 |
 | powers2.1 | speed +25 %, to $400 | C8:9554 |
+| powers2.2 | a blow of an enemy does 70 % of its damage | C7:0BDC |
 | powers2.4, .5 | greatest HP, TP +30 % of the own | C8:9574, C8:9597 |
 | powers2.6 | luck +50 | C8:95BC |
 | powers2.7 | two arrows | C0:6729 |
-| powers3.2 | an arrow costs 10 HP | C0:6729 |
+| powers3.0 | an arrow is never evaded | CA:1743 |
+| powers3.1 | an arrow leaves pictures behind it | CA:1627 |
+| powers3.2 | an arrow costs 10 HP and strikes harder | C0:6729, CA:1776 |
+| powers3.3, .4, .5, .6, powers6.3 | lights at the staff of member 2, round a member that stands, round the hero | C0:4FC2, C1:127E |
 | powers3.7 | 5 % HP each 128 frames | C0:6C7C |
 | powers4.0 | attack and thrust +10 % | C8:95D3 |
 | powers4.1 | casting takes half the time | C0:4913 |
 | powers4.2 | spells and arts cost two thirds | C1:E098 |
 | powers4.3, .4 | as powers1.1 and .2, another thing | C1:DB82, C1:E1FC |
-| powers4.5, .6, .7 | evade +5 %, speed +20 %, speed half | C8:9607, C8:9625, C8:964C |
+| powers4.5, .6, .7 | evade +5 %, speed +20 %, speed half and pushes half as far | C8:9607, C8:9625, C8:964C, C1:1211 |
 | powers5.0-.3 | keeps some spells away | C1:E185 |
-| powers5.5 | takes petrifaction away | C0:552B |
+| powers5.4, .5, .6 | takes poison, petrifaction, paralysis away | C0:552B |
 | powers6.0, .7 | luck +10 %, defence +5 % | C8:965D, C8:9683 |
 | powers6.1 | comes back once | C0:556D |
 | powers6.2 | hero: experience one and a half; no arts | C1:7A39, C1:2E7C |
+| powers6.4 | a daze ends twice as fast | CA:1E33 |
 | powers6.5 | 1 TP each 128 frames | C0:6CEC |
 | powers6.6 | hero: a blow costs 1 TP, an art 4 more | C1:2D30, C1:E0B7 |
 | powers7.1 | hero: no arts | C1:2E74 |
 | partyPowers.0, .4 | money and experience +20 %, +10 % | C1:787F, C1:789E |
 | partyPowers.1, .5 | flight in half, in 70 % of the time | C8:01F7, C8:0205 |
+| partyPowers.2, .3 | set by $AA and $AB (C8:94BB, C8:94C4) and read by nothing | |
+| artCommandsOn | use $AD: arts by directions of the pad, see "The hero" | C8:94D1 |
+
+The use $80 sets powers1.0 and so on; the routines stand in this order from C8:93EB on. `powers7.1` is read, but no use sets it.
 
 ## Does a blow hit?
 
@@ -148,6 +157,7 @@ rnd & 63 + 800 + 8 x level (a missile), C5:3D0D rnd & 127 + 1600 + 32 x level (a
 | petrified | ailments.1 | no action, no evading; lasts | C0:552B |
 | paralysed | ailments.2 | the same | |
 | dead | ailments.3 | | C0:4E5A |
+| hidden | ailments.4 | an enemy that is out of sight or in the ground: no blow looks for it and nobody runs into it | C1:B556, C1:B2AF, C7:10AB |
 | three that burn | effects.0-.2 | 30 HP each 64 frames, 15 with half against that element | C0:6AEC |
 | defence half, +25 % | effects.4, .5 | | C0:6BEF |
 | attack and thrust +50 % | effects.6 | | C0:6C18 |
@@ -183,10 +193,60 @@ the loss of the thing goes by chance.
 | 15 | all HP and TP, and the three states (CA:5AEF) |
 | 16 | begins spell $12 (C1:E7DB) |
 
+## The menu
+
+`battleMenu` is the window that is open, with a routine for each frame (called from C1:0E47) and one that closes it when the battle ends (C1:4878). While it is not 0 the battle stands still by the bits 0 to 2 of `battlePause`; the windows of members and enemies are seen with 0, 1, 3, 8 and more (C1:DD85).
+
+| | | Runs |
+|---|---|---|
+| 1 | four icons above the hero: spells, strategies, formation, things | C1:1733 |
+| 2 | spells of a member, nine at a time | C1:1FB0 |
+| 3 | who casts; dark is who cannot (C1:C756) | |
+| 4, $0B | the enemy for a spell, for a thing; left and right go from one to the next | C1:496F, C1:4B3B |
+| 5 | the bag, eight at a time | |
+| 6, 9 | the four strategies; whose | |
+| 7 | the formation: places from $20 to $E0. A member that comes nearer than 32 pixels to another changes places with it | C1:5E23 |
+| 8, $0A | the member for a spell, for a thing; dark is for whom it would do nothing | C1:5587, C1:57F9 |
+
+A spell from the menu is an order (`orderedSpell`, `orderedTarget`), which the member obeys when it can; a thing works at once.
+
 ## The hero
 
 By the pad. A blow: C1:2CE9, near the enemy that is chosen at once, else he runs there. An art: C1:2E46 takes one of four, by the distance to the enemy ($80 pixels) and "Up"; it costs its TP (C1:E0A2) and counts its use, up
 to 100. An art of the first list (`masterable`) that was used 100 times is mastered after the battle; an art of the second list is learned when both of its parts are mastered.
+
+**Actions.** What he does is a number in `action`, with a routine for each in `Battle_HeroActions`. 0 is standing and walking by the pad, 1 and 2 running (1: back to `heroStart`), 3 slash, 4 and 5 leaps, 6 and 7 struck, 8 thrust, 9 the run up to the
+enemy for an art, $0A taking back a weapon that lies on the field. All others are arts. `enemyFrame` of his record counts the frames of the action, `hasHit` keeps one action from hitting twice; an art that hits more often clears it again.
+
+An art begins with a routine of its own (`Battle_StartArt`). Those that need the enemy near let him run first (action 9): three times as fast as he walks, until fewer than `artReach` pixels are left, and then `Battle_ArtsAfterRun` begins the action `artAfterRun`.
+
+| Art | Runs to | Actions | |
+|---|---|---|---|
+| 1 | 36 | $0B | a leap with two cuts, half as much again each (C1:7FC6) |
+| 2 | at once | $0C | a wave from the sword, spell $47 (C1:832B) |
+| 3 | at once | $0D, $0E | plants the sword; needs one (C1:83EA) |
+| 4 | 36 | $0F | no name, three cuts (C1:857D) |
+| 5 | 48 | $10 | many thrusts, half the thrust each (C1:873F) |
+| 6 | 64 | $11 | one cut with three times the attack (C1:89AF) |
+| 7 | at once | $12 to $14 | pushes everybody in his way up to 96 pixels, then the roar; stopped by an enemy with `weight` 3, or 2 further back in the row (C1:8AE9) |
+| 8 | 36 | $15 | hurls the sword, which then lies on the field (C1:8E3A) |
+| 9 | at once | $16 | 1000 + rnd & 31 + 8 x level HP (C1:90A0) |
+| 10, 11 | at once | $17, $18 | attack +50 %, defence +25 %, as long as missile $56 lives (C1:91D1, C1:9249) |
+| 12 | at once | $19 to $1B | leaps out of the picture, a bird of fire flies (C1:931B) |
+| 13 | 24 | $1C | kicks in the air (C1:9580) |
+| 14 | 96 | $1D | a high leap with claw and lightning (C1:9858) |
+| 15 | at once | $1E | a blow with twice the attack and a shockwave (C1:9AC2) |
+| 16 | at once | $1F | cuts out of nothing (C1:9CDA) |
+| 17 | at once | $20 | vanishes and falls on the enemy from above (C1:9E6E) |
+| 18 | | $21 | see "Two arts that do not exist"; nothing sets the action (C1:A09B) |
+| 19 | 32 | $22 | a leap in a circle of darkness (C1:A0F6) |
+
+The arts 20 to 37 are pairs: the actions $23 to $36 are those of their parts with other frames or with something of the first part added (its wave, its roar, its claw). 20 to 23 begin with art 2, 24 to 27 with 7, 28 to 31 with 14 and 32 to 35 with 12, each followed by 13, 1, 5 or 15; 36 is 19 and 16, 37 is 17 and 16.
+
+**Arts by the pad** (C1:DD9C). With `artCommandsOn` a sequence of directions and then the cancel button begins an art, wherever it lies. `Battle_ArtCommands` (C1:DEBD) has 37 offsets and the sequences, each ended by 0. A step is one byte: bits 0 to 3 the directions, of which one is enough, with bit 4
+exactly these; $1F in front lets the step behind it fail once. There are 15 frames for each step. Of several that are complete the longest wins. The arts 1 to 19 must be known, 20 to 37 mastered. At the right edge ($1D6 and more) nothing begins.
+
+**After a hit** some blows and arts set `holdFrames` and `slowBlows`: all but the hero stand still for the first number of frames, and then run only in each fourth frame for the second (C1:00B6). The end of a battle does it too (C1:0087).
 
 ## What the other members do
 
@@ -266,6 +326,25 @@ its `food` (`things.toml`).
 
 Steps until a battle (C6:ACAD): the least number of the place + rnd & 31 (from 44 on & 63) + average luck / 8 - 16, at least 1; 255 with one charm, 10 + rnd & 15 with the other (`$148B`). Which group (C6:94A6): the lower byte of rnd against the
 eight limits of the set, the first that is not less.
+
+## Faults of the original
+
+- **Registers through the wrong bank.** Where the darkness of an art is ended early, $2123 to $2132 are written with DB = $7E and so go into memory: C1:1354, C1:4B55 and on, C1:CC2C and on.
+- C1:9249 (art 11): when no small object is free, the branch at C1:9295 pulls X and P, which nobody pushed, and ends with `rtl` in a routine called by `jsr`. Read, not played: 64 objects would have to be in use.
+- C1:EEA3 and C1:F033 (healing spells) look up the target and then ask whether the *caster* is petrified or dead.
+- C1:EF4D takes the place of its sound from the field $02 of the target, not from `xPos`. C1:EFD3 adds a byte of the missile where the width of the caster was meant. C1:E5DD writes the variant into the record of the target and not of the missile, which has the right value already.
+- C1:AFDE reckons the lower edge of the body of a walking member with $02 and not with its way (C1:B066); its sister C1:B2AF has it right.
+- C1:516E compares the top row of the bag with $7C where the list ends at $9C: only a sound comes at the wrong place.
+- C8:8EAB (member of kind 6 joins) writes the marks of its twelve spells $0600 too far, to 7F:3096, because it reads `index` with the byte behind it.
+
+## What nothing uses
+
+Found by tools/unrefcheck.py: no jump, no table and no far address leads there.
+
+- **A viewer for the boxes** (C1:C7D3, C1:C858, C1:CA6E): in the pause the right button would light up the box of the body or the weapon of a fighter by the windows, and other buttons would change the fighter. The pause jumps over it.
+- **A text told in battle** (C1:D256, C1:D31C): opens a large window and starts long text $3E8, letter by letter. The routine that tells it (C1:D34D) runs in each frame and finds nothing to do.
+- Six routines that set up members with fixed things, names and spells (C8:8266 to C8:8708), older than C8:8094.
+- C1:6C96, a seventh picture of the window of the formation; C1:142B, the camera to a member; C1:9D17, a way back for art 16.
 
 ## Two arts that do not exist
 

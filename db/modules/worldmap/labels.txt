@@ -19,6 +19,7 @@ CA:8890 routine World_LoadFlightSprites
 CA:88DE routine World_RunTakeOff
 CA:8A1C routine World_RunLanding
 CA:8C3C routine World_Fly
+CA:9068 routine Unused_FinishFlight
 CA:906A entry World_FinishFlight
 CA:90ED entry World_EndFlight
 CA:90F0 routine World_RunFlightColours
