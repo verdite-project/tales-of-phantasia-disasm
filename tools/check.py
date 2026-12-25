@@ -36,12 +36,15 @@ def parts(build):
     yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
     yield "maps-errors", [py, "tools/formats/maps/cli.py", "errors"]
     yield "gfx", [py, "tools/formats/gfx/cli.py", "verify", "--build-dir", build + "-gfx"]
+    yield "menu", [py, "tools/formats/menu/cli.py", "verify", "--build-dir", build + "-menu"]
+    yield "menu-errors", [py, "tools/formats/menu/menutest.py", "errors"]
+    yield "menu-mod", [py, "tools/formats/menu/menutest.py", "mod", "--build-dir", build + "-menu-mod"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"packed-mod", "sound-errors"}
+AFTER_BUILD = {"packed-mod", "sound-errors", "menu-mod"}
 
 
 def test_classes():
