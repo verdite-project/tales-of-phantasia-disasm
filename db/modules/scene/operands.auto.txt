@@ -1,0 +1,146 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C4:4AA7 .loword(Map_Colours+4016)  # ptr24 low word to C4:4AA7, used by [$0010]
+C4:4AAC ^(Map_Colours+4016)  # ptr24 bank byte of the pointer at C4:4AA7
+C4:4AEA .loword(Map_Colours+4016)  # ptr24 low word to C4:4AEA, used by [$0010]
+C4:4AEF ^(Map_Colours+4016)  # ptr24 bank byte of the pointer at C4:4AEA
+C4:511C .loword(Colours_CycleSets)  # ptr24 table base added to an offset, stored to [$0010] (bank $C4)
+C4:55E6 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:55F8
+C4:55EA .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:55F8
+C4:5AFA ^Packed_Block0199  # ptrarg bank (DMA source bank register) of the call at C4:5B0C
+C4:5AFE .loword(Packed_Block0199)  # ptrarg $F1 of the call at C4:5B0C
+C4:6E2E .loword(ColourLines_MoreSprites)  # ptr24 low word to C4:6E2E, used by [$4362]
+C4:6E37 ^ColourLines_MoreSprites  # ptr24 bank byte of the pointer at C4:6E2E
+C4:6F09 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:6F1B
+C4:6F0D .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:6F1B
+C4:754D .loword(Map_Colours+4048)  # ptr24 low word to C4:754D, used by [$0010]
+C4:7552 ^(Map_Colours+4048)  # ptr24 bank byte of the pointer at C4:754D
+C4:75F3 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call at C4:7605
+C4:75F7 .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7605
+C4:7666 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call at C4:7678
+C4:766A .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7678
+C4:77D1 .loword(Cart_Paths)  # ptrimm, trace.txt:18
+C4:79E0 .loword(Cart_Paths)  # ptrimm, trace.txt:19
+C4:7F4B ^Packed_Block0193  # ptrarg bank (DMA source bank register) of the call at C4:7F5D
+C4:7F4F .loword(Packed_Block0193)  # ptrarg $F1 of the call at C4:7F5D
+C4:81BE ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C4:81D0
+C4:81C2 .loword(Packed_Block0211)  # ptrarg $F1 of the call at C4:81D0
+C4:81E0 .loword(Unused_LoadBlock211)  # ptrarg $10 of the call at C4:81E5
+C4:822B .loword(Job_NoColourMath)  # ptrarg $10 of the call at C4:8230
+C4:8234 .loword(Job_NoColourMath)  # ptrarg $10 of the call at C4:8239
+C4:827E ^Packed_Block0200  # ptrarg bank (DMA source bank register) of the call at C4:8290
+C4:8282 .loword(Packed_Block0200)  # ptrarg $F1 of the call at C4:8290
+C4:8456 ^Packed_Block0209  # ptrarg bank (DMA source bank register) of the call at C4:8468
+C4:845A .loword(Packed_Block0209)  # ptrarg $F1 of the call at C4:8468
+C4:8478 .loword(Scene_LoadBlock209)  # ptrarg $10 of the call at C4:847D
+C4:8508 ^Packed_Block0205  # ptrarg bank (DMA source bank register) of the call at C4:851A
+C4:850C .loword(Packed_Block0205)  # ptrarg $F1 of the call at C4:851A
+C4:852C ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:853E
+C4:8530 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:853E
+C4:866F .loword(ColourLines_HalfAllOutside)  # ptrimm, trace.txt:23
+C4:8B1D .loword(Leaf_Start)  # ptrimm, trace.txt:2
+C4:8D3A ^Packed_Block0326  # ptrarg bank (DMA source bank register) of the call at C4:8D4C
+C4:8D3E .loword(Packed_Block0326)  # ptrarg $F1 of the call at C4:8D4C
+C4:8F0A ^Packed_Block0309  # ptrarg bank (DMA source bank register) of the call at C4:8F1C
+C4:8F0E .loword(Packed_Block0309)  # ptrarg $F1 of the call at C4:8F1C
+C4:9025 ^Packed_Block0361  # ptrarg bank (DMA source bank register) of the call at C4:9037
+C4:9029 .loword(Packed_Block0361)  # ptrarg $F1 of the call at C4:9037
+C4:9049 ^Packed_Block0308  # ptrarg bank (DMA source bank register) of the call at C4:905B
+C4:904D .loword(Packed_Block0308)  # ptrarg $F1 of the call at C4:905B
+C4:932D ^Shutters_Table  # ptr24 bank byte of the pointer at C4:9335
+C4:9335 .loword(Shutters_Table)  # ptr24 low word to C4:9335, used by [$4312]
+C4:949A ^Packed_Block0198  # ptrarg bank (DMA source bank register) of the call at C4:94AC
+C4:949E .loword(Packed_Block0198)  # ptrarg $F1 of the call at C4:94AC
+C4:9501 ^Packed_Block0045  # ptrarg bank (DMA source bank register) of the call at C4:9513
+C4:9505 .loword(Packed_Block0045)  # ptrarg $F1 of the call at C4:9513
+C4:9980 ^Packed_Block0206  # ptrarg bank (DMA source bank register) of the call at C4:9992
+C4:9984 .loword(Packed_Block0206)  # ptrarg $F1 of the call at C4:9992
+C4:99A2 .loword(Scene_LoadBlock206)  # ptrarg $10 of the call at C4:99A7
+C4:99BB ^Packed_Block0349  # ptrarg bank (DMA source bank register) of the call at C4:99CD
+C4:99BF .loword(Packed_Block0349)  # ptrarg $F1 of the call at C4:99CD
+C4:99E2 ^Packed_Block0344  # ptrarg bank (DMA source bank register) of the call at C4:99F4
+C4:99E6 .loword(Packed_Block0344)  # ptrarg $F1 of the call at C4:99F4
+C4:9A09 ^Packed_Block0343  # ptrarg bank (DMA source bank register) of the call at C4:9A1B
+C4:9A0D .loword(Packed_Block0343)  # ptrarg $F1 of the call at C4:9A1B
+C4:9E09 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:9E1B
+C4:9E0D .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:9E1B
+C4:AA03 ^Packed_Block0187  # ptrarg bank (DMA source bank register) of the call at C4:AA15
+C4:AA07 .loword(Packed_Block0187)  # ptrarg $F1 of the call at C4:AA15
+C4:AD03 ^Packed_Block0190  # ptrarg bank (DMA source bank register) of the call at C4:AD15
+C4:AD07 .loword(Packed_Block0190)  # ptrarg $F1 of the call at C4:AD15
+C4:AD25 .loword(Scene_LoadBlock190)  # ptrarg $10 of the call at C4:AD2A
+C4:AD65 .loword(Job_ThirdGreen)  # ptrarg $10 of the call at C4:AD6A
+C4:AD86 ^Packed_Block0204  # ptrarg bank (DMA source bank register) of the call at C4:AD98
+C4:AD8A .loword(Packed_Block0204)  # ptrarg $F1 of the call at C4:AD98
+C4:ADAA ^(Gfx_Actors440000+50432)  # ptr24 bank byte of the pointer at C4:ADB2
+C4:ADB2 .loword(Gfx_Actors440000+50432)  # ptr24 low word to C4:ADB2, used by [$4302]
+C4:ADCA .loword(Gfx_Actors440000+50560)  # ptr24 low word to C4:ADCA, used by [$4302]
+C4:ADE9 .loword(Gfx_Actors440000+50496)  # ptr24 low word to C4:ADE9, used by [$4302]
+C4:AE01 .loword(Gfx_Actors440000+50624)  # ptr24 low word to C4:AE01, used by [$4302]
+C4:B212 ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:B224
+C4:B216 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:B224
+C4:B53B ^Packed_Block0350  # ptrarg bank (DMA source bank register) of the call at C4:B54D
+C4:B53F .loword(Packed_Block0350)  # ptrarg $F1 of the call at C4:B54D
+C4:B55D .loword(Scene_LoadBlock350)  # ptrarg $10 of the call at C4:B562
+C4:B5C7 .loword(Map_Colours+20368)  # mvn source of C4:B5D0
+C4:B5D0 Map_Colours+20368,$7F0000  # mvn bank of C4:B5D0
+C4:B5D6 .loword(Map_Colours+20880)  # mvn source of C4:B5DF
+C4:B5DF Map_Colours+20880,$7F0000  # mvn bank of C4:B5DF
+C4:B5F4 .loword(Map_Colours+20528)  # mvn source of C4:B5FD
+C4:B5FD Map_Colours+20528,$7F0000  # mvn bank of C4:B5FD
+C4:B603 .loword(Map_Colours+21040)  # mvn source of C4:B60C
+C4:B60C Map_Colours+21040,$7F0000  # mvn bank of C4:B60C
+C4:B627 .loword(Map_Colours+20530)  # ptrimm, trace.txt:4
+C4:B62A .loword(Map_Colours+20370)  # ptrimm, trace.txt:5
+C4:B62F .loword(Map_Colours+21042)  # ptrimm, trace.txt:6
+C4:B632 .loword(Map_Colours+20882)  # ptrimm, trace.txt:7
+C4:B654 .loword(Map_Colours+20370)  # ptrimm, trace.txt:8
+C4:B657 .loword(Map_Colours+20722)  # ptrimm, trace.txt:9
+C4:B65C .loword(Map_Colours+20882)  # ptrimm, trace.txt:10
+C4:B65F .loword(Map_Colours+21234)  # ptrimm, trace.txt:11
+C4:B677 .loword(Map_Colours+20722)  # ptrimm, trace.txt:12
+C4:B67A .loword(Map_Colours+20530)  # ptrimm, trace.txt:13
+C4:B67F .loword(Map_Colours+21234)  # ptrimm, trace.txt:14
+C4:B682 .loword(Map_Colours+21042)  # ptrimm, trace.txt:15
+C4:B695 .loword(Map_Colours+20336)  # ptrimm, trace.txt:16
+C4:BCB9 ^Packed_Block0341  # ptrarg bank (DMA source bank register) of the call at C4:BCCB
+C4:BCBD .loword(Packed_Block0341)  # ptrarg $F1 of the call at C4:BCCB
+C4:BE9C ^Packed_Block0307  # ptrarg bank (DMA source bank register) of the call at C4:BEAE
+C4:BEA0 .loword(Packed_Block0307)  # ptrarg $F1 of the call at C4:BEAE
+C4:C6B6 ^Packed_Block0208  # ptrarg bank (DMA source bank register) of the call at C4:C6C8
+C4:C6BA .loword(Packed_Block0208)  # ptrarg $F1 of the call at C4:C6C8
+C4:C6CC ^Packed_Block0207  # ptrarg bank (DMA source bank register) of the call at C4:C6DE
+C4:C6D0 .loword(Packed_Block0207)  # ptrarg $F1 of the call at C4:C6DE
+C4:C899 .loword(TimeStorm_Colours1)  # ptrimm, trace.txt:20
+C4:C8B1 .loword(TimeStorm_Colours2)  # ptrimm, trace.txt:21
+C4:C8C8 .loword(TimeStorm_Colours3)  # ptrimm, trace.txt:22
+C4:D243 ^Packed_Block0353  # ptrarg bank (DMA source bank register) of the call at C4:D255
+C4:D247 .loword(Packed_Block0353)  # ptrarg $F1 of the call at C4:D255
+C4:D288 ^Packed_Block0069  # ptrarg bank (DMA source bank register) of the call at C4:D29A
+C4:D28C .loword(Packed_Block0069)  # ptrarg $F1 of the call at C4:D29A
+C4:D615 .loword(ColourLines_MoreOutside)  # ptrimm, trace.txt:24
+C4:D61D ^Packed_Block0296  # ptrarg bank (DMA source bank register) of the call at C4:D62F
+C4:D621 .loword(Packed_Block0296)  # ptrarg $F1 of the call at C4:D62F
+C4:D9A1 ^Creature_Windows  # ptr24 bank byte of the pointer at C4:D9BE
+C4:D9BE .loword(Creature_Windows)  # ptr24 low word to C4:D9BE, used by [$4322]
+C4:E594 ^Mosaic_Sizes  # ptr24 bank byte of the pointer at C4:E5A2
+C4:E59A ^Mosaic_Tints  # ptr24 bank byte of the pointer at C4:E5A9
+C4:E5A2 .loword(Mosaic_Sizes)  # ptr24 low word to C4:E5A2, used by [$4312]
+C4:E5A9 .loword(Mosaic_Tints)  # ptr24 low word to C4:E5A9, used by [$4322]
+C4:EFC2 ^Packed_Block0349  # ptrarg bank (DMA source bank register) of the call at C4:EFD4
+C4:EFC6 .loword(Packed_Block0349)  # ptrarg $F1 of the call at C4:EFD4
+C4:F0C4 .loword(Scene_LoadSparks)  # ptrarg $10 of the call at C4:F0C9
+C4:F0DB ^Packed_Block0209  # ptrarg bank (DMA source bank register) of the call at C4:F0ED
+C4:F0DF .loword(Packed_Block0209)  # ptrarg $F1 of the call at C4:F0ED
+C4:F205 ^Packed_Block0346  # ptrarg bank (DMA source bank register) of the call at C4:F217
+C4:F209 .loword(Packed_Block0346)  # ptrarg $F1 of the call at C4:F217
+C4:F26E .loword(ColourLines_MoreOutside)  # ptrimm, trace.txt:25
+C4:F588 ^Packed_Block0323  # ptrarg bank (DMA source bank register) of the call at C4:F59A
+C4:F58C .loword(Packed_Block0323)  # ptrarg $F1 of the call at C4:F59A
+C4:F5E2 ^Packed_Block0316  # ptrarg bank (DMA source bank register) of the call at C4:F5F4
+C4:F5E6 .loword(Packed_Block0316)  # ptrarg $F1 of the call at C4:F5F4
+C4:F92C ^Packed_Block0348  # ptrarg bank (DMA source bank register) of the call at C4:F93E
+C4:F930 .loword(Packed_Block0348)  # ptrarg $F1 of the call at C4:F93E
+C4:FE01 ^Packed_Block0329  # ptrarg bank (DMA source bank register) of the call at C4:FE13
+C4:FE05 .loword(Packed_Block0329)  # ptrarg $F1 of the call at C4:FE13
+C4:FE23 .loword(Scene_LoadBlock329)  # ptrarg $10 of the call at C4:FE28

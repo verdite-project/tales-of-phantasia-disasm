@@ -7,7 +7,6 @@ C1:7C42-C1:A7F2 scope=battle
 C1:A7F2-C1:C12E scope=battle
 C1:C12E-C1:E221 scope=battle
 C1:E221-C1:F3E0 scope=battle
-C1:FD44-C1:FDE8 scope=battle
 C8:0000-C8:061A scope=battle
 C8:8094-C8:8929 scope=battle
 CA:737D-CA:74BA scope=battle
@@ -142,7 +141,6 @@ C1:EDE9-C1:EF6E X=Missile Y=Fighter:member
 C1:EF77-C1:F22A X=Missile Y=Fighter:member
 C1:F22C-C1:F30B X=Missile Y=Fighter:enemy
 C1:F30D-C1:F36E X=Missile Y=Fighter:member
-C1:FD44-C1:FD5B X=ptr Y=ptr
 C8:0095-C8:0618 X=Fighter:member Y=Fighter:enemy
 C8:8156-C8:8159 X=Sprite
 C8:816B-C8:816E X=Number

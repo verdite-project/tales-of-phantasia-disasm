@@ -1,8 +1,6 @@
 # RAM of module title. Cells that the battle uses for something else have the name in the ranges of the title only.
 
 # The way into the game
-7E:03C5 1 battleKeepsSong      note=1: a battle does not start its own song
-7E:08A7 1 showedBattle         in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 
 # Names that fly by
 7E:0700 2 flyerY              in=C0:7915-C0:A309,C0:BF72-C0:C4FF
@@ -16,7 +14,7 @@
 7E:070E 2 nameNumber          in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 7E:0710 2 sparkSprites        in=C0:7915-C0:A309,C0:BF72-C0:C4FF   note=place in spriteList
 7E:C7A0 $C00 sparks           of=Spark in=C0:7915-C0:A309,C0:BF72-C0:C4FF
-7E:06EC 2 showFrames          in=C0:7915-C0:A309,C0:BF72-C0:C4FF
+7E:06EC 2 showFrames          in=C0:02EB-C0:03B2,C0:7915-C0:A309,C0:BF72-C0:C4FF
 7E:8169 $200 riverColours     in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 7E:D440 512 titleColours      in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 
@@ -27,7 +25,7 @@
 7E:020D 1 testTempo           in=C0:C4FF-C0:E28C
 7E:020E 1 testSpeed           in=C0:C4FF-C0:E28C
 7E:020F 1 testOrder           in=C0:C4FF-C0:E28C   note=0 one song, 1 all in turn, 2 mixed
-7E:0210 1 testState           in=C0:C4FF-C0:E28C   note=0 silent, 1 plays, 2 fades
+7E:0210 1 testState           in=C0:0287-C0:02D8,C0:C4FF-C0:E28C   note=0 silent, 1 plays, 2 fades
 7E:0211 1 testStateKept       in=C0:C4FF-C0:E28C   note=while it pauses
 7E:0212 1 testColumn          in=C0:C4FF-C0:E28C
 7E:0213 1 testRow             in=C0:C4FF-C0:E28C
@@ -37,8 +35,8 @@
 7E:027C 28 bandLevels         in=C0:C4FF-C0:E28C
 7E:0317 1 testSlider          in=C0:C4FF-C0:E28C
 7E:0318 1 atSliders           in=C0:C4FF-C0:E28C
-7E:0322 1 testSeconds         in=C0:C4FF-C0:E28C
-7E:0323 1 testMinutes         in=C0:C4FF-C0:E28C
+7E:0322 1 testMinutes         in=C0:0287-C0:02D8,C0:C4FF-C0:E28C
+7E:0323 1 testSeconds         in=C0:0287-C0:02D8,C0:C4FF-C0:E28C
 7E:032A 1 testEcho            in=C0:C4FF-C0:E28C
 7E:032B 1 testLoops           in=C0:C4FF-C0:E28C
 7E:032C 1 testLoopLimit       in=C0:C4FF-C0:E28C

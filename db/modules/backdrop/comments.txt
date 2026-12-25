@@ -1,0 +1,211 @@
+C3:ABE2 head A whole battle: Battle_SetUp, Battle_Run, Battle_FadeOut; then colour math and HDMA are off again. battleGroup,
+C3:ABE2 head battleBackground and battleMode say which one, battleResult how it ended. The video memory and most of the work
+C3:ABE2 head RAM are used up; who calls it loads its picture again. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, D,
+C3:ABE2 head $92, $CA and in what it calls more of the direct page. What it calls through a pointer is not counted.
+C3:AC35 head Darker by one level a frame, down to a closed picture, and battlePlaces from the copy of the beginning. When the
+C3:AC35 head show before the title has run to its end ($00 = 0) the picture closes at once. Called with jsr. Any widths.
+C3:AC35 head Clobbers A, $B2; keeps X, Y.
+C3:AC76 head Groups with a song of their own: group, song; 0 behind the last. All others have song $23.
+C3:ACF0 head Picture off; song, the cells of a battle, letters and signs ($4220, $7600), colours, windows ($5C00), the HDMA
+C3:ACF0 head tables of the channels 5 to 7, the background (Backdrop_Routines), then the IRQ at line $D0. Group $152 always
+C3:ACF0 head has the background $2C, background $23 lets the hero ride. Called with jsr. Needs 16-bit index; returns with
+C3:ACF0 head 16-bit A. Clobbers A, X, Y, DB, $00-$05, $20-$25, $8C-$8D, $92, $A1, $B0-$B2, $C5, $DD-$DE and in what it calls
+C3:ACF0 head more of the direct page.
+C3:B1E1 head A routine for each of the 45 backgrounds, by battleBackground. All fill the tile map of the layers 1 and 2 at
+C3:B1E1 head $5400, the tiles at $0010 and $2120, the colours $30 to $7F and the cells from layer1Speed on.
+C3:B23B head Five tables for the rows of the third layer (HDMA channel 6: lines, x, y), each with a head of 15 bytes that
+C3:B23B head nothing reads: BattleText_MakeRows writes the head. This one is the end for windows at rest.
+C3:B264 head Ends that hide the row that comes in or goes out while the list of a window scrolls (listScroll).
+C3:B330 head An HDMA table for channel mode 3 at $2121: colour 0 goes in even steps from one colour to another. In: X = place
+C3:B330 head in the bank of DB, $0A = first colour, $0C = last colour, $0E = lines, 1 to 255. Out: X behind the lines, where
+C3:B330 head a 0 stands. Called with jsl. Needs 16-bit index. Clobbers A, X; keeps Y.
+C3:B4F6 head The lower half of the tile map ($5600 on, rows 16 to 31, both screens). The tiles stand column by column, 16 to
+C3:B4F6 head a column, 33 columns; the 31 behind them are the first ones again, and Battle_Run puts new tiles into them while
+C3:B4F6 head the camera moves. In: $0E = look, as the upper byte. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+C3:B4F6 head $00-$05; keeps Y.
+C3:B571 head The same with tiles row by row, 32 to a row; both screens are the same. In: $0E = look. Called with jsr. Needs
+C3:B571 head 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B5A6 head The same, but the second screen is the first one turned left to right. In: $0E = look. Called with jsr. Needs
+C3:B5A6 head 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B5E5 head The upper half ($5400 on, rows 0 to 15), row by row, both screens the same. In: $0E = look. Called with jsr.
+C3:B5E5 head Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B61A head Like Backdrop_MapLowRows, with the left and the right half of each row changed. Nothing calls it. In: $0E =
+C3:B61A head look. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B685 head The lower half out of a picture 16 tiles wide: turned left to right, then as it is. In: $0E = look. Called with
+C3:B685 head jsr. Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B6F4 head Like Backdrop_MapLowRows, and to the look of each tile a byte is added. In: $0E = look, Y = bytes in bank $7F,
+C3:B6F4 head row by row. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05.
+C3:B757 head Like Backdrop_MapHighRows, with a byte for each tile. In: $0E = look, Y = bytes in bank $7F. Called with jsr.
+C3:B757 head Needs 16-bit index. Clobbers A, X, Y, $00-$05.
+C3:B7BA head Like Backdrop_MapLowColumns for the upper half. In: $0E = look. Called with jsr. Needs 16-bit A and index.
+C3:B7BA head Clobbers A, X, $00-$05; keeps Y.
+C3:B838 head Like Backdrop_MapHighColumns, with a byte for each tile. In: $0E = look, Y = bytes in bank $7F, 64 to a row.
+C3:B838 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05.
+C3:B901 head Like Backdrop_MapLowColumns, with a byte for each tile. In: $0E = look, Y = bytes in bank $7F, 64 to a row.
+C3:B901 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05.
+C3:B9CA head The next line of large letters goes to the first half of their room. Called with jsl. Any widths. Clobbers
+C3:B9CA head $B3-$B6.
+C3:B9D3 head The next line of large letters goes to the other half of their room of $800 bytes, so that the one that is seen
+C3:B9D3 head stays. Called with jsl. Any widths. Clobbers A, $B3-$B6; keeps X, Y.
+C3:B9EF head Sends $B3 bytes of large letters from 7E:7969 to VRAM $48A0, in a blank, from the beginning of a line on. Called
+C3:B9EF head with jsl. Needs 16-bit index. Clobbers A, X, $00; keeps Y.
+C3:BA30 head By the bits 5 to 7 of the length. All eight do the same but for the number that they leave in $00, which nothing
+C3:BA30 head reads.
+C3:BA40 head Waits for the next line and starts the copy. Pulls DB and P of LargeText_Send. Called with jsl. Needs 8-bit A.
+C3:BA40 head Clobbers A, DB, $00; keeps X, Y.
+C3:BA56 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA6E head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA86 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA9E head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BAB6 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BACE head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BAE6 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BAFE head Sends the map of the windows, 7E:5180, $800 bytes, to VRAM $5C00, timed to the middle of a line. To be called in
+C3:BAFE head a blank. Called with jsl. Needs 16-bit index. Clobbers A, X; keeps Y.
+C3:BB77 head Brings a new table of rows (battleRowsNew, if battleRowsLength is not 0) to the one that is shown, and behind it
+C3:BB77 head the end that listScroll asks for. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+C3:BBD3 head Makes the table of the third layer for the upper 144 lines in battleRowsNew. In: $20 = x, $22 = y, $24 = 0:
+C3:BBD3 head moved, and what goes out at one end of 128 lines comes in at the other; 1: moved, and the line at the edge fills
+C3:BBD3 head what gets free; 2: $20 and $22 do not count, Y = an x for each of 128 lines, words in bank $7E. Called with jsl.
+C3:BBD3 head Needs 16-bit index. Clobbers A, Y, $00-$03, $0E-$0F, $22-$23, $26-$2D; keeps X.
+C3:BE6D head Background 0: the ruins of a castle in front of a pale sky. Called with jsr. Needs 16-bit A and index; returns
+C3:BE6D head with 8-bit A. Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C087 head Background 1: the forest in blue green. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+C3:C087 head X, Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C09B head Background 2: the forest in brown. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:C09B head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C0AF head Background 3: the forest under snow. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C0AF head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C0C3 head Background 4: a forest with red flowers; the four forests only differ in their colours. Called with jsr. Needs
+C3:C0C3 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $0E-$0F, $92 and in what it calls more of the direct
+C3:C0C3 head page.
+C3:C259 head Background 5: a rock and clouds in the evening. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:C259 head Clobbers A, X, Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C3EB head Background 6: hills and clouds. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X,
+C3:C3EB head Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C5FC head Background 7: sand with pillars of stone. The far part trembles in the heat (backdropHeat). Called with jsr.
+C3:C5FC head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $0E-$0F, $92 and in what it calls more of the
+C3:C5FC head direct page.
+C3:C826 head Background $22: the cave, colours 11 of 11. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+C3:C826 head A, X, Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C83B head Background $21: the cave, colours 10. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C83B head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C850 head Background $20: the cave, colours 9. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C850 head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C865 head Background $1F: the cave, colours 8. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C865 head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C87A head Background $1E: the cave, colours 7. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C87A head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C88E head Background $1D: the cave, colours 6. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C88E head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C8A2 head Background $1C: the cave, colours 5. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C8A2 head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C8B6 head Background $1B: the cave, colours 4. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C8B6 head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C8CA head Background $1A: the cave, colours 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C8CA head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C8DE head Background $19: the cave, colours 2. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
+C3:C8DE head Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:C8F2 head Background 8: a cave of dripstone. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:C8F2 head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CA65 head Background 9: birches in the snow. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CA65 head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CBFD head Background $0F: the hall in purple. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CBFD head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CC11 head Background $0E: the hall in yellow. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CC11 head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CC25 head Background $0D: the hall in violet. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CC25 head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CC39 head Background $0C: the hall in red. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CC39 head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CC4D head Background $0B: the hall in green. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CC4D head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CC61 head Background $0A: a dark hall with carved pillars and lamps. Called with jsr. Needs 16-bit index; returns with
+C3:CC61 head 8-bit A. Clobbers A, X, Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CDDB head Background $10: stairs of stone. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+C3:CDDB head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:CF55 head Background $11: the deck of a ship. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
+C3:CF55 head Y, $00-$05, $0E-$0F, $68-$6D, $7B-$80.
+C3:D02D head Background $12: a meadow, line by line faster towards the front. Called with jsr. Needs 16-bit A and index;
+C3:D02D head returns with 8-bit A. Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:D041 head Background $13: the meadow, yellow. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers A,
+C3:D041 head X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:D055 head Background $14: the meadow, dark. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers A,
+C3:D055 head X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:D069 head Background $17: the meadow at night. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers
+C3:D069 head A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:D07D head Background $16: the meadow, pale red. Called with jsr. Needs 16-bit A and index; returns with 8-bit A. Clobbers
+C3:D07D head A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:D091 head Background $15: the meadow in the snow. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
+C3:D091 head Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:D23A head Lines and speed of each band of the meadow.
+C3:D25C head Background $18: grey rocks. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB,
+C3:D25C head $00-$05, $92 and in what it calls more of the direct page.
+C3:D48B head Background $27: the tapestry, darkest. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A,
+C3:D48B head X, Y, DB, $00-$05, $0E-$0F, $20-$23, $68-$6D, $7B-$80.
+C3:D49F head Background $26: the tapestry, darker. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
+C3:D49F head Y, DB, $00-$05, $0E-$0F, $20-$23, $68-$6D, $7B-$80.
+C3:D4B3 head Background $25: the tapestry, less light. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers
+C3:D4B3 head A, X, Y, DB, $00-$05, $0E-$0F, $20-$23, $68-$6D, $7B-$80.
+C3:D4C7 head Background $24: a hall with a tapestry and a beam of light. Called with jsr. Needs 16-bit index; returns with
+C3:D4C7 head 16-bit A. Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $20-$23, $68-$6D, $7B-$80.
+C3:D5C0 head Background $23: above the clouds; the hero rides a winged horse (heroRides). Called with jsr. Needs 16-bit A and
+C3:D5C0 head index; returns with 8-bit A. Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct
+C3:D5C0 head page.
+C3:D74E head Background $2C: violet space, for group $152 alone (Battle_SetUp). Called with jsr. Needs 16-bit index; returns
+C3:D74E head with 16-bit A. Clobbers A, X, Y, $00-$05, $0E-$0F, $68-$6D, $7B-$80.
+C3:D898 head Background $28: sand and the sea. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
+C3:D898 head DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:DA1F head Background $29: a wall of bricks with a flag; it is one layer, the other one stays empty. Called with jsr. Needs
+C3:DA1F head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $00-$02, $04, $0E-$0F, $20-$23, $68-$6D, $7B-$80,
+C3:DA1F head $92.
+C3:DC15 head Background $2A: a room with books and a window. Called with jsr. Needs 16-bit index; returns with 16-bit A.
+C3:DC15 head Clobbers A, X, Y, DB, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:DDB5 head Background $2B: a tower and a wall of wood. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
+C3:DDB5 head Clobbers A, X, Y, DB, $00-$05, $0E-$0F, $92 and in what it calls more of the direct page.
+C3:DF45 head Lines and speed of each band of the fortress.
+C3:DF69 head Unpacks the tiles of the layer that is sent piece by piece to 7F:0000 again, after a spell has used that memory.
+C3:DF69 head Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $68-$6D, $7B-$80.
+C3:DF81 head The colours behind the windows of a battle at once, 7E:6180: 23 black lines, 18 lines at the top from the upper
+C3:DF81 head colour of the windows to a quarter of it, 109 black, 56 lines for the windows below. With 7E:0204 not 0 the top
+C3:DF81 head begins with the lower colour of the windows: so with the name of a spell that an enemy casts
+C3:DF81 head (Enemy_CastPicture). Called with jsl. Needs 16-bit index. Clobbers A, X, $0A-$0F; keeps Y.
+C3:E003 head The same at 7E:F780; Battle_Run copies it in the next step (bit 0 of battleCopies2). Called with jsl. Needs
+C3:E003 head 16-bit index. Clobbers A, X, $0A-$0F, $B8-$B9; keeps Y.
+C3:E08A head The same for a window of two rows of text at the top, 34 lines. Called with jsl. Needs 16-bit index. Clobbers A,
+C3:E08A head X, $0A-$0F, $B8-$B9; keeps Y.
+C3:E111 head Lines and speed of each band of the clouds.
+C3:E137 head By battleBackground, for Backdrop_Restore.
+C3:E191 head Block 14 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E191 head $7B-$80.
+C3:E1A8 head Block 6 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E1A8 head $7B-$80.
+C3:E1BF head Block 9 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E1BF head $7B-$80.
+C3:E1D6 head Block 2 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E1D6 head $7B-$80.
+C3:E1ED head Block 7 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E1ED head $7B-$80.
+C3:E204 head Block 1185 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E204 head $7B-$80.
+C3:E21B head Block 8 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E21B head $7B-$80.
+C3:E232 head Block 1184 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E232 head $7B-$80.
+C3:E249 head Block 1 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E249 head $7B-$80.
+C3:E260 head Block 25 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E260 head $7B-$80.
+C3:E277 head Block 4 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E277 head $7B-$80.
+C3:E28E head Block 24 to 7F:0000. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D,
+C3:E28E head $7B-$80.
+C3:E2A5 head For backgrounds that stand in the video memory as a whole. Called with jsr. Any widths. All registers are kept.
+C3:E2A6 head What a background does at the beginning, by Backdrop_StartRoutines. In the first battle of the game (battleMode
+C3:E2A6 head 1) in its place effect $FC, 210 frames of rest, and the sound at full again. Called with jsl. Needs 16-bit
+C3:E2A6 head index. Clobbers A, X, $00-$03, $36 and in what it calls more of the direct page; keeps Y.
+C3:E2EA head By battleBackground, 48 entries.
+C3:E34A head Nothing to do. Called with jsr. Any widths. All registers are kept.
+C3:E34B head In 38 of 100 battles one to four leaves drift through the picture (missile $57). The backgrounds 1 and 2 have
+C3:E34B head it. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $2A-$2B, $85; keeps Y.
+C3:E3A6 head The byte 0, to clear the tile map with DMA.

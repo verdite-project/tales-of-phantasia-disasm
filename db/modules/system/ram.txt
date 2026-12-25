@@ -1,0 +1,99 @@
+# RAM of the engine: cells that every part of the game uses (docs/engine.md). Names that module menu, title or battle has too are repeated as they are there.
+
+# Interrupts and the clock of the frames
+7E:00B0 1 irqMode              note=what the IRQ does (Irq_Run): 0 nothing, 1 battle, 2 sound test, 3 maps and menus, 4 clouds before the title, 5 river
+7E:00B1 1 irqHalf              note=battle: which of the two interrupts of a frame comes next, 0 the one at line $D0
+7E:00B2 1 battleBrightness     note=for INIDISP while a battle shows its picture
+7E:00C1 1 framesPassed         note=one more in each IRQ; the loops take it back to 0
+7E:00CA 1 battleTint           note=last value for COLDATA in a battle
+7E:00E6 1 nmiMode              note=what the NMI does (Nmi_Run): 0 nothing, 1 sprites and colours, 2 sprites, 3 sprites and the rainbow
+7E:0088 3 jumpTarget           in=C1:FD44-C1:FE12,C2:03B4-C2:0D66,C7:FA01-C7:FA43   note=address for a jump through a cell
+7E:0088 3 cornerList           in=C0:A75B-C0:A86B,C8:F2C1-C8:F3D1   note=address of the next corner
+7E:149C 2 blankJob1            note=routine in bank C4 that is called when this map comes back after a fight (Blank_Ask), 0 none
+7E:149E 2 blankJob2
+7E:149B 1 demoRuns             note=1: a button ends the game loop (the scenes before the title)
+
+# The time played
+7E:00E2 1 playHours
+7E:00E3 1 playMinutes
+7E:00E4 1 playSeconds
+7E:00E5 1 playFrames
+
+# The pad
+7E:00A2 2 pad1Pressed          note=buttons that went down in this frame
+7E:00A4 2 pad1Fresh            note=the same, and every second frame those that have been held for 20 frames
+7E:00A6 2 pad1Held             note=buttons that are down
+7E:139F 1 heldUp               note=how long each button has been held, up to $80; the repeats begin at $14
+7E:13A0 1 heldDown
+7E:13A1 1 heldLeft
+7E:13A2 1 heldRight
+7E:13A3 1 heldA
+7E:13A4 1 heldB
+7E:13A5 1 heldX
+7E:13A6 1 heldY
+7E:13A7 1 heldL
+7E:13A8 1 heldR
+
+# Fades
+7E:1417 1 fadeKind             note=0 none, 1 lighter, 2 darker, 3 from white, 4 to white, 5 full brightness at once
+7E:1418 1 fadePause            note=frames between two steps; 0: two steps in a frame
+7E:1419 1 fadeWait             note=frames until the next step
+7E:141A 1 fadeStep             note=steps done
+
+# Chance
+7E:0083 2 randomSeed           in=C0:0000-C4:0000   note=what the work RAM holds at power-on: Title_Restart keeps it, nothing else writes it; Random_Fill begins with it
+7E:0085 1 randomPlace          note=how many of the 55 numbers have been taken
+7E:103E $6E randomNumbers      note=55 words
+7E:142D 1 windDirection        note=0 to 7
+7E:142E 2 windWait             note=frames until the next turn
+7E:1430 1 windForce            note=0 to 3
+
+# Sprites
+7E:10AC 512 spriteList         note=copied to OAM
+7E:12AC 32 spriteListHigh
+7E:9C4B $80 spriteLevels       in=C2:0000-C2:03B4   note=the last sprite asked for in each of the 128 levels, $FF none
+7E:9CCB $80 spriteLevelNext    in=C2:0000-C2:03B4   note=for each sprite the one before it in its level
+7F:E000 $2000 spritePictures   in=C2:0000-C2:1106   note=tiles that go to VRAM $6000
+7E:1431 1 smallPiece           note=0 to 3: next quarter of a large sprite for pictures of 8 pixels (Object_DrawSmall)
+7E:1432 1 smallPieceTile
+7E:1470 2 playerLift           note=how much higher than its place the player is drawn
+
+# The shapes of windows (Shape_Polygon, Window_Polygon)
+7E:0809 2 lineX1               in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F   note=the side that is drawn
+7E:080B 2 lineY1               in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F
+7E:080D 2 lineX2               in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F
+7E:080F 2 lineY2               in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F
+7E:0811 2 cornerX              in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F   note=the last corner that was read
+7E:0813 2 cornerY              in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F
+7E:0815 1 lineOutside1         in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F   note=bit 0 left, 1 right, 2 above, 3 below the picture
+7E:0816 1 lineOutside2         in=C0:A309-C0:B0FA,C8:EFEA-C8:F94F
+
+# HDMA tables of a battle that change places in each frame (Irq_RunBattle)
+7E:0742 1 battleTablesOn       note=bit 0 channel 2, bit 1 channel 3 has two tables
+7E:0743 1 battleTableTurn      note=which of the two comes next
+7E:0744 3 battleTable2         note=address of the first table of channel 2
+7E:0747 3 battleTable2Other
+7E:074A 3 battleTable3
+7E:074D 3 battleTable3Other
+7E:0750 1 battleTintsOn        note=1: the fixed colour changes with them
+7E:0751 1 battleTint1
+7E:0752 1 battleTint2
+
+# What the interrupts of the title use
+7E:0324 1 testFrames           in=C0:0287-C0:02D8
+7E:0325 1 testMinutes2         in=C0:0287-C0:02D8
+7E:0326 1 testSeconds2         in=C0:0287-C0:02D8
+7E:0327 1 testFrames2          in=C0:0287-C0:02D8
+7E:080B 2 cloudScroll          in=C0:02EB-C0:03B2
+7E:8169 10 flightColours       in=C0:0000-C0:0455   note=colours $DB to $DF
+7E:1443 1 rainbowRed           in=C0:00B2-C0:0124
+7E:1444 1 rainbowGreen         in=C0:00B2-C0:0124
+7E:1445 1 rainbowPhase         in=C0:00B2-C0:0124   note=0 red to green, 1 green to blue, 2 blue to red
+7E:1446 1 rainbowBlue          in=C0:00B2-C0:0124
+7E:1447 1 riverPicture         in=C0:03B2-C0:0455,C4:3DBA-C4:FE2C   note=0 to 7, Irq_TurnRiver
+7E:1490 1 riverFrames          note=Irq_TurnRiver: the picture changes every eighth
+
+# Settings that a new game gets
+7E:03C4 1 battleNotice         note=1: the windows with the names of arts and things are shown in a battle
+7E:03C5 1 battleKeepsSong      note=1: a battle does not start its own song
+7E:05FB 1 targetMode           note=2 auto, 1 half, 0 by hand

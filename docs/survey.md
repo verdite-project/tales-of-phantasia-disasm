@@ -1,5 +1,7 @@
 # What lies where
 
+How the program runs, from power-on to the frame: [engine.md](engine.md).
+
 The cartridge has 6 MB. Banks `$C0-$FF` are its first 4 MB, banks `$40-$5F` the other 2 MB; the upper half of each bank is also seen in `$80-$BF` and
 `$00-$1F`. The program does not use these second views: all of its code runs in `$C0-$CA`, but for `40:F000-F185`, which runs in bank 00
 because reset and the vectors lead there.
@@ -27,15 +29,15 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 
 | Bank | Code | Addresses | What |
 |---|---|---|---|
-| C0 | 44,946 | 268 | `0000` NMI, `0166` IRQ, `0508-283C` sound, title and opening, objects and drawing of the battles, `BF73` start after reset |
-| C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FD44`, `FDE8`, `FE12` objects of maps, 151 kinds ([actor.md](actor.md)) |
-| C2 | 55,796 | 1,877 | battle: windows and tests; persons outside the battle; menus, 86 states with 10 routines each (`15E8`) |
-| C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `AE31` on: pictures behind the battles and scenes |
-| C4 | 58,254 | 1,002 | `0000-2D70` commands of the map scripts; scenes with pictures and texts |
+| C0 | 44,946 | 268 | `0000` NMI, `0166` IRQ, which is the clock of the game, `0508-283C` sound, members of the party in battles, `7915` title and opening, `A309-B0F9` shapes in the windows, `BF73` start after reset, saves |
+| C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FD44` the objects of maps and scenes, `FDE8` a new one, their 151 kinds (`FE12`) |
+| C2 | 55,796 | 1,877 | `0000-1105` list of the sprites, pictures of objects; menus, 86 states with 10 routines each (`15E8`) |
+| C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `ABE2` on: beginning and end of a battle, the 45 backgrounds ([backdrop.md](backdrop.md)); `E3A7` on: angles, products, divisions, chance |
+| C4 | 58,254 | 1,002 | `0000-3DB9` commands of the map scripts; `3DBA` on: the 142 scenes in code (`9A4D`) |
 | C5 | 52,249 | 834 | effects of the battles: tables for windows, colours and shifts, line by line |
 | C6 | 60,504 | 892 | maps: loading, persons, moving tiles; `E000` on: behaviour of the persons |
-| C7 | 63,612 | 1,128 | figures of the battles; `F4CF` the unpacker |
-| C8 | 18,923 | 676 | figures of the battles, letters and windows of the texts |
+| C7 | 63,612 | 1,128 | figures of the battles; `F4CF` the unpacker; `F724` the loop of the game, pad, fades |
+| C8 | 18,923 | 676 | figures of the battles, letters and windows of the texts, `EFEA` on: shapes in the windows for maps |
 | C9 | 5,812 | 8 | which picture a figure of a battle shows; `CEF2` colours from bank DA, `D952` and `D967` wait for the picture |
 | CA | 41,444 | 300 | enemies and missiles of the battles, the world map (`7500` on) |
 | 40 | 390 | 0 | `F000` reset, `F002` the handler of the other interrupts, `F0F0` upload of the sound program |
@@ -53,7 +55,8 @@ The habit of this program is a call through a cell: `lda table,x : sta $88 : per
 | Place | What |
 |---|---|
 | `C4:2E5E` | commands of the map scripts, 256 words; the script is at `7E:BFA0` |
-| `C1:FE12` | kinds of the objects outside the battle, 151 far addresses; their records are at `7E:2000` ([actor.md](actor.md)) |
+| `C1:FE12` | kinds of the objects of maps and scenes, 151 far addresses; the records are at `7E:2000` ([actor.md](actor.md)) |
+| `C4:9A4D` | the scenes in code, 142 words |
 | `C2:15E8` | states of the menu: 86 records of 10 routines, one for each button ([menu.md](menu.md)) |
 | `C7:0045` | what a figure of a battle does in each frame: 177 words, by the number at `+1` of its record |
 | `C8:023B` | how a figure of a battle is drawn: 175 far addresses in bank C9 and an empty one, used by nine `jml [$0088]` in bank C7 |
@@ -62,7 +65,7 @@ The habit of this program is a call through a cell: `lda table,x : sta $88 : per
 | `C6:E8CB-E8FA` | steps of a person by direction and by state, six tables of four |
 | `C6:F803-F893` | behaviour: a routine and a number for each entry (four bytes) |
 | `$002D`, `$002F`, `$004C` in a record | address of the routine of the next frame, set by constants (`immslot` in `db/seeds.txt`) |
-| `$149C`, `$149E` | what the NMI calls once, set through `C4:3DBA` |
+| `$149C`, `$149E` | two routines in bank C4 that are called when the map comes back after a fight, set through `C4:3DBA` |
 
 One jump stays without a target, and has none: the script command at `C4:0162` divides, pushes a byte (`C4:0190`) and does not take it off before its `rts`.
 A script that used it would crash; no run so far has met one.
@@ -89,15 +92,15 @@ the first control) through an address taken from other data.
 | C2:8A29-8B48 | texts of a menu as `C8:EDF0` writes them, in front their addresses | C2:8931 |
 | C2:E8BE-EB04 | the number of a picture for each thing: up to $18F at `E9B1`, from $190 on at `EAF0`. No code names `E8BE-E9B0` | C2:BEC8 |
 | C3:0400-206D, 2366, 26F8, 29CF, 2BEA, 30FF-ABE1 | lists of pictures for figures: words with the start of each list, then the steps, read by C3:0000 | C3:0068 ... C3:3099 |
-| C3:B1E1-B32F | an address for each picture behind a battle, and blocks of $1A and $24 bytes that are copied as a whole | C3:B186, C3:BBCD |
-| C3:E84B-EBFF | the angle for a quotient, and sine curves | C3:E432, C3:E484 |
+| C3:B1E1-B32F | an address for each background of a battle, and tables for the rows of the third layer | C3:B186, C3:BBCD |
+| C3:E84B-EB78 | tangents (`E881`), cosine and sine for 36 and for 144 directions. Nothing reads `E84B-E880` | C3:E432, C3:E484 |
 | C4:2D71-38BC | tables of the commands, then bits (`305E`) and curves | C4:0899, C4:1D78 |
 | C4:7D0A-7E17 | places and lengths for the pictures of scenes | C4:7BA6 |
 | C4:C959-CF58 | three tables of 128 colours for the lines of the picture (HDMA), four bytes each | C4:C899, C4:C8B1, C4:C8C8 |
 | C4:FB3E-FCC3 | places and groups of sprites of a scene | C4:F9E1, C4:FA08 |
 | C5:69E9-86CD, F11A-FFF3 | pictures out of tiles for spells ([formats/effect.md](formats/effect.md)), in front of them tables for HDMA | C5:13F2, C5:146F, C5:1552, C5:2B1C |
 | C6:283B-2954, 5DB4, 6D12, C494 | ways and groups of sprites of the behaviours ([formats/actor.md](formats/actor.md)) | C6:27A1, C6:5DA3, C6:6CFD, C6:C2A4 |
-| C7:FD5E-FF9D | sine, 256 steps for a circle, and the first quarter again | C4:7F0B, CA:A492 |
+| C7:FD5E-FF9D | sine, 128 steps for a circle and half a circle more; from `FEDE` on the same with 64 steps, which nothing reads | C4:7F0B, CA:A492 |
 | C8:068E-0CF9, 0E60-8093 | lists of pictures for sparks and for missiles, as in C3 | C8:067B, C8:0D0F |
 | C8:9BA1-C73E | records that the menus and the battles read, fields up to `+$21` | C2:278A, C2:86F1, C8:9730 |
 | C8:CB09-D236 | codes of letters to tiles | C8:C9E8 |
@@ -118,7 +121,7 @@ addresses have many bits set and those at odd ones few, or the other way round, 
 |---|---|---|
 | C1:FFD7 | C1:FFFF | |
 | C2:F2A8 | C2:FFFF | |
-| C3:EC00 | C3:FFFF | about; behind the curves |
+| C3:EB79 | C3:FFFF | behind the curves; a spell reads the first four bytes by mistake ([engine.md](engine.md#faults-of-the-original)) |
 | C4:FE2C | C4:FFFF | |
 | C6:FCD7 | C6:FFFF | |
 | C7:FF9E | C7:FFFF | |

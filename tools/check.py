@@ -58,6 +58,8 @@ def parts(build):
     yield "actor-errors", [py, "tools/formats/actor/actortest.py", "errors"]
     yield "actor-mod", [py, "tools/formats/actor/actortest.py", "mod", "--build-dir", build + "-actor-mod"]
     yield "actorview", [py, "tools/game/actorview.py", "check"]
+    yield "scene-page", [py, "tools/game/scenepage.py", "check"]
+    yield "backdrop-page", [py, "tools/game/backdrops.py", "check"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 

@@ -11,12 +11,8 @@
 7E:009B 2 startButton         note=written once, $1000
 7E:009D 2 leftButton          note=L
 7E:009F 2 rightButton         note=R
-7E:00A2 2 pad1Pressed         note=pressed in this frame, and again while the button is held
-7E:00A4 2 pad1Fresh
-7E:00A6 2 pad1Held
 
 # The pages
-7E:1417 1 fadeCount           note=not 0: a fade runs
 7E:1433 1 mainChoice          note=line of the main page that was opened last, 0 to 7
 7E:1472 1 linkedShown         note=the settings show the line of linkedArts
 7E:148A 1 itemsTop            note=first row of the list of things, kept between two visits
@@ -24,9 +20,7 @@
 7E:0202 2 windowColourBottom
 
 # Settings
-7E:03C4 1 battleNotice        note=1: the windows with the names of arts and things are shown in a battle
 7E:03C6 1 skillVoices         note=1: the voices of the arts and spells
-7E:05FB 1 targetMode          note=2 auto, 1 half, 0 by hand
 7E:0738 1 linkedArts          note=1: arts can be linked; the line is shown with thing $12E only
 
 # The party
@@ -38,10 +32,6 @@
 7E:14AD 2 heldSince            note=stepsWalked when thing $100 and thing $101 came into the bag
 7E:14AF 2 heldSinceB
 7E:143D 3 battlesFought
-7E:00E2 1 playHours
-7E:00E3 1 playMinutes
-7E:00E4 1 playSeconds
-7E:00E5 1 playFrames
 
 # Things that change the world
 7E:148B 1 battleRate          note=fights by chance: 1 few, $FF many, 0 as the map says

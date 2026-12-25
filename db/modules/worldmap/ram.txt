@@ -28,7 +28,7 @@
 7E:1372 2 worldColumnPlaceRight  in=CA:74BA-CA:A671
 7E:1382 3 worldRowTable        in=CA:74BA-CA:A671   note=address of the table of packed rows of this world map
 7E:13DE 3 waterPicture         in=CA:74BA-CA:A671   note=address of the picture of the moving tiles
-7E:13E7 1 waterCurrent         in=CA:74BA-CA:A671   note=0 to 7
+7E:13E7 1 waterCurrent         in=CA:74BA-CA:A671,C4:84CA-C4:8AAE   note=0 to 7
 7E:1460 1 smallMapFlags        note=bit 0 closed, bit 1 the compass is shown
 7E:1461 1 compassRadius        note=grows to 32 pixels and shrinks
 7E:1462 2 slideStep            note=how far the party goes to the side at a corner of the land
@@ -53,6 +53,4 @@
 7F:8200 256 worldSquareKinds   in=CA:74BA-CA:A671   note=for each metatile; from 32 on nobody walks there
 7F:8300 8192 worldCells        in=CA:74BA-CA:A671   note=64 rows of the world map, a byte for each square
 7F:F000 4096 fadeColours       in=CA:74BA-CA:A671   note=16 copies of the colours 16 to 143, from the full ones to those of the haze
-7E:10AC 512 spriteList         note=copied to OAM
-7E:12AC 32 spriteListHigh
 7E:001E 2 worldRecord          in=CA:74BA-CA:8204   note=place of the record in World_Records
