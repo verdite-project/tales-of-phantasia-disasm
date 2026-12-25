@@ -79,6 +79,18 @@ def errors(top, rom):
     check("fights/far_0021", lambda w, h, p: (w, h - 8, p[:w * (h - 8)]), "the picture is")
     check("maps/menu_0367", lambda b: b.replace(b"/1", b"/8", 1), "is no tile")
     check("maps/menu_0367", lambda b: b + b"1/1\n", "tiles, not")
+    check("maps/menu_0367", lambda b: b"\xef\xbb\xbf" + b.replace(b"\n", b"\r\n"), None)
+    check("maps/menu_0367", lambda b: b"\xff\xfe" + b, "no UTF-8 text")
+    count, stray = count + 1, os.path.join(top, "fights", "far_21.png")
+    with open(stray, "wb"):
+        pass
+    try:
+        G.read(top, rom, True)
+        bad.append("fights/far_21.png: not refused")
+    except G.GfxError as e:
+        if "no picture of this name" not in str(e):
+            bad.append("fights/far_21.png: %s" % e)
+    os.remove(stray)
     print("\n".join(bad))
     print("gfx: %d edits, %d not as expected" % (count, len(bad)))
     return int(bool(bad))

@@ -109,6 +109,6 @@ What the jobs met:
 
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
 
-All lists together, but without `scenes` and `skill_88`, run 338,396 of the 481,759 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
+All lists together, but without `scenes` and `skill_88`, run 338,396 of the 481,759 bytes that the code map had then (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
 
 These runs showed one stretch that the code map lacked, C6:0A16-0A35 (script command $0A, by the constant of C4:1D65). It is in the map now.

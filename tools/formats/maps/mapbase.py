@@ -13,10 +13,12 @@ for _p in (os.path.dirname(HERE), HERE):
 
 import map_directory            # noqa: E402
 import packing                  # noqa: E402
+import textfile                 # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import to_off     # noqa: E402
 
 MAPS = map_directory.MAPS
+SCRIPTS, GROUNDS, ENEMIES = 50, 45, 80      # scripts (E8:0000), backgrounds of fights (C3:B1E1), sets of groups of enemies (CB:16B5)
 KEEP = 0xFFFFFF                 # in place of the pointer to tiles: what is in VRAM stays
 # kind of a pointer in the directory: name of the block
 NAMES = {"MapTiles": "low", "MapTilesUpper": "high", "MapThirdTiles": "third", "MapMovingTiles": "moving",
@@ -46,14 +48,10 @@ def number(text, top, what, low=0):
 
 def lines(path):
     """(number, text) of the lines that say something. A # with a space behind it, or alone, begins a comment (a colour is #RRGGBB)."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            for n, line in enumerate(f, 1):
-                line = re.sub(r"(^|\s)#(\s.*)?$", "", line.rstrip("\n")).strip()
-                if line:
-                    yield n, line
-    except FileNotFoundError:
-        raise MapError("%s is missing" % path) from None
+    for n, line in enumerate(textfile.read(path, MapError).split("\n"), 1):
+        line = re.sub(r"(^|\s)#(\s.*)?$", "", line).strip()
+        if line:
+            yield n, line
 
 
 class At:
