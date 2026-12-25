@@ -6,6 +6,7 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | Codec | Files in `assets/` | Page |
 |---|---|---|
 | `packed` | all packed blocks, unpacked; the directory of the maps; the rows of the world maps | [packing.md](packing.md) |
+| `stats` | enemies and groups, things, arts, spells, levels, encounters, shops as TOML | [stats.md](stats.md) |
 | `sound` | songs and effects as text, samples and voices as WAV, the program of the sound CPU as assembly | [sound.md](sound.md) |
 
 ```

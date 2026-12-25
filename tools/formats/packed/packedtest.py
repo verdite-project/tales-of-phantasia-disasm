@@ -46,9 +46,9 @@ def mod(build):
     blocks = T.own_blocks(old)
     maps = map_directory.load(old).pointers()
     used = {to_off(a) for _at, kind, a in maps if kind == "MapLayout"}
-    chosen = [b for b in blocks if b.address == 0xD60000]
+    chosen, given = [b for b in blocks if b.address == 0xD60000], T.given(T.assets_dir())
     for run in L.runs(blocks):                  # maps with other blocks behind them, in three banks, two of them below $80
-        b = next((b for b in run[:-1] if b.off in used and b.length > 1000 and b.number not in L.EXCEPTIONS), None)
+        b = next((b for b in run[:-1] if b.off in used and b.length > 1000 and b.number not in L.EXCEPTIONS and b.number not in given), None)
         if b and b.address >> 16 not in [c.address >> 16 for c in chosen] and (b.address < 0x800000 or len(chosen) < 2) and len(chosen) < 4:
             chosen.append(b)
     if len(chosen) != 4:
@@ -56,6 +56,7 @@ def mod(build):
     for d in (build, tree):
         shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(os.path.dirname(T.assets_dir()), tree)
+    others = T.given(os.path.join(tree, "packed"))      # blocks that another codec has as files of its own
     change(tree, chosen)
     r = subprocess.run([sys.executable, "tools/build.py", "--build-dir", build, "--mod", "--map", "--assets", tree], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
@@ -70,9 +71,12 @@ def mod(build):
         moved += a != b.address
         path = os.path.join(tree, "packed", T.file_name(b))
         if b.address != map_directory.ADDRESS:
-            with open(path, "rb") as f:
-                if P.unpack(new, to_off(a))[0] != f.read():
-                    wrong.append("%s at %06X unpacks to other bytes" % (b.name, a))
+            want = others.get(b.number)
+            if want is None:
+                with open(path, "rb") as f:
+                    want = f.read()
+            if P.unpack(new, to_off(a))[0] != want:
+                wrong.append("%s at %06X unpacks to other bytes" % (b.name, a))
     now = map_directory.Directory(P.unpack(new, to_off(place[map_directory.ADDRESS]))[0]).pointers()
     followed = 0
     for (at, kind, a), (at2, kind2, a2) in zip(maps, now, strict=True):

@@ -1,0 +1,26 @@
+# Numbers of battles, things and shops, rebuilt by tools/formats/stats/cli.py from assets/stats/: docs/formats/stats.md.
+# Written by `python tools/formats/stats/cli.py manifest`.
+!build {python} tools/formats/stats/cli.py build --build-dir {build}
+
+C0:7885  +$18  {build}/assets/stats/witch_elements.bin  label=Battle_WitchElements
+C0:789D  +$C  {build}/assets/stats/summoner_elements.bin  label=Battle_SummonerElements
+C0:78A9  +$48  {build}/assets/stats/witch_powers.bin  label=Battle_WitchPowers
+C0:78F1  +$24  {build}/assets/stats/summoner_powers.bin  label=Battle_SummonerPowers
+C1:5576  +$11  {build}/assets/stats/target_kinds.bin  label=Thing_TargetKinds
+C1:77EE  +$1D  {build}/assets/stats/learn_arts.bin  label=Level_HeroArts
+C1:780B  +$25  {build}/assets/stats/learn_spells.bin  label=Level_HealerSpells
+C1:7AE5  +$13  {build}/assets/stats/masterable.bin  label=Level_Masterable
+C1:7AF8  +$24  {build}/assets/stats/pairs.bin  label=Level_Pairs
+C1:7B1C  +$126  {build}/assets/stats/experience.bin  label=Level_Experience
+C1:A7CD  +$25  {build}/assets/stats/art_costs.bin  label=Art_Costs
+C8:8913  +$16  {build}/assets/stats/member_speeds.bin  label=Member_Speeds
+C8:9BA1  +$2B9D  {build}/assets/stats/things.bin  label=Things
+CA:73D0  +$52  {build}/assets/stats/spell_costs.bin  label=Spell_Costs
+CA:7422  +$4C  {build}/assets/stats/cast_frames.bin  label=Spell_CastFrames
+CA:746E  +$4C  {build}/assets/stats/spell_kinds.bin  label=Spell_Kinds
+CB:16B5  +$A00  {build}/assets/stats/encounter_sets.bin  label=Encounter_Sets
+CB:20B5  +$300  {build}/assets/stats/world_zones.bin  label=Encounter_WorldZones
+CB:23B5  +$2A  {build}/assets/stats/world_index.bin  label=Encounter_WorldIndex
+CB:23DF  +$186  {build}/assets/stats/world_lists.bin  label=Encounter_WorldLists
+CB:2565  +$70  {build}/assets/stats/shop_index.bin  label=Shop_Index
+CB:25D5  +$414  {build}/assets/stats/shop_lists.bin  label=Shop_Lists
