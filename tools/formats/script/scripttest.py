@@ -229,6 +229,8 @@ def readers(old):
 def play(build):
     """The new scene comes when the player gets control for the first time, about 9,400 frames after power-on."""
     game, runs = profile.current(), []
+    if not os.path.exists(os.path.join(build, game.name + ".sfc")):
+        raise SystemExit("scripttest: no changed game in %s; `scripttest.py mod` with the same --build-dir makes it" % build)
     for name, rom in (("script_original", os.path.join(_ROOT, "baserom.sfc")), ("script_changed", os.path.join(build, game.name + ".sfc"))):
         out = os.path.join(build, "play", name)
         shutil.rmtree(out, ignore_errors=True)

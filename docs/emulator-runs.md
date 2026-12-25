@@ -19,7 +19,7 @@ Addresses are in bank 7E. "Word" is 16 bits.
 | 7E:BFA0 | the script of the map: word B, word start, then 4 bytes for each person (0) or floor (2): kind, number, word offset; FF. `$13BE` where the interpreter is, `$D5` its stack (empty: $BF80), `$13C0` its wait | C4:0000; actions are begun with them |
 | `$14B3` | gold, 3 bytes | cell 0 of the scripts (C4:2DEF); shown by the menu |
 | 7E:8969, 7E:8AA9 | bag: number of the thing; how many (bits 0-3), bit 7 is bit 8 of the number | the jobs `things_*`; shown by the menu |
-| `$14C3` on | story flags, a bit each | commands 31, 32 |
+| `$14C3` on | story flags, a bit each | commands $31, $32 |
 | 7E:6A91 + $100 n | record of the member at place n (6): +$01 number, +$1B state, +$3F life, +$3B greatest, +$45 skill points, +$41 greatest, +$47 level, +$7B seven things worn (words), +$89 experience (3 bytes), +$26 the spell being said and 1 | battles and menu; the jobs write and read them |
 | 7E:7091 + n | skill n of the hero known (n of $64 + n); 7E:7096 + $20 place + n: the same for the others | C4:239F, C1:21E1 |
 | `$0728`-`$072B` | the four skills on the hero's buttons: number - $63 (near, far, with Up near, with Up far) | C1:2E46; the jobs `skill_64`-`skill_88` |
@@ -103,6 +103,4 @@ What the jobs met:
 
 All lists together, but without `skill_88`, run 338,396 of the 481,759 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
 
-One stretch ran that the map does not have: C6:0A16-0A35, 32 bytes, a routine entered with 16-bit A and X. Its address is the constant of C4:1D65 (script command 0A), which goes
-through $88 to the jump in C6:00DC. `audit.py` finds no such code with the input scripts (`--inputs inputs/start.inp`, `--inputs inputs/load.inp --sram build/example.srm`, and
-`--list tools/emu/joblists/story.jsonl --ids input_menu,input_walk,input_battle,input_save --states build/cmp/states/base`): they do not use that command.
+These runs showed one stretch that the code map lacked, C6:0A16-0A35 (script command $0A, by the constant of C4:1D65). It is in the map now.
