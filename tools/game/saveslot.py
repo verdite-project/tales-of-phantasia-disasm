@@ -5,7 +5,7 @@
     python tools/game/saveslot.py example FILE.srm                    the game itself saves the party of emu.py on a world map (inputs/load.inp loads it)
     python tools/game/saveslot.py prove [FILE.srm]                    the layout, on the running game
 
-fields for set: gold, map=400, at=45,6F (square), bag=1A9:1,27:5 (thing:how many), flag=12 (sets it; -12 clears it), and for the member at place P (1-6, in the
+fields for set: gold, map=400, at=45,6F (square), bag=1B:1,27:5 (thing:how many), flag=12 (sets it; -12 clears it), and for the member at place P (1-6, in the
 order of the menu) P.hp P.tp P.level P.exp P.skills=00,01 P.worn=39,A6 (seven at most; 0: nothing). Numbers of maps, squares, things, skills and flags are hexadecimal,
 as in the actions of emu.py. What is reckoned from the level (greatest HP and the like) stays: give levels with an action of emu.py and let the game save.
 
@@ -171,6 +171,18 @@ def show(path):
     return 0
 
 
+def number(name, text, base, *ranges):
+    """One of the numbers of a field; what the game has nothing for is refused."""
+    try:
+        v = int(text, base)
+    except ValueError:
+        raise SystemExit("error: %s: %r is no %s number" % (name, text, {10: "decimal", 16: "hexadecimal"}[base])) from None
+    if not any(a <= v <= b for a, b in ranges):
+        form = "%X" if base == 16 else "%d"
+        raise SystemExit("error: %s: %s is not from %s" % (name, text, " or ".join((form + " to " + form) % r for r in ranges)))
+    return v
+
+
 def change(path, n, pairs):
     if not 1 <= n <= SLOTS:
         raise SystemExit("error: there are %d slots" % SLOTS)
@@ -184,38 +196,44 @@ def change(path, n, pairs):
         name, _is, text = pair.partition("=")
         who, dot, what = name.partition(".")
         if name == "gold":
-            put(have, GOLD, 3, int(text))
+            put(have, GOLD, 3, number(name, text, 10, (0, 9999999)))
         elif name == "map":
-            put(have, MAP, 2, int(text, 16))
+            put(have, MAP, 2, number(name, text, 16, (0, 0x223), (0x400, 0x402)))
         elif name == "at":
+            if text.count(",") != 1:
+                raise SystemExit("error: at: a square is written x,y")
             for a, v in zip(((TILE_X, 0x132E), (TILE_Y, 0x1330)), text.split(",")):
-                put(have, a[0], 2, int(v, 16))
-                put(have, a[1], 1, int(v, 16))
+                put(have, a[0], 2, number(name, v, 16, (0, 0xFF)))
+                put(have, a[1], 1, number(name, v, 16, (0, 0xFF)))
         elif name == "flag":
-            f = int(text.lstrip("-"), 16)
+            f = number(name, text.removeprefix("-"), 16, (0, 511))
             a, bit = FLAGS + (f >> 3), 1 << (f & 7)
             have[a] = have[a] & ~bit | (0 if text.startswith("-") else bit)
         elif name == "bag":
-            things = [t.split(":") for t in text.split(",")]
-            if len(things) > BAG_PLACES or any(not 0 < int(c) < 16 for _, c in things):
-                raise SystemExit("error: the bag has %d places for 1 to 15 of a thing" % BAG_PLACES)
+            things = [t.partition(":")[::2] for t in text.split(",")]
+            things = [(number(name, t, 16, (1, 319)), number(name, c, 10, (1, 15))) for t, c in things]
+            if len({t for t, _c in things}) < len(things):
+                raise SystemExit("error: bag: a thing stands there twice; each has one place")
             for i in range(BAG_PLACES):
-                t, c = (int(things[i][0], 16), int(things[i][1])) if i < len(things) else (0, 0)
+                t, c = things[i] if i < len(things) else (0, 0)
                 have[BAG + i], have[COUNTS + i] = t & 0xFF, c | (t >> 1 & 0x80)
         elif dot and who.isdigit() and 1 <= int(who) <= PLACES and have[MEMBERS + RECORD * (int(who) - 1) + 1] & 15 and what in (*FIELDS, "skills", "worn"):
             r = MEMBERS + RECORD * (int(who) - 1)
             if what == "skills":
                 a, first, count = skill_cells(have, r)
-                numbers = [int(v, 16) - first for v in text.split(",") if v]
-                if any(not 0 <= v < count for v in numbers):
-                    raise SystemExit("error: skills of this member: %02X-%02X" % (first, first + count - 1) if count else "error: this member has no skills")
+                if not count:
+                    raise SystemExit("error: this member has no skills")
+                numbers = [number(name, v, 16, (first, first + count - 1)) - first for v in text.split(",") if v]
                 for i in range(count):
                     have[a + i] = int(i in numbers)
             elif what == "worn":
-                for i, v in enumerate(text.split(",")[:7]):
-                    put(have, r + 0x7B + 2 * i, 2, int(v, 16))
+                worn = text.split(",")
+                if len(worn) > 7:
+                    raise SystemExit("error: %s: seven things at most" % name)
+                for i, v in enumerate(worn):
+                    put(have, r + 0x7B + 2 * i, 2, number(name, v, 16, (0, 319)))
             else:
-                put(have, r + FIELDS[what][0], FIELDS[what][1], int(text))
+                put(have, r + FIELDS[what][0], FIELDS[what][1], number(name, text, 10, {"level": (1, 99), "hp": (0, 9999), "tp": (0, 999)}.get(what, (0, 256 ** FIELDS[what][1] - 1))))
         else:
             raise SystemExit("error: no field %r" % name)
     pack(slot, layout, have)
