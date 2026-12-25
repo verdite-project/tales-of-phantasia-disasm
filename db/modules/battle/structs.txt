@@ -141,7 +141,9 @@ struct Fighter size=$100
   $B9 1 powers7       view=member
   $BA 1 stopFrames    view=member
   $BB 2 strongFrames  view=member
+  $C9 8 artPlaces     view=member
   $D1 1 absent        view=member
+  $D2 1 kindAway      view=member
 end
 
 # 7E:C7A0, 64 of them: what flies and strikes in a battle: arrows, shots, parts of spells. Routines by the kind: CA:1424.

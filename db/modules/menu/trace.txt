@@ -1,0 +1,23 @@
+# Addresses of HDMA tables in bank C2 for hdmaTables
+ptrimm C2:2263 bank=C2
+ptrimm C2:23AC bank=C2
+ptrimm C2:2477 bank=C2
+ptrimm C2:2502 bank=C2
+ptrimm C2:235D bank=C2
+ptrimm C2:28CB bank=C2
+ptrimm C2:31B0 bank=C2
+ptrimm C2:34AF bank=C2
+ptrimm C2:761D bank=C2
+ptrimm C2:825C bank=C2
+ptrimm C2:8B80 bank=C2
+ptrimm C2:8C0A bank=C2
+ptrimm C2:92C0 bank=C2
+ptrimm C2:9E73 bank=C2
+ptrimm C2:A088 bank=C2
+ptrimm C2:B041 bank=C2
+ptrimm C2:B127 bank=C2
+ptrimm C2:B307 bank=C2
+ptrimm C6:F297 bank=C2
+ptrimm C6:F754 bank=C2
+ptrimm C6:F764 bank=C2
+ptrimm C6:F8AC bank=C2

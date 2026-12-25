@@ -1,0 +1,4 @@
+# 7E:C7A0, a spark of the title
+struct Spark size=$30
+  $00 1 frames
+end
