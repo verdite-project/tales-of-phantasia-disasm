@@ -378,7 +378,7 @@ C7:92A8 routine Dhaos_Special13
 C7:9312 routine Enemy_RunDhaosShape
 C7:931F data DhaosShape_Actions
 C7:9325 routine DhaosShape_Idle
-C7:9380 routine DhaosShape_Reel
+C7:9380 routine DhaosShape_End
 C7:9450 data Undine_Actions
 C7:9462 routine Enemy_RunUndine
 C7:94AB routine Undine_Idle

@@ -248,6 +248,9 @@ struct Sprite size=$20
   $0D 2 accelY
   $0F 2 frame
   $11 2 pictureTag
+  $13 1 order
+  $14 1 palette
+  $15 1 facing
 end
 
 # 7E:2F00, eight of them: a number that jumps up above a fighter. Each digit has its own height.

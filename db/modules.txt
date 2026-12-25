@@ -101,7 +101,9 @@ D5:0000-D6:0000  unsorted  unsorted/bank_d5.s
 D6:0000-D7:0000  unsorted  unsorted/bank_d6.s
 D7:0000-D8:0000  unsorted  unsorted/bank_d7.s
 D8:0000-D9:0000  unsorted  unsorted/bank_d8.s
-D9:0000-DA:0000  unsorted  unsorted/bank_d9.s
+D9:0000-D9:E8B0  unsorted  unsorted/bank_d9.s
+D9:E8B0-D9:FFB0  effect  effect/mode7.s
+D9:FFB0-DA:0000  unsorted  unsorted/bank_d9_ffb0.s
 DA:0000-DB:0000  unsorted  unsorted/bank_da.s
 DB:0000-DC:0000  unsorted  unsorted/bank_db.s
 DC:0000-DD:0000  unsorted  unsorted/bank_dc.s

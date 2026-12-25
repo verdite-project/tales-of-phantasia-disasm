@@ -14,27 +14,30 @@ C7:022F head well). Otherwise it shakes 3 pixels to each side while enemyShakeFr
 C7:022F head in this frame. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $20-$21, $B7 and in what it calls
 C7:022F head more of the direct page; keeps Y.
 C7:0240 head Enemy_TakeHit without the death by dying 1; the kinds with a death of their own go on here, with P on the
-C7:0240 head stack. Called with jsr. Any widths. Clobbers A.
+C7:0240 head stack. Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the
+C7:0240 head routine it belongs to.
 C7:02DB head Death of an enemy: takes it from enemiesLeft, sets bit 3 of ailments, takes figure and shadow from the
 C7:02DB head screen, starts the picture of the death (C1:C51D) and sounds $21, and, for a kind with keepsStates, the
 C7:02DB head parts of Enemy_Burst and sound $54. A spell with a picture that it was casting ends. Out: carry set.
-C7:02DB head Called with jsr. Any widths. Clobbers A.
+C7:02DB head Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine it
+C7:02DB head belongs to.
 C7:02C2 head Adds enemyShiftX and enemyShiftY to the place of an enemy. In: Y = enemy. Called with jsr. Needs 16-bit index;
 C7:02C2 head returns with 8-bit A. Clobbers A.
 C7:03D6 head Action 0 of the skeleton. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
 C7:03D6 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0E and in
 C7:03D6 head what it calls more of the direct page; keeps Y.
-C7:0375 head As Enemy_Die, but without a picture and a sound (dying 2). Out: carry set. Called with jsr. Any widths.
-C7:0375 head Clobbers A.
+C7:0375 head As Enemy_Die, but without a picture and a sound (dying 2). Out: carry set. Reached by a jump, not called,
+C7:0375 head with 16-bit A and 16-bit index; stack and registers as in the routine it belongs to.
 C7:042D head The skeleton sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:042D head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:042D head calls more of the direct page; keeps Y.
-C7:046D head Plan 1 of the skeleton: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:046D head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:046D head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:050D head The skeleton decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:050D head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:050D head Needs 16-bit index. Clobbers A, X, $0A-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:046D head Plan 1 of the skeleton: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:046D head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:046D head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:046D head keeps Y.
+C7:050D head The skeleton decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:050D head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr. Needs
+C7:050D head 16-bit index. Clobbers A, X, $0A-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
 C7:05CE head The skeleton sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:05CE head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:05CE head Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -61,15 +64,16 @@ C7:09A6 head Needs 16-bit A and index. Clobbers A.
 C7:0A69 head As Enemy_MoveOnGround, but the lowest place is $58 for all: for those who fly and dive. Called with jsr. Needs
 C7:0A69 head 16-bit A and index. Clobbers A.
 C7:0DB1 head Action 0 of the banshee. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:0DB1 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:0DB1 head of the direct page; keeps Y.
+C7:0DB1 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:0DB1 head keeps Y.
 C7:0B2F head Enemy_MoveLong for other banks. Called with jsl. Needs 16-bit A and index. Clobbers A.
 C7:0B33 head As Enemy_MoveOnGround, but up to $1F0 across, and the lowest place is $68. Called with jsr. Needs 16-bit A and
 C7:0B33 head index. Clobbers A.
 C7:0BDC head Takes HP from a member who was struck by an enemy. In: X = member, $02 = HP (negative: gives). With bit 2 of
 C7:0BDC head powers2 only $46 percent of it (C8:9B8B). 0 or less sets dying to 1. Shows the HP anew. Called with jsl. Needs
 C7:0BDC head 16-bit index. Clobbers A, $00-$07, $20-$25, $B7; keeps X, Y.
-C7:0C0F head The HP of Enemy_TakeMemberHp, with P on the stack. Called with jsr. Any widths. Clobbers A.
+C7:0C0F head The HP of Enemy_TakeMemberHp, with P on the stack. Reached by a jump, not called, with 16-bit A and 16-bit
+C7:0C0F head index; stack and registers as in the routine it belongs to.
 C7:0C6D head Enemy_TakeMemberHp without the power that lessens it. In: X = member, $02 = HP. Called with jsl. Needs 16-bit
 C7:0C6D head index. Clobbers A, $00-$01, $04-$07, $20-$23, $B7; keeps X, Y.
 C7:0CD6 head One frame of the banshee, kinds $03, $2E, $34. In: Y = enemy. Burning, poison and the values first, then a hit,
@@ -78,11 +82,13 @@ C7:0CD6 head Clobbers A, X, $00-$03, $20-$23 and in what it calls more of the di
 C7:0C73 head Takes TP from a member. In: X = member, $02 = TP (negative: gives), kept within 0 and tpMax. Called with jsl.
 C7:0C73 head Needs 16-bit index. Clobbers A, $00-$01, $04-$07, $20-$23, $B7; keeps X, Y.
 C7:0CC4 head Routine of each action of the banshee (kinds $03, $2E, $34).
-C7:0ED2 head Plan 1 of the banshee: flies towards the member ahead. In: Y = enemy. Called with jsr. Needs 16-bit index.
-C7:0ED2 head Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:0E37 head The banshee decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:0E37 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:0E37 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:0ED2 head Plan 1 of the banshee: flies at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:0ED2 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:0ED2 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:0E37 head The banshee takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:0E37 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:0E37 head enemy. Then action 3, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index. Clobbers
+C7:0E37 head A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:0F6B head Action 6 of the banshee. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs
 C7:0F6B head 16-bit index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps
 C7:0F6B head Y.
@@ -111,18 +117,18 @@ C7:1215 head Routine of each action of the lizard fly (kinds $04, $51, $69, $78)
 C7:121F head One frame of the lizard fly, kinds $04, $51, $69, $78. In: Y = enemy. Burning, poison and the values first, then
 C7:121F head a hit, the pauses of the battle, and the routine of its action (LizardFly_Actions). Called with jsr. Needs
 C7:121F head 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:1268 head Action 0 of the lizard fly. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
-C7:1268 head one ahead, 2 away, 3 closer, 4 a way of its own. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and
-C7:1268 head in what it calls more of the direct page; keeps Y.
+C7:1268 head Action 0 of the lizard fly. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 forwards, 3
+C7:1268 head backwards, 4 rises and comes down (LizardFly_Soar). Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F
+C7:1268 head and in what it calls more of the direct page; keeps Y.
 C7:1D30 head The corpse sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:1D30 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:1D30 head $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:D141 head Actions 1, 2 and 4 of the maxwell. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown. A
 C7:D141 head picture spell it was casting ends. Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X,
 C7:D141 head $00-$31, $88-$8A and what the picture routine of the enemy changes; keeps Y.
-C7:1421 head The lizard fly decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:1421 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:1421 head Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:1421 head The lizard fly decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:1421 head counterChance when that member is striking. In: Y = enemy. Then action 3. Out: carry set: it does. Called with
+C7:1421 head jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C7:1494 head Plan 4 of the lizard fly: rises to height 16, stays there for $2D frames and comes down again. In: Y = enemy.
 C7:1494 head Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps
 C7:1494 head Y.
@@ -139,18 +145,20 @@ C7:15B4 head the direct page; keeps Y.
 C7:1626 head The ghoul sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:1626 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:1626 head $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:1666 head Plan 1 of the ghoul: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:1666 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:1666 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:1666 head Plan 1 of the ghoul: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy. By
+C7:1666 head chance action 3 or 6 begins, by the kind. Ends when the one ahead is not the target, is petrified or dead, or by
+C7:1666 head chance every 16th frame. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more
+C7:1666 head of the direct page; keeps Y.
 C7:D16B head One frame of the origin, kind $8F. In: Y = enemy. Burning, poison and the values first, then a hit, the pauses
 C7:D16B head of the battle, and the routine of its action (Origin_Actions). Called with jsr. Needs 16-bit index. Clobbers A,
 C7:D16B head X and in what it calls more of the direct page; keeps Y.
-C7:1D70 head Plan 1 of the corpse: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:1D70 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:1D70 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:1742 head The ghoul decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:1742 head with strikeChance in 256, or with counterChance when the member is striking; then action 5. Called with jsr.
-C7:1742 head Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:1D70 head Plan 1 of the corpse: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:1D70 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:1D70 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:1D70 head keeps Y.
+C7:1742 head The ghoul decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:1742 head counterChance when that member is striking. In: X = member, Y = enemy. Then action 5. Called with jsr. Needs
+C7:1742 head 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:17BF head The ghoul sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:17BF head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:17BF head A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -174,15 +182,16 @@ C7:19E2 head in what it calls more of the direct page; keeps Y.
 C7:1A39 head The ochre jelly sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:1A39 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:1A39 head $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:1A79 head Plan 1 of the ochre jelly: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:1A79 head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:1A79 head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:1B17 head The ochre jelly decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it
-C7:1B17 head does so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with
-C7:1B17 head jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:1A79 head Plan 1 of the ochre jelly: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:1A79 head enemy. Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called
+C7:1A79 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:1A79 head direct page; keeps Y.
+C7:1B17 head The ochre jelly decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or
+C7:1B17 head with counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr.
+C7:1B17 head Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:D1B4 head Action 0 of the origin. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:D1B4 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F and in what it calls
-C7:D1B4 head more of the direct page; keeps Y.
+C7:D1B4 head ahead. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F and in what it calls more of the direct
+C7:D1B4 head page; keeps Y.
 C7:1BD7 head Action 3 of the ochre jelly. A blow that may give a state; the kinds $52 and $54 strike twice. Pose 3. Strikes
 C7:1BD7 head the members that the box of its picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index.
 C7:1BD7 head Clobbers A, X, $20-$23, $26-$29 and in what it calls more of the direct page; keeps Y.
@@ -199,9 +208,9 @@ C7:1C91 head index. Clobbers A, X and in what it calls more of the direct page; 
 C7:1CCE head Actions 1, 2 and 4 of the corpse. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown. Called
 C7:1CCE head with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture routine of
 C7:1CCE head the enemy changes; keeps Y.
-C7:1E12 head The corpse decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:1E12 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:1E12 head Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C7:1E12 head The corpse decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:1E12 head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr. Needs
+C7:1E12 head 16-bit index. Clobbers A, $85; keeps X, Y.
 C7:1E6A head The corpse sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:1E6A head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:1E6A head A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -209,15 +218,15 @@ C7:1EAD head Action 3 of the corpse. A blow; the kinds $56 and $5E are meant to 
 C7:1EAD head takes the carry that Random_Next leaves. Pose 3. Strikes the members that the box of its picture touches
 C7:1EAD head (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$23, $26-$29 and in what it
 C7:1EAD head calls more of the direct page; keeps Y.
-C7:1FD4 head Action 0 of the giant toad. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
-C7:1FD4 head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F,
-C7:1FD4 head $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:1FD4 head Action 0 of the giant toad. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 a leap in
+C7:1FD4 head frame 13, for kind $5F by chance twice as far and with text $CD. Called with jsr. Needs 16-bit index; returns
+C7:1FD4 head with 8-bit A. Clobbers A, X, $0A-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
 C7:1F8D head Routine of each action of the giant toad (kinds $08, $58, $5F, $7C).
 C7:1F97 head One frame of the giant toad, kinds $08, $58, $5F, $7C. In: Y = enemy. Burning, poison and the values first, then
 C7:1F97 head a hit, the pauses of the battle, and the routine of its action (GiantToad_Actions). Called with jsr. Needs
 C7:1F97 head 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:2164 head The giant toad decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:2164 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
+C7:2164 head The giant toad decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or
+C7:2164 head with counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr.
 C7:2164 head Needs 16-bit index. Clobbers A, $85; keeps X, Y.
 C7:21BC head Jumps to the end of GiantToad_Idle that only stands. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:21BC head Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -228,39 +237,42 @@ C7:226D head Routine of each action of the giant slug (kinds $09, $59, $81).
 C7:2277 head One frame of the giant slug, kinds $09, $59, $81. In: Y = enemy. Burning, poison and the values first, then a
 C7:2277 head hit, the pauses of the battle, and the routine of its action (GiantSlug_Actions). Called with jsr. Needs 16-bit
 C7:2277 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:2D2A head Action 0 of the giant bee. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
-C7:2D2A head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0A-$0F and in what it
-C7:2D2A head calls more of the direct page; keeps Y.
+C7:2D2A head Action 0 of the giant bee. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 forwards, 3
+C7:2D2A head backwards. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:2D2A head direct page; keeps Y.
 C7:22B7 head Action 0 of the giant slug. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
 C7:22B7 head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E and in what it calls more
 C7:22B7 head of the direct page; keeps Y.
 C7:231A head The giant slug sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:231A head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:231A head $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:235A head Plan 1 of the giant slug: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:235A head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:235A head $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:23F9 head The giant slug decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:23F9 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:23F9 head Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:235A head Plan 1 of the giant slug: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:235A head enemy. Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called
+C7:235A head with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:23F9 head The giant slug decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:23F9 head counterChance when that member is striking. In: Y = enemy. Then action 3. Called with jsr. Needs 16-bit index.
+C7:23F9 head Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:2487 head The giant slug sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:2487 head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:2487 head Clobbers A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:D24B head The origin decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:D24B head with strikeChance in 256, or with counterChance when the member is striking; then action 9. Called with jsr.
-C7:D24B head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:D24B head The origin takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:D24B head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:D24B head enemy. Then action 9, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index. Clobbers
+C7:D24B head A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:24CA head Action 3 of the giant slug. Sends a missile up and forward; kind $59 two of them. Pose 3. Missile of the kind
 C7:24CA head $F. In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X and in what it calls more of the direct
 C7:24CA head page; keeps Y.
-C7:256D head Death of the big kinds: as Enemy_Die, with the picture C1:C53B and without a sound. Out: carry set. Called
-C7:256D head with jsr. Any widths. Clobbers A.
-C7:25C3 head Death of kind $98: the figure stays on the screen. Out: carry set. Called with jsr. Any widths. Clobbers
-C7:25C3 head A.
+C7:256D head Death of the big kinds: as Enemy_Die, with the picture C1:C53B and without a sound. Out: carry set.
+C7:256D head Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine it
+C7:256D head belongs to.
+C7:25C3 head Death of kind $98: the figure stays on the screen. Out: carry set. Reached by a jump, not called, with
+C7:25C3 head 8-bit A and 16-bit index; stack and registers as in the routine it belongs to.
 C7:25E6 head Enemy_DieAsBoss as a routine of its own. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $20-$21,
 C7:25E6 head $B7 and in what it calls more of the direct page; keeps Y.
 C7:25E7 head Death of the leaders: takes figure and shadow away; kind $1F ends with the picture C5:5303, the parts of
 C7:25E7 head Enemy_Burst and sound $100, the others with the cloud C1:C559. Kind $98 stays on the screen. Out: carry
-C7:25E7 head set. Called with jsr. Any widths. Clobbers A.
+C7:25E7 head set. Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine
+C7:25E7 head it belongs to.
 C7:2671 head Enemy_TakeHitAsBig for other banks. Called with jsl. Needs 16-bit index. Clobbers A, X and in what it calls more
 C7:2671 head of the direct page; keeps Y.
 C7:2675 head Enemy_TakeHit with the death Enemy_DieAsBig. In: Y = enemy. Out: carry set: nothing more to do. Called with jsr.
@@ -277,12 +289,12 @@ C7:26E9 head Routine of each action of the owl (kinds $0A, $53, $64, $72).
 C7:26F7 head One frame of the owl, kinds $0A, $53, $64, $72. In: Y = enemy. Burning, poison and the values first, then a hit,
 C7:26F7 head the pauses of the battle, and the routine of its action (Owl_Actions). Called with jsr. Needs 16-bit index.
 C7:26F7 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:2740 head Action 0 of the owl. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:2740 head ahead, 2 away, 3 closer, 4 a way of its own. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in
-C7:2740 head what it calls more of the direct page; keeps Y.
-C7:2907 head The owl decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:2907 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:2907 head Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:2740 head Action 0 of the owl. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 forwards, 3
+C7:2740 head backwards, 4 waits $5A frames. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls
+C7:2740 head more of the direct page; keeps Y.
+C7:2907 head The owl decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:2907 head counterChance when that member is striking. In: Y = enemy. Then action 3. Out: carry set: it does. Called with
+C7:2907 head jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C7:297F head Actions 1 and 2 of the owl. In: Y = enemy. Pushed: Enemy_ReelFromAir, then the figure is shown. Called
 C7:297F head with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture routine of
 C7:297F head the enemy changes; keeps Y.
@@ -298,18 +310,19 @@ C7:2BA4 head Action 4 of the owl. Flies away over the edge; there it is gone (En
 C7:2BA4 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$01, $20-$21, $B7 and in what it calls
 C7:2BA4 head more of the direct page; keeps Y.
 C7:2BED head An enemy that has fled over the edge: takes it from enemiesLeft and from the screen, its place is empty.
-C7:2BED head Called with jsr. Any widths. Clobbers A.
-C7:2C3A head Every 32 frames an enemy whose level is 8 or more below that of the hero may flee, with specialChance in 256;
-C7:2C3A head once begun (specialDone) it does so for good. Out: carry set: action 4 was begun. Called with jsl. Needs 16-bit
-C7:2C3A head index. Clobbers A, $85; keeps X, Y.
+C7:2BED head Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine it
+C7:2BED head belongs to.
+C7:2C3A head Every 32 frames an enemy whose level is 9 or more below that of the hero may flee, with specialChance in 256;
+C7:2C3A head once begun (specialDone) it does so for good. In: Y = enemy. Out: carry set: action 4 was begun. Called with
+C7:2C3A head jsl. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
 C7:2CD7 head Routine of each action of the giant bee (kinds $0B, $6A, $73, $7A).
 C7:2C94 head As Enemy_FleeFromStrong, for any level. Called with jsl. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
 C7:2CE1 head One frame of the giant bee, kinds $0B, $6A, $73, $7A. In: Y = enemy. Burning, poison and the values first, then
 C7:2CE1 head a hit, the pauses of the battle, and the routine of its action (GiantBee_Actions). Called with jsr. Needs 16-bit
 C7:2CE1 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:2EB9 head The giant bee decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:2EB9 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:2EB9 head Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:2EB9 head The giant bee decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:2EB9 head counterChance when that member is striking. In: Y = enemy. Then action 3. Out: carry set: it does. Called with
+C7:2EB9 head jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C7:2F5E head Actions 1, 2 and 4 of the giant bee. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown.
 C7:2F5E head Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture
 C7:2F5E head routine of the enemy changes; keeps Y.
@@ -319,26 +332,28 @@ C7:2FE9 head Routine of each action of the wolf (kinds $0C, $60, $65, $74).
 C7:2FF7 head One frame of the wolf, kinds $0C, $60, $65, $74. In: Y = enemy. Burning, poison and the values first, then a
 C7:2FF7 head hit, the pauses of the battle, and the routine of its action (Wolf_Actions). Called with jsr. Needs 16-bit
 C7:2FF7 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:30D1 head Plan 1 of the wolf: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:30D1 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:30D1 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:30D1 head Plan 1 of the wolf: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:30D1 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+C7:30D1 head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+C7:30D1 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+C7:30D1 head page; keeps Y.
 C7:3037 head Action 0 of the wolf. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
 C7:3037 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0E and in
 C7:3037 head what it calls more of the direct page; keeps Y.
 C7:3091 head The wolf sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1 begins
 C7:3091 head by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it calls
 C7:3091 head more of the direct page; keeps Y.
-C7:3195 head The wolf decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:3195 head with strikeChance in 256, or with counterChance when the member is striking; then action 5. Called with jsr.
-C7:3195 head Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
+C7:3195 head The wolf decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:3195 head counterChance when that member is striking. In: Y = enemy. Then action 5. Called with jsr. Needs 8-bit A and
+C7:3195 head 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:31F6 head The wolf sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:31F6 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:31F6 head A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:3239 head Action 5 of the wolf. Runs at twice its speed and leaps when the target is near. Pose 2. In: Y = enemy. Called
 C7:3239 head with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:D329 head Plan 1 of the origin: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:D329 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:D329 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:D329 head Plan 1 of the origin: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:D329 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:D329 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:32A4 head Begins the leap, action 3, when the target is near. In: X = target, Y = enemy. Called with jsr. Needs 16-bit
 C7:32A4 head index; returns with 16-bit A. Clobbers A, X, $00-$01, $0E-$0F, $20-$23; keeps Y.
 C7:3314 head Action 3 of the wolf. Leaps and bites. Pose 3. Strikes the members that the box of its picture touches
@@ -353,12 +368,12 @@ C7:34CE head Routine of each action of the giant bat (kinds $0D, $5A, $61, $75).
 C7:34DE head One frame of the giant bat, kinds $0D, $5A, $61, $75. In: Y = enemy. Burning, poison and the values first, then
 C7:34DE head a hit, the pauses of the battle, and the routine of its action (GiantBat_Actions). Called with jsr. Needs 16-bit
 C7:34DE head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:3547 head Actions 0 and 4 of the giant bat. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards
-C7:3547 head the one ahead, 2 away, 3 closer, 4 a way of its own. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F
-C7:3547 head and in what it calls more of the direct page; keeps Y.
-C7:3787 head The giant bat decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:3787 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3, 7. Called with
-C7:3787 head jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:3547 head Actions 0 and 4 of the giant bat. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1
+C7:3547 head forwards, 3 backwards, 4 flies on and turns round at the edges. Called with jsr. Needs 16-bit index. Clobbers A,
+C7:3547 head X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:3787 head The giant bat decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:3787 head counterChance when that member is striking. In: Y = enemy. Then action 3, 7. Out: carry set: it does. Called
+C7:3787 head with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C7:3833 head Actions 1 and 2 of the giant bat. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown. Called
 C7:3833 head with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture routine of
 C7:3833 head the enemy changes; keeps Y.
@@ -385,14 +400,15 @@ C7:3AC8 head what it calls more of the direct page; keeps Y.
 C7:3B30 head The gargoyle sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:3B30 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:3B30 head $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:3B70 head Plan 1 of the gargoyle: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:3B70 head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:3B70 head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:3B70 head Plan 1 of the gargoyle: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:3B70 head Ends when the one ahead is not the target, is petrified or dead, is less than $20 pixels away, or by chance
+C7:3B70 head every 16th frame. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what
+C7:3B70 head it calls more of the direct page; keeps Y.
 C7:D3C2 head Action 6 of the origin. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:D3C2 head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
-C7:3C53 head The gargoyle decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:3C53 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:3C53 head Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C7:3C53 head The gargoyle decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:3C53 head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr. Needs
+C7:3C53 head 16-bit index. Clobbers A, $85; keeps X, Y.
 C7:3CAB head The gargoyle sees nobody on its level. In: X = member, Y = enemy. One who is far away begins plan 3. Called with
 C7:3CAB head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7;
 C7:3CAB head keeps Y.
@@ -408,18 +424,18 @@ C7:3E8B head The grimlock sees a member ahead. In: X = member, Y = enemy. The me
 C7:3E8B head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:3E8B head $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:3DEA head Routine of each action of the grimlock (kinds $0F, $62, $67, $7B, $9B).
-C7:3ECB head Plan 1 of the grimlock: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:3ECB head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:3ECB head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:3ECB head Plan 1 of the grimlock: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:3ECB head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:3ECB head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:3FD3 head The grimlock sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:3FD3 head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:3FD3 head Clobbers A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:3DF4 head One frame of the grimlock, kinds $0F, $62, $67, $7B, $9B. In: Y = enemy. Burning, poison and the values first,
 C7:3DF4 head then a hit, the pauses of the battle, and the routine of its action (Grimlock_Actions). Called with jsr. Needs
 C7:3DF4 head 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:3F6A head The grimlock decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:3F6A head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:3F6A head Needs 16-bit index. Clobbers A, $00-$01, $85; keeps X, Y.
+C7:3F6A head The grimlock decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:3F6A head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr. Needs
+C7:3F6A head 16-bit index. Clobbers A, $00-$01, $85; keeps X, Y.
 C7:4016 head Action 3 of the grimlock. Throws a missile in frame 15, in pose 4 at a target that is in the air. Poses 3, 4.
 C7:4016 head Missile of the kind $12. In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X and in what it calls
 C7:4016 head more of the direct page; keeps Y.
@@ -440,13 +456,13 @@ C7:4268 head the direct page; keeps Y.
 C7:42BF head The ogre sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1 begins
 C7:42BF head by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05, $0E-$11,
 C7:42BF head $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:42FF head Plan 1 of the ogre: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:42FF head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:42FF head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:42FF head Plan 1 of the ogre: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:42FF head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:42FF head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:DD43 head Routine of each action of the feathered dhaos (kind $99).
-C7:439F head The ogre decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:439F head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:439F head Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:439F head The ogre decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:439F head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr. Needs
+C7:439F head 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:4421 head The ogre sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:4421 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:4421 head A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -460,16 +476,16 @@ C7:455B head index. Clobbers A, X and in what it calls more of the direct page; 
 C7:459B head Actions 0 and 4 of the golem. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
 C7:459B head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F
 C7:459B head and in what it calls more of the direct page; keeps Y.
-C7:46D2 head The golem decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:46D2 head with strikeChance in 256, or with counterChance when the member is striking; then action 3, 5. Called with jsr.
-C7:46D2 head Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
+C7:46D2 head The golem decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:46D2 head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3, 5. Called with jsr. Needs
+C7:46D2 head 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:4D77 head A member who is $50 or more pixels away begins plan 3. In: X = member, Y = enemy. Called with jsr. Needs 16-bit
 C7:4D77 head index; returns with 8-bit A. Clobbers A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:4771 head A member who is $50 or more pixels away begins plan 3. In: X = member, Y = enemy. Called with jsr. Needs 16-bit
 C7:4771 head index; returns with 8-bit A. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:4792 head The golem decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:4792 head with strikeChance in 256, or with counterChance when the member is striking; then action 6. Called with jsr.
-C7:4792 head Needs 16-bit A and index. Clobbers A, X, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:4792 head The golem decides whether it attacks the member ahead: with strikeChance in 256. In: Y = enemy. Then action 6.
+C7:4792 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, $20-$23 and in what it calls more of the direct page;
+C7:4792 head keeps Y.
 C7:4823 head Action 3 of the golem. A blow. Pose 3. Strikes the members that the box of its picture touches (C1:B791). In: Y
 C7:4823 head = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$23, $28-$29 and in what it calls more of the
 C7:4823 head direct page; keeps Y.
@@ -480,9 +496,8 @@ C7:494F head Action 6 of the golem. Crouches for 20 frames, then slides forward 
 C7:494F head throws up stones (Golem_ThrowStones). Pose 5. Strikes the members that the box of its picture touches (C1:B791).
 C7:494F head In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $0A-$0D, $20-$23, $28-$29 and in
 C7:494F head what it calls more of the direct page; keeps Y.
-C7:4D98 head The bugbear decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:4D98 head with strikeChance in 256, or with counterChance when the member is striking; then action 5. Called with jsr.
-C7:4D98 head Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:4D98 head The bugbear decides whether it attacks the member ahead: with strikeChance in 256. In: Y = enemy. Then action 5.
+C7:4D98 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C7:D49C head Action 8 of the origin. Another blow. Pose 5. Strikes the members that the box of its picture touches (C1:B791).
 C7:D49C head In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $00, $20-$23, $28-$29 and in what it calls
 C7:D49C head more of the direct page; keeps Y.
@@ -496,9 +511,9 @@ C7:4B4D head 16-bit index. Clobbers A, X and in what it calls more of the direct
 C7:4B8D head Actions 0 and 4 of the bugbear. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards
 C7:4B8D head the one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
 C7:4B8D head $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:4CC7 head The bugbear decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:4CC7 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:4CC7 head Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:4CC7 head The bugbear decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:4CC7 head counterChance when that member is striking. In: X = member, Y = enemy. Then action 3. Called with jsr. Needs
+C7:4CC7 head 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:4E11 head Action 3 of the bugbear. A blow. Pose 3. Strikes the members that the box of its picture touches (C1:B791). In:
 C7:4E11 head Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$23, $28-$29 and in what it calls more of the
 C7:4E11 head direct page; keeps Y.
@@ -522,12 +537,13 @@ C7:50C3 head what it calls more of the direct page; keeps Y.
 C7:511A head The dullahan sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:511A head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:511A head $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:515A head Plan 1 of the dullahan: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:515A head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:515A head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:51FA head The dullahan decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:51FA head so with strikeChance in 256, or with counterChance when the member is striking; then action 5, 3. Called with
-C7:51FA head jsr. Needs 16-bit index. Clobbers A, X, $85; keeps Y.
+C7:515A head Plan 1 of the dullahan: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:515A head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:515A head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:515A head keeps Y.
+C7:51FA head The dullahan decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:51FA head counterChance when that member is striking. In: X = member, Y = enemy. Then action 5, 3. Called with jsr. Needs
+C7:51FA head 16-bit index. Clobbers A, X, $85; keeps Y.
 C7:5299 head The dullahan sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:5299 head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:5299 head Clobbers A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -551,14 +567,15 @@ C7:5D48 head Action 0 of the boar child. In: Y = enemy. Stands, looks for a memb
 C7:5D48 head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0E and
 C7:5D48 head in what it calls more of the direct page; keeps Y.
 C7:54E1 head Action 0 of the dark mage. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
-C7:54E1 head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls
-C7:54E1 head more of the direct page; keeps Y.
-C7:5591 head The dark mage decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:5591 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:5591 head Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:562C head Plan 1 of the dark mage: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:562C head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:562C head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:54E1 head one ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct
+C7:54E1 head page; keeps Y.
+C7:5591 head The dark mage takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:5591 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:5591 head enemy. Then action 3, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index. Clobbers
+C7:5591 head A, X and in what it calls more of the direct page; keeps Y.
+C7:562C head Plan 1 of the dark mage: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:562C head enemy. Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with
+C7:562C head jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:56C5 head Action 6 of the dark mage. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs
 C7:56C5 head 16-bit index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps
 C7:56C5 head Y.
@@ -581,16 +598,17 @@ C7:5800 head what it calls more of the direct page; keeps Y.
 C7:585A head The boar sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1 begins
 C7:585A head by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it calls
 C7:585A head more of the direct page; keeps Y.
-C7:589A head Plan 1 of the boar: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:589A head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:589A head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:589A head Plan 1 of the boar: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:589A head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+C7:589A head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+C7:589A head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+C7:589A head page; keeps Y.
 C7:DD59 head One frame of the feathered dhaos, kind $99. In: Y = enemy. Burning, poison and the values first, then a hit, the
 C7:DD59 head pauses of the battle, and the routine of its action (FeatheredDhaos_Actions). Called with jsr. Needs 16-bit
 C7:DD59 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:595E head The boar decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:595E head with strikeChance in 256, or with counterChance when the member is striking; then action 6, 3, 5. Called with
-C7:595E head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F, $20-$23 and in what it calls more of the direct
-C7:595E head page; keeps Y.
+C7:595E head The boar decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:595E head counterChance when that member is striking. In: Y = enemy. Then action 6, 3, 5. Called with jsr. Needs 8-bit A
+C7:595E head and 16-bit index. Clobbers A, X, $0E-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
 C7:5A37 head The boar sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:5A37 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:5A37 head A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -612,19 +630,20 @@ C7:5C3B head Action 3 of the boar. A blow in the run, up to three times (step). 
 C7:5C3B head its picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0D,
 C7:5C3B head $20-$23, $28-$29 and in what it calls more of the direct page; keeps Y.
 C7:5CFA head Routine of each action of the boar child (kind $16).
-C7:5EBE head The boar child decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:5EBE head so with strikeChance in 256, or with counterChance when the member is striking; then action 6, 3, 5. Called with
-C7:5EBE head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps
-C7:5EBE head Y.
+C7:5EBE head The boar child decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:5EBE head counterChance when that member is striking. In: Y = enemy. Then action 6, 3, 5. Called with jsr. Needs 8-bit A
+C7:5EBE head and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:D5DF head One frame of the money, kinds $92, $93, $94. In: Y = enemy. Burning, poison and the values first, then a hit,
 C7:D5DF head the pauses of the battle, and the routine of its action (Money_Actions). Called with jsr. Needs 16-bit index.
 C7:D5DF head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:5F6C head The boar child sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:5F6C head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:5F6C head Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
-C7:5DFA head Plan 1 of the boar child: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:5DFA head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:5DFA head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:5DFA head Plan 1 of the boar child: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:5DFA head enemy. Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further
+C7:5DFA head end, for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called
+C7:5DFA head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:5DFA head direct page; keeps Y.
 C7:5FAF head Action 4 of the boar child. Runs away over the edge; there it is gone (Enemy_Leave). Pose 0. In: Y = enemy.
 C7:5FAF head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$01, $20-$21, $B7 and in what it
 C7:5FAF head calls more of the direct page; keeps Y.
@@ -650,19 +669,20 @@ C7:6239 head enemy changes; keeps Y.
 C7:624A head Action 0 of the ares. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
 C7:624A head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0E and in
 C7:624A head what it calls more of the direct page; keeps Y.
-C7:D628 head Action 0 of the money. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:D628 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0A-$0F and in what it calls
-C7:D628 head more of the direct page; keeps Y.
+C7:D628 head Action 0 of the money. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 forwards, 3
+C7:D628 head backwards. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:D628 head direct page; keeps Y.
 C7:62A4 head The ares sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1 begins
 C7:62A4 head by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it calls
 C7:62A4 head more of the direct page; keeps Y.
-C7:62E4 head Plan 1 of the ares: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:62E4 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:62E4 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:63A8 head The ares decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:63A8 head with strikeChance in 256, or with counterChance when the member is striking; then action 6, 3, 5. Called with
-C7:63A8 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps
-C7:63A8 head Y.
+C7:62E4 head Plan 1 of the ares: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:62E4 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+C7:62E4 head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+C7:62E4 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+C7:62E4 head page; keeps Y.
+C7:63A8 head The ares decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:63A8 head counterChance when that member is striking. In: Y = enemy. Then action 6, 3, 5. Called with jsr. Needs 8-bit A
+C7:63A8 head and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:645F head The ares sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:645F head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:645F head A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -698,13 +718,14 @@ C7:6A2D head what it calls more of the direct page; keeps Y.
 C7:6A84 head The squid sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:6A84 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:6A84 head $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:6AC4 head Plan 1 of the squid: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:6AC4 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:6AC4 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:6AC4 head Plan 1 of the squid: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:6AC4 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:6AC4 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:6AC4 head keeps Y.
 C7:6DB6 head Routine of each action of the roper (kinds $19, $2B, $30, $36, $4F, $AC).
-C7:6B64 head The squid decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:6B64 head with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit
-C7:6B64 head index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:6B64 head The squid decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:6B64 head counterChance when that member is striking. In: X = member, Y = enemy. The distance and chance choose the
+C7:6B64 head action. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:6C32 head The squid sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:6C32 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:6C32 head A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -720,12 +741,13 @@ C7:6E04 head what it calls more of the direct page; keeps Y.
 C7:6E62 head The roper sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:6E62 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 C7:6E62 head $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:6EA2 head Plan 1 of the roper: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:6EA2 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:6EA2 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:6F42 head The roper decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:6F42 head with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit
-C7:6F42 head index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
+C7:6EA2 head Plan 1 of the roper: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:6EA2 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:6EA2 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:6EA2 head keeps Y.
+C7:6F42 head The roper decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:6F42 head counterChance when that member is striking. In: X = member, Y = enemy. The distance and chance choose the
+C7:6F42 head action. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23, $85; keeps Y.
 C7:7039 head The roper sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:7039 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:7039 head A, X, $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
@@ -755,12 +777,14 @@ C7:746F head begins by half a chance. Called with jsr. Needs 16-bit index; retur
 C7:746F head calls more of the direct page; keeps Y.
 C7:7D4A head Makes a bit for each member in hitList, step. In: Y = enemy. Called with jsr. Needs 16-bit index; returns with
 C7:7D4A head 16-bit A. Clobbers A, X, $00-$01; keeps Y.
-C7:74AF head Plan 1 of the orc lot: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:74AF head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:74AF head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:754F head The orc lot decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:754F head with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit
-C7:754F head index. Clobbers A, X, $00, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:74AF head Plan 1 of the orc lot: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:74AF head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:74AF head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:74AF head keeps Y.
+C7:754F head The orc lot decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:754F head counterChance when that member is striking. In: X = member, Y = enemy. The distance and chance choose the
+C7:754F head action. Called with jsr. Needs 16-bit index. Clobbers A, X, $00, $20-$23 and in what it calls more of the direct
+C7:754F head page; keeps Y.
 C7:7600 head The orc lot sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:7600 head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:7600 head Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -784,9 +808,10 @@ C7:7914 head in what it calls more of the direct page; keeps Y.
 C7:7972 head The gaze hound sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:7972 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:7972 head calls more of the direct page; keeps Y.
-C7:79B2 head Plan 1 of the gaze hound: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:79B2 head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:79B2 head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:79B2 head Plan 1 of the gaze hound: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:79B2 head enemy. Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called
+C7:79B2 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:79B2 head direct page; keeps Y.
 C7:7A52 head The gaze hound chooses between blow, leap and beam by the distance of the member. In: X = member, Y = enemy.
 C7:7A52 head Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $20-$23 and in what it calls more of the direct
 C7:7A52 head page; keeps Y.
@@ -796,9 +821,10 @@ C7:7AED head and index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it 
 C7:7B55 head The gaze hound sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:7B55 head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:7B55 head Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
-C7:D7B7 head The money decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:D7B7 head with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit A and
-C7:D7B7 head index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:D7B7 head The money decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:D7B7 head counterChance when that member is striking. In: Y = enemy. The distance and chance choose the action. Out: carry
+C7:D7B7 head set: it does. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it
+C7:D7B7 head calls more of the direct page; keeps Y.
 C7:7B98 head Action 3 of the gaze hound. A blow that may give a state. Pose 3. Strikes the members that the box of its
 C7:7B98 head picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $00, $20-$23,
 C7:7B98 head $26-$29 and in what it calls more of the direct page; keeps Y.
@@ -814,14 +840,15 @@ C7:7E62 head One frame of the yuinal, kinds $1C, $2C, $31, $37. In: Y = enemy. B
 C7:7E62 head hit, the pauses of the battle, and the routine of its action (Yuinal_Actions). Called with jsr. Needs 16-bit
 C7:7E62 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:7EAB head Action 0 of the yuinal. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:7EAB head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:7EAB head of the direct page; keeps Y.
-C7:7F6F head The yuinal decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:7F6F head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:7F6F head Needs 16-bit index. Clobbers A, X, $20-$23 and in what it calls more of the direct page; keeps Y.
-C7:8031 head Plan 1 of the yuinal: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:8031 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:8031 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:7EAB head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:7EAB head keeps Y.
+C7:7F6F head The yuinal takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:7F6F head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:7F6F head enemy. Then action 3, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index. Clobbers
+C7:7F6F head A, X, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:8031 head Plan 1 of the yuinal: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:8031 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:8031 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:80CA head Action 6 of the yuinal. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:80CA head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
 C7:80E8 head Action 7 of the yuinal. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
@@ -842,21 +869,23 @@ C7:8221 head what it calls more of the direct page; keeps Y.
 C7:827B head The mandrake sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:827B head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:827B head calls more of the direct page; keeps Y.
-C7:82BB head Plan 1 of the mandrake: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:82BB head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:82BB head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:835B head The mandrake decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:835B head so with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit
-C7:835B head index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:82BB head Plan 1 of the mandrake: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:82BB head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:82BB head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page;
+C7:82BB head keeps Y.
+C7:835B head The mandrake decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or with
+C7:835B head counterChance when that member is striking. In: X = member, Y = enemy. The distance and chance choose the
+C7:835B head action. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it calls more
+C7:835B head of the direct page; keeps Y.
 C7:844A head The mandrake sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on
 C7:844A head the ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:844A head Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:848D head Action 3 of the mandrake. A blow. Pose 3. Strikes the members that the box of its picture touches (C1:B791). In:
 C7:848D head Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $00, $20-$23, $28-$29 and in what it calls more
 C7:848D head of the direct page; keeps Y.
-C7:8526 head Action 5 of the mandrake. Screams: the screen flashes, and everybody in sight loses TP, or with kind $38 may
-C7:8526 head die. Pose 4. In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$07, $28-$2B and in what it
-C7:8526 head calls more of the direct page; keeps Y.
+C7:8526 head Action 5 of the mandrake. Screams: the screen flashes, and everybody in sight loses TP (four times drainsTp + 0
+C7:8526 head to 3, taken twice but shown once), or with kind $38 may die. Pose 4. In: Y = enemy. Called with jsr. Needs
+C7:8526 head 16-bit index. Clobbers A, X, $00-$07, $28-$2B and in what it calls more of the direct page; keeps Y.
 C7:8646 head The scream of kind $38: death for a member who does not withstand it (Battle_CheckDeath with $68), else a miss
 C7:8646 head is shown. In: X = member. Called with jsr. Needs 16-bit A and index. Clobbers A, $00-$01, $B7 and in what it
 C7:8646 head calls more of the direct page; keeps X, Y.
@@ -865,17 +894,18 @@ C7:8690 head One frame of the azar, kinds $1E, $33. In: Y = enemy. Burning, pois
 C7:8690 head pauses of the battle, and the routine of its action (Azar_Actions). Called with jsr. Needs 16-bit index.
 C7:8690 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:8745 head Action 0 of the azar. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:8745 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:8745 head of the direct page; keeps Y.
-C7:87C6 head The azar decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:87C6 head with strikeChance in 256, or with counterChance when the member is striking; then action 3, 8. Called with jsr.
-C7:87C6 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:8745 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:8745 head keeps Y.
+C7:87C6 head The azar takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:87C6 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:87C6 head enemy. Then action 3, 8, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index.
+C7:87C6 head Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:D886 head Actions 1, 2 and 4 of the money. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown. Called
 C7:D886 head with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture routine of
 C7:D886 head the enemy changes; keeps Y.
-C7:888D head Plan 1 of the azar: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:888D head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:888D head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:888D head Plan 1 of the azar: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:888D head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:888D head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:D88E head Action 3 of the money. Sends a missile in its first frame. Pose 3. Missile of the kind $48. In: Y = enemy.
 C7:D88E head Called with jsr. Needs 16-bit index. Clobbers A, X, $0C-$0D and in what it calls more of the direct page; keeps
 C7:D88E head Y.
@@ -899,19 +929,22 @@ C7:8A60 head Clobbers A, X and in what it calls more of the direct page; keeps Y
 C7:8AA0 head Actions 1, 2 and 4 of the dhaos. In: Y = enemy. Pushed: Enemy_Reel, then the figure is shown. A picture
 C7:8AA0 head spell it was casting ends. Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31,
 C7:8AA0 head $88-$8A and what the picture routine of the enemy changes; keeps Y.
-C7:8ABE head Action 0 of the dhaos. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:8ABE head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$07, $0E
-C7:8ABE head and in what it calls more of the direct page; keeps Y.
+C7:8ABE head Action 0 of the dhaos. In: Y = enemy. Every 8 frames gets back the HP it has lost since (damageCount), half of
+C7:8ABE head them below three quarters of its HP, none at half or less, and shows their number. Stands, looks for a member,
+C7:8ABE head and goes by plan: 0 none, 1 towards the one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index;
+C7:8ABE head returns with 8-bit A. Clobbers A, X, $00-$07, $0E and in what it calls more of the direct page; keeps Y.
 C7:8BBE head The dhaos sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:8BBE head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:8BBE head calls more of the direct page; keeps Y.
-C7:8BFE head Plan 1 of the dhaos: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:8BFE head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:8BFE head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:8CC2 head The dhaos decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:8CC2 head with strikeChance in 256, or with counterChance when the member is striking; then action 10, 3, 11, 12, 13, 8,
-C7:8CC2 head 9. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the
-C7:8CC2 head direct page; keeps Y.
+C7:8BFE head Plan 1 of the dhaos: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:8BFE head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+C7:8BFE head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+C7:8BFE head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+C7:8BFE head page; keeps Y.
+C7:8CC2 head The dhaos decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:8CC2 head counterChance when that member is striking. In: Y = enemy. Then action 10, 3, 11, 12, 13, 8, 9, or it chooses a
+C7:8CC2 head spell (Enemy_ChooseSpell). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what
+C7:8CC2 head it calls more of the direct page; keeps Y.
 C7:8E10 head The dhaos sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:8E10 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:8E10 head A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -944,12 +977,13 @@ C7:9312 head One frame of the dhaos shape, kind $20. In: Y = enemy. Burning, poi
 C7:9312 head pauses of the battle, and the routine of its action (DhaosShape_Actions). Called with jsr. Needs 16-bit index.
 C7:9312 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:931F head Routine of each action of the dhaos shape (kind $20).
-C7:9325 head Action 0 of the dhaos shape. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the
-C7:9325 head one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21,
-C7:9325 head $88-$8A, $A2-$A7; keeps Y.
-C7:9380 head Action 2 of the dhaos shape. In: Y = enemy. Pushed: Enemy_Reel, then the figure is shown. Called with jsr. Needs
-C7:9380 head 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$01 and in what it calls more of the direct page; keeps
-C7:9380 head Y.
+C7:9325 head Action 0 of the shape of Dhaos. In: Y = enemy. Stands until it is hit (knockX not 0); then pose 7 for 12 frames,
+C7:9325 head $03BB is 1 and action 1 begins. With $03BB not 0 action 2 begins. Called with jsr. Needs 16-bit index. Clobbers
+C7:9325 head A, X, $00-$05, $10-$11, $20-$21, $88-$8A, $A2-$A7; keeps Y.
+C7:9380 head Action 2 of the shape of Dhaos, its end, by the step in $03BB. In: Y = enemy. 1: pose 4. 2: the camera moves to
+C7:9380 head it, then sound $FD and $50 frames later step 3. 5: sound $FF in frame $1E, and the figure goes. 6: no figure.
+C7:9380 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$01 and in what it calls more of
+C7:9380 head the direct page; keeps Y.
 C7:D94D head One frame of the shadow, kinds $95, $96. In: Y = enemy. Burning, poison and the values first, then a hit, the
 C7:D94D head pauses of the battle, and the routine of its action (Shadow_Actions). Called with jsr. Needs 16-bit index.
 C7:D94D head Clobbers A, X and in what it calls more of the direct page; keeps Y.
@@ -959,17 +993,19 @@ C7:9462 head One frame of the undine, kinds $21, $9C, $9D. In: Y = enemy. Burnin
 C7:9462 head the pauses of the battle, and the routine of its action (Undine_Actions). Called with jsr. Needs 16-bit index.
 C7:9462 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:94AB head Action 0 of the undine. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:94AB head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:94AB head of the direct page; keeps Y.
-C7:9D52 head The gnome decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:9D52 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:9D52 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:952C head The undine decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:952C head with strikeChance in 256, or with counterChance when the member is striking; then action 3, 8. Called with jsr.
-C7:952C head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:9608 head Plan 1 of the undine: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:9608 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:9608 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:94AB head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:94AB head keeps Y.
+C7:9D52 head The gnome takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:9D52 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:9D52 head enemy. Then action 3. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85,
+C7:9D52 head $88-$8A, $A2-$A7; keeps Y.
+C7:952C head The undine takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:952C head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:952C head enemy. Then action 3, 8, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index.
+C7:952C head Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:9608 head Plan 1 of the undine: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:9608 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:9608 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:96A1 head Action 6 of the undine. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:96A1 head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
 C7:96BF head Action 7 of the undine. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
@@ -988,19 +1024,20 @@ C7:989E head One frame of the volt, kinds $22, $A0. In: Y = enemy. Burning, pois
 C7:989E head pauses of the battle, and the routine of its action (Volt_Actions). Called with jsr. Needs 16-bit index.
 C7:989E head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:98E7 head Action 0 of the volt. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:98E7 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:98E7 head of the direct page; keeps Y.
-C7:D996 head Action 0 of the shadow. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:D996 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0A-$0F and in what it calls
-C7:D996 head more of the direct page; keeps Y.
-C7:9968 head The volt decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:9968 head with strikeChance in 256, or with counterChance when the member is striking; then action 3, 8. Called with jsr.
-C7:9968 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:98E7 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:98E7 head keeps Y.
+C7:D996 head Action 0 of the shadow. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 forwards, 3
+C7:D996 head backwards. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:D996 head direct page; keeps Y.
+C7:9968 head The volt takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:9968 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:9968 head enemy. Then action 3, 8, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index.
+C7:9968 head Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:9ADD head Action 6 of the volt. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:9ADD head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
-C7:9A44 head Plan 1 of the volt: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:9A44 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:9A44 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:9A44 head Plan 1 of the volt: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:9A44 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:9A44 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:9AFB head Action 7 of the volt. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
 C7:9AFB head index; returns with 16-bit A. Clobbers A, X, $28-$2F and in what it calls more of the direct page; keeps Y.
 C7:9B1E head Action 3 of the volt. Sends a missile ahead in frame $17. Pose 3. Missile of the kind $2E. In: Y = enemy. Called
@@ -1009,8 +1046,8 @@ C7:9BA9 head Action 8 of the volt. Slides forward with a blow and slows down. Po
 C7:9BA9 head picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0D, $20-$23,
 C7:9BA9 head $28-$29 and in what it calls more of the direct page; keeps Y.
 C7:9CD2 head Action 0 of the gnome. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:9CD2 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:9CD2 head of the direct page; keeps Y.
+C7:9CD2 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:9CD2 head keeps Y.
 C7:9C63 head Actions 1, 2 and 4 of the volt. In: Y = enemy. Pushed: Enemy_ReelInAir, then the figure is shown. A
 C7:9C63 head picture spell it was casting ends. Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X,
 C7:9C63 head $00-$31, $88-$8A and what the picture routine of the enemy changes; keeps Y.
@@ -1018,11 +1055,12 @@ C7:9C79 head Routine of each action of the gnome (kinds $23, $A1).
 C7:9C89 head One frame of the gnome, kinds $23, $A1. In: Y = enemy. Burning, poison and the values first, then a hit, the
 C7:9C89 head pauses of the battle, and the routine of its action (Gnome_Actions). Called with jsr. Needs 16-bit index.
 C7:9C89 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:9DED head Plan 1 of the gnome: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:9DED head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:9DED head $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:9DE7 head Enemy_ChooseSpell, then the end of Gnome_Idle. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05,
-C7:9DE7 head $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:9DED head Plan 1 of the gnome: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:9DED head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:9DED head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:9DE7 head Enemy_ChooseSpell, then the end of Gnome_Idle. Nothing leads here: the gnome never chooses a spell. In: Y =
+C7:9DE7 head enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7;
+C7:9DE7 head keeps Y.
 C7:9E86 head Action 6 of the gnome. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:9E86 head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
 C7:9EA4 head Action 7 of the gnome. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
@@ -1037,9 +1075,11 @@ C7:9FDF head Routine of each action of the lizardman (kinds $24, $47, $4B, $4D).
 C7:9FF1 head One frame of the lizardman, kinds $24, $47, $4B, $4D. In: Y = enemy. Burning, poison and the values first, then
 C7:9FF1 head a hit, the pauses of the battle, and the routine of its action (Lizardman_Actions). Called with jsr. Needs
 C7:9FF1 head 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:A0DD head Plan 1 of the lizardman: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:A0DD head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:A0DD head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:A0DD head Plan 1 of the lizardman: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:A0DD head enemy. Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further
+C7:A0DD head end, for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called
+C7:A0DD head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the
+C7:A0DD head direct page; keeps Y.
 C7:A031 head Actions 1, 2 and 4 of the lizardman. In: Y = enemy. Pushed: Enemy_Reel, then the figure is shown. Called
 C7:A031 head with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture routine of
 C7:A031 head the enemy changes; keeps Y.
@@ -1052,10 +1092,9 @@ C7:AD09 head keeps Y.
 C7:A09D head The lizardman sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:A09D head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:A09D head calls more of the direct page; keeps Y.
-C7:A1A1 head The lizardman decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:A1A1 head so with strikeChance in 256, or with counterChance when the member is striking; then action 6, 3, 8, 7, 5.
-C7:A1A1 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct
-C7:A1A1 head page; keeps Y.
+C7:A1A1 head The lizardman decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:A1A1 head counterChance when that member is striking. In: Y = enemy. Then action 6, 3, 8, 7, 5. Called with jsr. Needs
+C7:A1A1 head 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:DDA2 head Actions 0, 1, 2 and 4 of the feathered dhaos. In: Y = enemy. Stands and faces left; does not walk and is not
 C7:DDA2 head pushed. With a member ahead it chooses its next action by chance. Called with jsr. Needs 16-bit index. Clobbers
 C7:DDA2 head A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -1084,14 +1123,15 @@ C7:A672 head One frame of the cleric, kinds $25, $43, $45, $46. In: Y = enemy. B
 C7:A672 head hit, the pauses of the battle, and the routine of its action (Cleric_Actions). Called with jsr. Needs 16-bit
 C7:A672 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:A6BB head Action 0 of the cleric. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:A6BB head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:A6BB head of the direct page; keeps Y.
-C7:A745 head The cleric decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:A745 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:A745 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:A7E0 head Plan 1 of the cleric: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:A7E0 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:A7E0 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:A6BB head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:A6BB head keeps Y.
+C7:A745 head The cleric takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:A745 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:A745 head enemy. Then action 3, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index. Clobbers
+C7:A745 head A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:A7E0 head Plan 1 of the cleric: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:A7E0 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:A7E0 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:A879 head Action 6 of the cleric. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:A879 head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
 C7:A897 head Action 7 of the cleric. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
@@ -1117,13 +1157,14 @@ C7:ADA9 head Clobbers A, X, $00-$05, $0A-$0D, $10-$11, $20-$21, $88-$8A, $A2-$A7
 C7:AAC8 head The ninja sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:AAC8 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:AAC8 head calls more of the direct page; keeps Y.
-C7:AB08 head Plan 1 of the ninja: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:AB08 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-C7:AB08 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
-C7:ABCC head The ninja decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:ABCC head with strikeChance in 256, or with counterChance when the member is striking; then action 6, 3, 5, 7, 9, 8.
-C7:ABCC head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct
-C7:ABCC head page; keeps Y.
+C7:AB08 head Plan 1 of the ninja: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:AB08 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+C7:AB08 head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+C7:AB08 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+C7:AB08 head page; keeps Y.
+C7:ABCC head The ninja decides whether it attacks the member ahead, every 8 frames: with strikeChance in 256, or with
+C7:ABCC head counterChance when that member is striking. In: Y = enemy. Then action 6, 3, 5, 7, 9, 8. Called with jsr. Needs
+C7:ABCC head 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:ACC6 head The ninja sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again on the
 C7:ACC6 head ground; one who is far away begins plan 3. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
 C7:ACC6 head A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
@@ -1139,9 +1180,10 @@ C7:AF48 head and in what it calls more of the direct page; keeps Y.
 C7:B032 head Action 9 of the ninja. Vanishes in a cloud and stands behind the target; then action 8. Whether it is action 3
 C7:B032 head instead goes by the carry that Random_Next leaves, not by the number. Pose 5. In: Y = enemy. Called with jsr.
 C7:B032 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:DB0A head The shadow decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:DB0A head with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit A and
-C7:DB0A head index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it calls more of the direct page; keeps Y.
+C7:DB0A head The shadow decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:DB0A head counterChance when that member is striking. In: Y = enemy. The distance and chance choose the action. Out: carry
+C7:DB0A head set: it does. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $0E-$0F, $20-$23 and in what it
+C7:DB0A head calls more of the direct page; keeps Y.
 C7:B0DC head Action 10 of the ninja. Falls on the members with a blow. Pose 9. Strikes the members that the box of its
 C7:B0DC head picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0D, $20-$23,
 C7:B0DC head $28-$29 and in what it calls more of the direct page; keeps Y.
@@ -1150,14 +1192,14 @@ C7:B17C head One frame of the ifrit, kinds $27, $AE. In: Y = enemy. Burning, poi
 C7:B17C head pauses of the battle, and the routine of its action (Ifrit_Actions). Called with jsr. Needs 16-bit index.
 C7:B17C head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:B1C5 head Action 0 of the ifrit. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:B1C5 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:B1C5 head of the direct page; keeps Y.
-C7:B246 head The ifrit decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:B246 head with strikeChance in 256, or with counterChance when the member is striking; then action 5, 3. Called with jsr.
-C7:B246 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:B2CD head Plan 1 of the ifrit: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:B2CD head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:B2CD head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:B1C5 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:B1C5 head keeps Y.
+C7:B246 head The ifrit takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:B246 head strikeChance in 256, or with counterChance when that member is striking. In: Y = enemy. Then action 5, 3. Called
+C7:B246 head with jsr. Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:B2CD head Plan 1 of the ifrit: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:B2CD head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:B2CD head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:B366 head Action 3 of the ifrit. A blow; then it vanishes, stands behind the target, sends a missile, and goes back. Pose
 C7:B366 head 3. Missile of the kind $36. Strikes the members that the box of its picture touches (C1:B791). In: Y = enemy.
 C7:B366 head Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$03, $20-$23, $28-$29 and in what it calls more of the
@@ -1175,17 +1217,18 @@ C7:BD53 head Actions 1 and 2 of the manticore. In: Y = enemy. Pushed: Enemy_Reel
 C7:BD53 head picture spell it was casting ends. Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X,
 C7:BD53 head $00-$31, $88-$8A and what the picture routine of the enemy changes; keeps Y.
 C7:B571 head Action 0 of the roameye. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:B571 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:B571 head of the direct page; keeps Y.
-C7:B5F2 head The roameye decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:B5F2 head with strikeChance in 256, or with counterChance when the member is striking; then action 3, 8. Called with jsr.
-C7:B5F2 head Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+C7:B571 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:B571 head keeps Y.
+C7:B5F2 head The roameye takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:B5F2 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:B5F2 head enemy. Then action 3, 8, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index.
+C7:B5F2 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:BD69 head Action 3 of the manticore. Rises, then takes aim at the target: speed for the dive. Pose 2. In: Y = enemy.
 C7:BD69 head Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $0A-$0D, $20-$23 and in what it calls more of the
 C7:BD69 head direct page; keeps Y.
-C7:B6BD head Plan 1 of the roameye: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:B6BD head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:B6BD head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:B6BD head Plan 1 of the roameye: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:B6BD head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:B6BD head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:B756 head Action 6 of the roameye. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs
 C7:B756 head 16-bit index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps
 C7:B756 head Y.
@@ -1208,12 +1251,13 @@ C7:BAA2 head Routine of each action of the manticore (kind $29).
 C7:BAB8 head One frame of the manticore, kind $29. In: Y = enemy. Burning, poison and the values first, then a hit, the
 C7:BAB8 head pauses of the battle, and the routine of its action (Manticore_Actions). Called with jsr. Needs 16-bit index.
 C7:BAB8 head Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:BB01 head Actions 0 and 4 of the manticore. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards
-C7:BB01 head the one ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it
-C7:BB01 head calls more of the direct page; keeps Y.
-C7:BCA3 head The manticore decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does
-C7:BCA3 head so with strikeChance in 256, or with counterChance when the member is striking; then action 3, 10. Called with
-C7:BCA3 head jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:BB01 head Actions 0 and 4 of the manticore. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1
+C7:BB01 head forwards, 3 backwards. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of
+C7:BB01 head the direct page; keeps Y.
+C7:BCA3 head The manticore decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:BCA3 head counterChance when that member is striking. In: Y = enemy. Then action 3, 10, or it chooses a spell
+C7:BCA3 head (Enemy_ChooseSpell). Out: carry set: it does. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F,
+C7:BCA3 head $20-$23, $85; keeps Y.
 C7:BE46 head Action 8 of the manticore. Dives at the target; the blow or the ground ends it. Pose 3. Strikes the members that
 C7:BE46 head the box of its picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index; returns with
 C7:BE46 head 16-bit A. Clobbers A, X, $0A-$0D, $20-$23, $28-$29 and in what it calls more of the direct page; keeps Y.
@@ -1238,15 +1282,15 @@ C7:C030 head Routine of each action of the harpy (kinds $82, $83, $84).
 C7:C03E head One frame of the harpy, kinds $82, $83, $84. In: Y = enemy. Burning, poison and the values first, then a hit,
 C7:C03E head the pauses of the battle, and the routine of its action (Harpy_Actions). Called with jsr. Needs 16-bit index.
 C7:C03E head Clobbers A, X and in what it calls more of the direct page; keeps Y.
-C7:C087 head Action 0 of the harpy. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:C087 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more
-C7:C087 head of the direct page; keeps Y.
-C7:C229 head The harpy decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:C229 head with strikeChance in 256, or with counterChance when the member is striking; then action 3. Called with jsr.
-C7:C229 head Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
+C7:C087 head Action 0 of the harpy. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 forwards, 3
+C7:C087 head backwards. Called with jsr. Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+C7:C087 head page; keeps Y.
+C7:C229 head The harpy decides whether it attacks the member ahead, every 4 frames: with strikeChance in 256, or with
+C7:C229 head counterChance when that member is striking. In: Y = enemy. Then action 3. Out: carry set: it does. Called with
+C7:C229 head jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C7:CD23 head Action 0 of the maxwell. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:CD23 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F and in what it calls
-C7:CD23 head more of the direct page; keeps Y.
+C7:CD23 head ahead. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F and in what it calls more of the direct
+C7:CD23 head page; keeps Y.
 C7:C2A1 head Actions 1, 2 and 4 of the harpy. In: Y = enemy. Pushed: Enemy_ReelFromAir, then the figure is shown.
 C7:C2A1 head Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture
 C7:C2A1 head routine of the enemy changes; keeps Y.
@@ -1263,14 +1307,15 @@ C7:C4BD head One frame of the sylph, kinds $85, $8B, $8C, $8D. In: Y = enemy. Bu
 C7:C4BD head hit, the pauses of the battle, and the routine of its action (Sylph_Actions). Called with jsr. Needs 16-bit
 C7:C4BD head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:C506 head Action 0 of the sylph. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:C506 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:C506 head of the direct page; keeps Y.
-C7:C582 head The sylph decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:C582 head with strikeChance in 256, or with counterChance when the member is striking; then action 3, 8. Called with jsr.
-C7:C582 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:C633 head Plan 1 of the sylph: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:C633 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:C633 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:C506 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:C506 head keeps Y.
+C7:C582 head The sylph takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:C582 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:C582 head enemy. Then action 3, 8, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index.
+C7:C582 head Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:C633 head Plan 1 of the sylph: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:C633 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:C633 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:C6CC head Action 6 of the sylph. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
 C7:C6CC head index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps Y.
 C7:C6EA head Action 7 of the sylph. In: Y = enemy. Enemy_CastPicture with its frames and pose. Called with jsr. Needs 16-bit
@@ -1293,16 +1338,19 @@ C7:C893 head in what it calls more of the direct page; keeps Y.
 C7:C8EA head The hell master sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 C7:C8EA head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 C7:C8EA head calls more of the direct page; keeps Y.
-C7:C92A head Plan 1 of the hell master: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-C7:C92A head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-C7:C92A head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:C92A head Plan 1 of the hell master: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y =
+C7:C92A head enemy. Ends when the one ahead is not the target, is petrified or dead, when it is less than $30 pixels away, or
+C7:C92A head by chance every 16th frame. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F
+C7:C92A head and in what it calls more of the direct page; keeps Y.
 C7:DC97 head Action 5 of the shadow. Sends two missiles. Pose 5. Missiles of the kind $4A, $49. In: Y = enemy. Called with
 C7:DC97 head jsr. Needs 16-bit index. Clobbers A, X, $0C-$0D and in what it calls more of the direct page; keeps Y.
-C7:C9E8 head The hell master decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it
-C7:C9E8 head does so with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs
-C7:C9E8 head 16-bit index. Clobbers A, X, $00-$01, $20-$23 and in what it calls more of the direct page; keeps Y.
-C7:CA77 head The hell master sees nobody on its level. In: X = member, Y = enemy. Called with jsr. Needs 16-bit index;
-C7:CA77 head returns with 8-bit A. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
+C7:C9E8 head The hell master decides whether it attacks a member in its reach, every 4 frames: with strikeChance in 256, or
+C7:C9E8 head with counterChance when that member is striking. In: X = member, Y = enemy. The distance and chance choose the
+C7:C9E8 head action, or a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $20-$23 and
+C7:C9E8 head in what it calls more of the direct page; keeps Y.
+C7:CA77 head The hell master sees nobody on its level. In: X = member, Y = enemy. One who is in the air is looked for again
+C7:CA77 head on the ground; one who is $50 or more pixels away begins plan 3. Called with jsr. Needs 16-bit index; returns
+C7:CA77 head with 8-bit A. Clobbers A, X, $0E-$0F and in what it calls more of the direct page; keeps Y.
 C7:CABA head Enemy_ChooseSpell, then the end of HellMaster_Idle. Called with jsr. Needs 16-bit index; returns with 8-bit A.
 C7:CABA head Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:CAC0 head Actions 3 and 4 of the hell master. A blow, more than once by step; in frame $11 a missile goes on ahead. Pose
@@ -1312,8 +1360,9 @@ C7:CAC0 head direct page; keeps Y.
 C7:CBDA head Action 8 of the hell master. Throws a missile up and forward in frame $18. Pose 5. Missile of the kind $46. In:
 C7:CBDA head Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X and in what it calls more of the direct page;
 C7:CBDA head keeps Y.
-C7:CDBA head The maxwell decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:CDBA head with strikeChance in 256, or with counterChance when the member is striking. Called with jsr. Needs 16-bit
+C7:CDBA head The maxwell takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:CDBA head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:CDBA head enemy. The distance and chance choose the action, or a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit
 C7:CDBA head index. Clobbers A, X, $00-$01, $20-$23 and in what it calls more of the direct page; keeps Y.
 C7:CC64 head Action 6 of the hell master. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs
 C7:CC64 head 16-bit index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps
@@ -1328,9 +1377,9 @@ C7:CCB2 head Actions 1 and 2 of the hell master. In: Y = enemy. Pushed: Enemy_Re
 C7:CCB2 head spell it was casting ends. Called with jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31,
 C7:CCB2 head $88-$8A and what the picture routine of the enemy changes; keeps Y.
 C7:CCC8 head Routine of each action of the maxwell (kinds $8E, $9E).
-C7:CEA9 head Plan 1 of the maxwell: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:CEA9 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:CEA9 head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:CEA9 head Plan 1 of the maxwell: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:CEA9 head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:CEA9 head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:CF42 head Action 6 of the maxwell. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs
 C7:CF42 head 16-bit index; returns with 16-bit A. Clobbers A, X, $28-$2D and in what it calls more of the direct page; keeps
 C7:CF42 head Y.
@@ -1379,9 +1428,9 @@ C7:E317 head $00-$05, $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
 C7:E3C8 head Action 3 of the dhaos arm. A blow with twice the push, two times. Pose 3. Strikes the members that the box of
 C7:E3C8 head its picture touches (C1:B791). In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$23,
 C7:E3C8 head $26-$29 and in what it calls more of the direct page; keeps Y.
-C7:ED42 head Enemy_Reel for those who fly or stand high: they do not fall to the ground. In: Y = enemy. Called with
-C7:ED42 head jsr. Needs 16-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A and what the picture routine of the
-C7:ED42 head enemy changes; keeps Y.
+C7:ED42 head Enemy_Reel without the dust and the pose of Dhaos: pushX always goes down by $80 a frame, and the rest at
+C7:ED42 head the end does not wait for the ground. In: Y = enemy. Called with jsr. Needs 16-bit A and 16-bit index.
+C7:ED42 head Clobbers A, X, $00-$31, $88-$8A and what the picture routine of the enemy changes; keeps Y.
 C7:E470 head Action 8 of the dhaos arm. Shows text $E2 and sends a missile in frame 8. Pose 3. Missile of the kind $4B. In: Y
 C7:E470 head = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$23 and in what it calls more of the direct
 C7:E470 head page; keeps Y.
@@ -1407,14 +1456,15 @@ C7:E649 head Clobbers A, X and in what it calls more of the direct page; keeps Y
 C7:DE6A head With more than half of its HP: chooses the second of its attacks by chance. Called with jsr. Needs 16-bit A and
 C7:DE6A head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:E6F0 head Action 0 of the jamir. In: Y = enemy. Stands, looks for a member, and goes by plan: 0 none, 1 towards the one
-C7:E6F0 head ahead, 2 away, 3 closer. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more
-C7:E6F0 head of the direct page; keeps Y.
-C7:E771 head The jamir decides whether it attacks. In: X = member, Y = enemy. In reach, and in every few frames, it does so
-C7:E771 head with strikeChance in 256, or with counterChance when the member is striking; then action 8, 3. Called with jsr.
-C7:E771 head Needs 16-bit index. Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
-C7:E84D head Plan 1 of the jamir: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-C7:E84D head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index. Clobbers A, X,
-C7:E84D head $0A-$0F and in what it calls more of the direct page; keeps Y.
+C7:E6F0 head ahead. Called with jsr. Needs 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
+C7:E6F0 head keeps Y.
+C7:E771 head The jamir takes one of the four members by chance, turns to that one and decides whether it attacks: with
+C7:E771 head strikeChance in 256, or with counterChance when that member is striking, not while spellRest runs. In: Y =
+C7:E771 head enemy. Then action 8, 3, or it chooses a spell (Enemy_ChooseSpell). Called with jsr. Needs 16-bit index.
+C7:E771 head Clobbers A, X, $00-$05, $10-$11, $20-$21, $85, $88-$8A, $A2-$A7; keeps Y.
+C7:E84D head Plan 1 of the jamir: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+C7:E84D head Ends when no member is ahead or that one is petrified or dead, or by chance every 16th frame. Called with jsr.
+C7:E84D head Needs 16-bit index. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
 C7:DE8B head With more than half of its HP and its arm gone: chooses the first of its attacks by chance. Called with jsr.
 C7:DE8B head Needs 16-bit A and index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 C7:E8E6 head Action 6 of the jamir. In: Y = enemy. Enemy_CastMissile with its frames and pose. Called with jsr. Needs 16-bit
@@ -1482,9 +1532,9 @@ C7:EB72 head $88-$8A and what the picture routine of the enemy changes; keeps Y.
 C7:EBA6 head Jumps to Enemy_ShowReeling. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00-$31,
 C7:EBA6 head $88-$8A and what the picture routine of the enemy changes; keeps Y.
 C7:EBA8 head Actions 1 and 2, pushed: pose 6, or 0 with action 2 (Dhaos: 7). pushX goes down by $80 a frame on the
-C7:EBA8 head ground and by $60 in the air, a wall in the way (C1:B2AF) or its end leads to four frames of rest and
-C7:EBA8 head action 0. In: Y = enemy. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00-$31, $88-$8A
-C7:EBA8 head and what the picture routine of the enemy changes; keeps Y.
+C7:EBA8 head ground and by $60 in the air, another fighter in the way (C1:B2AF) or its end leads to four frames of rest
+C7:EBA8 head and action 0. In: Y = enemy. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00-$31,
+C7:EBA8 head $88-$8A and what the picture routine of the enemy changes; keeps Y.
 C7:ECE0 head The fall of one who is pushed: $0C = fallSpeed, which grows by $C0 while the enemy is above its ground. In: Y =
 C7:ECE0 head enemy. Called with jsr. Needs 16-bit A and index. Clobbers A, $0C-$0D; keeps X, Y.
 C7:ECFE head Sets an enemy that is below its ground back on it, fallSpeed 0. In: Y = enemy. Called with jsr. Needs 16-bit A
@@ -1554,8 +1604,8 @@ C7:DFAF head 16-bit A. Clobbers A, X, $00-$01, $06-$07, $0E-$0F, $20-$23, $2E-$3
 C7:DFC7 head Enemy_ChooseSpell. In: Y = enemy. Called with jsr. Needs 16-bit index. Clobbers A, X, $85; keeps Y.
 C7:DFCB head Begins to chant spell $26, which heals, for an enemy with half of its HP or less; without one action 0. In: Y =
 C7:DFCB head enemy. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X; keeps Y.
-C1:F3E0 head No room for a further shown picture: takes DB and P from the stack. Out: carry set. Called with jsr. Any
-C1:F3E0 head widths. Clobbers A.
+C1:F3E0 head No room for a further shown picture: takes DB and P from the stack. Out: carry set. Reached by a jump, not
+C1:F3E0 head called, with 16-bit A and 16-bit index; stack and registers as in the routine it belongs to.
 C1:F3E4 head Finds or makes the shown picture of a tag and puts it into the list (firstShown) by its order: the lowest order
 C1:F3E4 head is drawn first, so it lies in front. In: $00 = order, $02 = tag. Out: X = its record (ShownPicture) in bank $7E,
 C1:F3E4 head whose place, picture and attributes the caller sets; carry set: no room. Called with jsl. Needs 16-bit index.
@@ -1571,7 +1621,8 @@ C1:F55B head are left go below the picture. Called with jsl. Needs 16-bit index.
 C1:F55B head of the direct page.
 C1:F861 head Place of a shown picture on the screen, less the camera when it scrolls; goes back into
 C1:F861 head Figure_BuildSprites, or to its next picture when this one is off the screen. In: Y = ShownPicture. Out:
-C1:F861 head $22 = x, $24 = y. Called with jsr. Any widths. Clobbers A.
+C1:F861 head $22 = x, $24 = y. Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in
+C1:F861 head the routine it belongs to.
 C1:F8AE head Bytes to send for the tiles of 16x16, by how many rows of eight are in use.
 C1:F930 head Tile and attributes of a sprite whose list has tile numbers instead of tiles in the ROM. For a sprite of 16x16
 C1:F930 head it makes two of 8x8 at the lower edge ($28 set), of which one is hidden. In: X = OAM entry, Y = list, $20 =
@@ -1583,14 +1634,15 @@ C1:FA27 head number. Out: carry set: no room. Called with jsr. Needs 16-bit A an
 C1:FAD2 head Copies the four tiles of a sprite of 16x16 with two DMA transfers of $40 bytes, the second row from $200
 C1:FAD2 head further on; between two lines of the picture, so that the DMA does not meet a HDMA. One of 16x8 gets blank
 C1:FAD2 head tiles in the other half. In: X = OAM entry, Y = list, $A8 = place, $AC = tile number. Out: carry set: no
-C1:FAD2 head room. Called with jsr. Any widths. Clobbers A.
+C1:FAD2 head room. Reached by a jump, not called, with 16-bit A and 16-bit index; stack and registers as in the routine
+C1:FAD2 head it belongs to.
 C1:FB95 head Clears $40 bytes of the upper row. In: X = place in bank $7F. Called with jsr. Needs 16-bit index; returns with
 C1:FB95 head 8-bit A. Clobbers A.
 C1:FC1B head Clears $40 bytes of the lower row. In: X = place in bank $7F. Called with jsr. Needs 16-bit index; returns with
 C1:FC1B head 16-bit A. Clobbers A.
 C1:FC9F head No room for a tile. Takes registers from the stack. Out: carry set. Y then stands at the address of the
-C1:FC9F head tile, not behind it, so the rest of the list is read 3 bytes too early. Called with jsr. Any widths.
-C1:FC9F head Clobbers A.
+C1:FC9F head tile, not behind it, so the rest of the list is read 3 bytes too early. Reached by a jump, not called,
+C1:FC9F head with 8-bit A and 16-bit index; stack and registers as in the routine it belongs to.
 C1:FCA4 head Moves the shown pictures together, so that the free ones lie at the end. Called with jsl. Needs 16-bit index.
 C1:FCA4 head Clobbers A, X, Y, $10-$11, $20-$21, $A2-$A7.
 C1:FCE6 head Moves one shown picture to the free place $A6 and mends the list and the table of tags. In: $A4 = first of the
@@ -1785,9 +1837,11 @@ CA:0076 head what it calls more of the direct page; keeps Y.
 CA:00D3 head The fenbeast sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 CA:00D3 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X and in what it
 CA:00D3 head calls more of the direct page; keeps Y.
-CA:0113 head Plan 1 of the fenbeast: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than
-CA:0113 head the target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with
-CA:0113 head 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+CA:0113 head Plan 1 of the fenbeast: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+CA:0113 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+CA:0113 head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+CA:0113 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+CA:0113 head page; keeps Y.
 CA:01D8 head The fenbeast decides whether it attacks, every 8 frames on the ground. In: Y = enemy. It does so with
 CA:01D8 head strikeChance in 256, or with counterChance when the member is striking; the distance chooses the action. Called
 CA:01D8 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F and in what it calls more of the direct page;
@@ -1826,9 +1880,11 @@ CA:068A head what it calls more of the direct page; keeps Y.
 CA:06E7 head The bigfoot sees a member ahead. In: X = member, Y = enemy. The member is the target; every 16 frames plan 1
 CA:06E7 head begins by half a chance. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00-$05,
 CA:06E7 head $0E-$11, $20-$23, $85, $88-$8A, $A2-$A7; keeps Y.
-CA:0727 head Plan 1 of the bigfoot: walks at its speed towards the member ahead. In: Y = enemy. Another member ahead than the
-CA:0727 head target, a wall, or by chance every 16th frame ends it. Called with jsr. Needs 16-bit index; returns with 8-bit
-CA:0727 head A. Clobbers A, X, $0A-$0F and in what it calls more of the direct page; keeps Y.
+CA:0727 head Plan 1 of the bigfoot: walks at its speed; stands where another fighter is in the way (C1:B2AF). In: Y = enemy.
+CA:0727 head Ends when the one ahead is not the target, is petrified or dead, or by chance every 16th frame. A further end,
+CA:0727 head for a target $50 or more pixels away, never comes: the place of the target is taken from itself. Called with
+CA:0727 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $0A-$0F and in what it calls more of the direct
+CA:0727 head page; keeps Y.
 CA:07EC head The bigfoot decides whether it attacks, every 8 frames on the ground. In: Y = enemy. It does so with
 CA:07EC head strikeChance in 256, or with counterChance when the member is striking; the distance chooses the action. Called
 CA:07EC head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
