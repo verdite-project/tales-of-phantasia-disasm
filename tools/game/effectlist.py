@@ -44,6 +44,8 @@ def main():
         labels = {int(m[1], 16): m[2] for m in re.finditer(r"^C5:(\w{4}) routine (\w+)", f.read(), re.M)}
         f.seek(0)
         starts = {int(m[1] + m[2], 16): m[3] for m in re.finditer(r"^(C[56]):(\w{4}) routine (\w+)_Start\b", f.read(), re.M)}
+    if not os.path.isdir(os.path.join(o.src, "effect")):
+        raise SystemExit("effectlist: %s has no source of the module effect; `python tools/build.py` makes it, or name the tree with --src" % o.src)
     bodies, now = collections.defaultdict(list), None
     for name in sorted(os.listdir(os.path.join(o.src, "effect"))):
         with open(os.path.join(o.src, "effect", name), encoding="utf-8") as f:
