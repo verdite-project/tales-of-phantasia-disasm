@@ -29,7 +29,7 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 |---|---|---|---|
 | C0 | 44,946 | 268 | `0000` NMI, `0166` IRQ, `0508-283C` sound, title and opening, objects and drawing of the battles, `BF73` start after reset |
 | C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FDE8` a new effect, 151 kinds of effects (`FE12`) |
-| C2 | 55,796 | 1,877 | battle: windows and tests; persons outside the battle, 86 kinds with 10 routines each (`15E8`); menus |
+| C2 | 55,796 | 1,877 | battle: windows and tests; persons outside the battle; menus, 86 states with 10 routines each (`15E8`) |
 | C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `AE31` on: pictures behind the battles and scenes |
 | C4 | 58,254 | 1,002 | `0000-2D70` commands of the map scripts; scenes with pictures and texts |
 | C5 | 52,249 | 834 | effects of the battles: tables for windows, colours and shifts, line by line |
@@ -54,7 +54,7 @@ The habit of this program is a call through a cell: `lda table,x : sta $88 : per
 |---|---|
 | `C4:2E5E` | commands of the map scripts, 256 words; the script is at `7E:BFA0` |
 | `C1:FE12` | kinds of the effects of a battle, 151 far addresses; the records of the objects are at `7E:2000` |
-| `C2:15E8` | kinds of persons outside the battle: 86 records of 10 routines (start, step, ...) |
+| `C2:15E8` | states of the menu: 86 records of 10 routines, one for each button ([menu.md](menu.md)) |
 | `C7:0045` | what a figure of a battle does in each frame: 177 words, by the number at `+1` of its record |
 | `C8:023B` | how a figure of a battle is drawn: 175 far addresses in bank C9 and an empty one, used by nine `jml [$0088]` in bank C7 |
 | `C0:1D4D` | commands of the effect scripts of the sound |

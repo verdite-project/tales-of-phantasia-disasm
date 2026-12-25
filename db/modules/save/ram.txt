@@ -1,0 +1,4 @@
+# RAM of module save. The fields of a save are cells of all modules: Save_MemberFields and Save_OtherFields name them (docs/menu.md).
+B0:6100 $A00 saveSlots        note=three slots of $A00 bytes
+B0:7F0D 1 saveSlot            note=the slot that was used last
+7E:13C3 1 savedPicture          note=picture of the player while the game is written and read

@@ -1,9 +1,9 @@
-C4:3DBA head Keeps a routine that is to be called whenever this map is loaded again, after the menu or a battle: blankJob1
-C4:3DBA head or, when that is taken, blankJob2. It is not called now. A third one is forgotten. In: $10 = address in bank C4.
-C4:3DBA head Called with jsr. Any widths. Clobbers A; keeps X, Y.
-C4:3DE1 head Calls the two routines that Blank_Ask has kept. When the menu or a battle has used up the video memory,
-C4:3DE1 head Map_Reload does so while the picture is off, so what a scene has loaded comes back. DB is kept. Called with jsl.
-C4:3DE1 head Any widths. Clobbers A; keeps X, Y. What it calls through a pointer is not counted.
+C4:3DBA head Keeps a routine that is to be called whenever this map is loaded again after a fight: blankJob1 or, when that is
+C4:3DBA head taken, blankJob2. It is not called now; the menu puts back the video memory itself. A third one is forgotten.
+C4:3DBA head In: $10 = address in bank C4. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+C4:3DE1 head Calls the two routines that Blank_Ask has kept. A fight has used up the video memory, and Encounter_RunBattle
+C4:3DE1 head (C6:AD15) calls this behind Map_Reload while the picture is off, so what a scene has loaded comes back. DB is
+C4:3DE1 head kept. Called with jsl. Any widths. Clobbers A; keeps X, Y. What it calls through a pointer is not counted.
 C4:3E0A head Scene 0. Gives the persons of the map that walk about (kind $0E, class 1, not in motion 4) different waiting
 C4:3E0A head times in field $2D: 1, 16, 31 and so on, so that they do not all step at once. Called with jsr. Needs 16-bit
 C4:3E0A head index; returns with 8-bit A. Clobbers A, X, $00-$01; keeps Y.
@@ -114,12 +114,6 @@ C4:527D head Scene 16. A round light at the person 141 grows, then swells and sh
 C4:527D head frames at least. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$23; keeps Y.
 C4:52C2 head Kind $26. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00-$09, $1E-$1F and in what it calls more of
 C4:52C2 head the direct page; keeps X.
-C4:5393 head Scene 18. Gives each of the six members who is there and not away all HP and TP and takes the poison and the
-C4:5393 head like (bits 0 to 3 of effects); then Party_UpdateValues (C2:65F4). Called with jsr. Needs 16-bit index. Clobbers
-C4:5393 head A, X, Y, $00-$05, $20-$25, $85.
-C4:53D5 head Scene 17. A night: heals the party, saves the running song, the colours 16 to 127 go dark and blue, then the
-C4:53D5 head picture goes black, the song $2D plays, and r2, r3 say where the player lies the next morning (r2 = $FF: stays).
-C4:53D5 head r4 = 1 at the end. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $20-$25, $85.
 C4:5453 head Kind $2A in the second record. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00-$04, $20-$21,
 C4:5453 head $36-$37, $86, $DA and in what it calls more of the direct page; keeps X.
 C4:5585 head Scene 19. A thin beam falls from above, opens to a ball of light with sparks and lightning, stays for 130
@@ -281,8 +275,8 @@ C4:81BC head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68
 C4:81E9 head Scene 40. The colours 25 to 27 of the third layer fade to black, with a sound. The layer goes on being added
 C4:81E9 head until the map is loaded again: only then is Job_NoColourMath called. Called with jsr. Needs 16-bit index.
 C4:81E9 head Clobbers A, X, $00-$01, $10-$11 and in what it calls more of the direct page; keeps Y.
-C4:8234 head Scene 41. No colour math from now on, also after the menu. Called with jsr. Needs 16-bit A; returns with 8-bit
-C4:8234 head A. Clobbers A, $10-$11; keeps X, Y.
+C4:8234 head Scene 41. No colour math from now on, also after a fight. Called with jsr. Needs 16-bit A; returns with 8-bit A.
+C4:8234 head Clobbers A, $10-$11; keeps X, Y.
 C4:823C head Blank job: mapColourMath and CGADSUB 0. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X,
 C4:823C head Y.
 C4:8248 head Scene 42. HP and TP full and the poison and the like away for the first four members, also for those who are
@@ -298,8 +292,8 @@ C4:8403 head Scene 45. The ground layer sways up and down slowly, as on a ship, 
 C4:8403 head 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
 C4:8414 head Kind $41. Stands still in the menu. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, DB,
 C4:8414 head $00-$02, $20-$23; keeps X, Y.
-C4:8452 head Scene 46. Loads block 209 to VRAM $6A00, with the picture off, now and after the menu. Called with jsr. Needs
-C4:8452 head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
+C4:8452 head Scene 46. Loads block 209 to VRAM $6A00, with the picture off, now and after each fight on this map. Called with
+C4:8452 head jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
 C4:8481 head Scene 47. The colours 16 to 127 are black until the script sets r4; then they fade in. Called with jsr. Needs
 C4:8481 head 16-bit index; returns with 16-bit A. Clobbers A, X, $DA; keeps Y.
 C4:84A4 head Kind $42: waits for r4, then becomes a Colours_RunFade. Called with jsl. Needs 16-bit index. Clobbers A, DB;
@@ -380,8 +374,8 @@ C4:960F head what it calls more of the direct page; keeps X.
 C4:9920 head Clears the 32 bytes of size and place bits of the sprite list. A16. Called with jsr. Needs 16-bit A. All
 C4:9920 head registers are kept.
 C4:9951 head Colours of the horizon: number of lines, then the colour of the backdrop; closed by $FF.
-C4:997C head Scene 62. Loads block 206 to VRAM $6800, with the picture off, now and after the menu. Called with jsr. Needs
-C4:997C head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
+C4:997C head Scene 62. Loads block 206 to VRAM $6800, with the picture off, now and after each fight on this map. Called with
+C4:997C head jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
 C4:99AB head Scene 67. Like scene 41, but only at once. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps
 C4:99AB head X, Y.
 C4:99B7 head Scene 89. Loads block 349 to VRAM $6800, with the picture off. Called with jsr. Needs 16-bit index; returns with
@@ -481,9 +475,9 @@ C4:AB04 head Kind $5F. Called with jsl. Needs 16-bit index; returns with 16-bit 
 C4:AB04 head $88-$8A, $92, $DA and in what it calls more of the direct page; keeps X.
 C4:ACBC head Kind $60: shakes ground and third layer, first by 4, then by 3 and 2 pixels; it never ends. Called with jsl.
 C4:ACBC head Needs 16-bit index; returns with 8-bit A. Clobbers A, DB; keeps X, Y.
-C4:ACFE head Scene 78. Loads block 190 to VRAM $6A00, with the picture off, now and after the menu. Called with jsr. Needs
-C4:ACFE head 16-bit index. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
-C4:AD2F head Scene 79. The colours 21, 22 and 23 of the third layer become others, also after the menu, and it is mixed
+C4:ACFE head Scene 78. Loads block 190 to VRAM $6A00, with the picture off, now and after each fight on this map. Called with
+C4:ACFE head jsr. Needs 16-bit index. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
+C4:AD2F head Scene 79. The colours 21, 22 and 23 of the third layer become others, also after a fight, and it is mixed
 C4:AD2F head without halving. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, $10-$11, $DA; keeps X, Y.
 C4:AD42 head Blank job of Scene_ThirdGreen. Called with jsr. Any widths; returns with 8-bit A. Clobbers A, $10-$11, $DA;
 C4:AD42 head keeps X, Y.
@@ -513,8 +507,8 @@ C4:B44A head back. Called with jsr. Needs 16-bit index; returns with 16-bit A. C
 C4:B44A head and in what it calls more of the direct page.
 C4:B4B4 head Kind $64; becomes a Colours_RunFade at the end. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00-$09,
 C4:B4B4 head $1E-$1F, $92 and in what it calls more of the direct page; keeps X.
-C4:B536 head Scene 84. Loads block 350 to VRAM $6A00, with the picture off, now and after the menu. Called with jsr. Needs
-C4:B536 head 16-bit index. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
+C4:B536 head Scene 84. Loads block 350 to VRAM $6A00, with the picture off, now and after each fight on this map. Called with
+C4:B536 head jsr. Needs 16-bit index. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
 C4:B567 head Scene 85. The colours 32 to 95 follow the hour (steps walked), until the map is left: night, morning, day and
 C4:B567 head evening. r4 = 1 at 240 of 480. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps
 C4:B567 head Y.
@@ -767,7 +761,7 @@ C4:FD7C head returns with 16-bit A. Clobbers A, X, $00-$01 and in what it calls 
 C4:FDA7 head Kind $96. The table has five entries and no end: 255 frames after the last one it reads the code behind it as
 C4:FDA7 head drifts. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, DB, $00-$01; keeps X, Y.
 C4:FDDF head Drift in x and y (words), and how many frames until the next entry (word).
-C4:FDFD head Scene 141. Loads block 329 to VRAM $6600 in a blank, now and after the menu. Called with jsr. Needs 16-bit
-C4:FDFD head index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
+C4:FDFD head Scene 141. Loads block 329 to VRAM $6600 in a blank, now and after each fight on this map. Called with jsr.
+C4:FDFD head Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
 EF:360C head Half circle of 127 lines from the middle line of the light on: left and right edge, less 56 the place of the
 EF:360C head player.

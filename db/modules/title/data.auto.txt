@@ -1,0 +1,26 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C0:95A7 +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95AB +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95AF +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95B3 +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95B7 +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95BB +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95BF +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95C3 +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95C7 +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95CB +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95CF +$2 ptr16 bank=C0  # ptrfield, trace.txt:9
+C0:95D1 +$C ptr16 bank=C0  # ptrfield, trace.txt:10
+C0:95DF +$A ptr16 bank=C0  # ptrfield, trace.txt:11
+C0:95EB +$A ptr16 bank=C0  # ptrfield, trace.txt:12
+C0:95F7 +$8 ptr16 bank=C0  # ptrfield, trace.txt:13
+C0:9601 +$8 ptr16 bank=C0  # ptrfield, trace.txt:14
+C0:960B +$8 ptr16 bank=C0  # ptrfield, trace.txt:15
+C0:9615 +$C ptr16 bank=C0  # ptrfield, trace.txt:16
+C0:9623 +$A ptr16 bank=C0  # ptrfield, trace.txt:17
+C0:962F +$8 ptr16 bank=C0  # ptrfield, trace.txt:18
+C0:9639 +$8 ptr16 bank=C0  # ptrfield, trace.txt:19
+C0:9643 +$8 ptr16 bank=C0  # ptrfield, trace.txt:20
+C0:9F88 +$2C ptr16 bank=C0  # ptrfield, trace.txt:7
+C0:9F88 +$2C ptr16 bank=C0  # text: opening

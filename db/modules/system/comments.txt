@@ -1,7 +1,8 @@
 C0:0000 head The NMI. Works by nmiMode: 1 and 2 send the sprite list to OAM through DMA channel 2, 1 also ten bytes of
-C0:0000 head colours (from colour $DB on, out of flightColours) and counts framesPassed; 3 is Nmi_Rainbow; 0 and everything
-C0:0000 head else does nothing. Only the flight before the title and Scene_FarFlight switch the NMI on; maps, menus, battles
-C0:0000 head and the world map wait for the blank by HVBJOY, and their clock is the IRQ. Keeps all registers.
+C0:0000 head colours (from colour $DB on, out of flightColours) and counts framesPassed; 3 the sprite list and the turning
+C0:0000 head fixed colour; 0 and everything else does nothing. Only the flight before the title and Scene_IslandRises switch
+C0:0000 head the NMI on; maps, menus, battles and the world map wait for the blank by HVBJOY, and their clock is the IRQ.
+C0:0000 head Keeps all registers.
 C0:00B2 head sends the sprite list through channel 0 and turns the fixed colour: one of red, green, blue rises while another
 C0:00B2 head falls; rainbowPhase says which.
 C0:0124 head What Irq_DriftClouds puts into the sprite list: 16 sprites of 64 pixels in four rows and four columns (x, y,
@@ -29,7 +30,7 @@ C0:02EB head The last picture of the flight before the title goes on while the t
 C0:02EB head Irq_CloudSprites go to the sprite list at scroll cloudScroll, which falls by one each frame, and every eighth
 C0:02EB head frame flightColours turns by one place. The NMI in mode 1 sends both. The time played and the sound have their
 C0:02EB head turn only in those eighth frames. Needs 8-bit A and 16-bit index.
-C0:03B2 head The far view of the flight scene (Scene_FarFlight): fills the sprite list with 64 sprites of 32 pixels that
+C0:03B2 head The far view of the flight scene (Scene_IslandRises): fills the sprite list with 64 sprites of 32 pixels that
 C0:03B2 head cover the picture, all with the same tile out of eight, the next one every eighth frame (riverPicture). Then
 C0:03B2 head time played and sound. Needs 8-bit A and 16-bit index.
 C0:0455 head First tile of each of the eight pictures of the water.
@@ -104,8 +105,8 @@ C0:AE51 head Writes a rectangle into a table of edges. In: X = table, $00 left, 
 C0:AE51 head outside is cut. Called with jsl. Needs 16-bit index. Clobbers A, $00-$05, $10-$11; keeps X, Y.
 C0:AEBC head Makes a list for Shape_Polygon: corners at equal distances on a circle. In: $00, $02 = middle, $04 = number of
 C0:AEBC head corners, $06 = radius, $08 = angle of the first in degrees, Y = where the list goes. Out: the first corner again
-C0:AEBC head behind the last. The circle is Sine_Degrees. Called with jsl. Needs 16-bit index. Clobbers A, Y, $04-$05,
-C0:AEBC head $10-$17, $20-$27; keeps X.
+C0:AEBC head behind the last. The circle is the table E0:6A62: cosine and sine of each degree as words. Called with jsl.
+C0:AEBC head Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27; keeps X.
 C0:AF5B head The same on an ellipse. In: $00, $02 = middle, $04 = number of corners, $06 = half the width, $08 = half the
 C0:AF5B head height, $0A = angle, Y = list. Called with jsl. Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27;
 C0:AF5B head keeps X.
@@ -134,8 +135,8 @@ C2:0187 head 16-bit index. Clobbers A, X, Y, $00-$03, $06-$07, $10-$13.
 C2:0297 head The same for the world map: behind the first 48 sprites, which the world map writes itself
 C2:0297 head (World_PrepareCopies). Only while irqMode is 3. Runs with DB = $7E. Called with jsl. Needs 16-bit index.
 C2:0297 head Clobbers A, X, Y, $00-$03, $06-$07, $10-$13.
-C2:03B4 head Asks for the sprites of an object: picture, mirrored picture and shadow. The picture comes from Object_Pictures
-C2:03B4 head by `picture`, `pose` and its size; its tiles are copied to 7F:E000 only when they are not there yet (field $1B,
+C2:03B4 head Asks for the sprites of an object: picture, mirrored picture and shadow. The picture comes from CA:A693 by
+C2:03B4 head `picture`, `pose` and its size; its tiles are copied to 7F:E000 only when they are not there yet (field $1B,
 C2:03B4 head $1C). Not drawn every second frame, or not at all, by the bits 2 and 3 of moveFlags. In: X = object, $20, $22 =
 C2:03B4 head place on the picture, $13 = bits of the attributes. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A,
 C2:03B4 head X, Y, $10-$13, $26-$27, $2C, $2E-$30, $88-$89 and in what it calls more of the direct page. What it calls

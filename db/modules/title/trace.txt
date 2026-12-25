@@ -1,0 +1,20 @@
+# 52 bytes of a table that looks like code; a routine that nothing calls stands behind it
+notcode C0:857D-C0:85B1
+seed C0:85B1 m16 x16 t2
+# Addresses in bank C0 that go through $10 and $88
+ptrimm C0:8AD2 bank=C0
+# Names of the flight: words that Title_RunNames adds to bank C0, 0 behind the last
+ptrfield C0:9F88 ptr16 bank=C0 stride=2 count=22
+# Sparks: an angle and the address of a list of pictures for each of the eleven, then the lists, 0 behind each (Title_PutSpark)
+ptrfield C0:95A7 ptr16 bank=C0 stride=4 count=11
+ptrfield C0:95D1 ptr16 bank=C0 stride=2 count=6
+ptrfield C0:95DF ptr16 bank=C0 stride=2 count=5
+ptrfield C0:95EB ptr16 bank=C0 stride=2 count=5
+ptrfield C0:95F7 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9601 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:960B ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9615 ptr16 bank=C0 stride=2 count=6
+ptrfield C0:9623 ptr16 bank=C0 stride=2 count=5
+ptrfield C0:962F ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9639 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9643 ptr16 bank=C0 stride=2 count=4

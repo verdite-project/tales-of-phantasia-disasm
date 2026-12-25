@@ -97,8 +97,6 @@ C4:51D2 routine RisingSparks_Run
 C4:523A routine RisingSpark_Run
 C4:527D routine Scene_PulsingLight
 C4:52C2 routine PulsingLight_Run
-C4:5393 routine Scene_HealParty
-C4:53D5 routine Scene_NightAtInn
 C4:5453 routine NightAtInn_Run
 C4:547E local evening
 C4:54A9 local dark

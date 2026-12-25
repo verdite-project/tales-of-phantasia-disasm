@@ -1,0 +1,75 @@
+# RAM of module menu. Names of the battle that hold here too are repeated as they are in module battle.
+
+# The object of the menu. Its record is the first of mapObjects.
+7E:2000 $50 menuObject        of=MenuObject in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7
+
+# Buttons
+7E:0093 2 confirmButton       note=masks for the pad; set on the page of the settings, saved
+7E:0095 2 cancelButton
+7E:0097 2 menuButton
+7E:0099 2 targetButton
+7E:009B 2 startButton         note=written once, $1000
+7E:009D 2 leftButton          note=L
+7E:009F 2 rightButton         note=R
+7E:00A2 2 pad1Pressed         note=pressed in this frame, and again while the button is held
+7E:00A4 2 pad1Fresh
+7E:00A6 2 pad1Held
+
+# The pages
+7E:1433 1 mainChoice          note=line of the main page that was opened last, 0 to 7
+7E:1472 1 linkedShown         note=the settings show the line of linkedArts
+7E:148A 1 itemsTop            note=first row of the list of things, kept between two visits
+7E:0200 2 windowColourTop     note=red, green, blue, five bits each, bit 15 not used
+7E:0202 2 windowColourBottom
+
+# Settings
+7E:03C4 1 battleNotice        note=1: the windows with the names of arts and things are shown in a battle
+7E:03C6 1 skillVoices         note=1: the voices of the arts and spells
+7E:05FB 1 targetMode          note=2 auto, 1 half, 0 by hand
+7E:0738 1 linkedArts          note=1: arts can be linked; the line is shown with thing $12E only
+
+# The party
+7E:07D1 $38 memberNames       note=8 bytes for each kind, 5 letters and $FF
+7E:14A9 2 heroTitles           note=a bit for each title that the hero has earned
+7E:14AB 1 heroTitle            note=the one that is shown
+7E:14A5 2 storyPlace
+7E:14A7 2 stepsWalked
+7E:14AD 2 heldSince            note=stepsWalked when thing $100 and thing $101 came into the bag
+7E:14AF 2 heldSinceB
+7E:143D 3 battlesFought
+7E:00E2 1 playHours
+7E:00E3 1 playMinutes
+7E:00E4 1 playSeconds
+7E:00E5 1 playFrames
+
+# Things that change the world
+7E:148B 1 battleRate          note=fights by chance: 1 few, $FF many, 0 as the map says
+7E:148C 2 battleRateSteps     note=steps that it still lasts
+7E:148E 1 priceFactor         note=of 256, for buying; 0: the full price
+7E:148F 1 townPrices          note=row of Shop_TownPrices for the goods $12F to $138
+7E:14B1 2 mapLight            note=bits of the lamps that are lit
+7E:145C 2 mapSong
+
+# Lists of the open page
+7E:924B 256 shopAmounts       in=C2:2AB5-C2:390C,C2:B1E0-C2:B452,C2:E25E-C2:E708   note=how many of each row
+7E:944B 640 shopSellList      in=C2:2AB5-C2:390C,C2:B1E0-C2:B452,C2:E25E-C2:E708   note=numbers of the things that can be sold
+7E:9A4B 4 shopTotal           in=C2:2AB5-C2:390C,C2:B1E0-C2:B452,C2:E25E-C2:E708
+7E:924B 1 artCount            in=C2:3B7F-C2:4460,C2:AC88-C2:B1E0,C2:DC7C-C2:E25E
+7E:924C 37 artList            in=C2:3B7F-C2:4460,C2:AC88-C2:B1E0,C2:DC7C-C2:E25E   note=arts for the button of the cursor
+7E:924B 19 oldSettings        in=C2:4E05-C2:4E93,C2:960E-C2:98EF   note=all settings as they were when the page was opened
+7E:924B 8 oldPlaces           in=C2:4E93-C2:51D3,C2:590E-C2:5E04,C2:9198-C2:960E,C2:D328-C2:D734   note=battlePlaces as they were when the page was opened
+7E:9253 8 heldPlaces          in=C2:4E93-C2:51D3,C2:590E-C2:5E04,C2:9198-C2:960E,C2:D328-C2:D734   note=battlePlaces as they were when a member was picked up
+7E:926B 16 nameLetters        in=C2:4502-C2:4E05,C2:A892-C2:AC88   note=of the name that is entered, words
+7E:927B 8 nameTaken           in=C2:4502-C2:4E05,C2:A892-C2:AC88
+7F:5000 $800 equipLists       in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=for each of the seven places $100 bytes: numbers of the things that fit, at $FE how many
+7E:2F00 768 menuSprites       in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=6 bytes each: x, y, tile word, depth, flags
+7E:3180 2048 letterTileWords   in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=map of the letters of the menu
+7E:5180 4096 windowTileWords   in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=map of the windows, two screens
+7E:BFA0 $3800 keptTiles       in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=VRAM $4400 on while the menu is open
+7F:7000 $1000 keptMaps        in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=VRAM $6400 on while the menu is open
+7E:F7A6 12 keptScroll         in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=frontX to thirdY while the menu is open
+7F:CB00 512 menuShownColours     in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7
+7F:CD00 512 menuFullColours      in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7
+7E:8C4B 1024 colourTable      in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=HDMA: colours of the gradient, four bytes a line
+7E:904B 512 scrollTable       in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=HDMA: scrolling of the page
+7E:FFE0 32 textScratch        in=C2:15E8-C2:F2A8,C6:E91B-C6:FCD7   note=a short text on its way to a long one

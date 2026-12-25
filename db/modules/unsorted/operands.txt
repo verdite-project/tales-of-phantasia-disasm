@@ -1,4 +1,2 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
-C2:8CF2 $02          # a count: it is decreased at C2:8D51. The address at C2:8CDA is of work RAM, for the DMA from $7F
-C2:8CDA $D100
 C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B
