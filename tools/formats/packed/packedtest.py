@@ -80,14 +80,13 @@ def mod(build):
     before = contents(tree, blocks)
     change(tree, chosen)
     groups = [b for b in blocks if b.address == battle_groups.ADDRESS]
-    for b in groups:
-        with open(os.path.join(tree, "packed", T.file_name(b)), "r+b") as f:
-            old_groups = battle_groups.Groups(bytearray(f.read()))
-            at = old_groups.starts[1] + 1               # the byte behind the kind of the first enemy
-            old_groups.data[at] ^= 1
-            f.seek(0)
-            f.write(old_groups.data)
+    path = os.path.join(tree, "stats", "groups.toml")         # their block is text of the codec "stats"
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text.replace("\nflags = 0\n", "\nflags = 1\n", 1))
     files = contents(tree, blocks)
+    old_groups = battle_groups.Groups(files[groups[0].number])
     for b in chosen:
         print("changed %s: packed %d bytes, before %d" % (b.name, len(P.pack(files[b.number])), b.size))
     if {n for n in files if files[n] != before[n]} != {b.number for b in chosen + groups}:

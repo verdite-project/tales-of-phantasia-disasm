@@ -1,0 +1,1 @@
+# Names for numbers in the scripts: `flag 182 = name`. Kinds: flag, chest, change, person. The number may stand in a script as well.

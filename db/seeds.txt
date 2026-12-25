@@ -20,6 +20,14 @@ codetable C2:BC36-C2:BC4E m16 x16 site=C2:BC2F
 
 # commands of the scripts at $7E:BFA0, a byte each: all 256 words are there, $0000 = no such command; the last one is $FF, the end
 codetable C4:2E5E-C4:305E m16 x16 site=C4:005D
+# a script that has run off its end (it happens behind a battle and behind a shop) comes to them: then the game jumps to C4:0000, and that is the interpreter
+# itself, which takes the next byte. So these words are its address, too
+ptrfield C4:2E70 ptr16 bank=C4
+ptrfield C4:2E74 ptr16 bank=C4 stride=2 count=2
+ptrfield C4:2E94 ptr16 bank=C4
+ptrfield C4:2EAC ptr16 bank=C4
+ptrfield C4:2EDA ptr16 bank=C4
+ptrfield C4:2F1C ptr16 bank=C4 stride=2 count=160
 
 # $7E:13D3 (0-12) * 4: 13 pairs of handlers; behind them is code (`jsr C4:3937 : rtl`). The second word is read by C4:3900
 codetable C4:38FF-C4:3933 m16 x16 site=C4:38FA,C4:38DA
@@ -343,6 +351,7 @@ ptrimm C1:5B62 bank=C1
 ptrimm C1:60FA bank=C1
 ptrimm C1:6144 bank=C1
 ptrimm C1:6293 bank=C1
+ptrimm C1:67AB bank=C1    # a picture (figures.py): into $0C of the figure by $0E, like C1:67A1 from its table; C1:F55B draws it
 ptrimm C3:0115 bank=C3       # a list of pictures for C3:0000
 
 ptrimm C1:4A0C bank=C1       # through $24 to the same place (C1:4A2E, C1:4C0F)
@@ -358,6 +367,9 @@ ptrimm C0:5BCC bank=C0       # C0:5BEC reads through $88
 ptrarg C6:00DC $88 bank=C6      # what a new object does first (`jmp ($0088)` at C6:01D1)
 seed C6:0A16 m16 x16      # the one of these that nothing else names: C4:1D65, a command of the scripts
 ptrimm C4:8B1D bank=C6    # the same, stored before two other calls (C4:8B62 calls C6:00DC)
+ptrimm C6:C2E9 bank=C6    # C6:C320 reads the table by [$10],y; $12 = $C6 at C6:C364; C6:C316 is the fourth of these
+ptrimm C6:C2F8 bank=C6
+ptrimm C6:C307 bank=C6
 ptrimm C6:0470 bank=C6       # the same argument, set before another call
 ptrimm C6:4D57 bank=C6
 ptrimm C6:6659 bank=C6
@@ -405,6 +417,7 @@ unit C0:85FC-C0:8612   # +1, C0:85B9
 unit C0:87C0-C0:87EA   # +2 +4 +6 +8, C0:87F2
 unit C0:893E-C0:898E   # +2 +4 +6, C0:88F4
 unit C0:95A5-C0:95D1   # +2, C0:94BD
+unit C1:694E-C1:6980   # ten pictures of five bytes: C1:175F adds $05F6 * 5 to the first, C1:18CF $05BE * 5 to the seventh
 unit C1:77EE-C1:780B   # +1, C1:7206
 unit C1:780B-C1:7830   # +1, C1:728E
 unit C1:7AF8-C1:7B1C   # +1, C1:7719
@@ -497,6 +510,7 @@ unit CB:0000-CB:0060   # four records of 24 bytes, X from the list CB:0060 (CA:7
 notptr CB:0060-CB:0068   # 0, 24, 48, 72: distances from the start of the records, which every read names (`lda World_Records+n,x`)
 unit CB:0060-CB:02D4   # +8, C4:6DC1
 unit CB:02D4-CB:16B5   # +2 +3 +4 +5 +6, C4:1617
+unit CB:16B5-CB:20B5   # 80 rows of 32 bytes, eight words and eight limits (+10): C6:94C1, C6:94CE, C6:94DE
 unit CB:23DF-CB:2565   # +1 +2 +3, CA:883B
 unit 4B:A50E-4B:A540   # 24 numbers and an end mark; C8:E526 goes through them, C8:E4D8 and C8:E4E5 read the first two alone
 unit DA:4940-DA:4960   # +1, C2:71A3
@@ -515,6 +529,8 @@ unit 42:0248-42:02C8   # +1, CA:7AE9
 unit 42:02C8-42:030A   # +2, CA:912E
 unit 42:5D70-42:5D76   # +2 +4, C4:E541
 unit C1:ABC1-C1:AC04   # 38 entries, but C1:ABF2 comes with numbers up to 48 (seen in battles) and then tests bytes of the routine behind them for 0
+unit C6:0B46-C6:0B7B   # C6:0AB7: numbers up to 15, C6:0AC7, but there are 15 words: the last step takes the first word of the routine behind them
+unit CA:73D0-CA:7422   # the costs of the numbers 1 to 82, C1:E073; C1:1E27 takes one of three places in it
 
 # Pieces of lists that lie over each other: one piece
 unit C5:82D6-C5:82F6   # 10 pictures of tiles or lists of their lines that lie over each other (tools/formats/tile_pictures.py)

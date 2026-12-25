@@ -4,8 +4,6 @@ C2:8CDA $D100
 C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B
 
 # The tables of the packed blocks (docs/formats/packing.md): the index register holds only the distance from the start of the bank or table.
-C1:EB2D Packing_NumberedBlocks
-C1:EB35 Packing_NumberedBlocks+2
 C2:C7F2 $FFE0   # a distance for the letters of a text (C9:D746), as at C2:2696, C4:9195 and other calls
 C2:81E0 data_420000   # X counts from 0
 C2:81E7 data_420000+1

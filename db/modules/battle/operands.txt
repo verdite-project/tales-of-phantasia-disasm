@@ -1,0 +1,11 @@
+# The table of the packed blocks (docs/formats/packing.md)
+C1:EB2D Packing_NumberedBlocks
+C1:EB35 Packing_NumberedBlocks+2
+# The rows of knownSkills are counted from place 0, the hero, who has none.
+C0:4C48 knownSkills-$20
+C0:5B01 .loword(knownSkills-$20)
+C0:5BD1 .loword(knownSkills-$20)
+C1:1EA1 .loword(knownSkills-$20)
+C1:21E1 .loword(knownSkills-$20)
+C1:2391 .loword(knownSkills-$20)
+C1:72BA .loword(knownSkills-$20)

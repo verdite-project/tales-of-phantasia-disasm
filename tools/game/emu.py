@@ -12,7 +12,7 @@ Parts of an action; they are done in this order, each when the player has contro
     {"level": {"1": 40}}             a member's level: the values the game itself gives with a level (C1:6CB1), with its random numbers in the middle, and the
                                      experience of that level (table C1:7B1C). Then the member's weapon is put on again (4A): the game reckons the rest anew
     {"wear": {"1": ["68", "B4"]}}    command 4A for each thing; what was worn goes into the bag
-    {"skills": ["64", "1E"]}         command 44: 00-17 member 3, 1E-2F member 2, 36-41 member 6, 64-87 member 1. "all": every one the members there can have
+    {"skills": ["64", "1E"]}         command 44: 00-17 member 3, 1E-2F member 2, 36-41 member 6, 64-88 member 1. "all": every one the members there can have
     {"flags": ["12", "-13"]}         commands 31, 32: a story flag set or cleared
     {"gold": 5000}                   command 01 on the cell 7E:14B3
     {"bag": {"1": 15}}               command 2C: things (15 of a kind at most; from 190 on the things of the story, one of each)
@@ -79,7 +79,7 @@ PARTY = {"party": [1, 2, 3, 6], "level": {"1": 40, "2": 40, "3": 40, "6": 40}, "
          "bag": {"%X" % n: 15 if n < 0x40 else 1 for n in range(1, 0x140, 5)}}
 ARCHER = {"party": [1, 4, 5, 6], "level": {"1": 40, "4": 40, "5": 40, "6": 40}, "skills": "all", "gold": 60000, "bag": {"%X" % n: 5 for n in range(3, 0x140, 5)}}
 PARTS = ("poke", "party", "level", "wear", "skills", "flags", "gold", "bag", "script", "warp", "at", "face", "way", "battle", "ground", "shop", "then", "event")
-SKILLS = ((3, 0x00, 0x18), (2, 0x1E, 0x30), (6, 0x36, 0x42), (1, 0x64, 0x88))
+SKILLS = ((3, 0x00, 0x18), (2, 0x1E, 0x30), (6, 0x36, 0x42), (1, 0x64, 0x89))
 # what a level gives (C1:6DB3, 6E62, 6F11, 6FC5, 7055): the random part of HP (0 .. n-1), its fixed part, HP that a level should have at least, for each level, skill points or not
 GROWTH = {1: (50, 26, 80, True), 2: (30, 16, 70, True), 3: (40, 16, 75, True), 4: (50, 21, 70, False), 5: (50, 21, 70, False), 6: (40, 21, 60, True)}
 

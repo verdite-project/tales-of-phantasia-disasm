@@ -1,0 +1,8 @@
+# Headers of routines that no module of their own has yet
+C6:942D head Out: A = average luck of the members who are there and not away. A 8-bit, index 16-bit. Clobbers A, X, $00-$02.
+C6:94A6 head Draws the group of enemies: a number from 0 to 255, the first limit of the set that is not less wins. In: A = set (Encounter_Sets), A 16-bit.
+C6:94A6 head Out: battleGroup. Clobbers A, $00-$03, $85; keeps X.
+C6:98DD head Called while the party walks; works in one picture of 32 (frameCounter). A poisoned member loses 1 HP but not the last one, and then the best food
+C6:98DD head bag that is not empty gives everybody who is hurt HP. A 8-bit, index 16-bit. Clobbers A, X, $00-$02.
+C6:ACAD head Sets stepsToBattle: battleSteps + rnd & $1F (from $2C on & $3F) + average luck / 8 - $10, at least 1; with one charm $FF, with the other rnd & $F
+C6:ACAD head + $A. A 8-bit, index 16-bit. Clobbers A, X, $00-$02, $85.

@@ -38,7 +38,7 @@ python tools/build.py --build-dir build/mine --mod --assets build/my-files   # p
 ```
 
 Between the two commands edit a file in `build/my-files/`, for example `maps/map/002.tmx`, a map for the editor [Tiled](https://www.mapeditor.org)
-([docs/formats/maps.md](docs/formats/maps.md)), or a song in `sound/` ([docs/formats/sound.md](docs/formats/sound.md)). The banks have little free space: what does not fit stops the build with a message.
+([docs/formats/maps.md](docs/formats/maps.md)), a scene or a text in `script/` ([docs/script.md](docs/script.md)), an enemy in `stats/` ([docs/formats/stats.md](docs/formats/stats.md)), or a song in `sound/` ([docs/formats/sound.md](docs/formats/sound.md)). The banks have little free space: what does not fit stops the build with a message.
 
 ## How it is made
 
@@ -64,6 +64,8 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | Code found | 481,767 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
 | Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
 | Maps | 544 maps and 4 worlds for the editor Tiled, their tilesets, 282 files of other graphics: rebuilt byte-identical | `python tools/formats/maps/cli.py verify`, `python tools/formats/gfx/cli.py verify` |
+| Scripts, texts | 50 event scripts for 548 maps with 3,201 texts, and 955 short and 650 long texts of menus and battles: as text files, rebuilt byte-identical | `python tools/formats/script/cli.py verify`, `python tools/formats/text/cli.py verify` |
+| Battles | rules with the address of each step; 176 enemies, 372 groups, 319 things, spells, shops as TOML; 9,204 numbers of played battles as the rules reckon them | [docs/battle.md](docs/battle.md), `python tools/game/fightlog.py check` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
-| Run in the emulator | 70.2 % of the code bytes, 1,718 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
+| Run in the emulator | 70.2 % of the code bytes, 1,719 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Names | begun | `python tools/lint.py` |

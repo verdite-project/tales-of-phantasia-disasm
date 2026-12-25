@@ -1,0 +1,49 @@
+# $88 is a pointer into bank C0 here: C0:5AA2 has put Battle_WitchPowers and the bank there, this puts the second half of the values.
+ptrimm C0:5BCC bank=C0
+
+# Pictures of the windows, the cursors and the marks of the escape: field $0C of an object of the screen (7E:65E1, $0F bytes) with the
+# bank in $0E, which the code sets to $C1. A picture is a list of parts: two distances, a byte, the address of the sprites in the same bank.
+ptrimm C1:1612 bank=C1
+ptrimm C1:16EC bank=C1
+ptrimm C1:1710 bank=C1
+ptrimm C1:175F bank=C1
+ptrimm C1:187A bank=C1
+ptrimm C1:18CF bank=C1
+ptrimm C1:22A6 bank=C1
+ptrimm C1:22E7 bank=C1
+ptrimm C1:2335 bank=C1
+ptrimm C1:2677 bank=C1
+ptrimm C1:26C1 bank=C1
+ptrimm C1:2BCC bank=C1
+ptrimm C1:2C07 bank=C1
+ptrimm C1:4A0C bank=C1
+ptrimm C1:4A18 bank=C1
+ptrimm C1:4A29 bank=C1
+ptrimm C1:4BED bank=C1
+ptrimm C1:4BF9 bank=C1
+ptrimm C1:4C0A bank=C1
+ptrimm C1:52DE bank=C1
+ptrimm C1:531F bank=C1
+ptrimm C1:536C bank=C1
+ptrimm C1:56F5 bank=C1
+ptrimm C1:573F bank=C1
+ptrimm C1:5954 bank=C1
+ptrimm C1:599E bank=C1
+ptrimm C1:5B02 bank=C1
+ptrimm C1:5B62 bank=C1
+ptrimm C1:60FA bank=C1
+ptrimm C1:6144 bank=C1
+ptrimm C1:6293 bank=C1
+ptrimm C1:67AB bank=C1
+ptrfield C1:68F7 ptr16 bank=C1
+ptrfield C1:6906 ptr16 bank=C1
+ptrfield C1:6915 ptr16 bank=C1
+ptrfield C1:6924 ptr16 bank=C1
+ptrfield C1:6933 ptr16 bank=C1 stride=5 count=2
+ptrfield C1:6951 ptr16 bank=C1 stride=5 count=10
+ptrfield C1:69EC ptr16 bank=C1 stride=5 count=2
+ptrfield C1:6A0A ptr16 bank=C1
+ptrfield C1:6A0C ptr16 bank=C1 stride=2 count=6
+ptrfield C1:6A1B ptr16 bank=C1 stride=5 count=6
+ptrfield C1:6A36 ptr16 bank=C1 stride=2 count=7
+ptrfield C1:6A47 ptr16 bank=C1 stride=5 count=8

@@ -1,8 +1,5 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:5AA2 .loword(data_C078A9)  # ptr24 low word to C0:5AA2, used by [$0088]
-C0:5AA9 ^data_C078A9  # ptr24 bank byte of the pointer at C0:5AA2
-C0:5BCC .loword(data_C078F1)  # ptrimm, seeds.txt:356
 C0:7A9D .loword(Packed_Block0027)  # ptrarg Y of the call at C0:7AA2
 C0:7AA0 ^Packed_Block0027  # ptrarg bank of the call at C0:7AA2
 C0:7ADD .loword(Packed_Block0034)  # ptrarg Y of the call at C0:7AE2
@@ -57,8 +54,8 @@ C0:8D79 .loword(data_C09F81)  # ptr24 low word to C0:8D79, used by [$4322]
 C0:8D7F ^data_C09F81  # ptr24 bank byte of the pointer at C0:8D79
 C0:8D8C .loword(data_C09F02)  # ptr24 low word to C0:8D8C, used by [$4312]
 C0:8D92 ^data_C09F02  # ptr24 bank byte of the pointer at C0:8D8C
-C0:8F30 .loword(data_C09338)  # ptrimm, seeds.txt:275
-C0:98DC .loword(data_C09338)  # ptrimm, seeds.txt:276
+C0:8F30 .loword(data_C09338)  # ptrimm, seeds.txt:283
+C0:98DC .loword(data_C09338)  # ptrimm, seeds.txt:284
 C0:C00E .loword(data_C0BF72)  # ptr24 low word to C0:C00E, used by [$4302]
 C0:C014 ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C00E
 C0:C0DB .loword(data_C0BF72)  # ptr24 low word to C0:C0DB, used by [$4302]
@@ -70,9 +67,9 @@ C0:C22F ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C229
 C0:C254 .loword(data_C0BF72)  # ptr24 low word to C0:C254, used by [$4302]
 C0:C25A ^data_C0BF72  # ptr24 bank byte of the pointer at C0:C254
 C0:C3C7 .loword(data_C0C277)  # ptr24 low word to C0:C3C7, used by [$4312]
-C0:C3CD .loword(data_C0C2E7)  # ptrimm, seeds.txt:283
-C0:C3D3 .loword(data_C0C329)  # ptrimm, seeds.txt:284
-C0:C3D9 .loword(data_C0C2C1)  # ptrimm, seeds.txt:285
+C0:C3CD .loword(data_C0C2E7)  # ptrimm, seeds.txt:291
+C0:C3D3 .loword(data_C0C329)  # ptrimm, seeds.txt:292
+C0:C3D9 .loword(data_C0C2C1)  # ptrimm, seeds.txt:293
 C0:C3DF ^data_C0C277  # ptr24 bank byte of the pointer at C0:C3C7
 C0:C43B .loword(Packed_Block0061)  # ptrarg Y of the call at C0:C440
 C0:C43E ^Packed_Block0061  # ptrarg bank of the call at C0:C440
@@ -98,60 +95,22 @@ C0:E75C ^data_C0E979  # ptr24 bank byte of the pointer at C0:E763
 C0:E763 .loword(data_C0E979)  # ptr24 low word to C0:E763, used by [$0010]
 C0:F0FB .loword(Sound_DriverPacked)  # ptrarg Y of the call at C0:F100
 C0:F0FE ^Sound_DriverPacked  # ptrarg bank of the call at C0:F100
-C1:1612 .loword(data_C1694E)  # ptrimm, seeds.txt:323
-C1:16EC .loword(data_C16903)  # ptrimm, seeds.txt:324
-C1:1710 .loword(data_C16912)  # ptrimm, seeds.txt:325
-C1:175F .loword(data_C1694E)  # ptrimm, seeds.txt:326
-C1:187A .loword(data_C168F4)  # ptrimm, seeds.txt:327
-C1:18CF .loword(data_C1696C)  # ptrimm, seeds.txt:328
-C1:1E27 .loword(data_CA73D0)  # ptr24 low word to C1:1E27, used by [$0010]
-C1:1E3C .loword(data_CA7406)  # ptr24 low word to C1:1E3C, used by [$0010]
-C1:1E43 .loword(data_CA73EE)  # ptr24 low word to C1:1E43, used by [$0010]
-C1:1E48 ^data_CA73D0  # ptr24 bank byte of the pointer at C1:1E27
-C1:22A6 .loword(data_C168F4)  # ptrimm, seeds.txt:329
-C1:22E7 .loword(data_C16962)  # ptrimm, seeds.txt:330
-C1:2335 .loword(data_C16967)  # ptrimm, seeds.txt:331
-C1:2677 .loword(data_C168F4)  # ptrimm, seeds.txt:332
-C1:26C1 .loword(data_C1696C)  # ptrimm, seeds.txt:333
-C1:2BCC .loword(data_C16930)  # ptrimm, seeds.txt:354
-C1:2C07 .loword(data_C16935)  # ptrimm, seeds.txt:355
-C1:4866 .loword(Map_ColoursDA+32)  # xptr X holds the address, used as the index of C9:CF0B
-C1:4A0C .loword(data_C168F4)  # ptrimm, seeds.txt:348
-C1:4A18 .loword(data_C169E9)  # ptrimm, seeds.txt:349
-C1:4A29 .loword(data_C169EE)  # ptrimm, seeds.txt:350
-C1:4BED .loword(data_C168F4)  # ptrimm, seeds.txt:351
-C1:4BF9 .loword(data_C169E9)  # ptrimm, seeds.txt:352
-C1:4C0A .loword(data_C169EE)  # ptrimm, seeds.txt:353
-C1:52DE .loword(data_C168F4)  # ptrimm, seeds.txt:334
-C1:531F .loword(data_C16962)  # ptrimm, seeds.txt:335
-C1:536C .loword(data_C16967)  # ptrimm, seeds.txt:336
-C1:56F5 .loword(data_C168F4)  # ptrimm, seeds.txt:337
-C1:573F .loword(data_C16A07)  # ptrimm, seeds.txt:338
-C1:5954 .loword(data_C168F4)  # ptrimm, seeds.txt:339
-C1:599E .loword(data_C16A07)  # ptrimm, seeds.txt:340
-C1:5B02 .loword(data_C168F4)  # ptrimm, seeds.txt:341
-C1:5B62 .loword(data_C16921)  # ptrimm, seeds.txt:342
-C1:60FA .loword(data_C168F4)  # ptrimm, seeds.txt:343
-C1:6144 .loword(data_C16971)  # ptrimm, seeds.txt:344
-C1:6293 .loword(data_C168F4)  # ptrimm, seeds.txt:345
-C1:CC90 .loword(data_C1CB9C)  # ptr24 low word to C1:CC90, used by [$4322]
-C1:CC96 ^data_C1CB9C  # ptr24 bank byte of the pointer at C1:CC90
-C2:045C .loword(sub_C20DC6)  # ptrimm, seeds.txt:173
-C2:0473 .loword(sub_C20D66)  # ptrimm, seeds.txt:174
-C2:2263 .loword(data_C27C3E)  # ptrimm, seeds.txt:299
-C2:235D .loword(data_C2AEAD)  # ptrimm, seeds.txt:300
-C2:23AC .loword(data_C27C3E)  # ptrimm, seeds.txt:301
-C2:2477 .loword(data_C27C3E)  # ptrimm, seeds.txt:302
-C2:2502 .loword(data_C27C3E)  # ptrimm, seeds.txt:303
-C2:28CB .loword(data_C27C52)  # ptrimm, seeds.txt:304
+C2:045C .loword(sub_C20DC6)  # ptrimm, seeds.txt:181
+C2:0473 .loword(sub_C20D66)  # ptrimm, seeds.txt:182
+C2:2263 .loword(data_C27C3E)  # ptrimm, seeds.txt:307
+C2:235D .loword(data_C2AEAD)  # ptrimm, seeds.txt:308
+C2:23AC .loword(data_C27C3E)  # ptrimm, seeds.txt:309
+C2:2477 .loword(data_C27C3E)  # ptrimm, seeds.txt:310
+C2:2502 .loword(data_C27C3E)  # ptrimm, seeds.txt:311
+C2:28CB .loword(data_C27C52)  # ptrimm, seeds.txt:312
 C2:28F9 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C2:290B
 C2:28FD .loword(Packed_Block0367)  # ptrarg $F1 of the call at C2:290B
-C2:31B0 .loword(data_C2B3ED)  # ptrimm, seeds.txt:305
+C2:31B0 .loword(data_C2B3ED)  # ptrimm, seeds.txt:313
 C2:33B5 ^data_C2B3D6  # ptr24 bank byte of the pointer at C2:33B9
 C2:33B9 .loword(data_C2B3D6)  # ptr24 low word to C2:33B9, used by [$0088]
-C2:33E7 ^data_CB25D5  # ptr24 bank byte of the pointer at C2:33EC
-C2:33EC .loword(data_CB25D5)  # ptr24 low word to C2:33EC, used by [$001A]
-C2:34AF .loword(data_C2B3E6)  # ptrimm, seeds.txt:306
+C2:33E7 ^Shop_Lists  # ptr24 bank byte of the pointer at C2:33EC
+C2:33EC .loword(Shop_Lists)  # ptr24 low word to C2:33EC, used by [$001A]
+C2:34AF .loword(data_C2B3E6)  # ptrimm, seeds.txt:314
 C2:4571 ^data_4BA485  # ptr24 bank byte of the pointer at C2:4575
 C2:4575 .loword(data_4BA485)  # ptr24 low word to C2:4575, used by [$0010]
 C2:457A ^(Gfx_Actors427100+36592)  # ptr24 bank byte of the pointer at C2:457E
@@ -170,12 +129,12 @@ C2:7559 ^Packed_Block0355  # ptrarg bank (DMA source bank register) of the call 
 C2:755D .loword(Packed_Block0355)  # ptrarg $F1 of the call at C2:756B
 C2:756F ^data_C27719  # ptr24 bank byte of the pointer at C2:7573
 C2:7573 .loword(data_C27719)  # ptr24 low word to C2:7573, used by [$0088]
-C2:761D .loword(data_C2777F)  # ptrimm, seeds.txt:307
+C2:761D .loword(data_C2777F)  # ptrimm, seeds.txt:315
 C2:780A ^data_C2775B  # ptr24 bank byte of the pointer at C2:7810
 C2:7810 .loword(data_C2775B)  # ptr24 low word to C2:7810, used by [$0088]
 C2:7A0A ^Packed_Block0313  # ptrarg bank (DMA source bank register) of the call at C2:7A1C
 C2:7A0E .loword(Packed_Block0313)  # ptrarg $F1 of the call at C2:7A1C
-C2:7A54 .loword(data_EF9206)  # ptr24 table base added to an offset, stored to [$4302] (bank $EF)
+C2:7A54 .loword(Text_ShortOffsets)  # ptr24 table base added to an offset, stored to [$4302] (bank $EF)
 C2:7B5C .loword(data_C27C3E)  # ptr24 low word to C2:7B5C, used by [$4352]
 C2:7B65 ^data_C27C3E  # ptr24 bank byte of the pointer at C2:7B5C
 C2:7B89 .loword(data_C27C76)  # ptr24 low word to C2:7B89, used by [$4332]
@@ -186,7 +145,7 @@ C2:81FD ^Packed_Block0356  # ptrarg bank (DMA source bank register) of the call 
 C2:8201 .loword(Packed_Block0356)  # ptrarg $F1 of the call at C2:820F
 C2:8228 ^data_C2836F  # ptr24 bank byte of the pointer at C2:822C
 C2:822C .loword(data_C2836F)  # ptr24 low word to C2:822C, used by [$0088]
-C2:825C .loword(data_C283D6)  # ptrimm, seeds.txt:308
+C2:825C .loword(data_C283D6)  # ptrimm, seeds.txt:316
 C2:8272 .loword(data_C283CF)  # ptr24 low word to C2:8272, used by [$4352]
 C2:827B ^data_C283CF  # ptr24 bank byte of the pointer at C2:8272
 C2:87DE ^data_C2834B  # ptr24 bank byte of the pointer at C2:87E2
@@ -197,13 +156,13 @@ C2:8989 ^data_C28A31  # ptr24 bank byte of the pointer at C2:898D
 C2:898D .loword(data_C28A31)  # ptr24 low word to C2:898D, used by [$0088]
 C2:89ED .loword(data_C28ACE)  # ptr24 low word to C2:89ED, used by [$4342]
 C2:89F6 ^data_C28ACE  # ptr24 bank byte of the pointer at C2:89ED
-C2:8B80 .loword(data_C28AE7)  # ptrimm, seeds.txt:309
-C2:8C0A .loword(data_C28B09)  # ptrimm, seeds.txt:310
+C2:8B80 .loword(data_C28AE7)  # ptrimm, seeds.txt:317
+C2:8C0A .loword(data_C28B09)  # ptrimm, seeds.txt:318
 C2:8E59 ^data_C28AB9  # ptr24 bank byte of the pointer at C2:8E5D
 C2:8E5D .loword(data_C28AB9)  # ptr24 low word to C2:8E5D, used by [$0088]
 C2:9243 ^Packed_Block0354  # ptrarg bank (DMA source bank register) of the call at C2:9255
 C2:9247 .loword(Packed_Block0354)  # ptrarg $F1 of the call at C2:9255
-C2:92C0 .loword(data_C295FB)  # ptrimm, seeds.txt:311
+C2:92C0 .loword(data_C295FB)  # ptrimm, seeds.txt:319
 C2:92F8 ^data_C295D1  # ptr24 bank byte of the pointer at C2:92FE
 C2:92FE .loword(data_C295D1)  # ptr24 low word to C2:92FE, used by [$0088]
 C2:96BD ^Packed_Block0314  # ptrarg bank (DMA source bank register) of the call at C2:96CF
@@ -216,10 +175,10 @@ C2:9A43 .loword(data_C29892)  # ptr24 low word to C2:9A43, used by [$0010]
 C2:9A4A ^data_C29892  # ptr24 bank byte of the pointer at C2:9A43
 C2:9D96 ^Packed_Block0357  # ptrarg bank (DMA source bank register) of the call at C2:9DA8
 C2:9D9A .loword(Packed_Block0357)  # ptrarg $F1 of the call at C2:9DA8
-C2:9E73 .loword(data_C29F56)  # ptrimm, seeds.txt:312
+C2:9E73 .loword(data_C29F56)  # ptrimm, seeds.txt:320
 C2:A035 ^Packed_Block0358  # ptrarg bank (DMA source bank register) of the call at C2:A047
 C2:A039 .loword(Packed_Block0358)  # ptrarg $F1 of the call at C2:A047
-C2:A088 .loword(data_C2A012)  # ptrimm, seeds.txt:313
+C2:A088 .loword(data_C2A012)  # ptrimm, seeds.txt:321
 C2:A4C8 ^data_C2A656  # ptr24 bank byte of the pointer at C2:A4CE
 C2:A4CE .loword(data_C2A656)  # ptr24 low word to C2:A4CE, used by [$0088]
 C2:A929 ^Packed_Block0366  # ptrarg bank (DMA source bank register) of the call at C2:A93B
@@ -228,7 +187,7 @@ C2:A968 ^data_C2AAD4  # ptr24 bank byte of the pointer at C2:A96C
 C2:A96C .loword(data_C2AAD4)  # ptr24 low word to C2:A96C, used by [$0088]
 C2:AA1B .loword(data_C2AAE4)  # ptr24 low word to C2:AA1B, used by [$4352]
 C2:AA24 ^data_C2AAE4  # ptr24 bank byte of the pointer at C2:AA1B
-C2:AA33 .loword(data_C2AAEB)  # ptrimm, seeds.txt:277
+C2:AA33 .loword(data_C2AAEB)  # ptrimm, seeds.txt:285
 C2:AD91 ^data_C26B1A  # ptr24 bank byte of the pointer at C2:AD96
 C2:AD96 .loword(data_C26B1A)  # ptr24 low word to C2:AD96, used by [$4302]
 C2:ADFF .loword(data_C2AEBB)  # ptr24 low word to C2:ADFF, used by [$4352]
@@ -239,11 +198,11 @@ C2:AF0C ^Packed_Block0362  # ptrarg bank (DMA source bank register) of the call 
 C2:AF10 .loword(Packed_Block0362)  # ptrarg $F1 of the call at C2:AF1E
 C2:AF2D ^Packed_Block0365  # ptrarg bank (DMA source bank register) of the call at C2:AF3F
 C2:AF31 .loword(Packed_Block0365)  # ptrarg $F1 of the call at C2:AF3F
-C2:B041 .loword(data_C2AEA6)  # ptrimm, seeds.txt:314
-C2:B127 .loword(data_C2AEAD)  # ptrimm, seeds.txt:315
+C2:B041 .loword(data_C2AEA6)  # ptrimm, seeds.txt:322
+C2:B127 .loword(data_C2AEAD)  # ptrimm, seeds.txt:323
 C2:B23D ^Packed_Block0363  # ptrarg bank (DMA source bank register) of the call at C2:B24F
 C2:B241 .loword(Packed_Block0363)  # ptrarg $F1 of the call at C2:B24F
-C2:B307 .loword(data_C2B3ED)  # ptrimm, seeds.txt:316
+C2:B307 .loword(data_C2B3ED)  # ptrimm, seeds.txt:324
 C2:C0F2 ^data_C2E8BE  # ptr24 bank byte of the pointer at C2:C0FD
 C2:C0FD .loword(data_C2E8BE)  # ptr24 low word to C2:C0FD, used by [$0018]
 C2:C4FA ^data_C2C87F  # ptr24 bank byte of the pointer at C2:C4FE
@@ -251,7 +210,7 @@ C2:C4FE .loword(data_C2C87F)  # ptr24 low word to C2:C4FE, used by [$0010]
 C2:F1E9 ^data_C2837F  # ptr24 bank byte of the pointer at C2:F1F7
 C2:F1F7 .loword(data_C2837F)  # ptr24 low word to C2:F1F7, used by [$0088]
 C2:F1FE .loword(data_C2839E)  # ptr24 low word to C2:F1FE, used by [$0088]
-C3:0115 .loword(data_C308FF)  # ptrimm, seeds.txt:346
+C3:0115 .loword(data_C308FF)  # ptrimm, seeds.txt:355
 C3:AE3B .loword(Packed_Block0061)  # ptrarg Y of the call at C3:AE40
 C3:AE3E ^Packed_Block0061  # ptrarg bank of the call at C3:AE40
 C3:AE7B .loword(Packed_Block0060)  # ptrarg Y of the call at C3:AE80
@@ -263,11 +222,11 @@ C3:AEEE .loword(Map_ColoursDA+4200)  # xptr X holds the address, used as the ind
 C3:AF00 .loword(Map_ColoursDA+4008)  # xptr X holds the address, used as the index of C9:CF0B
 C3:AF12 .loword(Map_ColoursDA+4232)  # xptr X holds the address, used as the index of C9:CF0B
 C3:AF24 .loword(Map_ColoursDA+4168)  # xptr X holds the address, used as the index of C9:CF0B
-C3:BBA4 .loword(data_C3B2D9)  # ptrimm, seeds.txt:278
-C3:BBAC .loword(data_C3B273)  # ptrimm, seeds.txt:279
-C3:BBB4 .loword(data_C3B24A)  # ptrimm, seeds.txt:280
-C3:BBBC .loword(data_C3B30C)  # ptrimm, seeds.txt:281
-C3:BBC4 .loword(data_C3B2A6)  # ptrimm, seeds.txt:282
+C3:BBA4 .loword(data_C3B2D9)  # ptrimm, seeds.txt:286
+C3:BBAC .loword(data_C3B273)  # ptrimm, seeds.txt:287
+C3:BBB4 .loword(data_C3B24A)  # ptrimm, seeds.txt:288
+C3:BBBC .loword(data_C3B30C)  # ptrimm, seeds.txt:289
+C3:BBC4 .loword(data_C3B2A6)  # ptrimm, seeds.txt:290
 C3:BBCD data_C3B2A6,$000000  # mvn bank of C3:BBCD
 C3:BE77 .loword(Packed_Block0062)  # ptrarg Y of the call at C3:BE7C
 C3:BE7A ^Packed_Block0062  # ptrarg bank of the call at C3:BE7C
@@ -447,7 +406,6 @@ C3:E281 .loword(Packed_Block0004)  # ptrarg Y of the call at C3:E286
 C3:E284 ^Packed_Block0004  # ptrarg bank of the call at C3:E286
 C3:E298 .loword(Packed_Block0024)  # ptrarg Y of the call at C3:E29D
 C3:E29B ^Packed_Block0024  # ptrarg bank of the call at C3:E29D
-C4:1D65 .loword(sub_C60A16)  # ptrarg $88 of the call at C4:1D6A
 C4:4AA7 .loword(Map_Colours+4016)  # ptr24 low word to C4:4AA7, used by [$0010]
 C4:4AAC ^(Map_Colours+4016)  # ptr24 bank byte of the pointer at C4:4AA7
 C4:4AEA .loword(Map_Colours+4016)  # ptr24 low word to C4:4AEA, used by [$0010]
@@ -466,8 +424,8 @@ C4:75F3 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call 
 C4:75F7 .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7605
 C4:7666 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call at C4:7678
 C4:766A .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7678
-C4:77D1 .loword(data_C47D60)  # ptrimm, seeds.txt:388
-C4:79E0 .loword(data_C47D60)  # ptrimm, seeds.txt:389
+C4:77D1 .loword(data_C47D60)  # ptrimm, seeds.txt:400
+C4:79E0 .loword(data_C47D60)  # ptrimm, seeds.txt:401
 C4:7F4B ^Packed_Block0193  # ptrarg bank (DMA source bank register) of the call at C4:7F5D
 C4:7F4F .loword(Packed_Block0193)  # ptrarg $F1 of the call at C4:7F5D
 C4:81BE ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C4:81D0
@@ -484,7 +442,7 @@ C4:8508 ^Packed_Block0205  # ptrarg bank (DMA source bank register) of the call 
 C4:850C .loword(Packed_Block0205)  # ptrarg $F1 of the call at C4:851A
 C4:852C ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:853E
 C4:8530 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:853E
-C4:8B1D .loword(sub_C6128F)  # ptrimm, seeds.txt:360
+C4:8B1D .loword(sub_C6128F)  # ptrimm, seeds.txt:369
 C4:8D3A ^Packed_Block0326  # ptrarg bank (DMA source bank register) of the call at C4:8D4C
 C4:8D3E .loword(Packed_Block0326)  # ptrarg $F1 of the call at C4:8D4C
 C4:8F0A ^Packed_Block0309  # ptrarg bank (DMA source bank register) of the call at C4:8F1C
@@ -600,7 +558,7 @@ C5:3A50 ^data_C56A2B  # ptr24 bank byte of the pointer at C5:3A4A
 C5:3DD8 .loword(Map_ColoursDA+184)  # xptr X holds the address, used as the index of C9:CF0B
 C5:3ECE .loword(data_C572CE)  # ptrarg Y of the call at C5:3ED4
 C5:3ED1 ^data_C572CE  # ptrarg bank of the call at C5:3ED4
-C5:3ED8 .loword(data_C572CE)  # ptrimm, seeds.txt:292
+C5:3ED8 .loword(data_C572CE)  # ptrimm, seeds.txt:300
 C5:3F10 .loword(data_C5724C)  # ptrarg Y of the call at C5:3F16
 C5:3F13 ^data_C5724C  # ptrarg bank of the call at C5:3F16
 C5:3F3D .loword(data_C5724C)  # ptrarg Y of the call at C5:3F43
@@ -754,8 +712,8 @@ C5:BFDF ^data_C58E74  # ptr24 bank byte of the pointer at C5:BFD9
 C5:CBBC .loword(Packed_Block0064)  # ptrarg Y of the call at C5:CBC1
 C5:CBBF ^Packed_Block0064  # ptrarg bank of the call at C5:CBC1
 C5:CBD6 .loword(Map_ColoursDA+696)  # xptr X holds the address, used as the index of C9:CF0B
-C5:CD58 .loword(data_C5FF1C)  # ptrimm, seeds.txt:293
-C5:CD64 .loword(data_C5FFEE)  # ptrimm, seeds.txt:294
+C5:CD58 .loword(data_C5FF1C)  # ptrimm, seeds.txt:301
+C5:CD64 .loword(data_C5FFEE)  # ptrimm, seeds.txt:302
 C5:CD92 .loword(data_C5FEC6)  # ptrarg Y of the call at C5:CD98
 C5:CD95 ^data_C5FEC6  # ptrarg bank of the call at C5:CD98
 C5:CDAA .loword(data_C5FEC6)  # ptrarg Y of the call at C5:CDB0
@@ -763,8 +721,8 @@ C5:CDAD ^data_C5FEC6  # ptrarg bank of the call at C5:CDB0
 C5:CEDD .loword(Packed_Block0064)  # ptrarg Y of the call at C5:CEE2
 C5:CEE0 ^Packed_Block0064  # ptrarg bank of the call at C5:CEE2
 C5:CEF7 .loword(Map_ColoursDA+696)  # xptr X holds the address, used as the index of C9:CF0B
-C5:D0D6 .loword(data_C5FF1C)  # ptrimm, seeds.txt:295
-C5:D0E2 .loword(data_C5FFEE)  # ptrimm, seeds.txt:296
+C5:D0D6 .loword(data_C5FF1C)  # ptrimm, seeds.txt:303
+C5:D0E2 .loword(data_C5FFEE)  # ptrimm, seeds.txt:304
 C5:D10C .loword(data_C5FEC6)  # ptrarg Y of the call at C5:D112
 C5:D10F ^data_C5FEC6  # ptrarg bank of the call at C5:D112
 C5:D122 .loword(data_C5FEC6)  # ptrarg Y of the call at C5:D128
@@ -781,13 +739,13 @@ C5:F029 .loword(data_C5F0FD)  # ptr24 low word to C5:F029, used by [$4302]
 C5:F02F ^data_C5F0FD  # ptr24 bank byte of the pointer at C5:F029
 C5:F04F .loword(data_C5F0FD)  # ptr24 low word to C5:F04F, used by [$4302]
 C5:F055 ^data_C5F0FD  # ptr24 bank byte of the pointer at C5:F04F
-C6:0470 .loword(sub_C604CA)  # ptrimm, seeds.txt:361
+C6:0470 .loword(sub_C604CA)  # ptrimm, seeds.txt:373
 C6:071B .loword(sub_C6053D)  # ptrarg $88 of the call at C6:0734
 C6:239D .loword(sub_C623A8)  # ptrarg $88 of the call at C6:23A2
 C6:3103 ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C6:3115
 C6:3107 .loword(Packed_Block0211)  # ptrarg $F1 of the call at C6:3115
 C6:3222 .loword(sub_C623A8)  # ptrarg $88 of the call at C6:323B
-C6:4D57 .loword(sub_C624E8)  # ptrimm, seeds.txt:362
+C6:4D57 .loword(sub_C624E8)  # ptrimm, seeds.txt:374
 C6:4DF7 ^data_C64E0B  # ptr24 bank byte of the pointer at C6:4DFC
 C6:4DFC .loword(data_C64E0B)  # ptr24 low word to C6:4DFC, used by [$0010]
 C6:50DF ^Packed_Block0186  # ptrarg bank (DMA source bank register) of the call at C6:50F1
@@ -818,44 +776,29 @@ C6:6336 ^data_C66383  # ptr24 bank byte of the pointer at C6:6348
 C6:6348 .loword(data_C66383)  # ptr24 low word to C6:6348, used by [$0010]
 C6:6569 ^Packed_Block0364  # ptrarg bank (DMA source bank register) of the call at C6:657B
 C6:656D .loword(Packed_Block0364)  # ptrarg $F1 of the call at C6:657B
-C6:6659 .loword(sub_C604CA)  # ptrimm, seeds.txt:363
+C6:6659 .loword(sub_C604CA)  # ptrimm, seeds.txt:375
 C6:6A37 ^Packed_Block0340  # ptrarg bank (DMA source bank register) of the call at C6:6A49
 C6:6A3B .loword(Packed_Block0340)  # ptrarg $F1 of the call at C6:6A49
 C6:6AA7 .loword(data_C66ABB)  # ptr24 low word to C6:6AA7, used by [$0010]
 C6:6AAC ^data_C66ABB  # ptr24 bank byte of the pointer at C6:6AA7
 C6:6C36 .loword(data_C66C4A)  # ptr24 low word to C6:6C36, used by [$0010]
 C6:6C3B ^data_C66C4A  # ptr24 bank byte of the pointer at C6:6C36
+C6:C2E9 .loword(data_C6C4E8)  # ptrimm, seeds.txt:370
+C6:C2F8 .loword(data_C6C518)  # ptrimm, seeds.txt:371
+C6:C307 .loword(data_C6C548)  # ptrimm, seeds.txt:372
 C6:C316 .loword(data_C6C578)  # ptr24 low word to C6:C316, used by [$0010]
 C6:C364 ^data_C6C578  # ptr24 bank byte of the pointer at C6:C316
-C6:F297 .loword(data_C27C48)  # ptrimm, seeds.txt:317
+C6:F297 .loword(data_C27C48)  # ptrimm, seeds.txt:325
 C6:F29F ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F2B1
 C6:F2A3 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F2B1
 C6:F6CE ^data_C6F6EE  # ptr24 bank byte of the pointer at C6:F6D4
 C6:F6D4 .loword(data_C6F6EE)  # ptr24 low word to C6:F6D4, used by [$0088]
-C6:F754 .loword(data_C27C52)  # ptrimm, seeds.txt:318
-C6:F764 .loword(data_C27C59)  # ptrimm, seeds.txt:319
+C6:F754 .loword(data_C27C52)  # ptrimm, seeds.txt:326
+C6:F764 .loword(data_C27C59)  # ptrimm, seeds.txt:327
 C6:F77E ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F790
 C6:F782 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F790
-C6:F8AC .loword(data_C2AEB4)  # ptrimm, seeds.txt:320
+C6:F8AC .loword(data_C2AEB4)  # ptrimm, seeds.txt:328
 C6:F8B5 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F8C7
 C6:F8B9 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F8C7
 C7:FC61 .loword(data_C7F722)  # ptr24 low word to C7:FC61, used by [$4302]
 C7:FC67 ^data_C7F722  # ptr24 bank byte of the pointer at C7:FC61
-C8:0010 .loword(Packed_Block0306)  # ptrarg Y of the call at C8:0015
-C8:0013 ^Packed_Block0306  # ptrarg bank of the call at C8:0015
-C8:0022 .loword(Packed_Block0000)  # ptrarg Y of the call at C8:0027
-C8:0025 ^Packed_Block0000  # ptrarg bank of the call at C8:0027
-C8:C782 .loword(Packed_Block0067)  # ptrarg Y of the call at C8:C787
-C8:C785 ^Packed_Block0067  # ptrarg bank of the call at C8:C787
-C8:C791 .loword(Map_ColoursDA+72)  # xptr X holds the address, used as the index of C9:CF0B
-C8:C7AA .loword(data_C8C73E)  # ptr24 low word to C8:C7AA, used by [$4302]
-C8:C7B0 ^data_C8C73E  # ptr24 bank byte of the pointer at C8:C7AA
-C8:C7D4 .loword(sub_C80000)  # ptr24 low word to C8:C7D4, used by [$0088]
-C8:C7D9 ^sub_C80000  # ptr24 bank byte of the pointer at C8:C7D4
-C8:EE03 .loword(data_EF997C)  # ptr24 low word to C8:EE03, used by [$0088]
-C8:EE0A ^data_EF997C  # ptr24 bank byte of the pointer at C8:EE03
-C9:D26F .loword(data_C9D39D)  # xptr Y holds the address, used as the index of C9:D280
-C9:D31F .loword(data_C9D3B1)  # xptr Y holds the address, used as the index of C9:D330
-C9:D6A7 .loword(data_C9D39D)  # xptr Y holds the address, used as the index of C9:D6BB
-C9:D830 .loword(data_EF7000)  # ptrimm, seeds.txt:393
-C9:D858 .loword(data_EF997C)  # ptrimm, seeds.txt:394

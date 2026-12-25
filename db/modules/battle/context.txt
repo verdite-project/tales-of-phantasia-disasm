@@ -1,0 +1,156 @@
+# Names of module RAM (ram.txt) that other modules use for something else hold in these ranges only.
+C0:458E-C0:7915 scope=battle
+C1:0000-C1:32AD scope=battle
+C1:32AD-C1:472C scope=battle
+C1:472C-C1:7C42 scope=battle
+C1:7C42-C1:A7F2 scope=battle
+C1:A7F2-C1:C12E scope=battle
+C1:C12E-C1:E221 scope=battle
+C1:E221-C1:FDE8 scope=battle
+C8:0000-C8:061A scope=battle
+C8:8094-C8:8929 scope=battle
+CA:737D-CA:74BA scope=battle
+# X and Y: records of a battle (structs.txt), or ptr: the address of something else.
+C0:45AB-C0:4814 X=Fighter:member Y=Fighter:member
+C0:4822-C0:495B X=Fighter:enemy Y=Fighter:member
+C0:496C-C0:4B1C X=Fighter:member Y=Fighter:member
+C0:4B20-C0:5157 X=Fighter:enemy Y=Fighter:member
+C0:5159-C0:53E7 X=Fighter:member Y=Fighter:member
+C0:543B-C0:571E X=Fighter:enemy Y=Fighter:member
+C0:571E-C0:58BC X=Sprite Y=Fighter:member
+C0:58BC-C0:5A80 X=Fighter:enemy Y=Fighter:member
+C0:5A8C-C0:6775 X=Fighter:enemy Y=Fighter:member
+C0:6781-C0:678E X=Missile Y=Fighter:member
+C0:678E-C0:67D8 X=Missile:arrow Y=Fighter:member
+C0:67E0-C0:69BB X=Missile Y=Fighter:member
+C0:69BD-C0:7177 X=Fighter:enemy Y=Fighter:member
+C0:7179-C0:734F X=Fighter Y=Fighter:member
+C0:739D-C0:787C X=Fighter:enemy Y=Fighter:member
+C1:1431-C1:18E9 X=ptr Y=Fighter:member
+C1:1A39-C1:1FD5 X=Fighter:member
+C1:228D-C1:234F X=ptr
+C1:23D6-C1:23D9 X=Fighter:member
+C1:265E-C1:26DB X=ptr
+C1:2B2A-C1:2C0F X=Fighter:enemy
+C1:2C27-C1:2C50 X=ptr
+C1:2DB3-C1:2EF8 X=Fighter:enemy
+C1:305D-C1:3252 X=Missile
+C1:3BFA-C1:3DBE X=Fighter:enemy Y=Fighter:member
+C1:3DEB-C1:3F14 X=Fighter
+C1:49A5-C1:4A57 X=Fighter:enemy
+C1:4A91-C1:4AAF X=ptr
+C1:4B1D-C1:4B33 X=Fighter:member
+C1:4B86-C1:4B89 X=Fighter
+C1:4C12-C1:4C90 X=ptr
+C1:4CEB-C1:4CEE X=Fighter
+C1:4CF7-C1:4D48 X=Fighter:enemy
+C1:4D66-C1:4D69 X=Fighter
+C1:4D75-C1:4DCB X=Fighter:enemy
+C1:52C5-C1:5386 X=ptr
+C1:55BE-C1:55FF X=Fighter:member
+C1:56DC-C1:5759 X=ptr
+C1:57D5-C1:585E X=Fighter:member
+C1:593B-C1:5A77 X=ptr Y=Fighter:member
+C1:5A82-C1:5B7C X=ptr Y=Fighter:member
+C1:5D1F-C1:6004 X=Fighter:member
+C1:60E1-C1:62AD X=ptr
+C1:62F2-C1:6437 X=Fighter:member
+C1:644C-C1:6466 X=Fighter
+C1:67CE-C1:6CD3 X=ptr Y=Fighter:member
+C1:6CE6-C1:73E2 X=Fighter:member Y=Fighter:member
+C1:742C-C1:796F X=Fighter:enemy
+C1:79F6-C1:7A7C X=Fighter:member
+C1:7C9F-C1:7CB6 X=Fighter:enemy
+C1:7DEC-C1:815D X=Missile
+C1:82D1-C1:8313 X=Sprite
+C1:8458-C1:8810 X=Missile
+C1:8B34-C1:8CCE X=Fighter:enemy
+C1:8CE7-C1:906B X=Missile
+C1:9102-C1:9152 X=Sprite
+C1:9213-C1:9248 X=Missile
+C1:92A4-C1:92E2 X=Sprite
+C1:930F-C1:9F11 X=Missile
+C1:9FE6-C1:A00B X=Fighter:enemy
+C1:A7FF-C1:A84F X=Sprite
+C1:A862-C1:AAFB X=Number Y=Number
+C1:AB0A-C1:AB32 X=Number Y=ptr
+C1:AB47-C1:AB7F X=Sprite
+C1:ABA7-C1:ABAA X=Number
+C1:ABEA-C1:ACC7 X=Sprite
+C1:ACD1-C1:ACD9 X=ptr
+C1:ACDC-C1:ACDF X=Sprite
+C1:ACE4-C1:ADD7 X=Number Y=Number
+C1:ADD7-C1:AEE5 X=ptr Y=Number
+C1:AEF0-C1:B001 X=Number Y=Fighter:member
+C1:B03E-C1:B0F3 X=Fighter:enemy Y=ptr
+C1:B14D-C1:B1BF X=Fighter:member Y=ptr
+C1:B311-C1:B3A2 X=Fighter:enemy Y=ptr
+C1:B41F-C1:B496 X=Fighter:member Y=ptr
+C1:B4FA-C1:B513 X=Fighter:enemy
+C1:B52D-C1:B62E X=Fighter:member Y=Fighter:member
+C1:B64F-C1:B839 X=Fighter:enemy Y=Fighter:enemy
+C1:B857-C1:B9DE X=Fighter:member Y=Missile
+C1:B9FC-C1:BB87 X=Fighter:enemy Y=Missile
+C1:BBA5-C1:BCA8 X=Fighter:member Y=Fighter
+C1:BCE5-C1:BDF7 X=Fighter:enemy Y=ptr
+C1:BE2F-C1:BE67 X=Fighter:member Y=Fighter:enemy
+C1:BE85-C1:BEC3 X=Fighter:enemy Y=Fighter:enemy
+C1:BF03-C1:BF43 X=Fighter:member Y=Fighter:enemy
+C1:BF61-C1:BFEA X=Fighter:enemy Y=Fighter:enemy
+C1:BFEA-C1:C011 X=Fighter:enemy Y=Fighter:member
+C1:C05B-C1:C0F1 X=Fighter:member Y=Fighter:enemy
+C1:C16A-C1:C16D X=Fighter:enemy
+C1:C192-C1:C195 X=ptr
+C1:C252-C1:C255 X=Fighter:member
+C1:C27A-C1:C27D X=ptr
+C1:C349-C1:C34C X=Fighter:enemy
+C1:C41E-C1:C421 X=ptr
+C1:C4E6-C1:C4E9 X=Fighter:member
+C1:C4F7-C1:C70D X=Sprite
+C1:C720-C1:C745 X=Missile
+C1:C898-C1:C923 X=Fighter
+C1:CA7F-C1:CB11 X=Fighter
+C1:CC00-C1:DA65 X=Fighter:enemy Y=Fighter
+C1:DA6B-C1:DA9F X=Fighter:enemy Y=Fighter:member
+C1:DAB4-C1:DB5D X=Fighter:member Y=Fighter:enemy
+C1:DB60-C1:DBA5 X=Fighter:member Y=Fighter:member
+C1:DBB3-C1:DCB2 X=Sprite
+C1:DCBA-C1:DCBD X=Fighter
+C1:DCC4-C1:DD0B X=Missile
+C1:DD14-C1:DD17 X=Fighter:member
+C1:DD2F-C1:DD41 X=Missile
+C1:DD4A-C1:DD4D X=Fighter:member
+C1:DD65-C1:DD77 X=Missile
+C1:DD7B-C1:E21F X=Fighter:member Y=Fighter:member
+C1:E289-C1:E521 X=Missile Y=Fighter
+C1:E525-C1:E539 X=Fighter:member
+C1:E546-C1:E551 X=Missile
+C1:E555-C1:E590 X=Fighter:member
+C1:E59B-C1:E63C X=Missile Y=Fighter:member
+C1:E63C-C1:E827 X=Missile Y=Fighter
+C1:E89C-C1:EC52 X=Missile Y=Fighter:enemy
+C1:EC54-C1:ECDD X=Missile Y=Fighter
+C1:ECDD-C1:ECE8 X=Missile Y=Fighter:member
+C1:ECE8-C1:ECF9 X=Fighter:enemy Y=Fighter:enemy
+C1:ECFD-C1:ED6F X=Missile Y=Fighter:enemy
+C1:ED6F-C1:ED7A X=Missile Y=Fighter:member
+C1:ED7A-C1:ED8B X=Fighter:enemy Y=Fighter:enemy
+C1:ED8F-C1:EDC4 X=Missile Y=Fighter:enemy
+C1:EDC5-C1:EDD4 X=Fighter:enemy Y=Fighter:member
+C1:EDE9-C1:EF6E X=Missile Y=Fighter:member
+C1:EF77-C1:F22A X=Missile Y=Fighter:member
+C1:F22C-C1:F30B X=Missile Y=Fighter:enemy
+C1:F30D-C1:F36E X=Missile Y=Fighter:member
+C1:F3F8-C1:F40D X=ptr
+C1:F420-C1:F4C1 X=ptr
+C1:F4CF-C1:F4D2 X=ptr
+C1:F4F2-C1:F513 X=ptr
+C1:F53E-C1:F544 X=ptr
+C1:F592-C1:F937 Y=ptr
+C1:FA43-C1:FD5B X=ptr Y=ptr
+C8:0095-C8:0618 X=Fighter:member Y=Fighter:enemy
+C8:8156-C8:8159 X=Sprite
+C8:816B-C8:816E X=Number
+C8:8180-C8:8183 X=Missile
+C8:81A7-C8:890E X=Fighter:member
+CA:738B-CA:73BD X=Fighter

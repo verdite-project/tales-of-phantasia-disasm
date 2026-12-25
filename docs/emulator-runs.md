@@ -19,10 +19,10 @@ Addresses are in bank 7E. "Word" is 16 bits.
 | 7E:BFA0 | the script of the map: word B, word start, then 4 bytes for each person (0) or floor (2): kind, number, word offset; FF. `$13BE` where the interpreter is, `$D5` its stack (empty: $BF80), `$13C0` its wait | C4:0000; actions are begun with them |
 | `$14B3` | gold, 3 bytes | cell 0 of the scripts (C4:2DEF); shown by the menu |
 | 7E:8969, 7E:8AA9 | bag: number of the thing; how many (bits 0-3), bit 7 is bit 8 of the number | the jobs `things_*`; shown by the menu |
-| `$14C3` on | story flags, a bit each | commands 31, 32 |
+| `$14C3` on | story flags, a bit each | commands $31, $32 |
 | 7E:6A91 + $100 n | record of the member at place n (6): +$01 number, +$1B state, +$3F life, +$3B greatest, +$45 skill points, +$41 greatest, +$47 level, +$7B seven things worn (words), +$89 experience (3 bytes), +$26 the spell being said and 1 | battles and menu; the jobs write and read them |
 | 7E:7091 + n | skill n of the hero known (n of $64 + n); 7E:7096 + $20 place + n: the same for the others | C4:239F, C1:21E1 |
-| `$0728`-`$072B` | the four skills on the hero's buttons: number - $63 (near, far, with Up near, with Up far) | C1:2E46; the jobs `skill_64`-`skill_87` |
+| `$0728`-`$072B` | the four skills on the hero's buttons: number - $63 (near, far, with Up near, with Up far) | C1:2E46; the jobs `skill_64`-`skill_88` |
 | `$03C0`, `$03BF` | group of the battle, background | C8:0020 |
 | 7E:8169 + $100 n | monster n: +$01 kind, +$04 x, +$07 y, +$3F life; `$0664` how many are left | requirements `hurt` and `won` |
 | `$143C` | steps until the next battle, counted down | `inputs/battle.inp`: it comes at 0 |
@@ -73,12 +73,12 @@ requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/ex
 | `maps_a`, `maps_b`, `maps_c` | 576 | 402,800 | 544 maps and 32 squares of the three world maps: control after the way in, walks, talks, ways out |
 | `events_a`, `events_b` | 275 | 275,000 | scripts of persons and floors, begun by the interpreter: all kinds of commands of each file of scripts |
 | `groups_a`, `groups_b`, `groups_c` | 372 | 408,400 | 372 groups of monsters: somebody loses life |
-| `skills.jsonl` | 90 | 81,000 | 90 skills in a battle |
+| `skills.jsonl` | 91 | 81,900 | 91 skills in a battle |
 | `things_a`, `things_b` | 319 | 204,160 | 319 things in the menu: 238 used or put on |
 | `shops.jsonl` | 56 | 42,560 | 56 windows of the scripts: the keys for buying and selling, and control again behind it |
 | `menu.jsonl` | 24 | 21,600 | the eight entries of the menu, three ways each |
 
-1,718 jobs, 1,453,640 frames; `jobcmp.py run` prints the time of each list.
+1,719 jobs, 1,454,540 frames; `jobcmp.py run` prints the time of each list.
 
 Some requirements prove less than others: `shops`, `menu` ask that the window was opened and, for shops, that the player had control again, not that something was bought or
 changed. A battle counts when the group was there and somebody lost life. That takes up to 2,400 frames with the groups in `SLOW`, 1,000 with the others. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.
@@ -86,7 +86,7 @@ changed. A battle counts when the group was there and somebody lost life. That t
 
 What the jobs met:
 
-- Skills: 24 of member 3 (00-17), 18 of member 2 (1E-2F), 12 of member 6 (36-41), 36 of the hero (64-87). Command 44 takes the numbers between them too, and writes a cell that the
+- Skills: 24 of member 3 (00-17), 18 of member 2 (1E-2F), 12 of member 6 (36-41), 37 of the hero (64-88). Command 44 takes the numbers between them too, and writes a cell that the
   lists of the menu and of the battle do not show.
 - Voices: ten skills send a sample to the sound CPU that no other skill sends (`VOICES` in `make.py`); their jobs ask for it with the requirement `voice`.
 - The menu and the shops use 7E:BFA0 on for themselves, and the game unpacks the script of the map again behind them. What the plug-in wrote behind the script is lost then, and is written anew (`keep`).
@@ -94,10 +94,11 @@ What the jobs met:
 - On map 010F the hero can sit; his direction is then $12, and A before the first step stops the game: C6:DC16 takes the way from a table of four with the direction as its index and
   jumps into data. Seen after the way out of 0110, 0114 and 0119 with a story that was not there yet, not shown to happen in a game played from the start.
 - The skills 67 and 75 on the hero's button stop the game when he begins one in the first 160 frames of a battle: the routine C9:D4CB (its stores C9:D569, C9:D610) writes over the records of the monsters
-  (7E:8169 on), and the program jumps into data (BRK at C7:9907). From about 190 frames on they work. Why it takes this place was not looked for.
+  (7E:8169 on), and the program jumps into data (BRK at C7:9907). From about 190 frames on they work. The two have no name, and the game draws what stands there instead:
+  [battle.md](battle.md), "Two arts that do not exist".
 
 ## Which code runs
 
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
 
-All lists together run 338,428 of the 481,767 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
+All lists together, but without `skill_88`, run 338,396 of the 481,767 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
