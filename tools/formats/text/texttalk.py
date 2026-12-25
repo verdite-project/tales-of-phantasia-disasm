@@ -71,7 +71,7 @@ def special(s, variable):
     if word not in ("glyph", "item", *CODES) or not rest.isdigit():
         raise TalkError("{%s} is not known; there are {page}, {name 1}, {speed 16}, {colour 2}, {number v99.w}, {item 3001} and {glyph 5}" % s)
     n = int(rest)
-    most = {"glyph": 0x4000 - FIRST, "item": 0xFFFF}.get(word, 256) - 1
+    most = {"glyph": L.PICTURES, "item": 0xFFFF, "name": 8}.get(word, 256) - 1
     if n > most:
         raise TalkError("{%s}: the number goes from 0 to %d" % (s, most))
     if word == "item":

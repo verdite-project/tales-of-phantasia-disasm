@@ -14,8 +14,9 @@ in a text: [text.md](text.md). `python tools/formats/script/cli.py handlers` com
 | Type of a value | |
 |---|---|
 | n | a number from -32768 to 32767, or a variable |
-| person, chest, change, flag, skill, member | a number, a variable, or a name of `names.txt`; persons, skills and members up to 255, flags up to 511, chests up to 1023 |
-| item | a number: 1 to 318; from 400 on key items |
+| person, chest, change, flag, skill, member | a number, a variable, or a name of `names.txt`; persons and members up to 255, skills up to 136, flags up to 511, chests up to 1023 |
+| item | a number: 1 to 319; from 400 on key items, 400 to 420 have a name |
+| scene, map, song, group | a number: scenes up to 141, maps up to 547 and 1024 to 1026 for the worlds, songs up to 79, groups of enemies up to 371 |
 | dir | `up`, `right`, `down`, `left` (0 to 3), a number or a variable |
 | colours | an address of the ROM: `$4214D0` |
 | to | a label of the file |
@@ -37,7 +38,7 @@ A name with `:` behind it takes rows of values, one in a line: the command runs 
 | 07 | `if v96 == 3 and v97 else L5` | jumps | `if v96 == 3 and v97 else L5`: goes on, or at the label if the conditions do not hold. `a and b or c` is a and (b or c) |
 | 08 | `create_person person, x, y, dir, figure, move, speed` | next | A person with this number, at x, y in dots (-1: where the leader stands). `move` is the kind of its steps (object +$17), `speed` in quarters of a dot |
 | 0A | `place_chest chest, x, y, content, figure` | next | A chest or a thing to take, at x, y in tiles (+128: half a tile further), if the flag of the chest is not set. 1023 has no flag and is always there. `figure` 250-252 are the pictures of a chest |
-| 0D | `caption text:byte` | waits | One line of text in the middle at the top, all letters at once; it goes away after 240 frames or with a button. In the middle only up to 16 letters. Waits while another text runs. One of the first 128 texts of the script only: the handler doubles the number in 8 bits |
+| 0D | `caption text:byte` | waits | One line of text in the middle at the top, all letters at once; it goes away after 240 frames or with a button. 15 letters at most: more are not drawn. Waits while another text runs. One of the first 128 texts of the script only: the handler doubles the number in 8 bits |
 | 0E | `say text` | waits | Opens a window and starts the text; the script goes on at once, `wait_window` waits for the end. Waits while another text runs |
 | 0F | `start_scene scene` | next | Starts scene 0-141 of the table C4:9A4D: programs of their own |
 | 10 | `walk_to person, x, y, speed` | next, result | The person walks to x, y in dots (-1: to the leader), without a look at what stands in the way. `result` is -1 if the place cannot be walked on |
@@ -45,7 +46,7 @@ A name with `:` behind it takes rows of values, one in a line: the command runs 
 | 12 | `animate person, animation` | next | The person shows an animation; 255 ends it |
 | 13 | `wait frames` | waits | Waits this many frames |
 | 14 | `is_moving person` | next, result | `result` is not 0 while the person walks (object +$36) |
-| 15 | `battle enemies, ground` | waits, result | Waits until the leader stands on 8 dots and closes the window (not behind `begin_scene`), then a battle. `result` is how it ended (7E:03C2) |
+| 15 | `battle enemies:group, ground` | waits, result | Waits until the leader stands on 8 dots and closes the window (not behind `begin_scene`), then a battle. `result` is how it ended (7E:03C2) |
 | 16 | `close_window` | next | Closes the window of the text |
 | 17 | `song song, page, options` | next | Plays a song, if it does not play already |
 | 18 | `fade_song speed` | next | The song gets quiet |

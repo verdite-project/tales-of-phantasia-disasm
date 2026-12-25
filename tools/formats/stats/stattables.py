@@ -30,9 +30,10 @@ RANGES = {
 GROUPS, MONSTERS = "block 0", "block 306"
 BLOCKS = {0: GROUPS, 306: MONSTERS}
 
+NAMES, ANY_THING, CAST, USES = ((0, 173),), ((0, 319),), ((0, 76),), ((0, 17), (128, 179))
 RESIST = "how an attack with element %d hurts: 0 as it is, 1 double, 2 half, 3 not at all, 4 and more: it heals"
 MONSTER = [
-    Field("nameNumber", 0x00, 2, "number of the name"),
+    Field("nameNumber", 0x00, 2, "number of the name: the text 50000 + this", valid=NAMES),
     Field("hp", 0x02, 2, "HP"),
     Field("tp", 0x04, 2, "TP"),
     Field("level", 0x06, 1, "level: decides how strong its spells are, and how long an escape takes"),
@@ -51,8 +52,8 @@ MONSTER = [
     Field("experience", 0x18, 2, "experience after the battle, shared by those who can fight"),
     Field("speed", 0x1A, 2, "speed of walking in 256ths of a pixel a frame"),
     Field("defence", 0x1C, 2, "4 times as much is taken off the attack of a member"),
-    Field("loot1", 0x1E, 2, "thing that it can leave behind"),
-    Field("loot2", 0x20, 2, "thing that it can leave behind when it leaves no loot1"),
+    Field("loot1", 0x1E, 2, "thing that it can leave behind", valid=ANY_THING),
+    Field("loot2", 0x20, 2, "thing that it can leave behind when it leaves no loot1", valid=ANY_THING),
 ] + [Field("against%d" % n, 0x22 + n, 1, RESIST % n) for n in range(5)] + [
     Field("againstDeath", 0x27, 1, "taken off the chance of an attack that kills at once; 255: never"),
     Field("againstStates", 0x28, 1, "taken off the chance of poison, paralysis and what weakens; 255: never"),
@@ -64,10 +65,10 @@ MONSTER = [
     Field("counterChance", 0x2E, 1, "chance in 256 to strike while the member near it strikes"),
     Field("loot1Chance", 0x2F, 1, "chance of loot1 in 256; the luck of the party is added"),
     Field("loot2Chance", 0x30, 1, "chance of loot2 in 256"),
-    Field("spell1", 0x31, 1, "spell; 0 none"),
-    Field("spell2", 0x32, 1, "spell that takes its place in 156 of 256 cases, if it is not 0"),
-    Field("spell3", 0x33, 1, "the same"),
-    Field("spell4", 0x34, 1, "the same"),
+    Field("spell1", 0x31, 1, "spell; 0 none", valid=CAST),
+    Field("spell2", 0x32, 1, "spell that takes its place in 156 of 256 cases, if it is not 0", valid=CAST),
+    Field("spell3", 0x33, 1, "the same", valid=CAST),
+    Field("spell4", 0x34, 1, "the same", valid=CAST),
     Field("unread35", 0x35, 1, "copied to the record of the enemy and overwritten there"),
     Field("specialChance", 0x36, 1, "monster 22 only: chance in 256, every 32nd frame, of an action that it does once"),
     Field("airborne", 0x37, 1, "1: it flies: it evades in the air too"),
@@ -106,8 +107,8 @@ THING = [
     Field("usable", 0x1C, 1, "bits: 1 in the menu, 2 in a battle", nibble=0),
     Field("blowStatus", 0x1C, 1, "what a blow with it can cause, bits: 1 poison, 2 petrified, 4 paralysed", nibble=1),
     Field("wearers", 0x1D, 1, "who can wear it, a bit for each member: 1 the hero, 2, 4, 8, 16, 32, 64", hexa=True),
-    Field("kind", 0x1E, 1, "0 a thing to use or to keep, 1-7 weapon, 8-11 the four other places, 12 accessory"),
-    Field("use", 0x1F, 1, "thing: its use (uses.toml); worn: 128 and more: its power (docs/battle.md)"),
+    Field("kind", 0x1E, 1, "0 a thing to use or to keep, 1-7 weapon, 8-11 the four other places, 12 accessory", valid=((0, 12),)),
+    Field("use", 0x1F, 1, "thing: its use (uses.toml); worn: 128 and more: its power (docs/battle.md)", valid=USES),
     Field("becomes", 0x20, 1, "thing that it turns into when it is examined"),
     Field("elements", 0x21, 2, "elements of a blow with it, a bit for each of against0 to against8"),
 ]
