@@ -34,8 +34,8 @@ class Source:
         self.module, self.parts = module, parts     # parts: the class that reads the block
         self.name, self.width = name, width         # the file with the block of the asset tree, bytes of a pointer
 
-    def edited(self, linked):
-        """The block of the asset tree with the addresses of this link, or the linked one if the tree did not change it."""
+    def contents(self, linked):
+        """What is packed: the block of the asset tree with the addresses of this link, or the linked one if the tree did not change it."""
         if "--mod" not in sys.argv:
             return linked
         path = os.path.join(_option("--build-dir") or os.path.join(profile.current().root, "build", "default"), "assets", "packed", self.name + ".bin")
@@ -59,7 +59,7 @@ class Source:
     def pack(self, linked):
         """As the original's packer does it; other addresses pack to another length, and what then is too long for the place is packed
         shorter: in the kind of the original if that is enough, for the time the game takes to unpack it, and else as short as possible."""
-        data = self.edited(linked)
+        data = self.contents(linked)
         rom, start = profile.current().read_rom(), to_off(self.module.ADDRESS)
         return packing.pack_kind(data, rom[start], packing.unpack(rom, start)[1]) or packing.pack_tight(data)
 

@@ -11,3 +11,5 @@ C2:884C data_420000   # X counts from 0
 C2:A910 data_420000   # X counts from 0
 C4:6DC6 World_Records+8
 C4:6DCC World_Records+10
+C5:5811 $0006          # added to a line on the screen (C5:591C), then `sta $22`; the picture in Y comes from the table at C5:591E
+C5:581B $00C5          # the bank of the pictures of that table

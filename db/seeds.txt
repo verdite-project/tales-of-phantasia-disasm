@@ -491,8 +491,8 @@ unit C6:9741-C6:97A1   # +2 +4, C6:9639
 unit C6:C494-C6:C578   # +C +D +E, C2:742D
 unit C6:C5A8-C6:C5E4   # +1 +2, C6:C45B
 unit C6:E8CB-C6:E91B   # +8 +10 +18 +20 +28 +30, C6:E069
-unit C6:F7FD-C6:F803   # +2, C6:E921
-unit C6:F873-C6:F879   # +2, C2:2135
+unit C6:F7FD-C6:F873   # a key and the address of a routine for each, $FFFF at the end: C6:E921 looks through the keys, C6:E936 takes the word behind
+unit C6:F873-C6:F895   # the same, C2:2135
 unit C7:FD5E-C8:0000   # +1 +2, C4:7F0B
 unit C8:023B-C8:044B   # +2, C8:045C
 unit C8:9BA1-C8:C73E   # +2 +3 +7 +9 +E +12 +13 +16 +17 +18 +1B +1C +1D +1E +20 +21, C2:3271
@@ -601,3 +601,8 @@ filler FF:F8B8-100:0000   # behind the packed block at FF:E000
 filler 40:F186-40:F1C0   # between the start-up code and the sprites
 filler 40:FD60-40:FFB0   # between the sprites and the header
 filler 5E:D5C0-5F:0000   # behind the last packed block of the maps; what is left of other packed data
+unit C0:DA21-C0:DBA9   # rows of 4 words, read by columns: C0:DCE4 with a half byte of $0214 as a row (& $F8), C0:DE56 with one of $027C
+unit FF:9E0F-FF:9EEF   # $70 words, 1/x of the lines of the turned floor: C0:9ACE and C0:9AF1 read them in two halves, Y from 0, $70 times (C0:9A8F)
+unit C9:D39D-C9:D3C9   # the powers of ten and the 0 behind them: C9:D6A7 goes through all, C9:D31F begins at 10,000
+unit C7:F12E-C7:F17E   # shifts up and down, 8 words for C7:F0FD and $20 for C7:F118; the first time C7:F0FD takes $75 as it is, which can lead into the second
+unit C5:F740-C5:F7CE   # the lines of the picture at C5:F73A, and from the last one's second byte on the upper bytes of 8 x $10 words (C5:A0D6, Y from 0)

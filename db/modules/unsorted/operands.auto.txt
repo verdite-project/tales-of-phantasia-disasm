@@ -584,8 +584,6 @@ C5:545A .loword(Map_ColoursDA+272)  # xptr X holds the address, used as the inde
 C5:5639 .loword(data_C582F6)  # ptrarg Y of the call at C5:5651
 C5:564E ^data_C582F6  # ptrarg bank of the call at C5:5651
 C5:5748 .loword(Map_ColoursDA+280)  # xptr X holds the address, used as the index of C9:CF0B
-C5:5811 .loword(loc_C50006)  # ptrarg Y of the call at C5:581E
-C5:581B ^loc_C50006  # ptrarg bank of the call at C5:581E
 C5:609B .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
 C5:60F3 .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
 C5:616D .loword(Map_ColoursDA+288)  # xptr X holds the address, used as the index of C9:CF0B

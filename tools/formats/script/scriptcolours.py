@@ -130,13 +130,17 @@ class Block:
     def __init__(self, script):
         self.script = script
 
+    def contents(self, linked):
+        """What is packed: the script of the asset tree with the addresses of this link, or the linked one if the tree did not change it."""
+        if "--mod" not in sys.argv:
+            return linked
+        tree = os.path.join(_option("--assets") or os.path.dirname(F.assets_dir()), "script")
+        return edited(self.script, tree, _option("--build-dir") or os.path.join(profile.current().root, "build", "default")) or linked
+
     def pack(self, linked):
         """As the original's packer does it; other addresses pack to another length, and what is then too long for the place is packed as short as
         possible."""
-        data = linked
-        if "--mod" in sys.argv:
-            tree = os.path.join(_option("--assets") or os.path.dirname(F.assets_dir()), "script")
-            data = edited(self.script, tree, _option("--build-dir") or os.path.join(profile.current().root, "build", "default")) or linked
+        data = self.contents(linked)
         out, rom = packing.pack(data), profile.current().read_rom()
         return out if len(out) <= packing.unpack(rom, to_off(R.blocks(rom)[self.script][1]))[1] else min(out, packing.pack_tight(data), key=len)
 
