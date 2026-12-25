@@ -121,7 +121,7 @@ the next fight. His own rhythm is 6 frames for each step of the walk, 3 when he 
 
 **Talking** (`Person_FindToTalk`): within 16 pixels in the direction of the player, 40 over a counter (ground `$21`).
 
-**Ground that acts** (`Ground_Actions`, module `map`): 2 and `$12` hurt, 3 and 4 mirrors, 5 to `$0A` slopes, `$0B` stairs, `$0C`, `$0D` to the lower and upper level, `$10`, `$11` cover the feet, `$13` halves the speed, `$14` footprints.
+**Ground that acts** (`Ground_Actions`, module `map`): 2 and `$12` hurt, 3 and 4 mirrors, 5 to `$0A` slopes, `$0B` stairs, `$0C`, `$0D` to the lower and upper level, `$10`, `$11` cover the feet, `$13` a ladder: half the speed, poses of climbing, `$14` footprints.
 
 ## How a picture comes about
 
@@ -253,7 +253,7 @@ makes it; `$05`, `$06`, `$1B` are made by other behaviours.
 | `C6:173B` | **`Pulsing_Run` leaves X on the stack** when the thing ends (cell `$29` set) while it is off the screen: `phx`, then a branch behind the `plx`. The `rts` goes into the middle of other code | set `$29` of such a thing and walk away within 12 frames. The three scenes that set it have it on the screen |
 | `C2:0C69`, `C2:0E7D` | the same in `Object_Draw`: when 128 sprites are reached in a mirror picture or a stretched one, a word stays on the stack | not in play: the most in any frame of the runs below is 44 |
 | `C6:95A2` | A fallen party closes the cells it lies on, so that those who come stand round it. If it stands between two rows, the cell below is meant, but the one to the right of that is closed (`groundKinds + 1`) | the party falls half a cell off, `y` not divisible by 16: another person can walk over the lower half |
-| `C6:CF11` | Slow ground (`$13`) halves the speed with `lsr`, reached with 16-bit A between two rows, but with 8-bit A where `y` divides by 16: there only the fraction is halved | walk up or down on it: one frame in 16 pixels goes 2 pixels instead of 1 |
+| `C6:CF11` | A ladder (ground `$13`) halves the speed with `lsr`, reached with 16-bit A between two rows, but with 8-bit A where `y` divides by 16: there only the fraction is halved | climb one: one frame in 16 pixels goes 2 pixels instead of 1 |
 | `C6:E6B4` | The calling bird turns at the right edge of the map by the **height** of the map, not the width | on a map that is wider than high it turns too early |
 | `C6:51D0` | `Machine_DrawPart1` draws four sprites from a list of one: the other three are the first of the next list | part 1 of behaviour `$48` |
 | `C6:69F4`, `C6:6A07` | The pieces of a rock take bit 2 of x instead of bit 8 for the ninth bit of x: that bit is set already, so nothing comes of it, and a piece that hangs over the left edge of the screen is missing there and seen at the right one | a rock (`$5C`) that breaks at the edge |

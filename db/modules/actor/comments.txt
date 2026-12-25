@@ -372,8 +372,9 @@ C6:2582 head of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:25AD head Behaviour $22, a thing that waits until the script variable at scriptR + 6 is 8 or more, is thrown up and
 C6:25AD head bursts; no script uses it. In: X = record; DB = $7E, 16-bit index registers, any width of A. Out: A is 16 bits
 C6:25AD head wide. Clobbers A; keeps X, Y and DB.
-C6:25C0 head State $1D: 0 flies up and falls, 1 rises by 4 pixels in each of 5 poses. The step of behaviour $22. In: X =
-C6:25C0 head record; DB = $7E, 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
+C6:25C0 head Waits until the script variable at scriptR + 6 is 8 or more. State $1D: 0 flies up and falls, 1 rises by 4
+C6:25C0 head pixels in each frame, in 5 poses of 4 frames, and is gone. The step of behaviour $22. In: X = record; DB = $7E,
+C6:25C0 head 16-bit index registers, any width of A. Out: A is 8 bits wide. Clobbers A; keeps X, Y and DB.
 C6:2626 head Behaviour $23, a shot. $24 = frames until it bursts, $26 and $28 = speed in x and y, 256 for a pixel, negative
 C6:2626 head to the left and up. In: X = record, its parameters from $24 on; DB = $7E, D = 0, 16-bit index registers, any
 C6:2626 head width of A. Out: A is 16 bits wide. Clobbers A; keeps X, Y and DB.
