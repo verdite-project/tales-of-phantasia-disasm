@@ -238,14 +238,14 @@ struct ShipSwaysObject size=$50 include=MapObject
   $1D 1 phase
 end
 
-struct ShipFlightObject size=$50 include=MapObject
+struct IslandRisesObject size=$50 include=MapObject
   $1D 1 state
   $1F 2 zoom
   $21 2 turn
   $23 2 radius
 end
 
-struct CaptionTitleObject size=$50 include=MapObject
+struct CaptionMottoObject size=$50 include=MapObject
   $1D 1 state
   $1F 1 edgeFraction
   $20 1 edge
@@ -373,7 +373,7 @@ struct LightWalksObject size=$50 include=MapObject
   $27 1 tint2
 end
 
-struct PlanetFallsObject size=$50 include=MapObject
+struct IslandNearsObject size=$50 include=MapObject
   $1D 2 zoom
   $1F 1 angle
   $21 1 soundWait
@@ -463,7 +463,7 @@ struct HologramObject size=$50 include=MapObject
   $22 1 half
 end
 
-struct ThroughTimeObject size=$50 include=MapObject
+struct RockComesObject size=$50 include=MapObject
   $1D 1 angle
   $1F 2 zoom
   $23 2 fall

@@ -37,6 +37,7 @@ C4:8508 ^Packed_Block0205  # ptrarg bank (DMA source bank register) of the call 
 C4:850C .loword(Packed_Block0205)  # ptrarg $F1 of the call at C4:851A
 C4:852C ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:853E
 C4:8530 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:853E
+C4:866F .loword(data_CAA68B)  # ptrimm, trace.txt:23
 C4:8B1D .loword(sub_C6128F)  # ptrimm, trace.txt:2
 C4:8D3A ^Packed_Block0326  # ptrarg bank (DMA source bank register) of the call at C4:8D4C
 C4:8D3E .loword(Packed_Block0326)  # ptrarg $F1 of the call at C4:8D4C
@@ -117,6 +118,7 @@ C4:D243 ^Packed_Block0353  # ptrarg bank (DMA source bank register) of the call 
 C4:D247 .loword(Packed_Block0353)  # ptrarg $F1 of the call at C4:D255
 C4:D288 ^Packed_Block0069  # ptrarg bank (DMA source bank register) of the call at C4:D29A
 C4:D28C .loword(Packed_Block0069)  # ptrarg $F1 of the call at C4:D29A
+C4:D615 .loword(data_CAA68F)  # ptrimm, trace.txt:24
 C4:D61D ^Packed_Block0296  # ptrarg bank (DMA source bank register) of the call at C4:D62F
 C4:D621 .loword(Packed_Block0296)  # ptrarg $F1 of the call at C4:D62F
 C4:D9A1 ^Creature_Windows  # ptr24 bank byte of the pointer at C4:D9BE
@@ -132,6 +134,7 @@ C4:F0DB ^Packed_Block0209  # ptrarg bank (DMA source bank register) of the call 
 C4:F0DF .loword(Packed_Block0209)  # ptrarg $F1 of the call at C4:F0ED
 C4:F205 ^Packed_Block0346  # ptrarg bank (DMA source bank register) of the call at C4:F217
 C4:F209 .loword(Packed_Block0346)  # ptrarg $F1 of the call at C4:F217
+C4:F26E .loword(data_CAA68F)  # ptrimm, trace.txt:25
 C4:F588 ^Packed_Block0323  # ptrarg bank (DMA source bank register) of the call at C4:F59A
 C4:F58C .loword(Packed_Block0323)  # ptrarg $F1 of the call at C4:F59A
 C4:F5E2 ^Packed_Block0316  # ptrarg bank (DMA source bank register) of the call at C4:F5F4

@@ -8,28 +8,30 @@ C0:0124 head What Irq_DriftClouds puts into the sprite list: 16 sprites of 64 pi
 C0:0124 head tile, attributes), then $FF.
 C0:0166 head The IRQ, asked for by the line counter (VTIME). Jumps by irqMode: 1 Irq_RunBattle, 2 Irq_RunSoundTest, 3
 C0:0166 head Irq_RunMap, 4 Irq_DriftClouds, 5 Irq_TurnRiver; 0 and everything else returns at once, and then no sound is
-C0:0166 head made. DB and D are 0 in all of them.
-C0:0193 head The rest of the jumps of Irq_Run, for the modes 4 and 5. In: A = irqMode less 4, 8 bits wide.
-C0:0199 head Takes back the registers that Irq_Run has pushed. Keeps all registers.
+C0:0166 head made. DB and D are 0 in all of them. Keeps all registers; what the modes change: Clobbers $34, $3A-$41, $43-$48,
+C0:0166 head $4A-$4C, $4E-$59, $5E-$60, $62-$67, $B1, $C1, $CA, $E2-$E5.
+C0:0193 head The rest of the jumps of Irq_Run, for the modes 4 and 5. In: A = irqMode less 4, 8 bits wide. Needs 8-bit A and
+C0:0193 head 16-bit index.
+C0:0199 head Takes back the registers that Irq_Run has pushed. Keeps all registers. Needs 16-bit index.
 C0:01A1 head Two interrupts in each frame of a battle, irqHalf says which. irqHalf not 0, at line $0F: asks for line $D0
 C0:01A1 head next, waits for the next line gap and switches the picture on with battleBrightness; counts framesPassed and the
 C0:01A1 head time played, and lets the sound work. irqHalf 0, at line $D0: asks for line $0F, switches the picture off and
 C0:01A1 head changes the two sets of HDMA tables (battleTables). So a battle shows 193 lines, and has all lines from $D0 to
-C0:01A1 head $0F for transfers.
+C0:01A1 head $0F for transfers. Needs 16-bit index.
 C0:01D5 head line $D0: the picture goes off
 C0:0269 head An older lower half of Irq_RunBattle without the tables, or the interrupt of another part: asks for line $0F and
-C0:0269 head switches the picture off, then jumps into Irq_Run at the modes 4 and 5. Nothing leads here.
+C0:0269 head switches the picture off, then jumps into Irq_Run at the modes 4 and 5. Nothing leads here. Needs 16-bit index.
 C0:0287 head The sound test: while soundTestState is not 0 and not 3 it counts two clocks (seconds and minutes since the song
-C0:0287 head began, 7E:0322 and 7E:0325), then the sound works.
+C0:0287 head began, 7E:0322 and 7E:0325), then the sound works. Needs 8-bit A and 16-bit index.
 C0:02D8 head Maps, menus and the world map: counts framesPassed and the time played, and lets the sound work. NMITIMEN is $21
-C0:02D8 head with VTIME 0, so it comes once a frame at line 0.
+C0:02D8 head with VTIME 0, so it comes once a frame at line 0. Needs 8-bit A and 16-bit index.
 C0:02EB head The last picture of the flight before the title goes on while the title is loaded: the 16 large sprites of
 C0:02EB head Irq_CloudSprites go to the sprite list at scroll cloudScroll, which falls by one each frame, and every eighth
 C0:02EB head frame flightColours turns by one place. The NMI in mode 1 sends both. The time played and the sound have their
-C0:02EB head turn only in those eighth frames.
+C0:02EB head turn only in those eighth frames. Needs 8-bit A and 16-bit index.
 C0:03B2 head The far view of the flight scene (Scene_FarFlight): fills the sprite list with 64 sprites of 32 pixels that
 C0:03B2 head cover the picture, all with the same tile out of eight, the next one every eighth frame (riverPicture). Then
-C0:03B2 head time played and sound.
+C0:03B2 head time played and sound. Needs 8-bit A and 16-bit index.
 C0:0455 head First tile of each of the eight pictures of the water.
 C0:045D head Place of each of the 64 sprites, x and y.
 C0:04DD head Counts the time played by one frame: playFrames, playSeconds, playMinutes, playHours. The hours stay at $FE at

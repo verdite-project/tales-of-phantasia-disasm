@@ -20,3 +20,6 @@ ptrimm C4:79E0 bank=C4
 ptrimm C4:C899 bank=C4
 ptrimm C4:C8B1 bank=C4
 ptrimm C4:C8C8 bank=C4
+ptrimm C4:866F bank=CA
+ptrimm C4:D615 bank=CA
+ptrimm C4:F26E bank=CA

@@ -9,7 +9,7 @@
 7E:00E6 1 nmiMode              note=what the NMI does (Nmi_Run): 0 nothing, 1 sprites and colours, 2 sprites, 3 sprites and the rainbow
 7E:0088 3 jumpTarget           in=C1:FD44-C1:FE12,C2:03B4-C2:0D66,C7:FA01-C7:FA43   note=address for a jump through a cell
 7E:0088 3 cornerList           in=C0:A75B-C0:A86B,C8:F2C1-C8:F3D1   note=address of the next corner
-7E:149C 2 blankJob1            note=routine in bank C4 for the next blank of a map (Blank_Ask), 0 none
+7E:149C 2 blankJob1            note=routine in bank C4 that is called when this map comes back after a fight (Blank_Ask), 0 none
 7E:149E 2 blankJob2
 7E:149B 1 demoRuns             note=1: a button ends the game loop (the scenes before the title)
 

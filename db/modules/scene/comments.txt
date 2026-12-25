@@ -1,6 +1,6 @@
-C4:3DBA head Asks for a routine to be called in every blank of the map from now on, until the map is left: blankJob1 or, when
-C4:3DBA head that is taken, blankJob2. A third one is forgotten. In: $10 = address in bank C4. Called with jsr. Any widths.
-C4:3DBA head Clobbers A; keeps X, Y.
+C4:3DBA head Keeps a routine that is to be called whenever this map is loaded again, after the menu or a battle: blankJob1
+C4:3DBA head or, when that is taken, blankJob2. It is not called now. A third one is forgotten. In: $10 = address in bank C4.
+C4:3DBA head Called with jsr. Any widths. Clobbers A; keeps X, Y.
 C4:3DE1 head Calls the two routines that Blank_Ask has kept. When the menu or a battle has used up the video memory,
 C4:3DE1 head Map_Reload does so while the picture is off, so what a scene has loaded comes back. DB is kept. Called with jsl.
 C4:3DE1 head Any widths. Clobbers A; keeps X, Y. What it calls through a pointer is not counted.
@@ -91,8 +91,8 @@ C4:4E4C head Scene 12. Lightning and thunder (effect 13) again and again: the co
 C4:4E4C head sky shows it. Called with jsr. Needs 16-bit index. Clobbers A, X, $85; keeps Y.
 C4:4E6F head Kind $23. Called with jsl. Needs 16-bit index. Clobbers A, DB, $00-$03, $20-$25, $DA and in what it calls more
 C4:4E6F head of the direct page; keeps X, Y.
-C4:4F51 head Kind $1F, made by Encounter code of bank C6 or a script: three small stars run round an object, 48 steps to the
-C4:4F51 head circle. In: field $23 = the object. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00, $20-$23,
+C4:4F51 head Kind $1F, made by the code of a person of the map (C6:1A41): three small stars run round an object, 48 steps to
+C4:4F51 head the circle. In: field $23 = the object. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00, $20-$23,
 C4:4F51 head $26-$27; keeps X.
 C4:4FE1 head How far above the place the star is at each of the 48 steps.
 C4:5011 head Scene 10. The colours 16 to 111 fade to another set, one step a frame. Called with jsr. Needs 16-bit index.
@@ -278,8 +278,9 @@ C4:815B head Kind $3E; the sparks are RisingSpark_Run. Called with jsl. Needs 16
 C4:815B head DB, $85; keeps X, Y.
 C4:81BC head Loads block 211 to VRAM $6800 and keeps itself as blank job. In: D = 0. Nothing calls it. Called with jsr. Needs
 C4:81BC head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $10-$11, $68-$6D, $7B-$80, $F1-$F6.
-C4:81E9 head Scene 40. The colours 25 to 27 fade to black, with a sound, and the third layer is no longer added. Called with
-C4:81E9 head jsr. Needs 16-bit index. Clobbers A, X, $00-$01, $10-$11 and in what it calls more of the direct page; keeps Y.
+C4:81E9 head Scene 40. The colours 25 to 27 of the third layer fade to black, with a sound. The layer goes on being added
+C4:81E9 head until the map is loaded again: only then is Job_NoColourMath called. Called with jsr. Needs 16-bit index.
+C4:81E9 head Clobbers A, X, $00-$01, $10-$11 and in what it calls more of the direct page; keeps Y.
 C4:8234 head Scene 41. No colour math from now on, also after the menu. Called with jsr. Needs 16-bit A; returns with 8-bit
 C4:8234 head A. Clobbers A, $10-$11; keeps X, Y.
 C4:823C head Blank job: mapColourMath and CGADSUB 0. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X,
@@ -303,13 +304,14 @@ C4:8481 head Scene 47. The colours 16 to 127 are black until the script sets r4;
 C4:8481 head 16-bit index; returns with 16-bit A. Clobbers A, X, $DA; keeps Y.
 C4:84A4 head Kind $42: waits for r4, then becomes a Colours_RunFade. Called with jsl. Needs 16-bit index. Clobbers A, DB;
 C4:84A4 head keeps X, Y.
-C4:84CA head Scene 23. The flying ship above the clouds: the program itself takes over the interrupt (irqMode $FF, NMI on),
-C4:84CA head lightning flashes, a round light opens, and then a planet turns toward the viewer in mode 7 (block 310). The
-C4:84CA head script stands still until all is over. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A,
-C4:84CA head X, Y, $68-$6D, $7B-$80, $DA, $E6, $F1-$F6.
+C4:84CA head Scene 23. The way over the sea to the sunken city: the view goes down from the sky to the water, a round light
+C4:84CA head opens there and changes its colour, and in it an island comes up in mode 7 (block 310) until it is near. The
+C4:84CA head program itself takes over the interrupt (irqMode $FF, NMI on), and the script stands still until all is over.
+C4:84CA head Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D, $7B-$80, $DA, $E6,
+C4:84CA head $F1-$F6.
 C4:85C7 head Kind $43. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00-$09, $1C-$21, $92, $B0, $DA, $E6 and in
 C4:85C7 head what it calls more of the direct page; keeps X.
-C4:8AAE head Writes the picture map of the planet to WRAM: 10 by 10 tiles numbered in order, tile 9 around them. Called with
+C4:8AAE head Writes the picture map of the island to WRAM: 10 by 10 tiles numbered in order, tile 9 around them. Called with
 C4:8AAE head jsr. Needs 16-bit index. Clobbers A, X, $00, $02, $04; keeps Y.
 C4:8AE0 head Scene 48. Now and then something small rises in the lower part of the picture, until the map is left. Called
 C4:8AE0 head with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
@@ -320,34 +322,33 @@ C4:8B67 head Scene 49. World_LoadFlightSprites: the pictures of the riders in th
 C4:8B67 head returns with 8-bit A. Clobbers A, Y, $68-$6D, $7B-$80, $F1-$F6; keeps X.
 C4:8B74 head Scene 50. Three riders fly in the picture (kinds $45 and $46, code of the maps), led by kind $47. Called with
 C4:8B74 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $85; keeps Y.
-C4:8C5C head Scene 51. A page of text between the pictures of the opening and the ending, on the third layer alone; r4 says
-C4:8C5C head which (Caption_Pages). Scene_EndCaption takes it away.
-C4:8CF6 head Pages of Scene_ShowCaption by r4: 0 the title picture, 1 to 7 texts, 8 the last picture of the ending, 9 back to
-C4:8CF6 head the title.
-C4:8D0A head Page 0: the name of the game (block 326) wiped in from left to right, line by line. Called with jsr. Needs
-C4:8D0A head 16-bit A and index. Clobbers A, X, Y, $00-$05, $68-$6D, $7B-$80, $F1-$F6.
-C4:8DE5 head Page 1: three lines of text and a year. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A,
-C4:8DE5 head X, Y, $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
+C4:8C5C head Scene 51. A page of text or a picture between the scenes that the title shows by turns; r4 says which
+C4:8C5C head (Caption_Pages). Scene_EndCaption takes it away.
+C4:8CF6 head Pages of Scene_ShowCaption by r4: 0 the motto of the game, 1 to 5 the persons with the names of their voices, 6
+C4:8CF6 head the song, 7 the design of the persons, 8 the picture of the maker, 9 back to the title.
+C4:8D0A head Page 0: the motto (block 326), wiped in from left to right, line by line, then the name below it. Called with
+C4:8D0A head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05, $68-$6D, $7B-$80, $F1-$F6.
+C4:8DE5 head Page 1: two persons and the name of their voice. Called with jsr. Needs 16-bit index; returns with 16-bit A.
+C4:8DE5 head Clobbers A, X, Y, $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
 C4:8E16 head The end of the pages 1 to 7: sends the letters to VRAM $7300 and the map to $5C00, with the picture off.
-C4:8E6B head Page 2: two lines of text. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
-C4:8E6B head $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
-C4:8E8A head Page 3: two lines of text. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
-C4:8E8A head $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
-C4:8EAA head Page 4: three lines of text. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
-C4:8EAA head $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
-C4:8ED9 head Page 5: two lines of text. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
-C4:8ED9 head $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
-C4:8EFF head Page 6: a picture (block 309) and six lines of text. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
-C4:8EFF head Y, $00-$05, $F1-$F6 and in what it calls more of the direct page.
-C4:8FB0 head Page 7: two lines of text. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
+C4:8E6B head Page 2: a person and the name of the voice. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers
+C4:8E6B head A, X, Y, $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
+C4:8E8A head Page 3: a person and the name of the voice. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers
+C4:8E8A head A, X, Y, $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
+C4:8EAA head Page 4: two persons and the name of their voice. Called with jsr. Needs 16-bit index; returns with 16-bit A.
+C4:8EAA head Clobbers A, X, Y, $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
+C4:8ED9 head Page 5: a person and the name of the voice. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers
+C4:8ED9 head A, X, Y, $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
+C4:8EFF head Page 6: the name of the song (letters of block 309) and who made it. Called with jsr. Needs 16-bit A and index.
+C4:8EFF head Clobbers A, X, Y, $00-$05, $F1-$F6 and in what it calls more of the direct page.
+C4:8FB0 head Page 7: who drew the persons. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y,
 C4:8FB0 head $00-$01, $04-$05, $10-$19, $20-$21, $2E-$30, $88-$8A.
-C4:8FD6 head Page 8: the last picture of the ending (blocks 361 and 308) with the count of saved games (menu number 8).
-C4:8FD6 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$07, $F1-$F6 and in what it calls more of the
-C4:8FD6 head direct page.
-C4:90CB head A map of 16 by 16 cells of 16 pixels at 7E:5180 for the last picture. Called with jsr. Needs 16-bit index.
-C4:90CB head Clobbers A, X, $00-$03; keeps Y.
-C4:911A head Registers and scroll values for the last picture: mode 4 with two layers, no windows, no HDMA. Called with jsr.
-C4:911A head Any widths. Clobbers A, $92, $DA; keeps X, Y.
+C4:8FD6 head Page 8: a picture of the hero in mode 4 (block 308) with the name of the maker over it (block 361). Called with
+C4:8FD6 head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$07, $F1-$F6 and in what it calls more of the direct page.
+C4:90CB head A map of 16 by 16 cells of 16 pixels at 7E:5180 for the picture of the maker. Called with jsr. Needs 16-bit
+C4:90CB head index. Clobbers A, X, $00-$03; keeps Y.
+C4:911A head Registers and scroll values for the picture of the maker: mode 4 with two layers, no windows, no HDMA. Called
+C4:911A head with jsr. Any widths. Clobbers A, $92, $DA; keeps X, Y.
 C4:917C head Page 9: ends the game loop (bit 3 of sceneFlags); the title comes next. Called with jsr. Any widths; returns
 C4:917C head with 8-bit A. Clobbers A; keeps X, Y.
 C4:9187 head Draws a word from the word list. In: A = its number (16-bit), X = place in the text layer, $00 = attributes.
@@ -366,9 +367,10 @@ C4:934A head Kind $4A: keeps the channel on. Called with jsl. Any widths; return
 C4:9351 head Scene 55. In the ending: the picture of the hero r4 for 120 frames at one of six places (Face_Places). Called
 C4:9351 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $00-$02, $68-$6D, $7B-$80, $F1-$F6.
 C4:9382 head Place on the picture for each hero, x and y.
-C4:938E head Scene 58. The end of the story: the planet comes nearer in mode 7, the names of the makers go by, then
-C4:938E head EndNames_Show. The script stands still at first. Called with jsr. Needs 16-bit index; returns with 16-bit A.
-C4:938E head Clobbers A, X, Y, $B0, $F1-$F6 and in what it calls more of the direct page.
+C4:938E head Scene 58. The end of the story: a thing with a ball of light rises out of the clouds and flies away to the stars
+C4:938E head in mode 7, then the names of the makers go by, then EndNames_Show. The script stands still at first. Called with
+C4:938E head jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $B0, $F1-$F6 and in what it calls more of the
+C4:938E head direct page.
 C4:94DD head Colours 0 to 31 for the end, and the letters for the names (block 45) to VRAM $7000. Called with jsr. Needs
 C4:94DD head 16-bit index. Clobbers A, X, Y, $00, $02-$03, $68-$6D, $7B-$80, $DA, $F1-$F6.
 C4:9580 head Sends 64 tiles in mode 7 and a map with one picture of 8 by 8 tiles, tile 0 around it. In: X = place of the
@@ -399,8 +401,8 @@ C4:9B83 head Needs 8-bit A. Clobbers A; keeps X, Y.
 C4:9BA0 head Kind $54. Rests while the menu is open or a window of text has just been drawn; sets its registers again then.
 C4:9BA0 head Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, DB, $00-$01, $1E-$23, $92; keeps X.
 C4:9CA9 head Scene 60. As scene 21, with a weaker flash and other colours that blink (68, 72, 73); the script stands still.
-C4:9CA9 head Bit 0 to 7 of 7E:1390 are cleared: Map_LoadColours works anew. Called with jsr. Needs 16-bit index; returns with
-C4:9CA9 head 8-bit A. Clobbers A, X, $00-$01 and in what it calls more of the direct page; keeps Y.
+C4:9CA9 head The bank of mapColours is cleared, which nothing tests. Called with jsr. Needs 16-bit index; returns with 8-bit
+C4:9CA9 head A. Clobbers A, X, $00-$01 and in what it calls more of the direct page; keeps Y.
 C4:9CE1 head Kind $55 in the second record: three colours blink white, and PersonVanishes_Step. Called with jsl. Needs 16-bit
 C4:9CE1 head index; returns with 8-bit A. Clobbers A, DB, $DA; keeps X, Y.
 C4:9D33 head Scene 61. Ground_HurtParty once. Called with jsr. Needs 16-bit index. Clobbers A, X, $20-$21, $2E-$2F, $DA;
@@ -500,10 +502,10 @@ C4:AFC8 head The player and the persons 129, 130, 133 and 140 are drawn behind t
 C4:AFC8 head part in the colour math. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
 C4:B03D head Kind $62. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00-$09, $1E-$1F, $92 and in what it calls
 C4:B03D head more of the direct page; keeps X.
-C4:B207 head Scene 82. The planet of scene 23 turns and shrinks away in mode 7 to the middle of the picture, with sounds; r4
-C4:B207 head = 4 when it is almost gone. Bit 5 of scriptFlags: only sprites and this are run. The map must be loaded again
-C4:B207 head afterward. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $00-$04, $91-$92,
-C4:B207 head $DA, $F1-$F6 and in what it calls more of the direct page.
+C4:B207 head Scene 82. The island of scene 23 comes out of the dark, turning, and nearer and nearer in mode 7, with sounds;
+C4:B207 head r4 = 4 when it is so near that few points fill the picture. Bit 5 of scriptFlags: only sprites and this are run.
+C4:B207 head The map must be loaded again afterward. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A,
+C4:B207 head X, Y, DB, $00-$04, $91-$92, $DA, $F1-$F6 and in what it calls more of the direct page.
 C4:B388 head Kind $63. Called with jsl. Needs 16-bit index; returns with 16-bit A. Clobbers A, DB, $00-$03, $05-$06, $0C-$0F
 C4:B388 head and in what it calls more of the direct page; keeps X, Y.
 C4:B44A head Scene 83. The persons stand in a ball of light on a dark picture; with r4 not 0 it closes and the colours come
@@ -599,8 +601,8 @@ C4:CFED head Kind $70. The jumps stop while a window of text or the menu is open
 C4:CFED head Clobbers A, Y, DB, $00-$04, $85, $92; keeps X.
 C4:D141 head Scene 102. The colours of the third layer fade to black, and Hologram_Run is removed. Called with jsr. Needs
 C4:D141 head 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
-C4:D192 head Scene 103. The flight through time: a picture of eight sprites sinks out of the sky, the map of the planet
-C4:D192 head (block 353) comes and turns in mode 7. The script stands still at first. Called with jsr. Needs 16-bit index;
+C4:D192 head Scene 103. The view goes up from the clouds to the sky with the sun, and a rock (block 353) comes out of the
+C4:D192 head distance in mode 7 until it is near. The script stands still at first. Called with jsr. Needs 16-bit index;
 C4:D192 head returns with 8-bit A. Clobbers A, X, Y, DB, $00-$03, $F1-$F6 and in what it calls more of the direct page.
 C4:D2B5 head Kind $71. Called with jsl. Needs 16-bit index; returns with 16-bit A. Clobbers A, Y, DB, $00-$03, $05-$0B,
 C4:D2B5 head $22-$23, $92 and in what it calls more of the direct page; keeps X.
@@ -615,8 +617,9 @@ C4:D6A7 head Called with jsl. Needs 16-bit index; returns with 16-bit A. Clobber
 C4:D6A7 head what it calls more of the direct page; keeps X.
 C4:D7F2 head Sprites of a stone: x, y, tile and attributes; four for a far one, four for one nearer, the last for one near
 C4:D7F2 head the ground.
-C4:D828 head Kind $74 in the second record: a flat light spreads and fades (HDMA channel 1). Called with jsl. Needs 16-bit
-C4:D828 head index. Clobbers A, Y, DB, $00-$09, $1E-$1F and in what it calls more of the direct page; keeps X.
+C4:D828 head Kind $74 in the second record: a flat light spreads and fades (HDMA channel 7 of the world map, window 2). The
+C4:D828 head registers of the windows are those that scene 103 left. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB,
+C4:D828 head $00-$09, $1E-$1F and in what it calls more of the direct page; keeps X.
 C4:D8C4 head Kind $75, the air of scene 105: each second every member without the accessory $64 loses an eighth of the full
 C4:D8C4 head HP, down to 0, which knocks them out. Rests while a window is open. The sixth place is left out. Called with
 C4:D8C4 head jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, DB, $00-$01, $2E-$2F, $DA; keeps X.
@@ -744,9 +747,9 @@ C4:F876 head Needs 16-bit index. Clobbers A, X, Y.
 C4:F8A1 head Scene 135. The colours 123 to 125 blink white as long as the script holds the player (bit 2 of windowFlags).
 C4:F8A1 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
 C4:F8AF head Kind $92. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, $DA; keeps X, Y.
-C4:F909 head Scene 136. Four orbs circle on a flat ring that sinks into the picture and widens (r4 = 1); then bolts strike
-C4:F909 head from it, fewer when r4 = 0 was not set again. Until the map is left. Called with jsr. Needs 16-bit index;
-C4:F909 head returns with 16-bit A. Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6.
+C4:F909 head Scene 136. Four orbs circle on a flat ring that sinks into the picture and widens, then r4 becomes 1 and bolts
+C4:F909 head strike from the orbs; while r4 stays 1 there are fewer of them. Until the map is left. Called with jsr. Needs
+C4:F909 head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $68-$6D, $7B-$80, $F1-$F6.
 C4:F94F head Kind $93. Called with jsl. Needs 16-bit index; returns with 16-bit A. Clobbers A, Y, DB, $00-$05, $10-$11,
 C4:F94F head $20-$23, $85, $DA; keeps X.
 C4:FB3E head Four places where a bolt begins, x and y.
