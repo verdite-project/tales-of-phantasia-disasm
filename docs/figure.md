@@ -38,7 +38,7 @@ place that the list of sprites names. So a figure may use tiles of any sheet, an
 | 255 | goes on at the frame that follows as a word | C3:0020 |
 
 The word is the address of a picture in the bank of the film. 0 is no picture: an enemy keeps the one it had (C9:0010), a weapon goes (C3:00BE), a spark is not drawn. 1 takes the broom of the witch away (C3:2629). The time
-stands in the record of who is shown (`Fighter.frame`, `Sprite.frame`, `Missile.shotFrame`), and each call counts it on by one.
+stands in the record of who is shown (`Fighter.frame`, `Sprite.frame`, `Missile.shotFrame`); the routine that moves the figure counts it on, the film only sets it back.
 
 A figure has a table of films, by the number of the pose. Which number stands for what is the choice of each routine; the header of each action names its pose. Most enemies go with 1, run with 2 and strike with 3.
 
@@ -72,6 +72,8 @@ by **order**: the lowest is drawn first and lies in front.
 |---|---|
 | $28 | missiles (C8:0D22) |
 | $36, $40, $4A | weapon, body and shadow of the hero (C3:0127); $50, $54, $58 when dead or petrified |
+| $38, $42, $4C | weapon or broom, body and shadow of the other members; $50, $54 when dead or petrified |
+| $41, $78, $79 | the Pegasus; the pair of pictures of an art of the hero |
 | $3A | an enemy that strikes (`marks` bit 0), C9:0000 |
 | $44, $4C | an enemy, its shadow |
 | $7F | missiles that lie behind everything (C8:0DBC) |
@@ -104,7 +106,8 @@ record (C8:01CC). The record of the kind says which of the three (`Fighter.palet
 ## How enemies move
 
 `Enemy_Routines` (C7:0045) has a routine for each of the 176 kinds; kinds that look alike share one. Each reads the state of the enemy in the same order: burning and poison, the values that count now, a hit
-(`Enemy_TakeHit`), the pauses of the battle, then the routine for `action` from a table of its own (`Ghoul_Actions` and so on). Action 0 stands and thinks; it works by `plan`: 0 none, 1 towards the member ahead, 2 away,
+(`Enemy_TakeHit`), the pauses of the battle, then the routine for `action` from a table of its own (`Ghoul_Actions` and so on). Two are different: the shape of Dhaos (kind $20) has only its actions, and nothing hits it; the land urchin (kind $B0)
+has no actions, walks and strikes whom it touches. Action 0 stands and thinks; it works by `plan`: 0 none, 1 towards the member ahead, 2 away,
 3 closer; those who fly go 1 forwards and 3 backwards, a few have a 4 of their own, and those who cast spells know only 0 and 1. The bodies of these routines both decide and animate and cannot be parted, so all of C7 stands in this
 module; battle.md has what they decide.
 
@@ -149,9 +152,26 @@ in the changed files. With the unchanged files the tool stops, because the ROM h
 4. **Half of a sprite at the wrong edge.** A `fixed` sprite of 16 x 16 that is cut at line $90 becomes two small ones; C1:FA08 adds 8 to the lower byte of X only, so at the right edge the second one appears at the left. Groups 14B, AD, BF.
 5. **C1:FB2C** sends the wrong two tiles for a big sprite that is upside down and cut below.
 6. **C7:0000** ends with two PLP where one should be PLB; the data bank stays $7E. The next routine sets its own, so nothing is seen.
-7. **Chance without a comparison.** C7:1F2E takes a random number, masks it and branches on carry, which is left from before; C7:B055 the same with `and #$80`. The choice there does not depend on the number.
+7. **Chance without a comparison.** Six routines take a random number, mask it and branch on carry. `Random_Next` keeps the flags, so the branch goes by a comparison made before, which always came out the same way:
+
+   | Routine | Meant | What happens | Seen |
+   |---|---|---|---|
+   | `Corpse_Strike` C7:1F2E | kinds $56 and $5E give a further state by chance | never | 6 blows, none |
+   | `Ninja_Vanish` C7:B064 | action 3 or 8 by half a chance | always 8 | 9 of 9 |
+   | `OrcLot_Decide` C7:759E | with half of its HP or less action 6 by half a chance | always 5, so `OrcLot_Drain` C7:7737 never runs | 42 of 42 |
+   | `Ares_BeginStrike` C7:6552 | with half of its HP or less the leap (action 9) by half a chance | always the leap, but for kind $17 | 109 of 109 |
+   | `Azar_Decide` C7:886D | nearer than $30 pixels action 8 or 3 | always 8 | 2 of 2 |
+   | `Bigfoot_Decide` CA:085C | nearer than $28 pixels, with half of its HP or less, action 6 or 3 | always 6 | read from the code |
+
+   Seen: battles in the emulator, with the chance to strike set to 255 and the HP of the enemies kept at half.
 8. **A distance that is always 0.** The walk of nine figures is to end by chance when the target is $50 or more pixels away, but takes the place of the target from itself (C7:310E for the wolf), so this end never comes: `Wolf_Walk`,
    `Boar_Walk`, `BoarChild_Walk`,
-   `Ares_Walk`, `Dhaos_Walk`, `Lizardman_Walk`, `Ninja_Walk`, `Fenbeast_Walk`, `Bigfoot_Walk`. `HellMaster_Walk` has it right. Read from the code.
-9. **The scream of the mandrake takes TP twice.** C7:85EA lets `Enemy_TakeMemberTp` take them, shows the number, and then takes the same number once more itself. Read from the code.
+   `Ares_Walk`, `Dhaos_Walk`, `Lizardman_Walk`, `Ninja_Walk`, `Fenbeast_Walk`, `Bigfoot_Walk`. `HellMaster_Walk` has it right. In seven battles against wolves and boars it was reckoned 633 times and never came to $50.
+9. **The scream of the mandrake takes TP twice.** C7:85EA lets `Enemy_TakeMemberTp` take them, shows the number, and then takes the same number once more itself. In the emulator (group 0CA) the number said 22, and 400 TP became 356.
 10. One film of the first guest (`members/guest7`) ends in a picture whose list of sprites is missing; the program reads the next picture for it. It is a `bytes` in the file.
+11. **The level that lets the weak flee.** `Enemy_FleeFromStrong` C7:2C58 is to compare the level of the enemy with that of the hero, but takes the level from the record of the enemy both times, with the byte behind it (the lower one of
+    `attack`) in the second word. The levels play no part: the giant bats of kind $75 (attack 565) may always flee, those of the kinds $0D, $5A and $61 never. In the emulator the test held in 30 of 30 times for kind $75 and in 0 of 35 for the others.
+12. **`OrcLot_Walk`** C7:74BF compares a random byte with $2000, where the others have $20: the orc stops at every 16th frame of the battle to think anew, not in one of eight. 19 of 19 in the emulator.
+13. **The first look goes to the wrong side.** Twelve routines of action 0 (`Yuinal`, `Azar`, `Undine`, `Volt`, `Gnome`, `Cleric`, `Ifrit`, `Roameye`, `Sylph`, `Maxwell`, `Origin`, `Jamir`) call `Battle_FindMemberAhead` without setting `$0E`, the
+    direction; the others set it from `facing`. The value left there decides. In group 039 it was 1 or 0 in 25 of 25 looks while the enemy looked to the left, so it looked to the right twice and found nobody. They act all the same, as nobody ahead does not stop them.
+14. **Comparisons that cannot be true**: `cmp #$50` and `#$78` in `Fenbeast_Decide` (CA:01D8) and `cmp #$3C` in `HellMaster_Decide` (C7:C9E8) stand behind a branch that has taken those distances away already.
