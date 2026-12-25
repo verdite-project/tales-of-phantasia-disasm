@@ -387,7 +387,7 @@ Loading reckons the values of the members anew, so attack, defence and the like 
 | 0.0 | 4 bits | `+$01` | `kind` |
 | 0.4 | 2 bits | `+$B2` | `strategy` |
 | 0.6 | 1 bit | `+$D1` | `absent` |
-| 0.7 | 2 bits | `+$AB` |  |
+| 0.7 | 2 bits | `+$AB` | `spellList` |
 | 1.1 | 5 bits | `+$1B` | `ailments` |
 | 2 | 2 | `+$3B` | `hpOwn` |
 | 4 | 2 | `+$3D` | `hpMax` |

@@ -2,7 +2,7 @@ C8:8929 head A new game: the names that the members begin with (texts $F234 to $
 C8:8929 head fields of artUses. A 8-bit, index 16-bit. Clobbers A, X, $20-$21, $88-$8A; keeps Y.
 C8:898F head Makes a member with the values it joins with. In: X = record, $20 = person from 1 (Stats_StartRoutines: 1
 C8:898F head to 7 the members, 8 to 11 the four of the opening battle). Then its place in the battle. A 8-bit, index
-C8:898F head 16-bit. Clobbers A, $00-$03; keeps X, Y. What it calls by a table is not counted.
+C8:898F head 16-bit. Clobbers A, $00-$03, $85, $88-$8A; keeps X, Y.
 C8:89AF head Routine that fills a record with the values of a person, by the number of the person less 1. The values
 C8:89AF head stand in the code.
 C8:89C5 head Gives the member X a place in the battle: $20 pixels to the left of the leftmost one, and moves the others
@@ -13,15 +13,14 @@ C8:90C6 head blow rests, criticalChance, defence, agility, luck, pushPower, evad
 C8:90C6 head states of the blow, kind of the weapon. In: X = record. The powers of what is worn come after it
 C8:90C6 head (Stats_CollectPowers, Stats_ApplyPowers). A 8-bit, index 16-bit. Clobbers A, Y, $00-$05, $20-$21; keeps X.
 C8:931D head Sets the bits of powers1 to powers7 and partyPowers for the seven things that a member wears. In: X =
-C8:931D head record. A 8-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y. What it calls by a table is not
-C8:931D head counted.
+C8:931D head record. A 8-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y.
 C8:9357 head The bit for one thing. In: A = thing, Y = record. A power is a use of $80 or more. A 16-bit, index 16-bit.
-C8:9357 head Clobbers A, Y, $00-$03, $20-$21; keeps X. What it calls by a table is not counted.
+C8:9357 head Clobbers A, $00-$03, $20-$21; keeps X, Y.
 C8:9383 head Routine of each power, from $80 on, 52 of them. Each sets one bit.
 C8:94F4 head What the powers change in the values of a member (docs/battle.md). In: X = record. A 8-bit, index 16-bit.
 C8:94F4 head Clobbers A, $00-$03, $20-$25; keeps X, Y.
-C8:969A head Out: Y = place of the thing A in Things. A = 0 changes nothing. In: A = number of a thing. A 16-bit, index
-C8:969A head 16-bit. Clobbers A, Y; keeps X.
+C8:969A head Out: Y = place of the thing A in Things. A = 0 changes nothing. Carry set, but clear for 0. In: A = number
+C8:969A head of a thing. A 16-bit, index 16-bit. Clobbers A, Y; keeps X.
 C8:96DF head A field of a thing. In: A = its offset in the record, Y = place of the record. Out: A = the value: words
 C8:96DF head for 3, 7, 9 and $21, a nibble for $16, $17, $1B and $1C, their upper nibbles with $80 to $83, else a byte.
 C8:96DF head With 0: $00-$02 = price. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$21; keeps X, Y.
@@ -40,13 +39,14 @@ C8:9A4F head the own ones again. The other full values become those of now, and 
 C8:9A4F head = record. A 16-bit, index 16-bit. Clobbers A; keeps X, Y.
 C8:9ABB head Counts the members who are neither petrified nor dead (ableMembers; who is paralysed counts) and adds the
 C8:9ABB head levels of all (partyLevels: a quarter of the sum). A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
-C8:9B06 head Out: A = $00 = members that are there, 0 to 4. A 16-bit, index 16-bit. Clobbers A, X, $00; keeps Y.
+C8:9B06 head Out: $00 and the lower byte of A = members that are there, 0 to 4; the upper byte of A is what $01 holds.
+C8:9B06 head A 16-bit, index 16-bit. Clobbers A, X, $00; keeps Y.
 C8:9B2E head Counts who can fight. When nobody can in four calls one after the other the battle is lost: battleOutcome
 C8:9B2E head 1, battleEnd 3. A 16-bit, index 16-bit. Clobbers A, X; keeps Y.
 C8:9B8B head Out: A = A * $20 / 100. In: A = number, $20 = per cent. A 16-bit, index 16-bit. Clobbers A, $00-$03,
 C8:9B8B head $20-$25; keeps X, Y.
 C8:9BA1 head The things, 319 records (Thing), the first is thing 1. tools/formats/stats.
-CB:16B5 head 80 sets of 32 bytes: eight groups, $FFFF behind the last, then eight limits, words. Reader: C6:94A6. A
-CB:16B5 head number from 0 to 255 is drawn, the first limit that is not less wins.
+CB:16B5 head 80 sets of 32 bytes: eight groups, $FFFF behind the last when there are fewer, then eight limits, words.
+CB:16B5 head Reader: C6:94A6. A number from 0 to 255 is drawn, the first limit that is not less wins.
 CB:2565 head Where the list of a shop starts in Shop_Lists, 56 words. Reader: C2:B1F7.
 CB:25D5 head Things of the shops, a word each, $FFFF behind the last.
