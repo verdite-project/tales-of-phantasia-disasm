@@ -51,7 +51,8 @@ def uses(rom):
 
 WRONG = [("short.txt", '3000 "x', "line is like"), ("short.txt", '3000 "漢"', "no letter"), ("short.txt", '5 = 6', "no text of its own"), ("short.txt", '5 "A"\n5 "B"', "as well"),
          ("long.txt", '70000 "A"', "65535"), ("long.txt", '7 "{text 9}"', "no long text"), ("long.txt", '7 "{word 9}"', "knows"), ("opening.txt", '1 "A" "1"', "only A-Z"),
-         ("opening.txt", '2 "A" "B"', "1, 2, 3"), ("end.txt", 'pages:\n"A"', "WHO"), ("end.txt", 'roll:\n"{"', "has no"), ("end.txt", 'roll:\ngap 0', "gap 1")]
+         ("opening.txt", '2 "A" "B"', "1, 2, 3"),
+         ("opening.txt", "\n".join('%d "%s" "%s"' % (n, "A" * 30, "B" * 30) for n in range(1, 13)), "too long"), ("end.txt", 'pages:\n"A"', "WHO"), ("end.txt", 'roll:\n"{"', "has no"), ("end.txt", 'roll:\ngap 0', "gap 1")]
 
 
 def errors(rom, build_dir):

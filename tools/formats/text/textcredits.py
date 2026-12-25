@@ -1,7 +1,8 @@
 """The names of the people who made the game (docs/formats/text.md, "Names of the makers"): in the opening (bank C0) and at the end (bank C8).
 
 Opening: a list of addresses in the order of showing, 0 at its end; each names a length byte, a line, 0, a length byte, a line, 0. The first length
-is said once more in front, for the longer line of both. End: strings with 0 behind each; an empty string has a byte of empty lines behind it.
+is said once more in front, for the longer line of both. List and lines together keep their size: animations in other banks name places of bank C0
+behind them by addresses that no table of db/ has yet, and the bank has no free byte. What is left is filled with 0 at the end. End: strings with 0 behind each; an empty string has a byte of empty lines behind it.
 In the files a ” is the sign " of the font.
 """
 import re
@@ -55,6 +56,10 @@ def pack_opening(text):
         lines += bytes([max(len(a), len(b)), len(a)]) + a.encode() + bytes([0, len(b)]) + b.encode() + b"\0"
     if sorted(order) != list(range(1, len(order) + 1)):
         raise CreditsError(None, "the numbers in front must be 1, 2, 3 ... without a gap")
+    room = LINES_END - LIST - 2 * len(order) - 2
+    if len(lines) > room:
+        raise CreditsError(None, "%d bytes too long: list and names have %d bytes, and nothing behind them can move" % (len(lines) - room, LINES_END - LIST))
+    lines += bytes(room - len(lines))
     first = (LINES & 0xFFFF) + 2 * (len(order) - ((LINES - LIST) // 2 - 1))
     return b"".join((first + order[n]).to_bytes(2, "little") for n in sorted(order)) + b"\0\0", bytes(lines), [order[n] for n in sorted(order)]
 

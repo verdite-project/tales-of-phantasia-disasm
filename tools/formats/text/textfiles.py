@@ -35,6 +35,7 @@ number = number         the same text as that number has
     "opening": """The names of the makers in the opening. docs/formats/text.md
 
 place  "what"  "who"    place 1 is shown first. Letters: A-Z, a-z, blank and -
+All names together may not get longer than they are; a shorter one makes room for another.
 """,
 }
 END_HEAD = """// The names of the makers at the end of the game. docs/formats/text.md
