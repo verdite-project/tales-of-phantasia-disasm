@@ -1,8 +1,8 @@
-C0:0508 head Once a frame, from the timer interrupt (C0:0166): sends one waiting effect ($58, else $59), then does
-C0:0508 head the frame's part of the running stream: waits as its script says, begins the next sample, or sends 30 to
-C0:0508 head 150 bytes of samples. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: the same, but DB = $C0 when events
-C0:0508 head of a stream were read and no sample began. Clobbers A, X, $34, $3A-$59. While bytes are sent, the main
-C0:0508 head CPU waits for the sound CPU after every three.
+C0:0508 head Once a frame, from the timer interrupt (C0:0166): sends one waiting effect ($58, else $59), then does the
+C0:0508 head frame's part of the running stream: waits as its script says, begins the next sample, or sends 30 to 150
+C0:0508 head bytes of samples. In: 8-bit A, 16-bit index, D = 0, DB = 0. Out: the same, but DB = $C0 when events of a
+C0:0508 head stream were read and no sample began. Clobbers A, X, $34, $3A-$41, $43-$48, $4A-$4C, $4E-$59; keeps Y. While
+C0:0508 head bytes are sent, the main CPU waits for the sound CPU after every three.
 C0:0508 eol effect waiting for track $0E
 C0:0536 eol effect waiting for track $0F
 C0:0567 eol 0: send, 1: start the note, 2: the sample is over
@@ -30,7 +30,8 @@ C0:140E head Like Stream_SendTail78Set, for 147 of 150 bytes.
 C0:17B2 head Like Stream_SendTail78Clear, for 147 of 150 bytes.
 C0:1B56 head The sample is sent: goes on with the script of the stream. A stream that is asked to end ($3A = 2, which
 C0:1B56 head nothing sets) would send command 3 first. In: 16-bit index, D = 0, DB = 0. Out: 8-bit A, 16-bit index, DB =
-C0:1B56 head 0 after a new sample, else the bank of the script. Clobbers A, X, $34, $3A-$57.
+C0:1B56 head 0 after a new sample, else the bank of the script. Clobbers A, X, $34, $3A-$41, $43-$47, $4A-$4C, $4E-$57;
+C0:1B56 head keeps Y.
 C0:1B77 head Reads the script of the stream up to the next wait, sample or end, and begins that sample: the sound CPU
 C0:1B77 head gets its slot and the address of one of two ring buffers, in turn. In: 8-bit A, 16-bit index, D = 0. Out,
 C0:1B77 head clobbers: as Stream_EndSample.
@@ -40,13 +41,14 @@ C0:1B90 eol $FE: wait n frames
 C0:1BA2 eol $FD: wait for pattern n of the song
 C0:1BB4 eol $FC: play an effect after n frames
 C0:1BCA eol $FB: start of a loop
+C0:1BD4 eol the place of n, not of what follows it: the end of a loop would read n as an event. No record has a loop
 C0:1BDA eol $FA: end of a loop
 C0:1BE0 eol never taken: no script has $FA; it would read the $FA as a slot
 C0:1C1D eol the blocks begin behind the 9 bytes of the head
 C0:1C37 eol length in groups of three bytes
-C0:1C68 head Once a frame, from the timer interrupt, behind Sound_Update: moves pitch, pan and volume of the effect
-C0:1C68 head that a script plays, sends them, and runs the script until a command waits. In: 16-bit index, D = 0. Out:
-C0:1C68 head 8-bit A, 16-bit index, DB = 0 when a script runs, else unchanged. Clobbers A, X, Y, $34, $5E-$67,
+C0:1C68 head Once a frame, from the timer interrupt, behind Sound_Update: moves pitch, pan and volume of the effect that
+C0:1C68 head a script plays, sends them, and runs the script until a command waits. In: 16-bit index, D = 0. Out: 8-bit
+C0:1C68 head A, 16-bit index, DB = 0 when a script runs, else unchanged. Clobbers A, X, Y, $34, $5E-$60, $62-$67,
 C0:1C68 head $0100-$010E.
 C0:1C84 eol goal reached?
 C0:1CE3 eol track $0E or $0F
@@ -90,8 +92,8 @@ C0:1F54 head Sound_SendCommand for code in other banks.
 C0:1F58 head Sends a command with its three values as soon as the sound CPU has taken the last one. Interrupts are off
 C0:1F58 head while it writes, and let in between two looks at the port. In: A = command (low byte), $36-$38 = values, D
 C0:1F58 head = 0; any widths. Out: widths and flags as before. Clobbers the low byte of A, $34, $35.
-C0:1F92 head Forgets the effects that wait, and stops the stream and the script. In: D = 0, 16-bit index, any width of
-C0:1F92 head A. Out: widths and DB as before. Clobbers A, $34, $3A, $4E, $51, $57-$59, $5E, $65.
+C0:1F92 head Forgets the effects that wait, and stops the stream and the script. In: D = 0, any widths. Out: widths and
+C0:1F92 head DB as before. Clobbers the low byte of A, $34, $3A, $4E, $51, $57-$59, $5E, $65.
 C0:1FB7 head Loads a song with its samples and starts it. The list of samples may start the song before its last
 C0:1FB7 head samples are sent. In: A = song (low byte), $02 = page in the song memory of the sound CPU, counted from
 C0:1FB7 head $4000, $04 = bits: 0: the song is there already, 1: no samples, 2: do not start it, 3: leave stream,
@@ -106,7 +108,7 @@ C0:2059 eol three bytes for each command
 C0:2092 eol $FE: start the song now
 C0:2099 eol $FF: the end
 C0:20C5 eol length in groups of three bytes
-C0:20FB head Starts the song that is loaded, unless bit 2 of $04 forbids it, and sends the volumes of the settings. In:
+C0:20FB head Starts the song that is loaded and sends the volumes of the settings; with bit 2 of $04 it does neither. In:
 C0:20FB head 8-bit A, D = 0, $02 = page of the song. Out: the same widths. Clobbers A, $34-$37, $86.
 C0:2118 head Sound_SendVolumes for code in other banks.
 C0:2126 head Sends the volumes of songs and effects from the settings; a setting v above 0 becomes 4 * v + 3. In: D = 0,
@@ -121,31 +123,33 @@ C0:21EE head group of three waits until bit 7 of port 0 has turned: here first u
 C0:21EE head until it is clear. In: X = address of the 78 bytes in the bank DB, D = $2100, 8-bit A, 16-bit index. Out:
 C0:21EE head the same. Clobbers A.
 C0:23CA head Like Sample_SendTail78Set, but waits first until bit 7 of port 0 is clear.
-C0:25A6 head Plays an effect from its record: an effect of the sound CPU, a script or a stream. Takes the track that
-C0:25A6 head is free ($0E first), or the one whose effect is not more important; a stream or a script takes the place
-C0:25A6 head of the one that runs, when it is not less important. In: A = bank and X = address of the record, $00 =
-C0:25A6 head pan ($40 is the middle), D = 0, 16-bit index, any width of A. Out: widths, DB and Y as before; low byte
-C0:25A6 head of A = 0 or 1, the track, or $FF: not played. Clobbers A, X, $34-$4F, $51, $56-$67, $E7-$EC,
-C0:25A6 head $0100-$010E.
+C0:25A6 head Plays an effect from its record: an effect of the sound CPU, a script or a stream. Takes the track that is
+C0:25A6 head free ($0E first), or the one whose effect is not more important; a stream or a script takes the place of the
+C0:25A6 head one that runs, when it is not less important. In: A = bank and X = address of the record, $00 = pan ($40 is
+C0:25A6 head the middle), D = 0, 16-bit index, any width of A. Out: widths, DB and Y as before; low byte of A = 0 or 1,
+C0:25A6 head the track, or $FF: not played. Clobbers A, X, $34-$38, $3A-$43, $4A-$4E, $51, $56-$61, $64-$67, $E7, $E9,
+C0:25A6 head $EB-$EC, $0100-$010E.
 C0:25BB eol $FF: an effect of the sound CPU
 C0:25BF eol $FE: a script
 C0:2621 eol track $0E plays an effect
 C0:2631 eol track $0F plays an effect
+C0:2654 pre The script is looked at only when a stream runs. So a script without a stream goes on, and changes the
+C0:2654 pre effect that takes its track.
 C0:26B1 head Stops the stream and its note. In: 8-bit A, D = 0. Out: the same; interrupts are on. Clobbers A, $34, $3A,
 C0:26B1 head $4E, $51, $57.
 C0:26E5 head Starts a stream: sends the slot and the ring buffer of the first sample; the interrupt sends the samples.
 C0:26E5 head In: X = record in the bank DB, Y = track 0 or 1, $E7 = effect of the sound CPU, $00 = pan, 8-bit A, 16-bit
-C0:26E5 head index, D = 0. Out: 8-bit A, DB = bank of the sample, or unchanged when $3A is 2. Clobbers A, X, $34-$4F,
-C0:26E5 head $51, $56, $57, $E7-$EC.
+C0:26E5 head index, D = 0. Out: 8-bit A, DB = bank of the sample, or unchanged when $3A is 2. Clobbers A, X, $34-$38,
+C0:26E5 head $3A-$43, $4A-$4E, $51, $56, $57, $E7, $E9, $EB-$EC; keeps Y.
 C0:26ED eol never taken: nothing sets $3A to 2
 C0:2738 eol the blocks begin behind the 9 bytes of the head
 C0:276F head Stops the script and its effect, and gives the track the volume of the settings back. In: 8-bit A, D = 0.
 C0:276F head Out: the same; interrupts are on. Clobbers A, $34, $5E, $65.
 C0:27DF head Starts a script. In: X = record in the bank DB, Y = track 0 or 1, $E7 = effect of the sound CPU, $00 = pan,
-C0:27DF head 8-bit A, 16-bit index, D = 0. Out: the same widths. Clobbers A, $5E-$67, $E7, $0100-$010E.
-C0:2828 head Plays an effect by its number. In: A = 0-$13D (16 bits), $00 = pan ($40 is the middle), D = 0, 16-bit
-C0:2828 head index, any width of A. Out: widths, DB, X and Y as before; low byte of A = 0 or 1, the track, or $FF:
-C0:2828 head not played. Clobbers A, $34-$4F, $51, $56-$67, $E7-$EC, $0100-$010E.
+C0:27DF head 8-bit A, 16-bit index, D = 0. Out: the same widths. Clobbers A, $5E-$61, $64-$67, $E7, $0100-$010E.
+C0:2828 head Plays an effect by its number. In: A = 0-$13D (16 bits), $00 = pan ($40 is the middle), D = 0, 16-bit index,
+C0:2828 head any width of A. Out: widths, DB, X and Y as before; low byte of A = 0 or 1, the track, or $FF: not played.
+C0:2828 head Clobbers A, $34-$38, $3A-$43, $4A-$4E, $51, $56-$61, $64-$67, $E7, $E9, $EB-$EC, $0100-$010E.
 C0:283D head Records of the effects 0-$13D, all in this bank.
 C0:2AB9 head Songs 0-$50: address of the packed song (none for number 0), address of its list of samples in this bank.
 C0:2C4E head Samples 0-$FE; six numbers have none.
