@@ -38,10 +38,10 @@ C8:E691 routine Window_PutOneTile
 C8:E6AD routine Text_DrawGlyphHigh
 C8:E6C3 routine Text_DrawGlyph
 C8:E6D7 entry Text_DrawGlyphInBank
-C8:E818 routine Text_ShiftGlyph4
+C8:E818 routine Text_ShiftGlyph2
 C8:E844 routine Text_ShiftGlyph0
-C8:E845 routine Text_ShiftGlyph8
-C8:E880 routine Text_ShiftGlyph12
+C8:E845 routine Text_ShiftGlyph4
+C8:E880 routine Text_ShiftGlyph6
 C8:E8E4 routine Window_DrawSpriteLetter
 C8:E999 routine Text_DrawGlyphSprite
 C8:EB70 routine Choice_RunHand
@@ -100,9 +100,9 @@ C9:D4AA routine Text_PutLargeOne
 C9:D4CB routine Text_DrawOutlinedGlyph
 C9:D5E0 table Text_OutlinedShifts
 C9:D5E8 routine Text_ShiftOutlined0
-C9:D5E9 routine Text_ShiftOutlined4
-C9:D616 routine Text_ShiftOutlined8
-C9:D651 routine Text_ShiftOutlined12
+C9:D5E9 routine Text_ShiftOutlined2
+C9:D616 routine Text_ShiftOutlined4
+C9:D651 routine Text_ShiftOutlined6
 C9:D69A routine Text_WriteNumber
 C9:D72F routine Text_DrawBlanks
 C9:D746 routine Text_ShortToLong

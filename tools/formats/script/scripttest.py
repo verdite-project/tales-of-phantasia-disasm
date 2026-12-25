@@ -104,7 +104,7 @@ def colours():
 
 
 SCRIPT = 1                      # the village of the first map with control
-TEXT_FOR_ALL = '    say\n        "THIS TEXT IS NEW"\n        "IT HAS THREE LINES"\n        "GALD {number gald}{page}"\n        "AND A SECOND PAGE"\n    wait_window\n    set_flag 511\n    gald += 500\n'
+TEXT_FOR_ALL = '    say\n        "THIS TEXT IS NEW"\n        "IT HAS 3 LINES"\n        "GALD {number gald}{page}"\n        "AND A SECOND PAGE"\n    wait_window\n    set_flag 511\n    gald += 500\n'
 
 
 SCENE = '    begin_scene\n%s    end_scene\n' % TEXT_FOR_ALL

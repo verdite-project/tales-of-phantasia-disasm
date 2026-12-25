@@ -23,8 +23,8 @@ The tool prints Japanese for errors only; the files are UTF-8. Letters are writt
 **Small font**, 8 x 8 dots, one byte for a letter: the tiles of the packed block 61 in the order of the table `SMALL` in `tools/formats/text/textsmall.py`. Codes `$C0` to `$E8` are a letter with `゛`, `$E9` to `$F2` one with `゜`: two tables
 (`C9:D135`, `C9:D15E`) say which letter, and the mark is a tile of its own in the row above. `$FC` is a new line, `$FF` the end.
 
-**Large font**, `F0:0000`, 32 bytes for a letter: 16 rows of 12 dots, all letters equally wide. The PNG belongs to the codec `gfx`. The program draws the outline itself, and because 12 dots are one and a half tiles, four letters share six tiles:
-the second to fourth are moved 4, 8 and 12 dots to the left (`Text_DrawGlyph`). `C9:D85F` has the large letter for each code of the small font; with it names and items get into the large texts.
+**Large font**, `F0:0000`, 32 bytes for a letter: 16 x 16 dots, one bit each, all letters equally wide. The PNG belongs to the codec `gfx`. The program draws the outline itself. Letters stand 14 dots apart, so four of them share seven tiles:
+the second to fourth are moved 2, 4 and 6 dots to the left (`Text_DrawGlyph`). `C9:D85F` has the large letter for each code of the small font; with it names and items get into the large texts.
 Which letter is which picture stands in `tools/formats/text/textletters.py`.
 
 ## Texts of the maps
@@ -42,7 +42,7 @@ A number in the text is one byte below `$80` or two with bit 7 in the first: sev
 | `$4006`, word | `{item 3001}` | the short text with this number |
 | | `{glyph n}` | a picture of the font without a letter |
 
-`stats` of the script codec counts 3,201 texts; among them are 2,195 names, 113 items and 26 numbers. A line has room for 18 letters. The program breaks a longer one itself, and takes a letter that must not begin a line (list `4B:A50E`) along into the next.
+`stats` of the script codec counts 3,201 texts; among them are 2,195 names, 113 items and 26 numbers. A line has room for 16 letters. The program breaks a longer one itself, and takes a letter that must not begin a line (list `4B:A50E`) along into the next.
 A page has as many lines as the window, four for `say`; more lines wait for the button by themselves.
 
 ## Windows

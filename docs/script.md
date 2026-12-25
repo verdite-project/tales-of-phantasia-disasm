@@ -63,7 +63,7 @@ again:
 - `on person N label` and `on zone N label` stand at the top: the event that starts when the player talks to person N, or steps on a tile of zone N.
   `main:` is what runs when the map is entered.
 - A command stands with its values on a line. A label belongs to its file. What follows a `#` is a comment; the names of items there are only for the reader.
-- Behind `say`, `say_open`, `say_low`, `caption` and `show_letters` follow strings, one for each line of the window. `{page}` ends a string: the player presses a
+- Behind `say`, `say_open`, `say_low`, `caption` and `show_letters` follow strings, one for each line of the window: 16 letters, a longer one is broken without regard to words. `{page}` ends a string: the player presses a
   button, and a new page begins. The other codes: [formats/text.md](formats/text.md#texts-of-the-maps).
 - `say` does not wait for the text: the script goes on while it runs. `wait_window` waits until the player has closed it. For `choose` the window has to stay: `say_open`, then `wait_text`.
 - A command followed by `:` takes several rows, one below the other: `set_person:` with the lines `33, 23, 1` and `34, 23, 1`. That saves a byte for each command and

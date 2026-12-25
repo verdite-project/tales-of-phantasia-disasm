@@ -72,21 +72,21 @@ C8:E550 head Reads a letter or code at Y. Called with jsr, 16-bit registers. Out
 C8:E550 head $80 has one byte, others two with bit 7 in the first; with bit 1 of flags of the window X the text is in words as a menu has it, and
 C8:E550 head the numbers are turned into those of a map. Keeps X.
 C8:E5A9 head Draws a letter into the picture of the window and its tiles into the map, and goes one letter further. Called with jsl, any width of
-C8:E5A9 head A, 16-bit index registers. In: X = the window, $00 = glyph + 5. A letter is 12 dots wide: half of the letters begin in the middle of
-C8:E5A9 head a tile (phase). Keeps X, Y, DB and the flags; clobbers A, $00-$05, $2E-$30.
+C8:E5A9 head A, 16-bit index registers. In: X = the window, $00 = glyph + 5. Letters stand 14 dots apart, so four of them take seven tiles; phase
+C8:E5A9 head is the place among the four. Keeps X, Y, DB and the flags; clobbers A, $00-$05, $2E-$30.
 C8:E66D head Four tiles, two wide, for a letter. Called with jsr, 16-bit registers. In: X = offset in 7E:5980, $02 = place in the picture, $04 =
 C8:E66D head colours. Keeps X; clobbers A.
 C8:E691 head Two tiles, one above the other, for the last letter of four. As above; X two further.
 C8:E6AD head Text_DrawGlyph for a picture in bank 7F.
 C8:E6C3 head Draws a letter of the large font as four tiles of two bit planes, with its outline in the second one. Called with jsr, any width of
 C8:E6C3 head A, 16-bit index registers. In: X = its offset in the font F0:0000, Y = address in bank 7E, $2E = its place among four letters (0 to
-C8:E6C3 head 3), D = 0. For places 1 to 3 the letter is moved 4, 8, 12 dots to the left, into the tile before it (Text_GlyphShifts). Keeps
+C8:E6C3 head 3), D = 0. For places 1 to 3 the letter is moved 2, 4, 6 dots to the left, into the tile before it (Text_GlyphShifts). Keeps
 C8:E6C3 head $00-$07, DB, the widths and the flags; clobbers A, X, Y, $30.
 C8:E6D7 head The rest of both, reached by bra with the bank of the picture in $06 and four words pushed.
-C8:E818 head Called through Text_GlyphShifts: moves the letter 4 dots into the tiles before it.
+C8:E818 head Called through Text_GlyphShifts: moves the letter 2 dots into the tiles before it.
 C8:E844 head The first of four letters stays.
-C8:E845 head Moves the letter 8 dots.
-C8:E880 head Moves the letter 12 dots, and puts the 32 bytes back that Text_DrawGlyph has kept at 7E:65E1.
+C8:E845 head Moves the letter 4 dots.
+C8:E880 head Moves the letter 6 dots, and puts the 32 bytes back that Text_DrawGlyph has kept at 7E:65E1.
 C8:E8E4 head Draws a letter for a text without a window, and its sprite. Called with jsl, any width of A, 16-bit index registers. In: X = the
 C8:E8E4 head window, $00 = glyph + 5; phase counts the letters. Keeps X, Y, DB and the flags; clobbers A, $00-$03, $20-$23, $30, $31.
 C8:E999 head Draws a letter of the large font as four tiles of four bit planes for a sprite of 16 x 16 dots, with an outline on all sides. Called
@@ -156,9 +156,9 @@ C9:D4CB head Draws a letter of the large font as four tiles of two bit planes, w
 C9:D4CB head registers. In: X = offset in the font F0:0000, Y = address in bank 7E, $2E = place among four letters. Keeps $00-$03 and the flags;
 C9:D4CB head clobbers A, X, Y, DB, $30. As Text_DrawGlyph, but the last letter of four does not keep what lies behind it.
 C9:D5E8 head The first of four letters stays.
-C9:D5E9 head Moves the letter 4 dots into the tiles before it.
-C9:D616 head Moves it 8 dots.
-C9:D651 head Moves it 12 dots.
+C9:D5E9 head Moves the letter 2 dots into the tiles before it.
+C9:D616 head Moves it 4 dots.
+C9:D651 head Moves it 6 dots.
 C9:D69A head Writes a number of 32 bits as digits of a long text to 7E:076B, one word each. Called with jsl, any width of A, 16-bit index
 C9:D69A head registers. In: $00-$03 = number, A = digits (8 bits), $04 = what stands in front of it: 0 nothing, 1 blanks (the word $10), else
 C9:D69A head zeros ($11). Out: X behind it, $00-$03 = 0. Keeps DB, Y and the flags; clobbers A, $20-$27.

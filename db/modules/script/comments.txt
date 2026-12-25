@@ -44,8 +44,8 @@ C4:0346 head Terms and assignments with values of 32 bits: the value replaces th
 C4:0346 head above. In and out: 16-bit A, D = 0, DB = $7E. Keeps Y.
 C4:0362 head Terms and assignments with values of 32 bits: the sum of both. Keeps Y.
 C4:0383 head Terms and assignments with values of 32 bits: the last value is taken from the one before it. Keeps Y.
-C4:03A7 head Terms and assignments with values of 32 bits: the product (Script_MultiplyLongs). Keeps Y; clobbers $00-$0B.
-C4:03D0 head Product of $00-$03 and $04-$07, the low 32 bits, to $08-$0B. Called with jsr; keeps DB and the flags, clobbers A.
+C4:03A7 head Terms and assignments with values of 32 bits: the low 24 bits of the product (Script_MultiplyLongs). Keeps Y; clobbers $00-$0B.
+C4:03D0 head Product of $00-$02 and $04-$06, the low 24 bits, to $08-$0A; $0B = 0. Called with jsr; keeps DB and the flags, clobbers A.
 C4:046A head Terms and assignments with values of 32 bits: the one before divided by the last value, with signs (Script_DivideLongs); nothing is
 C4:046A head reckoned for a division by 0. Keeps Y; clobbers $00-$0B.
 C4:04FD head Script_DivideLongs with any width of A, for jsl; keeps the flags. Nothing calls it.
