@@ -100,3 +100,11 @@ C6:DCCB routine Zone_RunByObject
 C6:DD11 routine Zone_RunNumberFar
 C6:DD1F routine Zone_RunNumber
 C6:DD7C routine Map_CheckCovered
+# colour mathematics by lines, for HDMA channel 6
+CA:A671 data ColourLines_WorldSky
+CA:A67E data ColourLines_LessFront
+CA:A682 data ColourLines_MoreSprites
+CA:A686 data ColourLines_None
+CA:A687 data ColourLines_HalfOutside
+CA:A68B data ColourLines_HalfAllOutside
+CA:A68F data ColourLines_MoreOutside

@@ -1,0 +1,17 @@
+# <range> <type>
+C3:AC76-C3:ACEE words cols=2       # group, song
+C3:ACEE-C3:ACF0 words
+C3:B23B-C3:B24A bytes cols=5       # lines, x (word), y (word)
+C3:B24A-C3:B264 bytes cols=5
+C3:B264-C3:B273 bytes cols=5
+C3:B273-C3:B297 bytes cols=5
+C3:B297-C3:B2A6 bytes cols=5
+C3:B2A6-C3:B2CA bytes cols=5
+C3:B2CA-C3:B2D9 bytes cols=5
+C3:B2D9-C3:B2FD bytes cols=5
+C3:B2FD-C3:B30C bytes cols=5
+C3:B30C-C3:B330 bytes cols=5
+C3:D23A-C3:D25C bytes cols=2       # lines, speed
+C3:DF45-C3:DF69 bytes cols=2
+C3:E111-C3:E137 bytes cols=2
+C3:E3A6-C3:E3A7 bytes

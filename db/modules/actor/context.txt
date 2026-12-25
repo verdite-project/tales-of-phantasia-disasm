@@ -1,0 +1,42 @@
+# X and Y are the address of an object of the map. In the routines of the behaviours the bytes from $1D on belong to each of them, so they
+# have no names there; view=person is for those that all persons share.
+C6:00DC-C6:01DB X=MapObject
+C6:01DB-C6:0C78 X=MapObject
+C6:0C78-C6:22DA X=MapObject Y=MapObject
+C6:22DA-C6:2388 X=MapObject Y=MapObject
+C6:2388-C6:272F X=MapObject Y=MapObject
+C6:272F-C6:283B X=MapObject
+C6:2955-C6:4E31 X=MapObject Y=MapObject
+C6:4EC9-C6:515E X=MapObject Y=MapObject
+C6:52EB-C6:5ECC X=MapObject Y=MapObject
+C6:5F5A-C6:6E32 X=MapObject Y=MapObject
+C6:8C8C-C6:8CC2 X=MapObject
+C6:8CC2-C6:8D53 X=MapObject:camera
+C6:8D53-C6:90B9 X=MapObject:person Y=MapObject:person
+C6:90B9-C6:90FC X=MapObject:person Y=Fighter:member
+C6:90FC-C6:919E X=MapObject:person
+C6:91F1-C6:92B9 X=Fighter:member
+C6:92C1-C6:92D2 X=MapObject
+C6:93F6-C6:942D X=MapObject
+C6:9496-C6:94A4 X=ptr
+C6:9522-C6:9741 X=MapObject:person
+C6:97A1-C6:98DD X=MapObject:person Y=MapObject:person
+C6:9922-C6:992B X=MapObject
+C6:9A02-C6:9A39 X=MapObject
+C6:9A39-C6:9ACD X=MapObject:camera
+C6:A765-C6:A864 X=MapObject:mapExit
+C6:AD61-C6:AD98 X=MapObject
+C6:BAC4-C6:BC16 X=MapObject:person
+C6:BCF5-C6:BD16 X=MapObject Y=Fighter:member
+C6:BD16-C6:BD7D X=MapObject
+C6:BD7D-C6:BEB7 X=MapObject:person
+C6:BFDF-C6:C10A X=MapObject:person
+C6:C12B-C6:C2E6 X=MapObject
+C6:C5E4-C6:CC4F X=MapObject:person
+C6:DDF4-C6:E8CB X=MapObject:person Y=MapObject:person
+# The members of the party
+C6:9439-C6:9465 X=Fighter:member
+C6:94F7-C6:951D X=Fighter:member
+C6:98EC-C6:9918 X=Fighter:member
+C6:993A-C6:9968 X=Fighter:member
+C6:99C5-C6:9A00 X=Fighter:member

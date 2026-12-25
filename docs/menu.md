@@ -15,7 +15,7 @@ python tools/game/menupage.py check                the tables of this page again
 The menu is one object, `menuObject` (`7E:2000`, struct `MenuObject`), in the place of the player on the map. `Menu_Open` (`C2:6FA0`) puts the upper part of the video memory aside, `Menu_Close` (`C2:727C`) puts it
 back and draws the map anew. In between `Menu_Run` (`C2:BA8D`) runs once in each frame:
 
-1. The cursor goes a quarter of its way to `goalX`, `goalY`, at least one pixel (`Menu_StartCursor`). While it goes, while the light fades (`fadeCount`) and while something waits for its copy to the
+1. The cursor goes a quarter of its way to `goalX`, `goalY`, at least one pixel (`Menu_StartCursor`). While it goes, while the light fades (`fadeKind`) and while something waits for its copy to the
    video memory (`vramCopies`), no button counts.
 2. The first pressed button of the order confirm, cancel, menu, target, L, R, up, down, left, right runs its routine. Which one depends on `state`, a row of ten addresses in `Menu_ConfirmRoutines` (`C2:15E8`), 20 bytes each.
    In state `$20` a held button counts, in all others a new press or the repetition of a held one.

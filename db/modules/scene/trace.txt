@@ -1,0 +1,25 @@
+# A routine that Object_CreatePerson calls through the cell $88.
+ptrimm C4:8B1D bank=C6
+# The colours of the day and night, in bank $42 (Colours_Mix).
+ptrimm C4:B627 bank=42
+ptrimm C4:B62A bank=42
+ptrimm C4:B62F bank=42
+ptrimm C4:B632 bank=42
+ptrimm C4:B654 bank=42
+ptrimm C4:B657 bank=42
+ptrimm C4:B65C bank=42
+ptrimm C4:B65F bank=42
+ptrimm C4:B677 bank=42
+ptrimm C4:B67A bank=42
+ptrimm C4:B67F bank=42
+ptrimm C4:B682 bank=42
+ptrimm C4:B695 bank=42
+# Tables that the code takes as numbers.
+ptrimm C4:77D1 bank=C4
+ptrimm C4:79E0 bank=C4
+ptrimm C4:C899 bank=C4
+ptrimm C4:C8B1 bank=C4
+ptrimm C4:C8C8 bank=C4
+ptrimm C4:866F bank=CA
+ptrimm C4:D615 bank=CA
+ptrimm C4:F26E bank=CA

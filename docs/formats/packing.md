@@ -129,7 +129,7 @@ them is not known where the table does not say so. "Noise" is what an empty chip
 | Banks | |
 |---|---|
 | `C0`-`C2`, `C4`-`C8` | code and tables, not yet parted; noise from `C2:F200`, `C8:F900`. `C0:2AB9` table of sounds, `C1:EB3E` and `C2:8D57` and `C6:6BEF` tables of blocks |
-| `C3` | code of the scenes of the fights from `C3:AE31` on; before it records of 8 bytes with addresses of tiles in `CB`-`E0`, `FF` and `40`-`4B`; noise from `C3:EC00` |
+| `C3` | code of the scenes of the fights from `C3:AE31` on; before it records of 8 bytes with addresses of tiles in `CB`-`E0`, `FF` and `40`-`4B`; noise from `C3:EB79` |
 | `C9` | code and tables; `C9:DA44-DFFF` noise, `C9:E000` block: offsets, chosen by `$03C0`, and records (`C8:0033`); noise from `F82F` |
 | `CA` | code, among it the world map; noise from `CA:F200` |
 | `CB` | `CB:0000` worlds, tables up to `2FFF`; tiles from `3000` |

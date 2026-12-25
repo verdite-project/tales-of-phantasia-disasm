@@ -27,7 +27,7 @@ SYSTEM = {0: ("gald", 2), 1: ("cell_14B7", 0), 2: ("cell_14B8", 0), 3: ("soundPo
           15: ("mapByte12", 0), 16: ("battleGround", 0), 17: ("stepsToBattle", 0), 18: ("mapEnemies", 1), 19: ("mapSong", 0), 20: ("doubleSpeed", 0),
           21: ("worldHeight", 0), 22: ("worldAngle", 0), 23: ("keepSong", 0), 24: ("flying", 0), 25: ("afterNaming", 0), 26: ("worldScale", 1),
           27: ("worldHorizon", 0), 28: ("worldZoom", 1), 29: ("bareWindow", 1), 30: ("townPrices", 0), 31: ("effectState", 0), 32: ("leaveGame", 0),
-          33: ("worldMap", 1), 34: ("dayTime", 1), 35: ("frameCounter", 0), 36: ("battleCount", 2)}
+          33: ("worldMap", 1), 34: ("dayTime", 1), 35: ("frameCounter", 0), 36: ("battlesFought", 2)}
 SYSTEM_NUMBER = {name: i for i, (name, _s) in SYSTEM.items()}
 SIZES = "bwl"
 ASSIGN = ("=", "+=", "-=", "*=", "/=", "|=", "&=")

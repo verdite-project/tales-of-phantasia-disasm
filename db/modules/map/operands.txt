@@ -1,5 +1,6 @@
-# X is the address of a person or thing of the map: byte $35 of its record, not the cell of the sound
-C6:D4E6 $0035
-C6:D741 $0035
-C6:D9AB $0035
-C6:DBCF $0035
+# Columns of tables of the module actor
+C6:6FEF $202+Picture_Records
+C6:6FFB $201+Picture_Records
+C6:7001 $205+Picture_Records
+C6:7007 $204+Picture_Records
+C6:700D $200+Picture_Records

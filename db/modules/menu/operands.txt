@@ -499,3 +499,8 @@ C2:B7EA Menu_YesNoWindow+$A
 C2:B7F1 Menu_YesNoWindow+$C
 C2:B7F8 Menu_YesNoWindow+$E
 C2:C7F2 $FFE0         # work RAM (textScratch): $8A is $7E here
+C4:5396 .loword(members)
+C4:53CE .loword(members+1536)
+C4:5403 .loword(mapObjects+80)
+C4:541A KIND_NIGHT_AT_INN
+C4:5437 KIND_COLOURS_FADE

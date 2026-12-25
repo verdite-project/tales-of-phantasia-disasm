@@ -1,10 +1,2 @@
 # Names of places that no module of their own has yet (docs/database.md of the toolkit)
 E8:0000 table Map_ScriptBlocks
-# Chance (docs/battle.md)
-C3:E70C routine Random_Fill
-C3:E793 routine Random_Next
-# Food, poison and the way to a battle by chance (docs/battle.md, "Food and walking")
-C6:942D routine Encounter_AverageLuck
-C6:94A6 routine Encounter_ChooseGroup
-C6:98DD routine Food_Walk
-C6:ACAD routine Encounter_DrawSteps

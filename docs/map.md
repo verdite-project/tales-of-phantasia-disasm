@@ -18,7 +18,7 @@ Mode 1 with three layers of metatiles, each 16 x 16 pixels.
 | Layer | | Tile map in VRAM | Tiles |
 |---|---|---|---|
 | front, BG1 | what stands before and behind the persons, by the priority bit of its tiles | `$5000` | `$0000` and `$2000`, 4 bpp |
-| ground, BG2 | what the party walks on; it alone has kinds of ground and zones | `$5400` | the same |
+| ground, BG2 | what the party walks on; it alone has kinds of ground and zones | `$5400` | the same memory, but its numbers count from `$1000` on (`BG12NBA` = `$10`) |
 | third, BG3 | far view, clouds, light, water; or for texts only | `$5800` | `$4000`, 2 bpp |
 
 The game shows columns 8 to 247; the windows cut off the rest. A tile map holds 16 x 16 cells, 32 x 32 tiles, and is a ring: `Map_ScrollLayers` (`C6:9D67`) writes a row or a column whenever a layer has gone 16 pixels, and
