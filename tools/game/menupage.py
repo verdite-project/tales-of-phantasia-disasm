@@ -55,7 +55,7 @@ def cells():
 
 def fields(struct):
     out, on = [], False
-    for line in lines("*/structs.txt"):
+    for line in lines("modules/*/structs.txt"):
         p = line.split("#")[0].split()
         if p[:1] == ["struct"]:
             on = p[1] == struct
