@@ -1,0 +1,9 @@
+# RAM of module save. The fields of a save are cells of all modules: Save_MemberFields and Save_OtherFields name them (docs/menu.md).
+B0:6100 $A00 saveSlots        note=three slots of $A00 bytes
+B0:7F0D 1 saveSlot            note=the slot that was used last
+7E:13CA 2 letterCopy            note=place in the picture that goes to VRAM next; $FFFF: none
+7E:1503 16 keptChanges        note=a bit for each change of a map that lasts, 0 to 127
+7E:1513 128 chestFlags          note=chests that are open, 0 to 1022
+7E:9D4B 256 scriptVariables     note=v0 to v255, the same for all maps; v0 to v95 are saved
+7E:1800 $2C0 knownElements     scope=battle   note=four bytes for each kind of monster, two bits for each element: 1 half, 2 nothing, 3 double
+7E:1460 1 smallMapFlags        note=bit 0 closed, bit 1 the compass is shown

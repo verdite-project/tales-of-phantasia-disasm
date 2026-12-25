@@ -1,0 +1,90 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:7A9D .loword(Packed_Block0027)  # ptrarg Y of the call at C0:7AA2
+C0:7AA0 ^Packed_Block0027  # ptrarg bank of the call at C0:7AA2
+C0:7ADD .loword(Packed_Block0034)  # ptrarg Y of the call at C0:7AE2
+C0:7AE0 ^Packed_Block0034  # ptrarg bank of the call at C0:7AE2
+C0:7B1D .loword(Packed_Block0046)  # ptrarg Y of the call at C0:7B22
+C0:7B20 ^Packed_Block0046  # ptrarg bank of the call at C0:7B22
+C0:7B5D .loword(Packed_Block0080)  # ptrarg Y of the call at C0:7B62
+C0:7B60 ^Packed_Block0080  # ptrarg bank of the call at C0:7B62
+C0:7B9D .loword(Packed_Block0299)  # ptrarg Y of the call at C0:7BA2
+C0:7BA0 ^Packed_Block0299  # ptrarg bank of the call at C0:7BA2
+C0:7BDD .loword(Packed_Block0061)  # ptrarg Y of the call at C0:7BE2
+C0:7BE0 ^Packed_Block0061  # ptrarg bank of the call at C0:7BE2
+C0:7C1D .loword(Packed_Block0081)  # ptrarg Y of the call at C0:7C22
+C0:7C20 ^Packed_Block0081  # ptrarg bank of the call at C0:7C22
+C0:7C30 .loword(Map_ColoursDA+776)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C42 .loword(Map_ColoursDA+744)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C54 .loword(Map_ColoursDA+744)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C66 .loword(Map_ColoursDA+808)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C78 .loword(Map_ColoursDA+840)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7C8A .loword(Map_ColoursDA+32)  # xptr X holds the address, used as the index of C9:CF0B
+C0:7F7F .loword(Packed_Block0054)  # ptrarg Y of the call at C0:7F84
+C0:7F82 ^Packed_Block0054  # ptrarg bank of the call at C0:7F84
+C0:80E1 .loword(Map_ColoursDA+744)  # xptr Y holds the address, used as the index of C0:8626
+C0:8295 .loword(Title_WordNew)  # xptr Y holds the address, used as the index of C0:82D4
+C0:82AC .loword(Title_WordLoad)  # xptr Y holds the address, used as the index of C0:82D4
+C0:82C3 .loword(Title_WordSound)  # xptr Y holds the address, used as the index of C0:82D4
+C0:86F1 .loword(Packed_Block0054)  # ptrarg Y of the call at C0:86F6
+C0:86F4 ^Packed_Block0054  # ptrarg bank of the call at C0:86F6
+C0:8739 .loword(Map_ColoursDA+744)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8747 .loword(Map_ColoursDA+704)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8AD2 .loword(Title_FlightShort)  # ptrimm, trace.txt:5
+C0:8AE6 .loword(Title_FlightLong)  # ptr24 low word to C0:8AE6, used by [$0010]
+C0:8AED ^Title_FlightLong  # ptr24 bank byte of the pointer at C0:8AE6
+C0:8B4D .loword(Map_ColoursDA+872)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8B5B .loword(Map_ColoursDA+872)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8B69 .loword(Map_ColoursDA+904)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8B77 .loword(Map_ColoursDA+936)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8B85 .loword(Map_ColoursDA+968)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8B93 .loword(Map_ColoursDA+1000)  # xptr X holds the address, used as the index of C9:CF0B
+C0:8BD0 .loword(Packed_Block0039)  # ptrarg Y of the call at C0:8BD5
+C0:8BD3 ^Packed_Block0039  # ptrarg bank of the call at C0:8BD5
+C0:8C42 .loword(Packed_Block0072)  # ptrarg Y of the call at C0:8C47
+C0:8C45 ^Packed_Block0072  # ptrarg bank of the call at C0:8C47
+C0:8C7A .loword(Packed_Block0078)  # ptrarg Y of the call at C0:8C7F
+C0:8C7D ^Packed_Block0078  # ptrarg bank of the call at C0:8C7F
+C0:8CB2 .loword(Packed_Block0082)  # ptrarg Y of the call at C0:8CB7
+C0:8CB5 ^Packed_Block0082  # ptrarg bank of the call at C0:8CB7
+C0:8CEA .loword(Packed_Block0047)  # ptrarg Y of the call at C0:8CEF
+C0:8CED ^Packed_Block0047  # ptrarg bank of the call at C0:8CEF
+C0:8CFC .loword(Packed_Block0038)  # ptrarg Y of the call at C0:8D01
+C0:8CFF ^Packed_Block0038  # ptrarg bank of the call at C0:8D01
+C0:8D79 .loword(Title_HazeMode)  # ptr24 low word to C0:8D79, used by [$4322]
+C0:8D7F ^Title_HazeMode  # ptr24 bank byte of the pointer at C0:8D79
+C0:8D8C .loword(Title_Haze)  # ptr24 low word to C0:8D8C, used by [$4312]
+C0:8D92 ^Title_Haze  # ptr24 bank byte of the pointer at C0:8D8C
+C0:8F30 .loword(Title_FlightLong)  # ptrimm, seeds.txt:273
+C0:98DC .loword(Title_FlightLong)  # ptrimm, seeds.txt:274
+C0:C00E .loword(Title_ZeroByte)  # ptr24 low word to C0:C00E, used by [$4302]
+C0:C014 ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C00E
+C0:C0DB .loword(Title_ZeroByte)  # ptr24 low word to C0:C0DB, used by [$4302]
+C0:C0E1 ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C0DB
+C0:C1F4 .loword(Title_ZeroByte)  # ptr24 low word to C0:C1F4, used by [$4302]
+C0:C1FA ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C1F4
+C0:C229 .loword(Title_ZeroByte)  # ptr24 low word to C0:C229, used by [$4302]
+C0:C22F ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C229
+C0:C254 .loword(Title_ZeroByte)  # ptr24 low word to C0:C254, used by [$4302]
+C0:C25A ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C254
+C0:C3C7 .loword(Title_TestTableA)  # ptr24 low word to C0:C3C7, used by [$4312]
+C0:C3CD .loword(Title_TestTableB)  # ptrimm, seeds.txt:281
+C0:C3D3 .loword(Title_TestTableC)  # ptrimm, seeds.txt:282
+C0:C3D9 .loword(Title_TestTableD)  # ptrimm, seeds.txt:283
+C0:C3DF ^Title_TestTableA  # ptr24 bank byte of the pointer at C0:C3C7
+C0:C43B .loword(Packed_Block0061)  # ptrarg Y of the call at C0:C440
+C0:C43E ^Packed_Block0061  # ptrarg bank of the call at C0:C440
+C0:C470 .loword(Map_ColoursDA+32)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C5CB .loword(Packed_Block0061)  # ptrarg Y of the call at C0:C5D0
+C0:C5CE ^Packed_Block0061  # ptrarg bank of the call at C0:C5D0
+C0:C5DD .loword(Packed_Block0077)  # ptrarg Y of the call at C0:C5E2
+C0:C5E0 ^Packed_Block0077  # ptrarg bank of the call at C0:C5E2
+C0:C632 .loword(Packed_Block0303)  # ptrarg Y of the call at C0:C637
+C0:C635 ^Packed_Block0303  # ptrarg bank of the call at C0:C637
+C0:C662 .loword(Map_ColoursDA)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C670 .loword(Map_ColoursDA+32)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C67E .loword(Map_ColoursDA+24)  # xptr X holds the address, used as the index of C9:CF0B
+C0:C68C .loword(Map_ColoursDA+1032)  # xptr X holds the address, used as the index of C9:CF0B
+C0:E1CE .loword(SoundTest_Powers)  # xptr Y holds the address, used as the index of C0:E1DF
+C0:F0FB .loword(Sound_DriverPacked)  # ptrarg Y of the call at C0:F100
+C0:F0FE ^Sound_DriverPacked  # ptrarg bank of the call at C0:F100

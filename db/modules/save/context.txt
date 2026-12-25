@@ -1,0 +1,3 @@
+C0:E28C-C0:F01A scope=menu,battle
+# X is the address of a member.
+C0:E4FD-C0:E529 X=Fighter:member

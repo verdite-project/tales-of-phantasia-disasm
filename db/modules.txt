@@ -5,9 +5,20 @@ C0:0508-C0:1C68  sound  sound/stream.s
 C0:1C68-C0:1F54  sound  sound/script.s
 C0:1F54-C0:283D  sound  sound/command.s
 C0:283D-C0:458E  sound  sound/tables.s
-C0:458E-C1:0000  unsorted  unsorted/bank_c0.s
+C0:458E-C0:7915  unsorted  unsorted/bank_c0.s
+C0:7915-C0:A309  title  title/title.s
+C0:A309-C0:BF72  unsorted  unsorted/bank_c0_a309.s
+C0:BF72-C0:C4FF  title  title/start.s
+C0:C4FF-C0:E28C  title  title/sound_test.s
+C0:E28C-C0:F01A  save  save/slots.s
+C0:F01A-C1:0000  title  title/old_start.s
 C1:0000-C2:0000  unsorted  unsorted/bank_c1.s
-C2:0000-C3:0000  unsorted  unsorted/bank_c2.s
+C2:0000-C2:15E8  unsorted  unsorted/bank_c2.s
+C2:15E8-C2:68FE  menu  menu/buttons.s
+C2:68FE-C2:B54B  menu  menu/pages.s
+C2:B54B-C2:B6E2  unsorted  unsorted/bank_c2_b54b.s
+C2:B6E2-C2:F2A8  menu  menu/steps.s
+C2:F2A8-C3:0000  unsorted  unsorted/bank_c2_f2a8.s
 C3:0000-C4:0000  unsorted  unsorted/bank_c3.s
 C4:0000-C4:0D76  unsorted  unsorted/bank_c4.s
 C4:0D76-C4:0E88  map  map/zones.s
@@ -38,7 +49,9 @@ C6:A765-C6:A864  unsorted  unsorted/bank_c6_a765.s
 C6:A864-C6:ACAD  map  map/nmi.s
 C6:ACAD-C6:CC4F  unsorted  unsorted/bank_c6_acad.s
 C6:CC4F-C6:DDF4  map  map/ground.s
-C6:DDF4-C7:0000  unsorted  unsorted/bank_c6_ddf4.s
+C6:DDF4-C6:E91B  unsorted  unsorted/bank_c6_ddf4.s
+C6:E91B-C6:FCD7  menu  menu/use.s
+C6:FCD7-C7:0000  unsorted  unsorted/bank_c6_fcd7.s
 C7:0000-C7:F4CF  unsorted  unsorted/bank_c7.s
 C7:F4CF-C7:F724  packing  packing/unpack.s
 C7:F724-C8:0000  unsorted  unsorted/bank_c7_f724.s
@@ -153,3 +166,4 @@ FF:42D1-100:0000  unsorted  unsorted/bank_ff.s
 # game unpacks it to 7F:0000, where many other things are at other times; its place here is an address that nothing on the cartridge has.
 60:0000-60:B800  packing  packing/map_directory.s  image=mapdirectory
 extra packing map_directory/data.txt
+extra menu battle_records/structs.txt

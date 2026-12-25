@@ -2,9 +2,6 @@
 # Words/longs inside data or codec ranges that the generator writes as label references.
 C1:CED8 +$9 ptr24  # loaded at C1:CCB9/C1:CCC2 as address and bank
 C1:EB3E +$102 ptr24  # ptrfield, trace.txt:28
-C2:8D57 +$18 ptr24  # loaded at C2:8CBD/C2:8CC9 as address and bank
-C2:8D57 +$18 ptr24  # ptrfield, trace.txt:29
-C2:BF0F +$F ptr24  # loaded at C2:BE14/C2:BE1C as address and bank
 C6:5CD7 +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
 C6:5CDA +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270
 C6:5CDD +$2 ptr16 bank=C6  # ptrfield, seeds.txt:270

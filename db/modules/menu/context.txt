@@ -1,0 +1,180 @@
+# Names that hold in the menu only, and names of the battle that the menu uses.
+C2:15E8-C2:B54B scope=menu,battle
+C2:B6E2-C2:F2A8 scope=menu,battle
+C6:E91B-C6:FCD7 scope=menu,battle
+# X and Y: the object of the menu with the view of the page, a member of the party, or ptr: the address of something else.
+C2:1CA6-C2:1CA9 X=MenuObject:party
+C2:1CB7-C2:1E2A X=MenuObject:items
+C2:1EFD-C2:1F95 X=MenuObject:items Y=Fighter:member
+C2:2001-C2:2050 X=MenuObject:items
+C2:2053-C2:2132 X=MenuObject:skills Y=Fighter:member
+C2:215D-C2:2172 Y=Fighter:member
+C2:21AD-C2:2216 X=MenuObject:skills
+C2:2234-C2:2250 X=MenuObject:items
+C2:229F-C2:22CA X=MenuObject:items Y=Fighter:member
+C2:2320-C2:237D X=MenuObject:skills
+C2:2386-C2:25A9 X=MenuObject:items
+C2:25B1-C2:28F7 X=MenuObject:items Y=Fighter:member
+C2:2945-C2:2952 X=Fighter:member
+C2:2A14-C2:2A1F X=MenuObject:items
+C2:2A8F-C2:2AB4 X=MenuObject:status
+C2:2AB9-C2:38F4 X=MenuObject:shop
+C2:390C-C2:3ADD X=MenuObject:items
+C2:3B62-C2:3B6C X=MenuObject:skills
+C2:3B72-C2:3B7C X=MenuObject:settings
+C2:3B81-C2:3E1D X=MenuObject:skills
+C2:3F06-C2:3F3A X=MenuObject:skills Y=Fighter:member
+C2:3F48-C2:3F9C X=MenuObject:skills
+C2:3FA1-C2:4022 X=MenuObject:skills Y=Fighter:member
+C2:4027-C2:407C X=MenuObject:skills
+C2:40D0-C2:40D9 X=Fighter:member
+C2:42A9-C2:433D X=MenuObject:skills
+C2:4343-C2:4346 X=MenuObject:name
+C2:435D-C2:4360 X=MenuObject:status
+C2:4375-C2:4378 X=MenuObject:name
+C2:4385-C2:4458 X=MenuObject:skills Y=Fighter:member
+C2:4469-C2:44FF X=MenuObject:settings
+C2:4665-C2:470C X=MenuObject:name
+C2:4718-C2:471B X=Fighter:member
+C2:4747-C2:4E01 X=MenuObject:name
+C2:4E95-C2:4F10 X=MenuObject:party Y=Fighter:member
+C2:4FC2-C2:51CC X=MenuObject:party
+C2:51D6-C2:5213 X=MenuObject:settings
+C2:5220-C2:5442 X=MenuObject:save
+C2:5454-C2:549E X=MenuObject:strategy
+C2:54A8-C2:559E X=MenuObject:strategy Y=Fighter:member
+C2:55A2-C2:55D9 X=MenuObject:strategy
+C2:55DE-C2:569E X=MenuObject:settings Y=MenuObject:settings
+C2:56FF-C2:590A X=MenuObject:settings
+C2:5945-C2:59BF Y=MenuObject:party
+C2:59D5-C2:5A06 X=MenuObject:party Y=MenuObject:party
+C2:5A13-C2:5A84 X=Fighter:member Y=MenuObject:party
+C2:5AA5-C2:5ADB X=MenuObject:party Y=MenuObject:party
+C2:5AE8-C2:5B5C X=Fighter:member Y=MenuObject:party
+C2:5B98-C2:5BE7 X=MenuObject:party
+C2:5C0D-C2:5C15 X=Fighter:member
+C2:5C93-C2:5CB9 X=MenuObject:party Y=Fighter:member
+C2:5CC6-C2:5CC9 X=MenuObject:party
+C2:5CF2-C2:5CFA X=Fighter:member
+C2:5D7D-C2:5E00 X=MenuObject:party Y=Fighter:member
+C2:5E07-C2:5E0A X=MenuObject:shop
+C2:5E21-C2:5E3B X=MenuObject:equipment
+C2:5E43-C2:5E4D X=MenuObject:settings
+C2:5E55-C2:5E5F X=MenuObject:items
+C2:5E67-C2:5E71 X=MenuObject:strategy
+C2:5E79-C2:5E81 X=MenuObject:skills
+C2:5E89-C2:5E93 X=MenuObject:party
+C2:5E9B-C2:5EA5 X=MenuObject:status
+C2:5EAD-C2:5EB7 X=MenuObject:save
+C2:5F30-C2:5F99 X=MenuObject:items
+C2:5F9F-C2:6006 X=MenuObject:main
+C2:6018-C2:6026 X=MenuObject
+C2:602A-C2:6079 X=MenuObject:main
+C2:607D-C2:60BD X=MenuObject Y=Fighter:member
+C2:60E5-C2:61DA X=MenuObject:equipment Y=Fighter:member
+C2:628C-C2:6505 X=MenuObject:equipment
+C2:6511-C2:65CD X=Fighter:member
+C2:65D3-C2:6605 X=MenuObject:equipment
+C2:660E-C2:6676 X=Fighter:member
+C2:667B-C2:6684 X=MenuObject:equipment
+C2:6692-C2:669A X=Fighter:member
+C2:66A2-C2:66AB X=MenuObject:equipment
+C2:66B9-C2:66C9 X=Fighter:member
+C2:66CB-C2:66ED X=MenuObject:equipment
+C2:66FC-C2:68E3 X=MenuObject:items
+C2:68EC-C2:68FA X=MenuObject:shop
+C2:720C-C2:7214 X=Fighter:member
+C2:7417-C2:7434 X=Fighter:member Y=MapObject
+C2:7466-C2:747A X=MapObject
+C2:7680-C2:7706 X=ptr
+C2:77BD-C2:78DB X=Fighter:member
+C2:7BDC-C2:7C3B X=ptr
+C2:82E9-C2:8348 X=ptr
+C2:83F8-C2:849C X=Fighter:member
+C2:8BD0-C2:8C08 X=ptr
+C2:8C4A-C2:8C82 X=ptr
+C2:8D85-C2:916E X=Fighter:member Y=ptr
+C2:9311-C2:93DE X=Fighter:member
+C2:9486-C2:9520 X=ptr
+C2:9548-C2:95CE X=ptr
+C2:9968-C2:9980 X=ptr
+C2:9ECD-C2:9F53 X=ptr
+C2:A147-C2:A157 X=ptr
+C2:A196-C2:A1A6 X=ptr
+C2:A200-C2:A246 X=ptr
+C2:A2A4-C2:A2D8 X=ptr
+C2:A776-C2:A7F6 X=ptr
+C2:AA99-C2:AAD1 X=ptr
+C2:AE59-C2:AEA3 X=ptr
+C2:AF02-C2:B1C8 Y=Fighter:member
+C2:B364-C2:B3D3 X=ptr
+C2:B726-C2:B777 X=MenuObject
+C2:B8B1-C2:B8BD X=Fighter:member
+C2:BA0D-C2:BA4B X=MenuObject
+C2:BA56-C2:BA8B Y=MenuObject
+C2:BA96-C2:BC1F X=MenuObject Y=MenuObject
+C2:BC56-C2:BC8F X=MenuObject:main
+C2:BCA3-C2:BCA6 X=Fighter:member
+C2:BCAF-C2:BCB7 X=MenuObject:main Y=MenuObject:main
+C2:BCB8-C2:BD36 X=Fighter:member Y=MenuObject:main
+C2:BD4F-C2:BEC1 X=MenuObject:items
+C2:BF2D-C2:C7EB X=MenuObject:items Y=Fighter:member
+C2:C8A1-C2:C931 X=MenuObject:items
+C2:CBA5-C2:CC44 X=ptr Y=ptr
+C2:CC5F-C2:CC62 X=MenuObject:items
+C2:CC76-C2:CC8A X=Fighter:member
+C2:CC8D-C2:CC95 X=MenuObject:items Y=MenuObject:items
+C2:CC96-C2:CD14 X=Fighter:member Y=MenuObject:items
+C2:CDE3-C2:CE75 X=MenuObject:equipment
+C2:CE80-C2:CE8C X=Fighter:member Y=MenuObject:equipment
+C2:CE9F-C2:CFA1 X=MenuObject:equipment Y=Fighter:member
+C2:CFF7-C2:D039 X=MenuObject:equipment
+C2:D052-C2:D189 X=Fighter:member Y=Fighter:member
+C2:D1B1-C2:D298 X=MenuObject:status
+C2:D2A3-C2:D2B8 X=Fighter:member
+C2:D318-C2:D323 X=MenuObject:status
+C2:D330-C2:D34C X=MenuObject:party
+C2:D35C-C2:D36F X=Fighter:member
+C2:D373-C2:D3A7 X=MenuObject:party Y=MenuObject:party
+C2:D3A9-C2:D3F5 X=Fighter:member
+C2:D3FD-C2:D489 X=MenuObject:party Y=MenuObject:party
+C2:D497-C2:D4A4 X=Fighter:member
+C2:D4AF-C2:D60C X=MenuObject:party Y=MenuObject:party
+C2:D617-C2:D6FE X=MenuObject:party Y=Fighter:member
+C2:D73D-C2:D8DA X=MenuObject:settings Y=MenuObject:settings
+C2:D907-C2:D917 X=MenuObject:strategy
+C2:D92C-C2:D939 X=Fighter:member
+C2:D93D-C2:D971 X=MenuObject:strategy Y=MenuObject:party
+C2:D973-C2:D97C X=Fighter:member
+C2:DA14-C2:DAAD X=MenuObject:save Y=MenuObject:save
+C2:DBBF-C2:DC68 X=MenuObject:name
+C2:DC84-C2:DDCB X=MenuObject:skills
+C2:DDD6-C2:DDF1 X=Fighter:member
+C2:DDF3-C2:E12E X=MenuObject:skills Y=Fighter:member
+C2:E266-C2:E66C X=MenuObject:shop Y=Fighter:member
+C2:E709-C2:E786 Y=Fighter:member
+C2:EBC1-C2:EBC4 X=MenuObject:equipment
+C2:EBF3-C2:EC55 Y=Fighter:member
+C2:EC88-C2:ED03 X=Fighter:member
+C2:ED1E-C2:EE0E X=MenuObject:equipment
+C2:EE61-C2:EE64 X=Fighter:member
+C2:EE80-C2:EF53 X=MenuObject:status Y=Fighter:member
+C2:EF61-C2:EF69 X=ptr
+C2:EF6D-C2:F1CA X=MenuObject:equipment
+C2:F1D5-C2:F1D8 X=Fighter:member
+C2:F1ED-C2:F21C X=MenuObject:equipment
+C2:F22D-C2:F275 X=MenuObject:items
+C6:E940-C6:E951 X=MenuObject:items
+C6:E971-C6:E974 X=MenuObject:skills
+C6:E97E-C6:EBC4 X=MenuObject:items
+C6:EC07-C6:ECBB X=Fighter:member
+C6:ECC1-C6:ECC4 X=MenuObject:items
+C6:ED06-C6:F345 X=Fighter:member
+C6:F37B-C6:F3AB X=MenuObject:items
+C6:F3C5-C6:F476 X=Fighter:member
+C6:F48D-C6:F79F X=MenuObject:items
+C6:F8A6-C6:F992 X=MenuObject:skills
+C6:F999-C6:FAD4 X=Fighter:member Y=Fighter:member
+C6:FAEF-C6:FB3F X=Fighter:member
+C6:FB58-C6:FBC5 Y=Fighter:member
+C6:FBEE-C6:FCBD X=Fighter:member Y=Fighter:member
