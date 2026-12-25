@@ -145,3 +145,9 @@ C6:F891  table  data_C6F891
 C0:E249  raw    SoundTest_PowersLong
 C2:83B3  raw    Menu_EquipScroll
 C2:D8EA  raw    Menu_UnusedPlaces
+# module figure: the pose routine of a figure that no monster has (docs/figure.md), and tiles that no list of sprites names
+C9:BE13  code   Figure_PoseUnused
+DE:FCB4  codec  Gfx_FightersDEFCB4
+
+# module effect: 12 bytes behind the last picture out of tiles (docs/effect.md)
+C5:FFF4  raw    Effect_UnusedTail
