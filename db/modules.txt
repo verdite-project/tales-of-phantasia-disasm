@@ -120,7 +120,9 @@ EB:0000-EC:0000  unsorted  unsorted/bank_eb.s
 EC:0000-ED:0000  unsorted  unsorted/bank_ec.s
 ED:0000-EE:0000  unsorted  unsorted/bank_ed.s
 EE:0000-EF:0000  unsorted  unsorted/bank_ee.s
-EF:0000-EF:7000  unsorted  unsorted/bank_ef.s
+EF:0000-EF:360C  unsorted  unsorted/bank_ef.s
+EF:360C-EF:370A  scene  scene/lantern.s
+EF:370A-EF:7000  unsorted  unsorted/bank_ef_370a.s
 EF:7000-EF:F004  text  text/numbered.s
 EF:F004-F0:0000  unsorted  unsorted/bank_ef_f004.s
 F0:0000-F1:0000  unsorted  unsorted/bank_f0.s

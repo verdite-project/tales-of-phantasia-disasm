@@ -1,0 +1,656 @@
+struct DoorObject size=$50 include=MapObject
+  $1D 1 state
+  $1E 1 phase
+  $21 1 zone
+  $22 1 wait
+end
+
+struct ShakeObject size=$50 include=MapObject
+  $1D 1 framesLeft
+  $1F 1 up
+end
+
+struct TimeStarObject size=$50 include=MapObject
+  $1D 2 state
+  $1F 2 radius
+  $21 2 angle
+  $23 2 turning
+end
+
+struct SparkObject size=$50 include=MapObject
+  $1F 2 speedX
+  $21 2 speedX2
+  $23 2 speedY
+  $25 2 speedY2
+  $27 2 sparkX
+  $29 2 sparkX2
+  $2B 2 sparkY
+  $2D 2 sparkY2
+  $2F 2 tile
+  $31 1 startX
+  $32 1 startY
+  $33 2 look
+end
+
+struct LightAtPlayerObject size=$50 include=MapObject
+  $1D 2 radius
+  $1F 2 state
+  $21 2 framesLeft
+  $23 2 height
+  $25 2 unused
+end
+
+struct ColoursRunFadeObject size=$50 include=MapObject
+  $1D 1 wait
+  $1E 1 pause
+  $1F 2 firstColour
+  $21 2 endColour
+end
+
+struct BackdropObject size=$50 include=MapObject
+  $1D 1 shift
+  $1F 2 map
+  $21 1 oldGroundY
+  $23 1 tableLost
+end
+
+struct RainObject size=$50 include=MapObject
+  $1D 2 map
+  $1F 2 framesToFull
+  $21 2 pauseMask
+  $23 2 thunderWait
+  $25 2 flashing
+end
+
+struct RainDropsObject size=$50 include=MapObject
+  $1D 1 dropX
+  $1E 1 dropY
+  $1F 1 dropFrames
+  $20 1 dropState
+end
+
+struct LightningObject size=$50 include=MapObject
+  $23 2 thunderWait
+  $25 2 flashing
+end
+
+struct RingsObject size=$50 include=MapObject
+  $1D 3 angles
+  $23 2 owner
+end
+
+struct ColoursCycleObject size=$50 include=MapObject
+  $1D 1 step
+end
+
+struct RisingSparksObject size=$50 include=MapObject
+  $1D 2 framesLeft
+end
+
+struct RisingSparkObject size=$50 include=MapObject
+  $1F 2 risen
+  $21 2 speed
+  $23 1 tile
+end
+
+struct PulsingLightObject size=$50 include=MapObject
+  $1D 2 radius
+  $1F 2 state
+  $21 1 framesLeft
+  $23 1 brightness
+end
+
+struct NightAtInnObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 framesLeft
+  $21 1 songWait
+  $23 1 song
+end
+
+struct LightGateObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 size
+  $21 1 framesLeft
+  $23 1 opening
+end
+
+struct FlashDotObject size=$50 include=MapObject
+  $1D 1 wait
+  $1E 1 pictureTile
+  $1F 2 pattern
+  $21 1 look
+  $23 1 tile
+end
+
+struct MagicSealObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 tint
+  $21 2 size
+  $23 2 angle
+  $33 2 cornersObject
+end
+
+struct BlinkObject size=$50 include=MapObject
+  $1D 2 framesLeft
+  $1F 2 firstColour
+  $21 2 endColour
+end
+
+struct PersonVanishesObject size=$50 include=MapObject
+  $1F 1 wait
+  $21 1 hiddenFrames
+  $23 1 stepWait
+  $25 1 hideWait
+end
+
+struct FogObject size=$50 include=MapObject
+  $1D 1 wait
+  $1E 1 colourSet
+  $21 1 phase
+  $23 1 oldThirdY
+  $25 1 coloursOnly
+end
+
+struct StoneSealObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 glowing
+  $20 1 wait
+  $21 1 framesLeft
+  $22 1 bursts
+  $23 1 ballYFraction
+  $24 1 ballY
+  $25 1 ballSize
+  $27 1 shakes
+end
+
+struct FlyingStonesObject size=$50 include=MapObject
+  $15 1 bounces
+  $16 1 bounces2
+  $1D 2 speedX
+  $1F 2 stoneX
+  $21 2 speedY
+  $23 2 stoneY
+  $25 2 stoneHeight
+  $27 2 rise
+end
+
+struct WorldBeginsObject size=$50 include=MapObject
+  $1D 1 framesLeft
+  $1F 1 tableWait
+end
+
+struct LightFallsObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 depth
+  $21 1 tint
+  $23 1 lastFrames
+  $2F 2 shape
+  $33 1 oldSubScreen
+end
+
+struct LightBurstsObject size=$50 include=MapObject
+  $1D 1 bursting
+  $1F 2 radius
+  $21 2 size
+  $23 1 tint
+  $25 1 framesLeft
+end
+
+struct ShrinkingLightObject size=$50 include=MapObject
+  $1D 2 radius
+  $1F 1 tint
+end
+
+struct CartObject size=$50 include=MapObject
+  $1D 1 from
+  $1E 1 step
+  $1F 1 to
+  $20 1 withPlayer
+  $21 2 path
+  $23 1 wait
+  $25 1 picturesLost
+  $39 2 goalX
+  $3B 2 goalY
+end
+
+struct HeatWavesObject size=$50 include=MapObject
+  $1D 1 phase
+  $1E 1 half
+  $1F 1 oldThirdY
+end
+
+struct CompassObject size=$50 include=MapObject
+  $14 1 direction
+end
+
+struct SparksAboveObject size=$50 include=MapObject
+  $1D 2 framesLeft
+end
+
+struct QuakeObject size=$50 include=MapObject
+  $1D 1 phase
+  $1E 1 strength
+  $1F 1 state
+  $20 1 rounds
+end
+
+struct ShipSwaysObject size=$50 include=MapObject
+  $1D 1 phase
+end
+
+struct ShipFlightObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 zoom
+  $21 2 turn
+  $23 2 radius
+end
+
+struct CaptionTitleObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 edgeFraction
+  $20 1 edge
+end
+
+struct LastFlightObject size=$50 include=MapObject
+  $1D 2 zoom
+  $1F 1 tint
+  $20 1 state
+  $21 2 unused
+  $23 2 bandY
+end
+
+struct LanternObject size=$50 include=MapObject
+  $1D 1 registersLost
+  $1F 1 half
+end
+
+struct FanfareObject size=$50 include=MapObject
+  $1D 2 framesLeft
+end
+
+struct UnderWaterObject size=$50 include=MapObject
+  $1D 1 wait
+  $21 1 phase
+  $23 1 oldGroundY
+end
+
+struct FallingLeafObject size=$50 include=MapObject
+  $1D 2 speed
+  $1F 2 height
+  $21 1 swing
+  $23 2 look
+end
+
+struct CircleObject size=$50 include=MapObject
+  $1D 2 radius
+  $1F 1 opens
+end
+
+struct ColoursFlowObject size=$50 include=MapObject
+  $1D 2 firstColour
+  $1F 2 fadeSpeed
+  $21 1 wait
+  $22 1 pause
+end
+
+struct BoltsObject size=$50 include=MapObject
+  $1D 1 wait
+  $1E 1 side
+  $1F 1 boltsLeft
+  $20 1 pause
+  $25 1 startX
+  $26 1 lengthX
+  $27 1 lengthY
+end
+
+struct WhiteOutObject size=$50 include=MapObject
+  $1D 2 sparkSpeed
+  $1F 1 state
+  $21 1 framesLeft
+end
+
+struct TurningSparkObject size=$50 include=MapObject
+  $1D 2 angle
+  $1F 2 distanceFraction
+  $20 1 distance
+  $21 2 speed
+end
+
+struct SealBurstsObject size=$50 include=MapObject
+  $1D 1 state
+  $1E 1 flame
+  $1F 1 framesLeft
+  $21 1 tint
+  $23 2 size
+  $25 2 turnsLeft
+end
+
+struct FloatingLightObject size=$50 include=MapObject
+  $1D 1 lightX
+  $1E 1 lightX2
+  $1F 1 lightY
+  $20 1 lightY2
+  $21 1 phase
+  $22 1 phase2
+  $23 1 picture
+  $24 1 picture2
+end
+
+struct StarFallsObject size=$50 include=MapObject
+  $1D 2 topX
+  $1F 2 footX
+  $21 1 state
+  $23 2 radius
+  $25 1 tint
+  $27 1 framesLeft
+end
+
+struct DyingShakeObject size=$50 include=MapObject
+  $1F 1 back
+  $21 1 strength
+end
+
+struct FloatingFiguresObject size=$50 include=MapObject
+  $1D 1 phase
+end
+
+struct LastStarObject size=$50 include=MapObject
+  $1D 1 frames
+  $1F 2 tile
+end
+
+struct FaceObject size=$50 include=MapObject
+  $1D 1 framesLeft
+end
+
+struct LightWalksObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 radius
+  $20 1 unused
+  $21 1 lightX
+  $23 1 lightY
+  $25 1 tint
+  $27 1 tint2
+end
+
+struct PlanetFallsObject size=$50 include=MapObject
+  $1D 2 zoom
+  $1F 1 angle
+  $21 1 soundWait
+end
+
+struct LightAwaitsObject size=$50 include=MapObject
+  $1D 1 closing
+  $1F 2 radius
+  $21 1 half
+end
+
+struct LightsAppearObject size=$50 include=MapObject
+  $1D 1 groupsLeft
+  $1F 1 wait
+  $21 2 light1
+  $23 2 light2
+  $25 2 light3
+  $27 2 light4
+  $29 2 light5
+  $2B 2 light6
+end
+
+struct StarOpensObject size=$50 include=MapObject
+  $1D 1 closing
+  $1F 1 size
+end
+
+struct LightGrowsObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 radius
+  $21 2 push
+  $23 2 height
+end
+
+struct LightBreathesObject size=$50 include=MapObject
+  $1D 1 state
+  $1E 1 fading
+  $1F 1 tint
+  $21 1 breathsLeft
+end
+
+struct LastPictureObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 hiddenLines
+  $21 2 framesLeft
+end
+
+struct WhiteFigureObject size=$50 include=MapObject
+  $1F 1 framesLeft
+end
+
+struct WhiteWaveObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 size
+  $21 1 phase
+  $23 1 framesLeft
+end
+
+struct LampsBlinkObject size=$50 include=MapObject
+  $1D 1 count
+  $1F 1 wait
+end
+
+struct SealRingObject size=$50 include=MapObject
+  $1F 1 framesLeft
+  $21 1 flame
+end
+
+struct LightChangesObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 framesLeft
+  $21 1 storm
+end
+
+struct TimeStormObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 framesLeft
+  $21 1 phase
+  $22 1 speed
+  $23 1 wait
+end
+
+struct HologramObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 1 framesLeft
+  $21 1 jumpWait
+  $22 1 half
+end
+
+struct ThroughTimeObject size=$50 include=MapObject
+  $1D 1 angle
+  $1F 2 zoom
+  $23 2 fall
+  $25 2 framesDown
+end
+
+struct BombsObject size=$50 include=MapObject
+  $1D 1 wait
+end
+
+struct BombObject size=$50 include=MapObject
+  $1D 2 speedX
+  $1F 2 bombX
+  $21 2 side
+  $23 2 pushX
+  $25 2 height
+  $27 2 bombY
+end
+
+struct BlastObject size=$50 include=MapObject
+  $1D 1 radius
+  $1F 1 tint
+end
+
+struct PoisonAirObject size=$50 include=MapObject
+  $1D 1 wait
+end
+
+struct CreatureObject size=$50 include=MapObject
+  $1D 1 state
+  $1E 1 phase
+  $1F 1 radius
+  $21 2 framesLeft
+end
+
+struct CreatureBoltObject size=$50 include=MapObject
+  $1D 1 bolt
+  $1F 1 framesLeft
+end
+
+struct BallRisesObject size=$50 include=MapObject
+  $1D 1 rising
+  $1E 1 tint
+  $1F 1 radius
+  $21 1 framesLeft
+  $23 2 speed
+  $25 2 height
+  $27 2 radiusShrinking
+end
+
+struct BallFallsObject size=$50 include=MapObject
+  $1D 1 landed
+  $1F 1 radius
+  $21 1 ballY
+  $23 1 oldMapFlags
+end
+
+struct LampFlickersObject size=$50 include=MapObject
+  $1D 2 pause
+  $1F 1 wait
+  $21 1 palette
+end
+
+struct BallLeavesObject size=$50 include=MapObject
+  $1D 1 rising
+  $1F 1 radius
+  $21 1 ballY
+  $23 1 oldMapFlags
+end
+
+struct SparksGatherObject size=$50 include=MapObject
+  $1D 2 sparkX
+  $1F 2 sparkY
+  $21 2 sparkSpeedX
+  $23 2 sparkSpeedY
+  $25 2 sparkX2
+  $27 2 sparkY2
+  $29 2 sparkSpeedX2
+  $2B 2 sparkSpeedY2
+  $2D 2 sparkX3
+  $2F 2 sparkY3
+  $31 2 sparkSpeedX3
+  $33 2 sparkSpeedY3
+  $35 2 sparkX4
+  $37 2 sparkY4
+  $39 2 sparkSpeedX4
+  $3B 2 sparkSpeedY4
+  $3D 2 goal
+  $3F 2 goal2
+  $41 2 goal3
+  $43 2 goal4
+  $45 1 gathering
+end
+
+struct ThirdByStepsObject size=$50 include=MapObject
+  $1D 1 step
+end
+
+struct LightWithinObject size=$50 include=MapObject
+  $1F 1 radius
+  $21 1 wait
+  $22 1 coloured
+end
+
+struct PictureBreaksObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 framesLeft
+  $21 2 height
+  $23 2 speed
+end
+
+struct ColourBarsObject size=$50 include=MapObject
+  $1D 2 half
+end
+
+struct PictureOpensObject size=$50 include=MapObject
+  $1D 1 linesLeft
+end
+
+struct LeafInWindObject size=$50 include=MapObject
+  $1D 2 tile
+  $1F 1 swing
+  $21 2 speed
+end
+
+struct LightLinesObject size=$50 include=MapObject
+  $21 2 width
+  $23 1 shrinking
+end
+
+struct ThingDissolvesObject size=$50 include=MapObject
+  $1D 1 step
+end
+
+struct SparksRiseObject size=$50 include=MapObject
+  $23 2 framesLeft
+end
+
+struct SpiralSparkObject size=$50 include=MapObject
+  $1D 2 speed
+  $1F 1 angle
+end
+
+struct BeamDarknessObject size=$50 include=MapObject
+  $1D 1 state
+  $1F 2 beamX
+  $21 2 beamX2
+  $23 1 tint
+  $25 1 framesLeft
+end
+
+struct BeamSparksObject size=$50 include=MapObject
+  $1D 1 framesLeft
+  $1F 2 sparkX
+  $21 2 sparkY
+  $23 2 speedX
+  $25 2 speedY
+end
+
+struct ExplosionsObject size=$50 include=MapObject
+  $1D 2 nextRecord
+end
+
+struct ExplosionObject size=$50 include=MapObject
+  $1D 1 picture
+  $1E 1 wait
+end
+
+struct FireFlickersObject size=$50 include=MapObject
+  $1F 1 wait
+end
+
+struct OrbRingObject size=$50 include=MapObject
+  $1D 1 state
+  $1E 1 angle
+  $1F 1 radius
+  $21 1 boltSprites
+  $23 2 bolt
+  $25 2 boltPlace
+end
+
+struct LavaTurnsObject size=$50 include=MapObject
+  $1D 1 wait
+end
+
+struct FrontJoltsObject size=$50 include=MapObject
+  $1D 1 wait
+  $1E 1 step
+end
+
