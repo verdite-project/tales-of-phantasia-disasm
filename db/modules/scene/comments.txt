@@ -665,7 +665,10 @@ C4:E12F head $00-$01 and in what it calls more of the direct page; keeps X, Y.
 C4:E177 head Scene 112. Two clouds of 64 sparks burst; with r4 = 1 each flies to its place in a figure (SparksGather_Places),
 C4:E177 head r4 = 2 ends them. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $10-$11,
 C4:E177 head $20-$23 and in what it calls more of the direct page.
-C4:E2A5 head Kind $7C, four sparks. Called with jsl. Needs 16-bit index. Clobbers A, Y, DB, $00, $02-$03; keeps X.
+C4:E2A5 head Kind $7C, four sparks. While r4 (scriptR+6) is 0 they fly on and gravity pulls them down; then each
+C4:E2A5 head goes in a straight line to its goal, for 256 frames, since the way in pixels is its speed in 1/256 pixels a
+C4:E2A5 head frame, and waits there; r4 = 2 ends them. Two of the four are drawn in each frame, by turns. Called with jsl.
+C4:E2A5 head Needs 16-bit index. Clobbers A, Y, DB, $00, $02-$03; keeps X.
 C4:E415 head Place of each of the 64 sparks in the figure, x and y, less $74 and $50.
 C4:E495 head Scene 114. The third layer takes four sets of colours, one with each change of r4 (0, 1, 2, other), with a flash
 C4:E495 head and thunder each time. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $00-$01, $DA
