@@ -23,3 +23,7 @@ overlay 73:0000 script46 E9:A77D
 # Unused space behind the last block of the scripts. The table E8:0000 and the lists of the blocks name nothing in it, and no instruction does. In every other 128
 # bytes more bits are set, as in a chip that was never written.
 filler EC:C031-EC:D000
+
+# `place_chest` gives C6:00DC the routine that sets the chest up, in $88; it goes there with `jmp ($88)` in bank C6, 16-bit A and X (C6:01D1). The jobs `events_*` run it.
+seed C6:0A16 m16 x16 t1
+ptrimm C4:1D65 bank=C6
