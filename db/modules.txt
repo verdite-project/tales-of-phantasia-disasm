@@ -30,7 +30,7 @@ C2:B54B-C2:B6E2  text  text/menu.s
 C2:B6E2-C2:F2A8  menu  menu/steps.s
 C2:F2A8-C3:0000  unsorted  unsorted/bank_c2_f2a8.s
 C3:0000-C3:ABE2  figure  figure/members.s
-C3:ABE2-C3:E3A7  unsorted  unsorted/bank_c3.s
+C3:ABE2-C3:E3A7  backdrop  backdrop/backdrop.s
 C3:E3A7-C4:0000  system  system/numbers.s
 C4:0000-C4:0D76  script  script/interpreter.s
 C4:0D76-C4:0E88  map  map/zones.s

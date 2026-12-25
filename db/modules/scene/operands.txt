@@ -17,9 +17,6 @@ C4:4815 .loword(sceneBuffer)
 C4:48B0 .loword(sceneBuffer)
 C4:48C9 .loword(windowTables)
 C4:5126 .loword(shownColours+34)
-C4:5396 .loword(members)
-C4:53CE .loword(members+1536)
-C4:5403 .loword(mapObjects+80)
 C4:55A5 .loword(mapObjects+80)
 C4:55F3 .loword(songBuffer)
 C4:56EB .loword(windowTables)
@@ -234,8 +231,6 @@ C4:50CE KIND_COLOURS_CYCLE
 C4:519B KIND_RISING_SPARKS
 C4:51F5 KIND_RISING_SPARK
 C4:5285 KIND_PULSING_LIGHT
-C4:541A KIND_NIGHT_AT_INN
-C4:5437 KIND_COLOURS_FADE
 C4:55A8 KIND_LIGHT_GATE
 C4:5944 KIND_FLASH_DOT
 C4:59A8 KIND_COLOURS_FADE

@@ -2,7 +2,6 @@
 
 # The way into the game
 7E:03C5 1 battleKeepsSong      note=1: a battle does not start its own song
-7E:08A7 1 showedBattle         in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 
 # Names that fly by
 7E:0700 2 flyerY              in=C0:7915-C0:A309,C0:BF72-C0:C4FF

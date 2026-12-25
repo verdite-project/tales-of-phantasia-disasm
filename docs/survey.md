@@ -32,7 +32,7 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 | C0 | 44,946 | 268 | `0000` NMI, `0166` IRQ, which is the clock of the game, `0508-283C` sound, members of the party in battles, `7915` title and opening, `A309-B0F9` shapes in the windows, `BF73` start after reset, saves |
 | C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FD44` the objects of maps and scenes, `FDE8` a new one, their 151 kinds (`FE12`) |
 | C2 | 55,796 | 1,877 | `0000-1105` list of the sprites, pictures of objects; menus, 86 states with 10 routines each (`15E8`) |
-| C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `AE31` on: pictures behind the battles; `E3A7` on: angles, products, divisions, chance |
+| C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `ABE2` on: beginning and end of a battle, the 45 backgrounds ([backdrop.md](backdrop.md)); `E3A7` on: angles, products, divisions, chance |
 | C4 | 58,254 | 1,002 | `0000-3DB9` commands of the map scripts; `3DBA` on: the 142 scenes in code (`9A4D`) |
 | C5 | 52,249 | 834 | effects of the battles: tables for windows, colours and shifts, line by line |
 | C6 | 60,504 | 892 | maps: loading, persons, moving tiles; `E000` on: behaviour of the persons |
@@ -91,7 +91,7 @@ the first control) through an address taken from other data.
 | C2:8A29-8B48 | texts of a menu as `C8:EDF0` writes them, in front their addresses | C2:8931 |
 | C2:E8BE-EB04 | the number of a picture for each thing: up to $18F at `E9B1`, from $190 on at `EAF0`. No code names `E8BE-E9B0` | C2:BEC8 |
 | C3:0400-206D, 2366, 26F8, 29CF, 2BEA, 30FF-ABE1 | lists of pictures for figures: words with the start of each list, then the steps, read by C3:0000 | C3:0068 ... C3:3099 |
-| C3:B1E1-B32F | an address for each picture behind a battle, and blocks of $1A and $24 bytes that are copied as a whole | C3:B186, C3:BBCD |
+| C3:B1E1-B32F | an address for each background of a battle, and tables for the rows of the third layer | C3:B186, C3:BBCD |
 | C3:E84B-EB78 | tangents (`E881`), cosine and sine for 36 and for 144 directions. Nothing reads `E84B-E880` | C3:E432, C3:E484 |
 | C4:2D71-38BC | tables of the commands, then bits (`305E`) and curves | C4:0899, C4:1D78 |
 | C4:7D0A-7E17 | places and lengths for the pictures of scenes | C4:7BA6 |

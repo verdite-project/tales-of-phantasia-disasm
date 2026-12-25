@@ -49,7 +49,7 @@ C2:9B84  code   Menu_GetButtonTile
 C2:B779  code   Menu_ShowYesNo
 C2:B838  code   Menu_HideYesNo
 C2:E7AF  code   Menu_ShowThing
-C3:B61A  code   sub_C3B61A
+C3:B61A  code   Unused_MapLowSwapped
 C3:E54C  code   Unused_MultiplyPpu
 C3:E670  code   Unused_SquareRoot
 C3:E6F7  code   Unused_RandomSimple
@@ -155,3 +155,10 @@ DE:FCB4  codec  Gfx_FightersDEFCB4
 
 # module effect: 12 bytes behind the last picture out of tiles (docs/effect.md)
 C5:FFF4  raw    Effect_UnusedTail
+
+# module backdrop: heads of the tables for the third layer, which BattleText_MakeRows writes itself (docs/backdrop.md)
+C3:B23B  typed  BattleText_Rows
+C3:B264  typed  BattleText_RowsDown
+C3:B297  typed  BattleText_RowsUp
+C3:B2CA  typed  BattleText_RowsPage
+C3:B2FD  typed  BattleText_RowsLast

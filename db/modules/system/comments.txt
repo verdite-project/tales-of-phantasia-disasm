@@ -105,8 +105,8 @@ C0:AE51 head Writes a rectangle into a table of edges. In: X = table, $00 left, 
 C0:AE51 head outside is cut. Called with jsl. Needs 16-bit index. Clobbers A, $00-$05, $10-$11; keeps X, Y.
 C0:AEBC head Makes a list for Shape_Polygon: corners at equal distances on a circle. In: $00, $02 = middle, $04 = number of
 C0:AEBC head corners, $06 = radius, $08 = angle of the first in degrees, Y = where the list goes. Out: the first corner again
-C0:AEBC head behind the last. The circle is the table E0:6A62: cosine and sine of each degree as words. Called with jsl.
-C0:AEBC head Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27; keeps X.
+C0:AEBC head behind the last. The circle is the table E0:6A62: cosine and minus sine of each degree as words. Called with
+C0:AEBC head jsl. Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27; keeps X.
 C0:AF5B head The same on an ellipse. In: $00, $02 = middle, $04 = number of corners, $06 = half the width, $08 = half the
 C0:AF5B head height, $0A = angle, Y = list. Called with jsl. Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27;
 C0:AF5B head keeps X.

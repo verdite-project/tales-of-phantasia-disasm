@@ -1,0 +1,48 @@
+# RAM of the background, the windows and the copies of a battle (docs/backdrop.md)
+7E:00B3 2 largeTextBytes       in=C1:0000-C1:E221,C3:ABE2-C3:E3A7,C9:CEF2-C9:D974   note=large letters: how much of 7E:7969 is drawn and goes to VRAM $48A0
+7E:00B5 2 largeTextTile        in=C1:0000-C1:E221,C3:ABE2-C3:E3A7,C9:CEF2-C9:D974   note=the first tile of the line that is drawn
+7E:00B7 1 battleCopies         in=C0:458E-C0:7915,C1:0000-C1:E221,C3:ABE2-C3:E3A7   note=what Battle_Run sends in the next blank (docs/backdrop.md)
+7E:00B8 1 battleCopies2        in=C1:0000-C1:0B40,C3:ABE2-C3:E3A7,C5:0000-C6:0000   note=the same for spells: bit 0 colours of the windows, 1 and 2 tables of the channels 2 and 3, 3 colours $30 to $7F
+7E:0397 13 layerBands          scope=battle   note=HDMA channel 7: lines and which layers are seen in them
+7E:03A4 11 layerBandsWindow    scope=battle   note=the same with a window at the top
+7E:03AF 13 layerBandsTall      scope=battle   note=the same with a window of two rows
+7E:03CA 1 layer1Speed          scope=battle   note=pixels of 32 that the camera goes
+7E:03CB 1 layer2Speed          scope=battle
+7E:03CC 2 layer1Tiles          scope=battle   note=picture of the layer in bank 7F, 512 bytes for a column of 16 tiles
+7E:03CE 2 layer2Tiles          scope=battle
+7E:03D4 1 cameraWay            scope=battle   note=1 or $FF, the last way of the camera
+7E:03D5 2 layer1X              scope=battle
+7E:03D7 2 layer2X              scope=battle
+7E:03D9 1 layer1Column         scope=battle   note=not 0: a new column of tiles comes into the picture
+7E:03DA 1 layer2Column         scope=battle
+7E:03DB 1 layersWithColumns    scope=battle   note=bit 0 layer 1, bit 1 layer 2 gets its tiles column by column; else all are in the video memory
+7E:03DC 2 layer1Source         scope=battle   note=column of tiles in bank 7F
+7E:03DE 2 layer1Bytes          scope=battle
+7E:03E0 2 layer1Place          scope=battle   note=address in VRAM, in words
+7E:03E2 2 layer2Source         scope=battle
+7E:03E4 2 layer2Bytes          scope=battle
+7E:03E6 2 layer2Place          scope=battle
+7E:03E8 12 firstColumns        scope=battle   note=the same six for the first of the two pictures of a step
+7E:03F4 1 columnCopies         scope=battle   note=bits 0 and 1 the two layers, 2 and 3 the same for the first picture
+7E:03F5 1 bandsOn              scope=battle   note=not 0: the ground goes in bands (HDMA channel 1)
+7E:03F6 1 bandCount            scope=battle
+7E:03F7 64 bands               scope=battle   note=lines and speed of each band, two bytes
+7E:0437 64 bandShifts          scope=battle   note=a word for each band, added to its x
+7E:0477 160 bandTableNext      scope=battle   note=lines, x (word)
+7E:0517 160 bandTable          scope=battle   note=the one that is shown
+7E:05B7 1 backdropHeat         scope=battle   note=1: bandShifts trembles (the desert)
+7E:05B8 1 heatStep             scope=battle   note=0 to 35
+7E:05F5 1 listScroll           scope=battle   note=1 or $FF a list goes on by a row, $80 by a page, $FE; picks the end of battleRows
+7E:067A 2 battleRowsEnd        scope=battle   note=where the end goes in battleRows
+7E:067C 2 battleRowsLength     scope=battle   note=not 0: battleRowsNew is to be shown
+7E:0755 2 layerBandsShown      scope=battle   note=address of one of the three tables
+7E:08A7 1 battlePlaysItself    in=C0:7915-C0:A309,C1:0000-C1:0B40,C3:ABE2-C3:E3A7   note=not 0: buttons by chance, and the battle is won after 3,600 steps; nothing sets it
+7E:08A8 2 ownPlaySteps         scope=battle
+7E:08AA 2 ownPlayButtons       scope=battle
+7E:08AC 2 ownPlayNext          scope=battle
+7E:08AE 2 ownPlayWait          scope=battle
+7E:093A 1 heroRides            scope=battle   note=1 on the background $23: the hero sits on a winged horse
+7E:0947 $28B battleRows        scope=battle   note=HDMA channel 6: lines, x and y of the third layer
+7E:0BD2 $28A battleRowsNew     scope=battle
+7E:D3A0 $A0 backdropColours    scope=battle   note=the colours $30 to $7F as the background has set them, read back from CGRAM
+7E:D4E0 $A0 backdropColoursNow scope=battle   note=the same as spells change them

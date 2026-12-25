@@ -55,6 +55,7 @@ def parts(build):
     yield "menu-mod", [py, "tools/formats/menu/menutest.py", "mod", "--build-dir", build + "-menu-mod"]
     yield "menu-page", [py, "tools/game/menupage.py", "check"]
     yield "scene-page", [py, "tools/game/scenepage.py", "check"]
+    yield "backdrop-page", [py, "tools/game/backdrops.py", "check"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 

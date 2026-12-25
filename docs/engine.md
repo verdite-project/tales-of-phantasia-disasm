@@ -118,7 +118,7 @@ One step of the battle takes two pictures. The picture has 193 lines, 15 to 207:
 | | 246 | `C1:05E0`: waits until `framesPassed` is 2, takes it back, reads the pad into `$8C` |
 | | 247 | the hero, timers, members, enemies (`C7:0000`), missiles (`CA:13E0`), the picture of a spell (`C5:0000`) |
 
-The figures are not kept in the video memory: all that is seen is sent anew every second frame. A step that needs more than two pictures takes them, and the battle goes slower; nothing is left out.
+What else goes in the blank of a battle, its backgrounds and its HDMA channels: [backdrop.md](backdrop.md). The figures are not kept in the video memory: all that is seen is sent anew every second frame. A step that needs more than two pictures takes them, and the battle goes slower; nothing is left out.
 
 ## What goes to the video memory
 
@@ -295,7 +295,7 @@ python tools/emu/frame.py pad --poke C7:F999=28,C7:F9E5=A3
 | scenes 25, 29, 30, 63 | [scene.md](scene.md) | in the table, but no script begins them |
 | `C0:F000-FFFF` | | the copy of the last bytes of bank `$40` |
 
-No menu for tests is among them. The sound test is reached from the title; the viewers `Title_WindowTest` and `Title_ChooseGroup` are not ([menu.md](menu.md)).
+**A battle can play itself**: `battlePlaysItself` (7E:08A7) makes `Battle_Run` press buttons by chance and win after 3,600 steps; nothing sets it ([backdrop.md](backdrop.md#what-nothing-uses)). No menu for tests is among them. The sound test is reached from the title; the viewers `Title_WindowTest` and `Title_ChooseGroup` are not ([menu.md](menu.md)).
 
 ## Faults of the original
 
