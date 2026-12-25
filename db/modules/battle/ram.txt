@@ -5,7 +5,7 @@
 7E:C7A0 $C00 missiles          of=Missile scope=battle   note=64
 7E:2F00 $280 numbers           of=Number  scope=battle   note=eight numbers above the fighters
 7F:8000 $2940 monsters         of=Monster scope=battle   note=packed block 306, only while a battle is set up
-7F:C000 $1000 groups           scope=battle   note=packed block 0, only while a battle is set up
+7F:C000 $2BE6 groups           scope=battle   note=packed block 0, only while a battle is set up
 
 # Which battle, and how it ends
 7E:03BA 1 battleMode           note=0 a common one, 1 the opening battle, 2 the show before the title

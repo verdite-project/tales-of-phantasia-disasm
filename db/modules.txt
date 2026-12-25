@@ -41,8 +41,8 @@ C8:C73E-C9:0000  unsorted  unsorted/bank_c8_c73e.s
 C9:0000-C9:D974  unsorted  unsorted/bank_c9.s
 C9:D974-C9:DA44  packing  packing/tile_words.s
 C9:DA44-CA:0000  unsorted  unsorted/bank_c9_da44.s
-CA:0000-CA:73AC  unsorted  unsorted/bank_ca.s
-CA:73AC-CA:74BA  battle  battle/costs.s
+CA:0000-CA:737D  unsorted  unsorted/bank_ca.s
+CA:737D-CA:74BA  battle  battle/costs.s
 CA:74BA-CA:9BAC  unsorted  unsorted/bank_ca_74ba.s
 CA:9BAC-CA:9C41  packing  packing/world_rows.s
 CA:9C41-CB:0000  unsorted  unsorted/bank_ca_9c41.s

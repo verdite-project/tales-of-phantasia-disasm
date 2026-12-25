@@ -1,3 +1,6 @@
 # Names of places that no module of their own has yet (docs/database.md of the toolkit)
 E8:0000 table Map_ScriptBlocks
 CB:0000 table World_Records
+# Chance (docs/battle.md)
+C3:E70C routine Random_Fill
+C3:E793 routine Random_Next

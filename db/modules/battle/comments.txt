@@ -111,11 +111,12 @@ C0:5A81 head Y, $04-$05, $08-$0B, $0E-$11, $88-$8A.
 C0:5AB2 head Picks from the values at 7E:1C00. In: $00 = what is wanted, $06 = bytes of the list. The smallest value
 C0:5AB2 head that is enough, or the greatest when none is; of equal ones the later. Out: carry set: A = its number from
 C0:5AB2 head 1. A 16-bit, index 16-bit. Clobbers A, $02-$05; keeps X, Y.
-C0:5AF8 head Reckons a value for each of the 24 spells of member 3: level * 2^n + base (Battle_WitchPowers), base
-C0:5AF8 head $FFFF: with a chance of 1/4 the value 0, else 3000. By what was learned about the kind of the target
-C0:5AF8 head (knownElements) doubled, halved or 0. What is wanted: the HP of the target with strategy 0, else half. In:
-C0:5AF8 head Y = member. Out: carry set: A = spell. A 16-bit, index 16-bit. Clobbers A, X, $00-$11, $20-$27, $85,
-C0:5AF8 head $88-$8A; keeps Y. What it calls by a table is not counted.
+C0:5AF8 head Reckons a value for each of the 24 spells of member 3 that it knows and can pay: n * 2^n + base
+C0:5AF8 head (Battle_WitchPowers); the level is loaded into $0A and not used. Base $FFFF: with a chance of $4000 in
+C0:5AF8 head $10000 3000, else 0. By what was learned about the kind of the target (knownElements) half, 0 or double.
+C0:5AF8 head What is wanted: the HP of the target with strategy 0, else half. In: Y = member. Out: carry set: A =
+C0:5AF8 head spell. A 16-bit, index 16-bit. Clobbers A, X, $00-$11, $20-$27, $85, $88-$8A; keeps Y. What it calls by a
+C0:5AF8 head table is not counted.
 C0:5BC3 head The same for the 12 spells from $37 on of member 6. In: Y = member. Out: carry set: A = spell. A 16-bit,
 C0:5BC3 head index 16-bit. Clobbers A, X, $00-$11, $20-$27, $85, $88-$8A; keeps Y. What it calls by a table is not
 C0:5BC3 head counted.
@@ -173,9 +174,9 @@ C0:6A4A head Dead, then Battle_WaitForRevival. In: Y = member. A 8-bit, index 16
 C0:6A4A head $20-$23, $85, $88-$8A, $A2-$A7, $B7-$B8; keeps Y. What it calls by a table is not counted.
 C0:6A61 head The end of the battle. In: Y = member. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $10-$11, $20-$21,
 C0:6A61 head $88-$8A, $A2-$A7; keeps Y.
-C0:6AEC head Bits 0 to 2 of effects each take $1E HP every 64 frames, half of it with a resistance of 2 in the first
-C0:6AEC head three fields of weakTo. In: Y = member. Not after the end, not while the battle stands still. A 8-bit,
-C0:6AEC head index 16-bit. Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y. What it calls by a table is not counted.
+C0:6AEC head Bits 0 to 2 of effects each take $1E HP every 64 frames, half of it with a resistance of 2 in the against0
+C0:6AEC head to against2. In: Y = member. Not after the end, not while the battle stands still. A 8-bit, index 16-bit.
+C0:6AEC head Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y. What it calls by a table is not counted.
 C0:6B76 head A poisoned member loses 10 HP every 128 frames (battleFrame). In: Y = member. A 8-bit, index 16-bit.
 C0:6B76 head Clobbers A, X, $00-$07, $20-$25, $B7; keeps Y. What it calls by a table is not counted.
 C0:6BB1 head Reckons what changes for a while: attack while strongFrames runs +30 %, the bits 4 to 6 of effects and 0
@@ -211,8 +212,9 @@ C0:74D2 head The end of the battle. In: Y = member. A 8-bit, index 16-bit. Clobb
 C0:74D2 head $88-$8A, $A2-$A7; keeps Y.
 C0:7885 head Element of each of the 24 spells of member 3 as twice its number (Battle_LearnRoutines).
 C0:789D head The same for the 12 spells of member 6 from $37 on.
-C0:78A9 head What the computer takes for the strength of a spell: three bytes for each of the 24 spells of member 3,
-C0:78A9 head then for the 12 of member 6: n, base (a word); level * 2^n + base.
+C0:78A9 head What the computer takes for the strength of a spell: three bytes for each of the 24 spells of member 3: n,
+C0:78A9 head base (a word); the value is n * 2^n + base (C0:5B1C).
+C0:78F1 head The same for the 12 spells of member 6 from $37 on.
 C1:2CE9 head The hero begins a blow: with an enemy at hand action 1 or 2 first (steps nearer or back), else 3, with
 C1:2CE9 head "Up" held 8. blowType: 0 slash, 1 thrust. Bit 6 of powers6 costs 1 TP. A 16-bit, index 16-bit. Clobbers A,
 C1:2CE9 head X, Y, $00-$07, $20-$23, $B7-$B8.
@@ -277,7 +279,7 @@ C1:66A2 head keeps Y.
 C1:672D head At the edge of the field (0 or $1DE) every second frame fleeCount goes up; at fleeNeeded one of seven
 C1:672D head marks is full, and with the seventh the escape has worked (battleOutcome 2, battleEnd 3). fleeNeeded $FF:
 C1:672D head never. A 8-bit, index 16-bit. Clobbers A, X, $00-$05, $0E-$11, $A2-$A7; keeps Y.
-C1:6A36 head Address in the tile map for each of the marks of the escape.
+C1:6A36 head Picture for each number of full marks of the escape, an address in this bank each, seven.
 C1:6CA1 head Victory step: starts the look at the levels with the hero. A 16-bit, index 16-bit. Clobbers X; keeps A, Y.
 C1:6CB1 head Victory step: looks for somebody whose experience is enough for the next level (Level_Experience; the
 C1:6CB1 head greatest level is 99, not for the petrified, paralysed or dead), raises it by one with the routine of its
@@ -374,16 +376,17 @@ C1:BFB8 head The nearest enemy in the direction $0E. In: Y = member, $0E = 1 or 
 C1:BFB8 head distance. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F, $20-$23; keeps Y.
 C1:C02A head The nearest member in the direction $0E, nobody after a defeat. In: Y = enemy, $0E. Out: X = record or 0,
 C1:C02A head $22 = distance. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F, $20-$23; keeps Y.
-C1:C0AC head A member in the direction $0E by chance: each further one takes the place of the one before with a chance
-C1:C0AC head of 1/2. In: Y, $0E. Out: X = record or 0. A 16-bit, index 16-bit. Clobbers A, X, $0E-$0F, $20-$23, $85;
-C1:C0AC head keeps Y.
+C1:C0AC head A member in the direction $0E. To the left ($FF) each further one takes the place of the one before with a
+C1:C0AC head chance of 1/2; to the right always the first one: C1:C101 has an `and` where the other side compares, and
+C1:C0AC head the carry of the comparison before is still set. In: Y, $0E. Out: X = record or 0. A 16-bit, index 16-bit.
+C1:C0AC head Clobbers A, X, $0E-$0F, $20-$23, $85; keeps Y.
 C1:C12E head One element of an attack. In: $00 = damage, $02 = how the target takes it: 0 as it is, 1 double, 2 half, 3
 C1:C12E head nothing, more: heals as much. Out: $20 = damage; unchanged with 0. A 16-bit, index 16-bit. Clobbers A,
 C1:C12E head $20-$21; keeps X, Y.
 C1:C160 head Damage of a blow at an enemy. In: X = enemy, $00 = attack, $02 = elements, a bit for each field from
-C1:C160 head weakTo on, $04 = factor. Attack less 4 times the defence, 0 to 9999; the first element of the attack that
-C1:C160 head the target takes in its own way; + 1/8, 1/16 or 1/32 by chance; factor 0 as it is, 1 one and a half, 2
-C1:C160 head double. Out: A = damage, -9999 to 9999. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$23, $2E-$2F,
+C1:C160 head against0 on, $04 = factor. Attack less 4 times the defence, 0 to 9999; the first element of the attack
+C1:C160 head that the target takes in its own way; + 1/8, 1/16 or 1/32 by chance; factor 0 as it is, 1 one and a half,
+C1:C160 head 2 double. Out: A = damage, -9999 to 9999. A 16-bit, index 16-bit. Clobbers A, $00-$03, $20-$23, $2E-$2F,
 C1:C160 head $85; keeps X, Y.
 C1:C248 head The same at a member. In: X = member, $00, $02, $04. The last element that the target takes in its own way
 C1:C248 head counts, not the first. Out: A = damage. What heals comes out as -9999: the part that is added by chance is
@@ -466,7 +469,10 @@ C8:87EE head Places a member and clears what belongs to one battle. In: X = memb
 C8:87EE head paralysis that it brings along get their missiles again. A 16-bit, index 16-bit. Clobbers A, $30-$31;
 C8:87EE head keeps X, Y.
 C8:8913 head Speed of each kind of member at the start of a battle.
-CA:73AC head Does a state take hold of the target? In: X = target, $00 = chance in 256. Less statusResist; $FF is
+CA:737D head Does an attack that kills or petrifies at once take hold of the target? In: X = target, $00 = chance in
+CA:737D head 256. Less againstDeath; $FF is never, and an enemy with keepsStates never. Out: carry clear: it does. A
+CA:737D head 16-bit, index 16-bit. Clobbers A, $00, $85; keeps X, Y.
+CA:73AC head Does a state take hold of the target? In: X = target, $00 = chance in 256. Less againstStates; $FF is
 CA:73AC head never. Out: carry clear: it does. A 16-bit, index 16-bit. Clobbers A, $00, $85; keeps X, Y.
 CA:73D0 head TP of each spell, 82 bytes, from 1 on.
 CA:7422 head Frames that a member takes to cast a spell, 76 bytes, from 1 on.

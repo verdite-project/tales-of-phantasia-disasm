@@ -1,4 +1,39 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+C1:68F7 +$2 ptr16 bank=C1  # ptrfield, trace.txt:38
+C1:6906 +$2 ptr16 bank=C1  # ptrfield, trace.txt:39
+C1:6915 +$2 ptr16 bank=C1  # ptrfield, trace.txt:40
+C1:6924 +$2 ptr16 bank=C1  # ptrfield, trace.txt:41
+C1:6933 +$2 ptr16 bank=C1  # ptrfield, trace.txt:42
+C1:6938 +$2 ptr16 bank=C1  # ptrfield, trace.txt:42
+C1:6951 +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:6956 +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:695B +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:6960 +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:6965 +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:696A +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:696F +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:6974 +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:6979 +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:697E +$2 ptr16 bank=C1  # ptrfield, trace.txt:43
+C1:69EC +$2 ptr16 bank=C1  # ptrfield, trace.txt:44
+C1:69F1 +$2 ptr16 bank=C1  # ptrfield, trace.txt:44
+C1:6A0A +$2 ptr16 bank=C1  # ptrfield, trace.txt:45
+C1:6A0C +$C ptr16 bank=C1  # ptrfield, trace.txt:46
+C1:6A1B +$2 ptr16 bank=C1  # ptrfield, trace.txt:47
+C1:6A20 +$2 ptr16 bank=C1  # ptrfield, trace.txt:47
+C1:6A25 +$2 ptr16 bank=C1  # ptrfield, trace.txt:47
+C1:6A2A +$2 ptr16 bank=C1  # ptrfield, trace.txt:47
+C1:6A2F +$2 ptr16 bank=C1  # ptrfield, trace.txt:47
+C1:6A34 +$2 ptr16 bank=C1  # ptrfield, trace.txt:47
+C1:6A36 +$E ptr16 bank=C1  # ptrfield, trace.txt:48
+C1:6A47 +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A4C +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A51 +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A56 +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A5B +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A60 +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A65 +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
+C1:6A6A +$2 ptr16 bank=C1  # ptrfield, trace.txt:49
 C1:CED8 +$9 ptr24  # loaded at C1:CCB9/C1:CCC2 as address and bank
 C1:EB3E +$102 ptr24  # ptrfield, trace.txt:28

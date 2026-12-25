@@ -89,6 +89,7 @@ C0:74D2 routine Battle_SummonerEnd
 C0:7885 data Battle_WitchElements
 C0:789D data Battle_SummonerElements
 C0:78A9 data Battle_WitchPowers
+C0:78F1 data Battle_SummonerPowers
 C1:2CE9 routine Battle_BeginBlow
 C1:2E46 routine Battle_BeginArt
 C1:2EBC entry Battle_StartArt
@@ -203,6 +204,7 @@ C8:044B routine Battle_FillEnemy
 C8:8094 routine Battle_SetUpMembers
 C8:87EE routine Battle_PlaceMember
 C8:8913 data Member_Speeds
+CA:737D routine Battle_CheckDeath
 CA:73AC routine Battle_CheckStatus
 CA:73D0 data Spell_Costs
 CA:7422 data Spell_CastFrames

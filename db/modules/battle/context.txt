@@ -9,7 +9,7 @@ C1:C12E-C1:E221 scope=battle
 C1:E221-C1:FDE8 scope=battle
 C8:0000-C8:061A scope=battle
 C8:8094-C8:8929 scope=battle
-CA:73AC-CA:74BA scope=battle
+CA:737D-CA:74BA scope=battle
 # X and Y: records of a battle (structs.txt), or ptr: the address of something else.
 C0:45AB-C0:4814 X=Fighter:member Y=Fighter:member
 C0:4822-C0:495B X=Fighter:enemy Y=Fighter:member
@@ -153,4 +153,4 @@ C8:8156-C8:8159 X=Sprite
 C8:816B-C8:816E X=Number
 C8:8180-C8:8183 X=Missile
 C8:81A7-C8:890E X=Fighter:member
-CA:73AF-CA:73BD X=Fighter
+CA:738B-CA:73BD X=Fighter

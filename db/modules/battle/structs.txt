@@ -35,15 +35,15 @@ struct Fighter size=$100
   $2F 1 hasHit
   $30 1 airborne
   $31 1 criticalChance
-  $32 1 weakTo
-  $33 1 weakTo1
-  $34 1 weakTo2
-  $35 1 weakTo3
-  $36 1 weakTo4
-  $37 1 weakTo5
-  $38 1 statusResist
-  $39 1 weakTo7
-  $3A 1 weakTo8
+  $32 1 against0
+  $33 1 against1
+  $34 1 against2
+  $35 1 against3
+  $36 1 against4
+  $37 1 againstDeath
+  $38 1 againstStates
+  $39 1 against7
+  $3A 1 against8
   $3B 2 hpOwn         view=member
   $3D 2 hpMax
   $3F 2 hp
@@ -86,6 +86,7 @@ struct Fighter size=$100
   $5D 1 enemyPushPower    view=enemy
   $5E 1 weight        view=enemy
   $5F 1 enemyBlowStatus   view=enemy
+  $60 1 restTime      view=enemy
   $61 1 strikeChance  view=enemy
   $62 1 counterChance view=enemy
   $63 2 loot1         view=enemy
@@ -98,6 +99,7 @@ struct Fighter size=$100
   $6E 1 spell2        view=enemy
   $6F 1 spell3        view=enemy
   $70 1 spell4        view=enemy
+  $72 1 specialChance view=enemy
   $6F 2 frame         view=member
   $71 2 frame2        view=member
   $75 2 speed         view=member
@@ -114,8 +116,9 @@ struct Fighter size=$100
   $89 3 experience    view=member
   $7B 2 enemySpeed        view=enemy
   $7D 2 enemySpeedFull    view=enemy
-  $81 1 figureClass   view=enemy
+  $81 1 palette       view=enemy
   $82 2 nameNumber    view=enemy
+  $93 1 specialDone   view=enemy
   $95 1 bodyClass     view=enemy
   $96 3 drawRoutine   view=enemy
   $9C 2 pushSpeed     view=member
@@ -183,16 +186,20 @@ struct Monster size=$3C
   $1C 2 defence
   $1E 2 loot1
   $20 2 loot2
-  $22 9 weakTo
+  $22 5 against
+  $27 1 againstDeath
+  $28 1 againstStates
+  $29 1 against7
+  $2A 1 against8
   $2B 1 blowStatus
-  $2C 1 value2C
+  $2C 1 restTime
   $2D 1 strikeChance
   $2E 1 counterChance
   $2F 1 loot1Chance
   $30 1 loot2Chance
   $31 4 spells
   $35 1 value35
-  $36 1 value36
+  $36 1 specialChance
   $37 1 airborne
   $38 1 criticalChance
   $39 1 pushPower
@@ -242,4 +249,34 @@ struct Number size=$50
   $21 1 digit3
   $22 1 digit4
   $23 1 digit5
+end
+
+# A thing: 319 records from C8:9BA1 (Things) on, the first is thing 1. $06, $10 and $11 are not read (docs/formats/stats.md).
+struct Thing size=$23
+  $00 3 price
+  $03 2 food
+  $05 1 reach
+  $07 2 attack
+  $09 2 thrust
+  $0B 1 blowRest
+  $0C 1 blowRestAir
+  $0D 1 criticalChance
+  $0E 1 accuracy
+  $0F 1 agility
+  $12 1 defence
+  $13 1 evade
+  $14 1 luck
+  $15 1 pushPower
+  $16 1 against01
+  $17 1 against23
+  $18 1 against4
+  $19 1 againstDeath
+  $1A 1 againstStates
+  $1B 1 against78
+  $1C 1 usableAndStatus
+  $1D 1 wearers
+  $1E 1 kind
+  $1F 1 use
+  $20 1 becomes
+  $21 2 elements
 end

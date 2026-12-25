@@ -101,8 +101,8 @@ C2:28F9 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call 
 C2:28FD .loword(Packed_Block0367)  # ptrarg $F1 of the call at C2:290B
 C2:33B5 ^data_C2B3D6  # ptr24 bank byte of the pointer at C2:33B9
 C2:33B9 .loword(data_C2B3D6)  # ptr24 low word to C2:33B9, used by [$0088]
-C2:33E7 ^data_CB25D5  # ptr24 bank byte of the pointer at C2:33EC
-C2:33EC .loword(data_CB25D5)  # ptr24 low word to C2:33EC, used by [$001A]
+C2:33E7 ^Shop_Lists  # ptr24 bank byte of the pointer at C2:33EC
+C2:33EC .loword(Shop_Lists)  # ptr24 low word to C2:33EC, used by [$001A]
 C2:4571 ^data_4BA485  # ptr24 bank byte of the pointer at C2:4575
 C2:4575 .loword(data_4BA485)  # ptr24 low word to C2:4575, used by [$0010]
 C2:457A ^data_42FFF0  # ptr24 bank byte of the pointer at C2:457E
