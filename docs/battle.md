@@ -282,7 +282,7 @@ looked for in other cells (C0:5B11).
 `strikeChance` begins a blow, and when the member itself strikes, less than `counterChance`.
 
 A spell (C7:F2FF): `spell1`; if the lower byte of rnd is 100 or more and there is a `spell2`, that one, and so on to `spell4`. Its time is `castFrames` of the same list as for the members, TP are not looked at. Some kinds take HP or TP with a blow:
-8 x `blowStatus` + rnd & 7, or 4 x `drainsTp` + rnd & 3 (C7:7306, C7:77E0, C7:85EA), and get it themselves.
+8 x `blowStatus` + rnd & 7, or 4 x `drainsTp` + rnd & 3 (C7:7306, C7:77E0, C7:85EA), and get it themselves. The one at C7:77E0 never comes: [figure.md](figure.md), fault 7.
 
 At C1:C101 the search for any member to the right has an `and` where the one to the left has a `cmp`: to the left each further member takes the place of the one before with a chance of 1/2, to the right the first one stays.
 

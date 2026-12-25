@@ -207,10 +207,23 @@ python tools/formats/maps/mapcompare.py compare OUT
 | Maps | |
 |---|---|
 | 346 | no pixel differs |
-| 11 | none, when the colours are taken from the game: a script has changed them |
+| 12 | none, when the colours are taken from the game: a script has changed them |
 | 178 | a script had something on the screen: a window, a text, a fade, a moved view |
-| 8 | something else that the program adds: 47 the light of a lamp, 70 a colour that pulses, 257, 270 and 436 cells that a script changed, 267 and 342 the name of a place, 405 a drawn seal |
+| 7 | something else that the program does, see below |
 | 1 | 108: the game shows it black |
+
+One of the twelve is 047, whose tiles move at the same time: scene 13 (`Scene_Colours3`, script 10) sets the colours 16 to 111.
+
+The cause of each of the seven was found in the running game, and drawn with it the picture has no different pixel any more:
+
+| Map | What the game does | Drawn again |
+|---|---|---|
+| 070 | scene 27 (`StoneSeal_Run`, script 13) lets the colours 29 to 31 change places every 32 frames, in a fade, and the colours 60 to 62 of the sign fade up and down | with these six colours as they were in that frame |
+| 257 | scene 67 (`Scene_StopColourMath`, script 34) switches the colour math off, so the third layer is not seen | without the third layer |
+| 267, 342 | the window with the name of the place closes in the frame of the picture; while it is there HDMA writes the layers that are shown, so the persons stand in the picture too | 190 frames later |
+| 270 | `change_map 270` in script 36: list 165 of `changes.txt`, eight cells of the ground | with the list |
+| 405 | `change_map 277` in script 37: list 172, nine cells of the front layer, the seal | with the list |
+| 436 | `change_map 273` in script 40: list 168, two cells of the ground | with the list |
 
 The world maps on foot (`maprender.world_screen`, with the PPU's way to cut off numbers) came out the same in all 39 pictures of 39 places on the four worlds, haze included; 32 of the places, on three worlds, are in the job lists. Left out are the party and the small map, sprites that cannot be switched off there;
 51,560 pixels are compared. The flight is not drawn from the files.

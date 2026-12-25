@@ -126,7 +126,7 @@ C0:A295 head Tiles of the letters A to Z and the small ones, words.
 C0:BF72 head A 0 that transfers with a fixed address write over memory.
 C0:BF73 head Start of the program: sends the program of the sound chip, plays the songs 0 and 1 and the command 7, waits for
 C0:BF73 head the pad, and goes on in Title_Restart. Never returns. In: 16-bit X.
-C0:BFDE head Start of the game proper: clears video RAM and work RAM, keeps the time counter $83, sets the default settings,
+C0:BFDE head Start of the game proper: clears video RAM and work RAM, keeps randomSeed, sets the default settings,
 C0:BFDE head shows the words and pictures before the title (C7:F724) and stays in the loop: title, then a new game, a saved
 C0:BFDE head one, the sound test, or the show again. Holding A, X, B, Y while choosing makes enemiesDoubled 1, which outlives
 C0:BFDE head the clearing. Never returns. The ten levels of the curve go to its places 0, 2 ... 18, while its places are 0, 4

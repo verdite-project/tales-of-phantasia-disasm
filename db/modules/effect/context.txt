@@ -460,7 +460,7 @@ C5:D51A-C5:D51E scope=battle X=Fighter
 C5:D520-C5:D524 scope=battle X=Fighter
 C5:D526-C5:D529 scope=battle X=Fighter
 C5:D52D-C5:D530 scope=battle X=Fighter
-C5:D53D-C5:D540 scope=battle X=Fighter
+C5:D53D-C5:D540 scope=battle X=Fighter:enemy
 C5:D65F-C5:D663 scope=battle X=Fighter
 C5:D673-C5:D677 scope=battle X=Fighter
 C5:D6AB-C5:D6AE scope=battle X=Fighter
@@ -545,10 +545,10 @@ CA:1DE8-CA:1DEB scope=battle X=Fighter
 CA:1DF4-CA:1DF7 scope=battle X=Fighter
 CA:1DF9-CA:1DFC scope=battle X=Fighter
 CA:1E02-CA:1E08 scope=battle X=Fighter
-CA:1E0F-CA:1E12 scope=battle X=Fighter
+CA:1E0F-CA:1E12 scope=battle X=Fighter:member
 CA:1E33-CA:1E36 scope=battle X=Fighter
 CA:1E54-CA:1E5A scope=battle X=Fighter
-CA:1E61-CA:1E64 scope=battle X=Fighter
+CA:1E61-CA:1E64 scope=battle X=Fighter:member
 CA:1E72-CA:1E75 scope=battle X=Fighter
 CA:1E7B-CA:1E81 scope=battle X=Fighter
 CA:1E97-CA:1E9D scope=battle X=Fighter
@@ -904,3 +904,8 @@ CA:723C-CA:723F scope=battle X=Fighter
 CA:726F-CA:7272 scope=battle X=Fighter
 CA:72F3-CA:72F6 scope=battle X=Fighter
 CA:731A-CA:731D scope=battle X=Fighter
+C5:3D33-C5:3D36 scope=battle Y=Fighter
+C5:3D39-C5:3D3C scope=battle Y=Fighter
+C5:3D3C-C5:3D3F scope=battle Y=Fighter
+C5:3D41-C5:3D44 scope=battle Y=Fighter
+C5:3D44-C5:3D47 scope=battle Y=Fighter

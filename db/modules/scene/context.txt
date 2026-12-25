@@ -559,3 +559,35 @@ C4:FD82-C4:FD87 X=MapObject
 C4:FD87-C4:FDA7 X=FrontJoltsObject
 C4:FDA7-C4:FDC3 X=FrontJoltsObject
 C4:FDD8-C4:FDDF X=FrontJoltsObject
+# The seal keeps its record at $10; only where a cell has the meaning of the field
+C4:6438-C4:644F X=StoneSealObject
+C4:64C3-C4:6505 X=StoneSealObject
+C4:652E-C4:6531 X=StoneSealObject
+C4:6603-C4:6606 X=StoneSealObject
+C4:662D-C4:6630 X=StoneSealObject
+C4:6630-C4:6633 X=StoneSealObject
+C4:6639-C4:663C X=StoneSealObject
+C4:665A-C4:665D X=StoneSealObject
+C4:66A1-C4:66A4 X=StoneSealObject
+C4:66A8-C4:66AB X=StoneSealObject
+C4:66AB-C4:66AE X=StoneSealObject
+C4:66BA-C4:66BD X=StoneSealObject
+C4:66E1-C4:66E4 X=StoneSealObject
+C4:6732-C4:6735 X=StoneSealObject
+C4:6737-C4:673A X=StoneSealObject
+C4:67D9-C4:67DC X=StoneSealObject
+C4:67FF-C4:6802 X=StoneSealObject
+C4:681E-C4:6821 X=StoneSealObject
+C4:6842-C4:6845 X=StoneSealObject
+C4:68C0-C4:68C3 X=StoneSealObject
+C4:68E8-C4:68EB X=StoneSealObject
+C4:698E-C4:6991 X=StoneSealObject
+C4:6A13-C4:6A16 X=StoneSealObject
+C4:6A23-C4:6A26 X=StoneSealObject
+# X goes on by 8 and Y by 2 from spark to spark
+C4:E33F-C4:E368 X=SparksGatherObject Y=SparksGatherObject
+C4:E38C-C4:E3B4 X=SparksGatherObject Y=SparksGatherObject
+C4:E3DF-C4:E3F7 X=SparksGatherObject
+C4:E331-C4:E33A X=SparksGatherObject
+C4:F516-C4:F54D X=BeamSparksObject
+C4:F573-C4:F57F X=BeamSparksObject

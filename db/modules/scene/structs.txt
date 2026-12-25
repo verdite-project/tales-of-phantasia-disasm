@@ -555,7 +555,7 @@ struct SparksGatherObject size=$50 include=MapObject
   $3F 2 goal2
   $41 2 goal3
   $43 2 goal4
-  $45 1 gathering
+  $4E 1 gathering
 end
 
 struct ThirdByStepsObject size=$50 include=MapObject

@@ -18,5 +18,5 @@
 7E:093C 2 pegasusPicture       scope=battle
 7E:093E 1 heroHoverStep        scope=battle   note=poses $29 to $2B float
 7E:093F 2 heroHoverY           scope=battle
-7E:0E5C $200 shownOfTag        scope=battle   note=a word for each tag: its record in shownPictures, 0 none
+7E:0E5C 482  shownOfTag        scope=battle   note=a word for each tag: its record in shownPictures, 0 none
 7E:65E1 $4B0 shownPictures     of=ShownPicture scope=battle note=80 records

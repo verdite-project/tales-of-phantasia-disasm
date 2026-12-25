@@ -1,7 +1,7 @@
 # Bits of MapObject::drawFlags
 DRAW_PRIORITY    $03  ActorDrawFlag
 DRAW_AWAY        $04  ActorDrawFlag
-DRAW_UNCOVERED   $08  ActorDrawFlag
+DRAW_COVERED   $08  ActorDrawFlag
 DRAW_SHADOW      $10  ActorDrawFlag
 DRAW_STANDS      $20  ActorDrawFlag
 DRAW_PUSHED      $40  ActorDrawFlag

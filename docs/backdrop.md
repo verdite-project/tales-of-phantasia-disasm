@@ -4,14 +4,14 @@ Code: module `backdrop` (`C3:ABE2-E3A6`, the camera and the bands `C1:0707-0A45`
 [engine.md](engine.md#in-a-battle).
 
 ```
-python tools/game/emu.py --help                        the action {"battle": "A", "ground": "2"} begins a battle in front of a background
+python tools/emu/frame.py battle                       one step of a battle, line by line
 python tools/show.py Battle_SetUp
 python tools/game/backdrops.py check                   the table below is as in the ROM
 ```
 
 ## From the map into the battle and back
 
-`Battle_Play` (`C3:ABE2`) is called for an encounter or by a script (`C6:AD15`), by the title for its show and by the first battle of the game. Before it stand `battleGroup`, `battleBackground`, `battleMode`.
+`Battle_Play` (`C3:ABE2`) is called for an encounter or by a script (`C6:AD15`), by the title for its show and by the first battle of the game. Before it stand `battleGroup`, `battleBackground`, `battleMode`. In a job for the emulator the action `{"battle": "A", "ground": "2"}` does it (first lines of `tools/game/emu.py`).
 
 1. `Battle_SetUp`: the song (30 groups have their own, `Battle_SongGroups`; all others $23), then with the picture off letters, signs, colours, windows, HDMA tables, the background, and the IRQ at line 208.
 2. `Battle_Run` until the end.
@@ -95,13 +95,16 @@ A new set of colours for an old one is 20 bytes: `Backdrop_GrassYellow`. Two mor
 | `$01` | the map of the windows, 2,048 bytes (`BattleText_SendMap`) |
 | `$02` | large letters, `largeTextBytes` (`LargeText_Send`) |
 | `$04` | the rows of the third layer (`BattleText_ShowRows`) |
-| `$08` to `$80` | pictures of the windows for arts, things and strategies |
+| `$08`, `$10` | two rows of the map of the windows in each step, going down (`$08`) or up (`$10`): a window opens and closes |
+| `$20`, `$40` | the upper 1,280 bytes of that map; the lower 768, to `$5E40` |
+| `$80` | four rows out of 7E:5200, moved by 7E:066A |
 
 | Bit of `battleCopies2` (`$B8`) | |
 |---|---|
-| `$01` | the colours behind the windows, 7E:F780 to 7E:6180 |
+| `$01` | the colours behind the windows, 7E:F780 to 7E:6180, by `mvn` and not to the video memory |
 | `$02`, `$04` | tables for the HDMA channels 2 and 3 |
 | `$08` | the colours `$30` to `$7F` out of `backdropColoursNow` |
+| `$10` | tiles of a spell, `effectTileBytes` from `effectTileSource` to `$4C00` |
 
 HDMA channels: 1 the bands of layer 1, 2 and 3 free for spells, 5 the colour 0 behind the windows (`WindowColours_Make`), 6 the place of the third layer (`battleRows`), 7 which layers are seen in which lines (`layerBandsShown`: no window at the top, one row, two rows).
 The rows of a list in a window stand 12 lines apart, though the map has 8 or 16: channel 6 moves each row to its place, and that is also how a list scrolls (`listScroll`).
@@ -116,4 +119,7 @@ The rows of a list in a window stand 12 lines apart, though the map has 8 or 16:
 ## Faults of the original
 
 - `Battle_SetUp` puts the third table of `layerBands` one byte too early, over the end of the second (`C3:B0FA`): with a window of one row the sprites are not switched off below line 208. No effect, the picture is off from there on.
+- The mountains behind the tapestry (`$24` to `$27`) are one screen wide, and `Backdrop_MapLowMirrored` (`C3:B5A6`) makes the second screen by turning the first. It takes `$2D` where the last tile is `$31`, so the outline of the mountains breaks at the edge of the two screens,
+  and from column 14 of the second screen on the tiles are those of two rows below. Seen with group 0A in front of `$24`: the break stands in the picture; the wrong rows do not, because layer 2 moves at most 64 pixels and only 8 columns of the second screen are ever shown.
+- `Backdrop_Grass` writes 19 into `bandCount` and copies 17 bands, `Backdrop_Fortress` 26 and 18; the others are what the last battle left. No effect: the bands that are copied fill the 128 lines of the picture, the rest is behind the windows.
 - `LargeText_Send` has eight copies of the same routine for eight lengths (`C3:BA40-BAFD`); they differ in a number that nothing reads.

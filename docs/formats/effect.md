@@ -4,7 +4,7 @@ The codec `effect` (`tools/formats/effect/`) has the pictures that the spells pu
 [effect.md](../effect.md) says which spell uses what.
 
 ```
-python tools/formats/effect/cli.py verify       both ways, the comparison with the ROM, 15 wrong edits that must be refused and 3 right ones
+python tools/formats/effect/cli.py verify       both ways, the comparison with the ROM, 16 wrong edits that must be refused and 3 right ones
 python tools/game/figureview.py spell A         the spell $A in the running game: its pictures against the map in VRAM
 ```
 

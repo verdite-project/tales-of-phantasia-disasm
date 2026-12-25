@@ -34,8 +34,9 @@ class Line:
 
 def blocks(path):
     """[(Line of the head, [Lines below it])]. A head ends with a colon or has one behind its name; what stands behind it are its words."""
+    path = path.replace("\\", "/")
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:             # an editor may have put a mark in front
             text = f.read().split("\n")
     except FileNotFoundError:
         raise ActorError("%s is missing" % path) from None

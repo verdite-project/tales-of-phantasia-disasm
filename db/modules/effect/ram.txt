@@ -1,4 +1,6 @@
 # RAM of the pictures of spells, the missiles and the shaking and flashing of the screen (docs/effect.md)
+7E:00B9 2 effectTileBytes      in=C1:272E-C1:2780,C5:0000-C6:0000   note=tiles that Battle_Run sends to VRAM $4C00 in the next blank (bit 4 of battleCopies2)
+7E:00BB 3 effectTileSource     in=C1:272E-C1:2780,C5:0000-C6:0000   note=their address
 7E:03D0 2 cameraTarget         scope=battle   note=where the left edge of the picture is to go
 7E:03D2 2 battleCameraX        scope=battle   note=left edge of the picture on the battlefield
 7E:064A 1 quakeFrames          scope=battle   note=not 0: the picture shakes (C1:AFA6)
@@ -25,5 +27,6 @@
 7E:0758 1 cameraFree           scope=battle   note=1: the camera goes to cameraTarget and not after the hero
 7E:0809 2 effectX              scope=battle   note=place of the picture across: on the battlefield, or a column of the tile map
 7E:080B 2 effectY              scope=battle
+7E:0811 2 effectDirection      in=C5:0000-C6:0000   note=direction of the caster of a beam, 1 or $FF, and read at $0810 for its sign; for GroundWave the way in a frame, 6 or -6
 7E:0943 1 dimmed               scope=battle   note=1: the feathered dhaos has dimmed the background
 7E:0944 1 dimFrames            scope=battle   note=until it is undone, counted down by FeatheredDhaos_Special
