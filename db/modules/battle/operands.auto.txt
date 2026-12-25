@@ -2,44 +2,44 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C0:5AA2 .loword(Battle_WitchPowers)  # ptr24 low word to C0:5AA2, used by [$0088]
 C0:5AA9 ^Battle_WitchPowers  # ptr24 bank byte of the pointer at C0:5AA2
-C0:5BCC .loword(Battle_SummonerPowers)  # ptrimm, trace.txt:2
-C1:1612 .loword(Battle_IconRowSteps)  # ptrimm, trace.txt:6
-C1:16EC .loword(Battle_IconOffMark)  # ptrimm, trace.txt:7
-C1:1710 .loword(Battle_ThingsOffMark)  # ptrimm, trace.txt:8
-C1:175F .loword(Battle_IconRowSteps)  # ptrimm, trace.txt:9
-C1:187A .loword(Battle_HandCursor)  # ptrimm, trace.txt:10
-C1:18CF .loword(Battle_IconCaptions)  # ptrimm, trace.txt:11
+C0:5BCC .loword(Battle_SummonerPowers)  # ptrimm, seeds.txt:365
+C1:1612 .loword(Battle_IconRowSteps)  # ptrimm, seeds.txt:331
+C1:16EC .loword(Battle_IconOffMark)  # ptrimm, seeds.txt:332
+C1:1710 .loword(Battle_ThingsOffMark)  # ptrimm, seeds.txt:333
+C1:175F .loword(Battle_IconRowSteps)  # ptrimm, seeds.txt:334
+C1:187A .loword(Battle_HandCursor)  # ptrimm, seeds.txt:335
+C1:18CF .loword(Battle_IconCaptions)  # ptrimm, seeds.txt:336
 C1:1E27 .loword(Spell_Costs)  # ptr24 low word to C1:1E27, used by [$0010]
 C1:1E3C .loword(Spell_Costs+54)  # ptr24 low word to C1:1E3C, used by [$0010]
 C1:1E43 .loword(Spell_Costs+30)  # ptr24 low word to C1:1E43, used by [$0010]
 C1:1E48 ^Spell_Costs  # ptr24 bank byte of the pointer at C1:1E27
-C1:22A6 .loword(Battle_HandCursor)  # ptrimm, trace.txt:12
-C1:22E7 .loword(Battle_ListUpArrow)  # ptrimm, trace.txt:13
-C1:2335 .loword(Battle_ListDownArrow)  # ptrimm, trace.txt:14
-C1:2677 .loword(Battle_HandCursor)  # ptrimm, trace.txt:15
-C1:26C1 .loword(Battle_IconCaptions)  # ptrimm, trace.txt:16
-C1:2BCC .loword(Battle_FarTargetMark)  # ptrimm, trace.txt:17
-C1:2C07 .loword(Battle_NearTargetMark)  # ptrimm, trace.txt:18
+C1:22A6 .loword(Battle_HandCursor)  # ptrimm, seeds.txt:337
+C1:22E7 .loword(Battle_ListUpArrow)  # ptrimm, seeds.txt:338
+C1:2335 .loword(Battle_ListDownArrow)  # ptrimm, seeds.txt:339
+C1:2677 .loword(Battle_HandCursor)  # ptrimm, seeds.txt:340
+C1:26C1 .loword(Battle_IconCaptions)  # ptrimm, seeds.txt:341
+C1:2BCC .loword(Battle_FarTargetMark)  # ptrimm, seeds.txt:363
+C1:2C07 .loword(Battle_NearTargetMark)  # ptrimm, seeds.txt:364
 C1:4866 .loword(Map_ColoursDA+32)  # xptr X holds the address, used as the index of C9:CF0B
-C1:4A0C .loword(Battle_HandCursor)  # ptrimm, trace.txt:19
-C1:4A18 .loword(Battle_WaitCursor1)  # ptrimm, trace.txt:20
-C1:4A29 .loword(Battle_WaitCursor2)  # ptrimm, trace.txt:21
-C1:4BED .loword(Battle_HandCursor)  # ptrimm, trace.txt:22
-C1:4BF9 .loword(Battle_WaitCursor1)  # ptrimm, trace.txt:23
-C1:4C0A .loword(Battle_WaitCursor2)  # ptrimm, trace.txt:24
-C1:52DE .loword(Battle_HandCursor)  # ptrimm, trace.txt:25
-C1:531F .loword(Battle_ListUpArrow)  # ptrimm, trace.txt:26
-C1:536C .loword(Battle_ListDownArrow)  # ptrimm, trace.txt:27
-C1:56F5 .loword(Battle_HandCursor)  # ptrimm, trace.txt:28
-C1:573F .loword(Battle_WhomCaption)  # ptrimm, trace.txt:29
-C1:5954 .loword(Battle_HandCursor)  # ptrimm, trace.txt:30
-C1:599E .loword(Battle_WhomCaption)  # ptrimm, trace.txt:31
-C1:5B02 .loword(Battle_HandCursor)  # ptrimm, trace.txt:32
-C1:5B62 .loword(Battle_HeldMark)  # ptrimm, trace.txt:33
-C1:60FA .loword(Battle_HandCursor)  # ptrimm, trace.txt:34
-C1:6144 .loword(Battle_StrategyCaption)  # ptrimm, trace.txt:35
-C1:6293 .loword(Battle_HandCursor)  # ptrimm, trace.txt:36
-C1:67AB .loword(Battle_NoFleeMark)  # ptrimm, trace.txt:37
+C1:4A0C .loword(Battle_HandCursor)  # ptrimm, seeds.txt:357
+C1:4A18 .loword(Battle_WaitCursor1)  # ptrimm, seeds.txt:358
+C1:4A29 .loword(Battle_WaitCursor2)  # ptrimm, seeds.txt:359
+C1:4BED .loword(Battle_HandCursor)  # ptrimm, seeds.txt:360
+C1:4BF9 .loword(Battle_WaitCursor1)  # ptrimm, seeds.txt:361
+C1:4C0A .loword(Battle_WaitCursor2)  # ptrimm, seeds.txt:362
+C1:52DE .loword(Battle_HandCursor)  # ptrimm, seeds.txt:342
+C1:531F .loword(Battle_ListUpArrow)  # ptrimm, seeds.txt:343
+C1:536C .loword(Battle_ListDownArrow)  # ptrimm, seeds.txt:344
+C1:56F5 .loword(Battle_HandCursor)  # ptrimm, seeds.txt:345
+C1:573F .loword(Battle_WhomCaption)  # ptrimm, seeds.txt:346
+C1:5954 .loword(Battle_HandCursor)  # ptrimm, seeds.txt:347
+C1:599E .loword(Battle_WhomCaption)  # ptrimm, seeds.txt:348
+C1:5B02 .loword(Battle_HandCursor)  # ptrimm, seeds.txt:349
+C1:5B62 .loword(Battle_HeldMark)  # ptrimm, seeds.txt:350
+C1:60FA .loword(Battle_HandCursor)  # ptrimm, seeds.txt:351
+C1:6144 .loword(Battle_StrategyCaption)  # ptrimm, seeds.txt:352
+C1:6293 .loword(Battle_HandCursor)  # ptrimm, seeds.txt:353
+C1:67AB .loword(Battle_NoFleeMark)  # ptrimm, seeds.txt:354
 C1:CC90 .loword(Battle_SignLines)  # ptr24 low word to C1:CC90, used by [$4322]
 C1:CC96 ^Battle_SignLines  # ptr24 bank byte of the pointer at C1:CC90
 C8:0010 .loword(Packed_Block0306)  # ptrarg Y of the call at C8:0015

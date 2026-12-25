@@ -12,5 +12,5 @@ C8:EE0A ^Text_Long  # ptr24 bank byte of the pointer at C8:EE03
 C9:D26F .loword(Text_PowersLong)  # xptr Y holds the address, used as the index of C9:D280
 C9:D31F .loword(Text_Powers)  # xptr Y holds the address, used as the index of C9:D330
 C9:D6A7 .loword(Text_PowersLong)  # xptr Y holds the address, used as the index of C9:D6BB
-C9:D830 .loword(Text_Short)  # ptrimm, trace.txt:8
-C9:D858 .loword(Text_Long)  # ptrimm, trace.txt:9
+C9:D830 .loword(Text_Short)  # ptrimm, seeds.txt:405
+C9:D858 .loword(Text_Long)  # ptrimm, seeds.txt:406

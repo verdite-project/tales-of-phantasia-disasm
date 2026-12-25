@@ -1,0 +1,16 @@
+# On the first world map, with bit 2 of 7E:1595 set by hand: take-off, turns to both sides, up and down, the other buttons, faster, landing
+wait 30
+press A 6 300
+hold Right 90
+hold Up 120
+hold Left 60
+hold Down 120
+press L 30 30
+press R 30 30
+press Y 6 60
+press X 6 60
+press B 6 200
+hold Down 60
+press B 6 200
+press A 6 300
+wait 100

@@ -2,6 +2,8 @@
 
 # The directory of the maps is a packed block. Its source is linked at an address that nothing on the cartridge has (db/modules.txt).
 overlay 60:0000 block EF:3800
+# The groups of enemies as well: they have addresses of colours in bank DA.
+overlay 74:0000 groups C9:E000
 
 # The unpackers. All of them set M8 themselves; the index registers are 16 bits wide at every caller (`ldx #`, `ldy #` with two bytes).
 seed C7:F4CF m8 x16 t1        # Packing_Unpack: jsl from 100 places, for example C0:7AA2 and C6:6E42

@@ -55,8 +55,8 @@ C0:8D79 .loword(Title_HazeMode)  # ptr24 low word to C0:8D79, used by [$4322]
 C0:8D7F ^Title_HazeMode  # ptr24 bank byte of the pointer at C0:8D79
 C0:8D8C .loword(Title_Haze)  # ptr24 low word to C0:8D8C, used by [$4312]
 C0:8D92 ^Title_Haze  # ptr24 bank byte of the pointer at C0:8D8C
-C0:8F30 .loword(Title_FlightLong)  # ptrimm, seeds.txt:273
-C0:98DC .loword(Title_FlightLong)  # ptrimm, seeds.txt:274
+C0:8F30 .loword(Title_FlightLong)  # ptrimm, seeds.txt:283
+C0:98DC .loword(Title_FlightLong)  # ptrimm, seeds.txt:284
 C0:C00E .loword(Title_ZeroByte)  # ptr24 low word to C0:C00E, used by [$4302]
 C0:C014 ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C00E
 C0:C0DB .loword(Title_ZeroByte)  # ptr24 low word to C0:C0DB, used by [$4302]
@@ -68,9 +68,9 @@ C0:C22F ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C229
 C0:C254 .loword(Title_ZeroByte)  # ptr24 low word to C0:C254, used by [$4302]
 C0:C25A ^Title_ZeroByte  # ptr24 bank byte of the pointer at C0:C254
 C0:C3C7 .loword(Title_TestTableA)  # ptr24 low word to C0:C3C7, used by [$4312]
-C0:C3CD .loword(Title_TestTableB)  # ptrimm, seeds.txt:281
-C0:C3D3 .loword(Title_TestTableC)  # ptrimm, seeds.txt:282
-C0:C3D9 .loword(Title_TestTableD)  # ptrimm, seeds.txt:283
+C0:C3CD .loword(Title_TestTableB)  # ptrimm, seeds.txt:291
+C0:C3D3 .loword(Title_TestTableC)  # ptrimm, seeds.txt:292
+C0:C3D9 .loword(Title_TestTableD)  # ptrimm, seeds.txt:293
 C0:C3DF ^Title_TestTableA  # ptr24 bank byte of the pointer at C0:C3C7
 C0:C43B .loword(Packed_Block0061)  # ptrarg Y of the call at C0:C440
 C0:C43E ^Packed_Block0061  # ptrarg bank of the call at C0:C440

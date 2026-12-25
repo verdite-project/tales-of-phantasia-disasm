@@ -11,17 +11,24 @@ db/assets/<codec>.txt. It can have a hooks.py with any of
     padding = 0xFF                          what may follow a file that is shorter than its range in a modified build
     whole = True                            each range is one object (a picture, a map)
 
+Data that has no codec yet can still hold addresses: a module named in POINTERS has the function pointer_fields(rom) alone.
+
 A new codec needs no line in this file. docs/formats/README.md lists the codecs.
 """
+import importlib
 import importlib.util
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+if HERE not in sys.path:
+    sys.path.append(HERE)
+
 from snesdis import profile                        # noqa: E402
 from snesdis.codec import registry                 # noqa: E402
 
+POINTERS = ("figures", "tile_pictures")
 CODEC_NAMES = tuple(sorted(d for d in os.listdir(HERE) if os.path.isfile(os.path.join(HERE, d, "cli.py"))))
 
 
@@ -51,7 +58,8 @@ class GameCodecs(registry.Codecs):
         return hook(codec, "padding")
 
     def pointer_fields(self, rom):
-        return [f for c in self.names for f in hook(c, "pointer_fields", lambda _rom: [])(rom)]
+        return [f for c in self.names for f in hook(c, "pointer_fields", lambda _rom: [])(rom)] + \
+            [f for m in POINTERS for f in importlib.import_module(m).pointer_fields(rom)]
 
     def edited_fields(self, codec, address, data, tree):
         return hook(codec, "edited_fields", lambda *_a: None)(address, data, tree)

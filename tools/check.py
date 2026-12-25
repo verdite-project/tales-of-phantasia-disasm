@@ -64,8 +64,8 @@ def parts(build):
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
-# These copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"packed-mod", "sound-errors", "script-mod", "stats-mod", "menu-mod", "actor-mod", "actorview"}
+# These read or copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
+AFTER_BUILD = {"packed-mod", "figure-pictures", "sound-errors", "script-mod", "stats-mod", "menu-mod", "actor-mod", "actorview"}
 
 
 def test_classes():

@@ -504,6 +504,13 @@ C4:53CE .loword(members+1536)
 C4:5403 .loword(mapObjects+80)
 C4:541A KIND_NIGHT_AT_INN
 C4:5437 KIND_COLOURS_FADE
+
+# The letters of the texts are packed at 42:0000; the index register counts from 0.
+C2:81E0 data_420000
+C2:81E7 data_420000+1
+C2:884C data_420000
+C2:A910 data_420000
+
 # X is the record of a member
 C2:81AD $7E0000+Fighter::kind
 C2:873A $7E0000+Fighter::kind

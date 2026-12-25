@@ -11,11 +11,11 @@ C3:AEEE .loword(Map_ColoursDA+4200)  # xptr X holds the address, used as the ind
 C3:AF00 .loword(Map_ColoursDA+4008)  # xptr X holds the address, used as the index of C9:CF0B
 C3:AF12 .loword(Map_ColoursDA+4232)  # xptr X holds the address, used as the index of C9:CF0B
 C3:AF24 .loword(Map_ColoursDA+4168)  # xptr X holds the address, used as the index of C9:CF0B
-C3:BBA4 .loword(BattleText_RowsPageEnd)  # ptrimm, seeds.txt:276
-C3:BBAC .loword(BattleText_RowsDownEnd)  # ptrimm, seeds.txt:277
-C3:BBB4 .loword(BattleText_RowsRest)  # ptrimm, seeds.txt:278
-C3:BBBC .loword(BattleText_RowsLastEnd)  # ptrimm, seeds.txt:279
-C3:BBC4 .loword(BattleText_RowsUpEnd)  # ptrimm, seeds.txt:280
+C3:BBA4 .loword(BattleText_RowsPageEnd)  # ptrimm, seeds.txt:286
+C3:BBAC .loword(BattleText_RowsDownEnd)  # ptrimm, seeds.txt:287
+C3:BBB4 .loword(BattleText_RowsRest)  # ptrimm, seeds.txt:288
+C3:BBBC .loword(BattleText_RowsLastEnd)  # ptrimm, seeds.txt:289
+C3:BBC4 .loword(BattleText_RowsUpEnd)  # ptrimm, seeds.txt:290
 C3:BBCD BattleText_RowsUpEnd,$000000  # mvn bank of C3:BBCD
 C3:BE77 .loword(Packed_Block0062)  # ptrarg Y of the call at C3:BE7C
 C3:BE7A ^Packed_Block0062  # ptrarg bank of the call at C3:BE7C

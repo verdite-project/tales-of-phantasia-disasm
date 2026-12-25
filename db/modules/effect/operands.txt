@@ -1,2 +1,4 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
 C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B
+C5:5811 $0006          # added to a line on the screen (C5:591C), then `sta $22`; the picture in Y comes from the table at C5:591E
+C5:581B $00C5          # the bank of the pictures of that table

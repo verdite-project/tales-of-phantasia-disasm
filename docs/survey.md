@@ -42,7 +42,8 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 | CA | 41,444 | 300 | enemies and missiles of the battles, the world map (`7500` on) |
 | 40 | 390 | 0 | `F000` reset, `F002` the handler of the other interrupts, `F0F0` upload of the sound program |
 
-`C0:F000-FFFF` is a copy of `40:F000-FFFF` except for the checksum. Nothing calls it, reads it or runs in it.
+`C0:F000-FFFF` is a copy of `40:F000-FFFF` except for the checksum. Nothing calls it or runs in it, and no name points into it; over all the
+jobs four pieces of 8 to 10 bytes are read (`C0:F404`, `FD04`, `FF04`, `FF24`), so it is no `filler`.
 
 **`BRK`, `COP`, `STP`, `WAI`, `WDM`** do not stand in the code found. `BRK` and `COP` would lead to `40:F002`, which switches the picture off and
 stays in an endless loop. So `[trace] trap` in `game.toml` is empty: a place where the trace meets one of them is a fault of the map.
@@ -91,6 +92,7 @@ the first control) through an address taken from other data.
 | C2:68FE-6B1B | tiles for windows and places in menus | C2:B7C7, C2:48B2, C2:3E9A |
 | C2:8A29-8B48 | texts of a menu as `C8:EDF0` writes them, in front their addresses | C2:8931 |
 | C2:E8BE-EB04 | the number of a picture for each thing: up to $18F at `E9B1`, from $190 on at `EAF0`. No code names `E8BE-E9B0` | C2:BEC8 |
+| C1:6824-6CA0 | pictures and groups of sprites for the marks and cursors of a battle; the pixels of some are at `40:F1C0-FD5F`, seen in bank 00 | C1:1612, C1:5A7D, C1:67A1 |
 | C3:0400-206D, 2366, 26F8, 29CF, 2BEA, 30FF-ABE1 | lists of pictures for figures: words with the start of each list, then the steps, read by C3:0000 | C3:0068 ... C3:3099 |
 | C3:B1E1-B32F | an address for each background of a battle, and tables for the rows of the third layer | C3:B186, C3:BBCD |
 | C3:E84B-EB78 | tangents (`E881`), cosine and sine for 36 and for 144 directions. Nothing reads `E84B-E880` | C3:E432, C3:E484 |
@@ -129,11 +131,12 @@ addresses have many bits set and those at odd ones few, or the other way round, 
 | C8:F94F | C8:FFFF | |
 | C9:DA44 | C9:DFFF | `C9:E000` is a packed block; behind it, from `F82F`, the same again |
 | CA:F24F | CA:FFFF | behind the last pose |
-| 40:F186 | 40:FFAF | with pieces of tiles in between, about `F5C0-FF7F`; the same bytes in C0 |
+| 40:F186 | 40:F1BF | then sprites up to `FD5F` |
+| 40:FD60 | 40:FFAF | the header follows |
 
-No code names a byte in these ranges, and none was read in the run above. They are not `filler` lines yet: a moved build does not use them.
-
-`C5:F11A-FFF3` is no such noise: pictures out of tiles, which the code names by constants.
+No code names a byte in these ranges, and no input script and no job of `tools/emu/joblists` reads one. They are `filler` lines in `db/seeds.txt`, so moved and edited
+builds take their room there. The exception is `C1:FFD7-FFFF`: the log of the runs has a read of `C1:FFFF`, and no instruction was found that does it. Five more ends hold other left-over
+bytes and are read by nothing: `5E:D5C0-FFFF`, `EF:694D-6FFF`, `EF:F004-FFFF`, `FF:A217-DFFF` and `FF:F8B8-FFFF`.
 
 ## Code that nothing reaches
 

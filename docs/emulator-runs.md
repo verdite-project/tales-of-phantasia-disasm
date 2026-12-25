@@ -85,8 +85,9 @@ requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/ex
 | `shops.jsonl` | 56 | 42,560 | 56 windows of the scripts: the keys for buying and selling, and control again behind it |
 | `menu.jsonl` | 24 | 21,600 | the eight entries of the menu, three ways each |
 | `scenes.jsonl` | 151 | 83,930 | the 142 scenes in code, begun by the interpreter; an address in each that runs only near its end or at the step it is played for: [scene.md](scene.md#played) |
+| `flight.jsonl` | 1 | 2,000 | the flight over the first world map, with the bit for it set by hand: take-off, turns, height, landing |
 
-1,870 jobs, 1,538,470 frames; `jobcmp.py run` prints the time of each list.
+1,871 jobs, 1,540,470 frames; `jobcmp.py run` prints the time of each list.
 
 Some requirements prove less than others: `shops`, `menu` ask that the window was opened and, for shops, that the player had control again, not that something was bought or
 changed. A battle counts when the group was there and somebody lost life. That takes up to 2,400 frames with the groups in `SLOW`, 1,000 with the others. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.

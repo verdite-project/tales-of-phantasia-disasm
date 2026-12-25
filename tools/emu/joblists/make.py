@@ -12,6 +12,7 @@ things_a, _b     each thing used or put on in the menu
 shops            each window that a script opens: bought, sold
 menu             each entry of the menu, three ways
 scenes           each scene written in code (scenes.py)
+flight           inputs/flight.inp on the first world map
 """
 import json
 import os
@@ -81,6 +82,12 @@ def story_jobs():
 
 def saved_jobs():
     yield {"id": "input_load", "inputs": "inputs/load.inp", "sram": "build/example.srm", "frames": 1060, "set": "legit", "require": [{"control": "0400"}, {"level": [2, 40]}, NO_BREAK]}
+
+
+def flight_jobs():
+    """The world map in mode 7 as seen from the air: World_RunTakeOff, World_Fly, World_BuildFlightTables, World_RunLanding"""
+    yield {"id": "flight", "state": STATES + "world.mss", "inputs": "inputs/flight.inp", "action": {"poke": {"7E1595": "04"}}, "frames": 2000, "set": "forced",
+           "require": [{"exec": ["CA:88DE", "CA:8C3C", "CA:9265", "CA:8A1C"]}, RUNS]}
 
 
 def map_jobs(maps):
@@ -201,6 +208,7 @@ def main():
     parts("events", event_jobs(maps), 2)
     parts("things", thing_jobs(), 2)
     write("menu", menu_jobs())
+    write("flight", flight_jobs())
     write("scenes", scenes.jobs(job, rom.d, entries(maps)))
 
 

@@ -1,0 +1,1 @@
+{"id": "flight", "state": "build/cmp/states/base/world.mss", "inputs": "inputs/flight.inp", "action": {"poke": {"7E1595": "04"}}, "frames": 2000, "set": "forced", "require": [{"exec": ["CA:88DE", "CA:8C3C", "CA:9265", "CA:8A1C"]}, {"runs": true}]}

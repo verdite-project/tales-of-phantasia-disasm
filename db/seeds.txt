@@ -20,6 +20,14 @@ codetable C2:BC36-C2:BC4E m16 x16 site=C2:BC2F
 
 # commands of the scripts at $7E:BFA0, a byte each: all 256 words are there, $0000 = no such command; the last one is $FF, the end
 codetable C4:2E5E-C4:305E m16 x16 site=C4:005D
+# a script that has run off its end (it happens behind a battle and behind a shop) comes to them: then the game jumps to C4:0000, and that is the interpreter
+# itself, which takes the next byte. So these words are its address, too
+ptrfield C4:2E70 ptr16 bank=C4
+ptrfield C4:2E74 ptr16 bank=C4 stride=2 count=2
+ptrfield C4:2E94 ptr16 bank=C4
+ptrfield C4:2EAC ptr16 bank=C4
+ptrfield C4:2EDA ptr16 bank=C4
+ptrfield C4:2F1C ptr16 bank=C4 stride=2 count=160
 
 # $7E:13D3 (0-12) * 4: 13 pairs of handlers; behind them is code (`jsr C4:3937 : rtl`). The second word is read by C4:3900
 codetable C4:38FF-C4:3933 m16 x16 site=C4:38FA,C4:38DA
@@ -254,6 +262,8 @@ seed C6:4E31 m16 x16 t2      # draws a person's sprites; behind the list C6:4E0B
 seed C5:119A m16 x16 t2      # a counter, $05F7, behind a `bra` over it (C5:1198)
 seed C5:11DD m16 x16 t2      # the same behind C5:11DB
 
+notcode C0:857D-C0:85B1      # the tiles of a picture of 4 rows of 13: C0:8527-855E counts them, `lda C0:857D,x`
+seed C0:85B1 m8 x16 t2       # the routine behind that table: `rep #$20` ... `rts`; it reads the pairs behind it, C0:85FC
 notcode C0:C277-C0:C36B      # the tables of that test: a count, `$A0`, and 32 bytes or words
 notcode C5:FF80-C5:FFE3      # words of a level that falls: `bra` by chance
 notcode D9:9768-D9:9782      # bytes of a picture or a sound
@@ -281,3 +291,313 @@ ptrimm C3:BBC4 bank=C3
 ptrimm C0:C3CD bank=C0       # the test at C0:C36B: to $4322, $4332, $4342; one bank for all four, C0:C3DF
 ptrimm C0:C3D3 bank=C0
 ptrimm C0:C3D9 bank=C0
+
+# --- routines that take an address
+ptrarg C5:13F2 Y bank=A.lo      # a picture of words: width, height, the words
+ptrarg C5:146F Y bank=A.lo      # pictures of bytes: width, height, a word that is added, the address of the lines
+ptrarg C5:1552 Y bank=A.lo
+ptrarg C5:15E9 Y bank=A.lo
+ptrimm C5:3ED8 bank=C5       # to C5:13F2 by one of two ways
+ptrimm C5:CD58 bank=C5       # Y for C5:1552 or C5:15E9, one of two pictures
+ptrimm C5:CD64 bank=C5
+ptrimm C5:D0D6 bank=C5       # the same
+ptrimm C5:D0E2 bank=C5
+
+# the table of HDMA channel 4, 5, 6 or 7 for the next picture ($141B, $141F, $1421, $141D: C2:6BED), or $43x2 itself; the bank of the channel is C2
+ptrimm C2:2263 bank=C2
+ptrimm C2:235D bank=C2
+ptrimm C2:23AC bank=C2
+ptrimm C2:2477 bank=C2
+ptrimm C2:2502 bank=C2
+ptrimm C2:28CB bank=C2
+ptrimm C2:31B0 bank=C2
+ptrimm C2:34AF bank=C2
+ptrimm C2:761D bank=C2
+ptrimm C2:825C bank=C2
+ptrimm C2:8B80 bank=C2
+ptrimm C2:8C0A bank=C2
+ptrimm C2:92C0 bank=C2
+ptrimm C2:9E73 bank=C2
+ptrimm C2:A088 bank=C2
+ptrimm C2:B041 bank=C2
+ptrimm C2:B127 bank=C2
+ptrimm C2:B307 bank=C2
+ptrimm C6:F297 bank=C2
+ptrimm C6:F754 bank=C2
+ptrimm C6:F764 bank=C2
+ptrimm C6:F8AC bank=C2
+
+# the picture of an object of a battle ($0C of its record, the bank C1 at $0E; drawn by C1:F55B)
+ptrimm C1:1612 bank=C1
+ptrimm C1:16EC bank=C1
+ptrimm C1:1710 bank=C1
+ptrimm C1:175F bank=C1
+ptrimm C1:187A bank=C1
+ptrimm C1:18CF bank=C1
+ptrimm C1:22A6 bank=C1
+ptrimm C1:22E7 bank=C1
+ptrimm C1:2335 bank=C1
+ptrimm C1:2677 bank=C1
+ptrimm C1:26C1 bank=C1
+ptrimm C1:52DE bank=C1
+ptrimm C1:531F bank=C1
+ptrimm C1:536C bank=C1
+ptrimm C1:56F5 bank=C1
+ptrimm C1:573F bank=C1
+ptrimm C1:5954 bank=C1
+ptrimm C1:599E bank=C1
+ptrimm C1:5B02 bank=C1
+ptrimm C1:5B62 bank=C1
+ptrimm C1:60FA bank=C1
+ptrimm C1:6144 bank=C1
+ptrimm C1:6293 bank=C1
+ptrimm C1:67AB bank=C1    # a picture (figures.py): into $0C of the figure by $0E, like C1:67A1 from its table; C1:F55B draws it
+ptrimm C3:0115 bank=C3       # a list of pictures for C3:0000
+
+ptrimm C1:4A0C bank=C1       # through $24 to the same place (C1:4A2E, C1:4C0F)
+ptrimm C1:4A18 bank=C1
+ptrimm C1:4A29 bank=C1
+ptrimm C1:4BED bank=C1
+ptrimm C1:4BF9 bank=C1
+ptrimm C1:4C0A bank=C1
+ptrimm C1:2BCC bank=C1
+ptrimm C1:2C07 bank=C1
+ptrimm C0:5BCC bank=C0       # C0:5BEC reads through $88
+
+ptrarg C6:00DC $88 bank=C6      # what a new object does first (`jmp ($0088)` at C6:01D1)
+seed C6:0A16 m16 x16      # the one of these that nothing else names: C4:1D65, a command of the scripts
+ptrimm C4:8B1D bank=C6    # the same, stored before two other calls (C4:8B62 calls C6:00DC)
+ptrimm C6:C2E9 bank=C6    # C6:C320 reads the table by [$10],y; $12 = $C6 at C6:C364; C6:C316 is the fourth of these
+ptrimm C6:C2F8 bank=C6
+ptrimm C6:C307 bank=C6
+ptrimm C6:0470 bank=C6       # the same argument, set before another call
+ptrimm C6:4D57 bank=C6
+ptrimm C6:6659 bank=C6
+
+# --- the opening
+ptrfield C0:95A7 ptr16 bank=C0 stride=4 count=11     # a number of a star, a list of pictures (C0:94B7)
+# the lists: sprites (x, y, word; $FFFF) for each second frame, then 0 (C0:9540)
+ptrfield C0:95D1 ptr16 bank=C0 stride=2 count=6
+ptrfield C0:95DF ptr16 bank=C0 stride=2 count=5
+ptrfield C0:95EB ptr16 bank=C0 stride=2 count=5
+ptrfield C0:95F7 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9601 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:960B ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9615 ptr16 bank=C0 stride=2 count=6
+ptrfield C0:9623 ptr16 bank=C0 stride=2 count=5
+ptrfield C0:962F ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9639 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9643 ptr16 bank=C0 stride=2 count=4
+ptrfield C0:9F88 ptr16 bank=C0 stride=2 count=22     # the lines of text (C0:98EC), then 0
+
+# --- pictures of the scenes: pieces of a list for each side and state, 0 none (C4:77CC, 79DB); the code takes the start of the lists off (C4:77D1)
+ptrfield C2:BF0F ptr24 stride=3 count=5     # colours of a figure for each of its pictures (C2:BE14), none for number 5
+ptrfield C2:BF21 ptr24 stride=3 count=2
+ptrfield C4:7D30 ptr16 bank=C4 stride=2 count=5
+ptrfield C4:7D3C ptr16 bank=C4 stride=2 count=5
+ptrfield C4:7D48 ptr16 bank=C4 stride=2 count=5
+ptrfield C4:7D54 ptr16 bank=C4 stride=2 count=5
+ptrimm C4:77D1 bank=C4
+ptrimm C4:79E0 bank=C4
+unit C4:7D60-C4:7DE4
+
+# --- texts found by their number: a list of numbers up to 0, and at the same place of a second one the distance from the first text
+ptrimm C9:D830 bank=EF       # numbers EF:8A8E, distances EF:9206
+ptrimm C9:D858 bank=EF       # numbers EF:E5DA, distances EF:EAF0
+unit EF:7000-EF:8A8E
+unit EF:997C-EF:E5DA
+
+# Tables read by columns: records whose parts are read with one index and an address for each part (`lda Table,x`, `lda Table+2,x`).
+# Such a table is one piece. It goes on to the next name or to the code behind it. Behind `#`: the other columns, the first routine that reads the first one.
+unit C0:0124-C0:0166   # +1 +2 +3, C0:02F1
+unit C0:0455-C0:04DD   # +8, C0:03D3
+unit C0:2C4E-C0:2F4B   # +2, C0:1C18
+unit C0:8453-C0:8513   # +1, C0:8347
+unit C0:85FC-C0:8612   # +1, C0:85B9
+unit C0:87C0-C0:87EA   # +2 +4 +6 +8, C0:87F2
+unit C0:893E-C0:898E   # +2 +4 +6, C0:88F4
+unit C0:95A5-C0:95D1   # +2, C0:94BD
+unit C1:694E-C1:6980   # ten pictures of five bytes: C1:175F adds $05F6 * 5 to the first, C1:18CF $05BE * 5 to the seventh
+unit C1:77EE-C1:780B   # +1, C1:7206
+unit C1:780B-C1:7830   # +1, C1:728E
+unit C1:7AF8-C1:7B1C   # +1, C1:7719
+unit C1:7B1C-C1:7C42   # +1 +2, C1:6D16
+unit C1:CED8-C1:CEE1   # +2, C1:CCB9
+unit C1:DEBD-C1:E05F   # +1, C1:DDFA
+unit C1:EB3E-C1:EC40   # +2, C1:EB2D
+unit C1:FE12-C2:0000   # +2, C1:FD69
+unit C2:1100-C2:1144   # +6, C2:0D4D
+unit C2:1144-C2:15E8   # +2, C6:C6A1
+unit C2:15E8-C2:1CA0   # +2 +4 +6 +8 +A +C +E +10 +12, C2:BB76
+unit C2:3625-C2:385F   # +2, C2:3592
+unit C2:68FE-C2:693E   # +2 +4 +6 +8 +A +C +E, C2:B7C7
+unit C2:6B0C-C2:6B1A   # +1, C2:21EF
+unit C2:8D57-C2:8D6F   # +2, C2:8CBD
+unit C2:B8C7-C2:B93B   # +2 +9 +F +18 +1A, C2:6F0A
+unit C2:BF0F-C2:BF27   # +2, C2:BE14
+unit C3:AC76-C3:ACF0   # +2, C3:AD1B
+unit C3:E881-C3:E8A5   # +2, C3:E432
+unit C3:E8A5-C3:E939   # +2, C3:E484
+unit C3:E939-C4:0000   # +2, C3:E49C
+unit C4:2DDF-C4:2E5E   # +8 +10 +12, C4:00BD
+unit C4:305E-C4:30D6   # +8, C2:1F4A
+unit C4:38FF-C4:3933   # +2, C4:38F1
+unit C4:432A-C4:434A   # +2, C4:42FE
+unit C4:7D0A-C4:7D2E   # +2, C4:7BA6
+unit C4:7DE4-C4:7E18   # +1 +3, C4:76AC
+unit C4:806D-C4:8135   # +1 +2, C4:8011
+unit C4:9951-C4:997C   # +1, C4:981B
+unit C4:AED6-C4:AEE6   # +1, C4:AE79
+unit C4:BE1B-C4:BE3C   # +2, C4:BDFC
+unit C4:D59F-C4:D5D6   # +1 +2 +C +D, C4:D4B9
+unit C4:D7F2-C4:D828   # +2 +4, C4:D786
+unit C4:DC75-C4:DD1D   # +2, C4:DC18
+unit C4:E415-C4:E495   # +2 +4 +6, C4:E22E
+unit C4:F728-C4:F77E   # +1, C4:F6CD
+unit C4:FB3E-C4:FB56   # +8, C4:F9E1
+unit C4:FB56-C4:FCC4   # +1 +2 +4, C4:FA08
+unit C4:FDDF-C4:FDFD   # +2 +4, C4:FDC3
+unit C5:1B08-C5:1BF2   # +2 +4 +6, C5:1930
+unit C5:25D0-C5:25F4   # +6 +10 +12, C5:22A2
+unit C5:2C56-C5:2CA6   # +2 +4 +6, C5:26F2
+unit C5:2CA6-C5:2CCE   # +2, C5:2783
+unit C5:36E6-C5:370A   # +2, C5:332F
+unit C5:403F-C5:404B   # +2, C5:3EB5
+unit C5:455B-C5:4564   # +2, C5:4322
+unit C5:46E4-C5:46F3   # +2, C5:467E
+unit C5:4CD4-C5:4CE0   # +6, C5:4BE4
+unit C5:5187-C5:525B   # +2 +4 +6 +8 +12 +14 +16 +18 +1A +1C, C5:4FA9
+unit C5:591A-C5:5962   # +2 +4, C5:5806
+unit C5:641E-C5:6432   # +2, C5:6300
+unit C5:6432-C5:6446   # +2, C5:62EB
+unit C5:8ABF-C5:8B00   # +2 +E +F +11 +13, C5:89B6
+unit C5:A890-C5:A8A0   # +8, C5:A81B
+unit C5:B450-C5:B488   # +1 +2 +4 +5 +6, C5:B3D1
+unit C5:B715-C5:B721   # +2, C5:B618
+unit C6:283B-C6:28CB   # +2 +4, C6:27A1
+unit C6:28CB-C6:2955   # +2 +4, C6:27D8
+unit C6:4889-C6:4899   # +1, C6:484D
+unit C6:5577-C6:55D1   # +2 +4, C6:5533
+unit C6:567F-C6:56BB   # +2 +4, C6:5646
+unit C6:5CD7-C6:5CE3   # +2, C6:5CB7
+unit C6:6165-C6:62E9   # +2, C6:C7CE
+unit C6:65E7-C6:6611   # +1 +2, C6:65B2
+unit C6:6716-C6:674E   # +C +E, C6:66A3
+unit C6:689E-C6:68B0   # +2 +4, C6:6877
+unit C6:6BEF-C6:6C13   # +2, C6:6BC6
+unit C6:92D4-C6:934C   # +2, C6:923A
+unit C6:934C-C6:93C4   # +2, C6:9277
+unit C6:9741-C6:97A1   # +2 +4, C6:9639
+unit C6:C494-C6:C578   # +C +D +E, C2:742D
+unit C6:C5A8-C6:C5E4   # +1 +2, C6:C45B
+unit C6:E8CB-C6:E91B   # +8 +10 +18 +20 +28 +30, C6:E069
+unit C6:F7FD-C6:F873   # a key and the address of a routine for each, $FFFF at the end: C6:E921 looks through the keys, C6:E936 takes the word behind
+unit C6:F873-C6:F895   # the same, C2:2135
+unit C7:FD5E-C8:0000   # +1 +2, C4:7F0B
+unit C8:023B-C8:044B   # +2, C8:045C
+unit C8:9BA1-C8:C73E   # +2 +3 +7 +9 +E +12 +13 +16 +17 +18 +1B +1C +1D +1E +20 +21, C2:3271
+unit C8:CB09-C8:D237   # +1, C8:C9E8
+unit C8:ECE2-C8:ED50   # +A +14 +15 +17, C8:EBFC
+unit C8:EF2A-C8:EF6A   # +2 +4 +6, C8:D282
+unit C8:EF6A-C8:EFAA   # +2 +4 +6, C8:D2BE
+unit C8:EFAA-C8:EFEA   # +2 +4 +6, C8:D4FB
+unit CA:3B87-CA:3BC7   # +2, CA:3B53
+unit CA:A01F-CA:A06B   # +C +E +F, CA:9F5F
+unit CA:A07D-CA:A1D9   # +2 +4, CA:9D31
+unit CA:A1D9-CA:A226   # +1 +2 +4, CA:9D78
+unit CA:A693-CA:F24F   # distances from its start to the records behind them, and columns +1 to +A, C2:03EC (docs/formats/actor.md)
+unit CB:0000-CB:0060   # four records of 24 bytes, X from the list CB:0060 (CA:7A95): columns at +0 to +16
+notptr CB:0060-CB:0068   # 0, 24, 48, 72: distances from the start of the records, which every read names (`lda World_Records+n,x`)
+unit CB:0060-CB:02D4   # +8, C4:6DC1
+unit CB:02D4-CB:16B5   # +2 +3 +4 +5 +6, C4:1617
+unit CB:16B5-CB:20B5   # 80 rows of 32 bytes, eight words and eight limits (+10): C6:94C1, C6:94CE, C6:94DE
+unit CB:23DF-CB:2565   # +1 +2 +3, CA:883B
+unit 4B:A50E-4B:A540   # 24 numbers and an end mark; C8:E526 goes through them, C8:E4D8 and C8:E4E5 read the first two alone
+unit DA:4940-DA:4960   # +1, C2:71A3
+unit DA:4970-DA:4C00   # four colours for each of the numbers 1 to 82 in $067E: C1:CD47 reads number * 8; C7:EFF2 reads the costs CA:73D0 by the same number, up to the next table CA:7422
+unit DA:4CA8-DA:4CC8   # 16 colours, C0:8B69; the last five are read one by one too, C0:8B9E
+unit E0:6A62-E0:7002   # +2, C0:94C4
+unit E8:0000-E8:012C   # +2 +3 +5, C6:79D6
+unit EF:1400-EF:1800   # +2, CA:8D6F
+unit EF:360C-EF:370C   # +1, C4:9C5F
+unit FF:7E5D-FF:809D   # +2 +4 +6 +8 +A +C +E, C1:09D2
+unit 42:0000-42:0020   # +1, C2:81E0
+unit 42:0020-42:0040   # +1, C2:71D9
+unit 42:00C8-42:00E8   # +1, CA:7B5F; read up to 42:00E7
+unit 42:00E8-42:0108   # +1, CA:7B47
+unit 42:0248-42:02C8   # +1, CA:7AE9
+unit 42:02C8-42:030A   # +2, CA:912E
+unit 42:5D70-42:5D76   # +2 +4, C4:E541
+unit C1:ABC1-C1:AC04   # 38 entries, but C1:ABF2 comes with numbers up to 48 (seen in battles) and then tests bytes of the routine behind them for 0
+unit C6:0B46-C6:0B7B   # C6:0AB7: numbers up to 15, C6:0AC7, but there are 15 words: the last step takes the first word of the routine behind them
+unit CA:73D0-CA:7422   # the costs of the numbers 1 to 82, C1:E073; C1:1E27 takes one of three places in it
+
+# Pieces of lists that lie over each other: one piece
+unit C5:82D6-C5:82F6   # 10 pictures of tiles or lists of their lines that lie over each other (tools/formats/tile_pictures.py)
+unit C5:FC68-C5:FC74   # 2 pictures of tiles or lists of their lines that lie over each other (tools/formats/tile_pictures.py)
+unit C3:07F7-C3:084C   # 4 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C3:23BA-C3:23CA   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C3:2A07-C3:2A17   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C3:2E14-C3:2E1C   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C8:160B-C8:1631   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C8:167B-C8:16A1   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C8:16ED-C8:1713   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C8:199C-C8:19B9   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit C9:2BB4-C9:2BD8   # 2 lists, pictures or groups of the figures that lie over each other, or a list without an end (tools/formats/figures.py)
+unit 42:0E70-42:0FF0   # 4 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1050-42:1130   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1190-42:15B0   # 10 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1670-42:1810   # 3 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1810-42:1A70   # 5 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1BD0-42:1CB0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1CB0-42:1F10   # 5 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:1F10-42:1FF0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:2090-42:2230   # 3 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:2230-42:2710   # 12 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:2710-42:27F0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:2A10-42:2AF0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:2E90-42:32B0   # 11 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:32B0-42:3390   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:3610-42:3850   # 7 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:3A30-42:3B10   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:3BF0-42:3CD0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:3CD0-42:3EB0   # 4 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:3F90-42:4370   # 9 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:4370-42:4790   # 13 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:4790-42:4CF0   # 14 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:4CF0-42:4F70   # 8 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:4F70-42:5050   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5370-42:5450   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5450-42:5730   # 6 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5730-42:5810   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5810-42:58F0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:58F0-42:59D0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:59D0-42:5AB0   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5AB0-42:5C50   # 4 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5C50-42:5D90   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5D90-42:5E70   # 2 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5E70-42:5F50   # 3 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:5F50-42:6310   # 9 sets of colours of the maps that lie over each other: $E0 bytes for a map (C6:7275), $20 for a figure (tools/formats/map_directory.py)
+unit 42:0990-42:0A90   # $100 bytes of colours of a world map (CA:7ABF, addresses at +8 of World_Records)
+unit 42:0A90-42:0B90   # $100 bytes of colours of a world map (CA:7ABF, addresses at +8 of World_Records)
+unit 42:0B90-42:0C90   # $100 bytes of colours of a world map (CA:7ABF, addresses at +8 of World_Records)
+
+# --- ends of banks that nothing reads
+# Proof for each: it has no name, no address field points into it, the thing in front of it ends there, and none of the bytes is in the code/data log
+# of the original over all input scripts and all 1,718 jobs of tools/emu/joblists (`jobcmp.py cdl`). C1:FFD7-FFFF is not here: the last byte is read once.
+filler C2:F2A8-C3:0000   # behind the last routine
+filler C3:EC00-C4:0000   # behind the curves; the last byte that a run read is C3:EB7C
+filler C4:FE2C-C5:0000   # behind the last routine
+filler C7:FF9E-C8:0000
+filler C9:DA44-C9:E000   # between the last routine and the packed block at C9:E000
+filler C9:F82F-CA:0000   # behind that block
+filler FF:A217-FF:E000   # behind the last pictures; random bytes
+filler FF:F8B8-100:0000   # behind the packed block at FF:E000
+filler 40:F186-40:F1C0   # between the start-up code and the sprites
+filler 40:FD60-40:FFB0   # between the sprites and the header
+filler 5E:D5C0-5F:0000   # behind the last packed block of the maps; what is left of other packed data
+unit C0:DA21-C0:DBA9   # rows of 4 words, read by columns: C0:DCE4 with a half byte of $0214 as a row (& $F8), C0:DE56 with one of $027C
+unit FF:9E0F-FF:9EEF   # $70 words, 1/x of the lines of the turned floor: C0:9ACE and C0:9AF1 read them in two halves, Y from 0, $70 times (C0:9A8F)
+unit C9:D39D-C9:D3C9   # the powers of ten and the 0 behind them: C9:D6A7 goes through all, C9:D31F begins at 10,000
+unit C7:F12E-C7:F17E   # shifts up and down, 8 words for C7:F0FD and $20 for C7:F118; the first time C7:F0FD takes $75 as it is, which can lead into the second
+unit C5:F740-C5:F7CE   # the lines of the picture at C5:F73A, and from the last one's second byte on the upper bytes of 8 x $10 words (C5:A0D6, Y from 0)

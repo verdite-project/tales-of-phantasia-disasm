@@ -19,8 +19,8 @@ C4:75F3 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call 
 C4:75F7 .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7605
 C4:7666 ^Packed_Block0202  # ptrarg bank (DMA source bank register) of the call at C4:7678
 C4:766A .loword(Packed_Block0202)  # ptrarg $F1 of the call at C4:7678
-C4:77D1 .loword(Cart_Paths)  # ptrimm, trace.txt:18
-C4:79E0 .loword(Cart_Paths)  # ptrimm, trace.txt:19
+C4:77D1 .loword(Cart_Paths)  # ptrimm, seeds.txt:400
+C4:79E0 .loword(Cart_Paths)  # ptrimm, seeds.txt:401
 C4:7F4B ^Packed_Block0193  # ptrarg bank (DMA source bank register) of the call at C4:7F5D
 C4:7F4F .loword(Packed_Block0193)  # ptrarg $F1 of the call at C4:7F5D
 C4:81BE ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C4:81D0
@@ -38,7 +38,7 @@ C4:850C .loword(Packed_Block0205)  # ptrarg $F1 of the call at C4:851A
 C4:852C ^Packed_Block0310  # ptrarg bank (DMA source bank register) of the call at C4:853E
 C4:8530 .loword(Packed_Block0310)  # ptrarg $F1 of the call at C4:853E
 C4:866F .loword(ColourLines_HalfAllOutside)  # ptrimm, trace.txt:23
-C4:8B1D .loword(Leaf_Start)  # ptrimm, trace.txt:2
+C4:8B1D .loword(Leaf_Start)  # ptrimm, seeds.txt:369
 C4:8D3A ^Packed_Block0326  # ptrarg bank (DMA source bank register) of the call at C4:8D4C
 C4:8D3E .loword(Packed_Block0326)  # ptrarg $F1 of the call at C4:8D4C
 C4:8F0A ^Packed_Block0309  # ptrarg bank (DMA source bank register) of the call at C4:8F1C

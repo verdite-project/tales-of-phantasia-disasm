@@ -30,6 +30,16 @@ The text files of `packed`, `maps`, `gfx` and `sound` are UTF-8, with or without
 For changes copy `assets/` with its hidden files (`cp -r assets DIR`): they record what was extracted, and by that the build knows what
 was edited.
 
+## Data without a codec
+
+Some data that has no files yet is full of addresses. These modules walk through it and tell the build where they are; run one to see what it found.
+`plugin.py` names them in `POINTERS`. A codec that takes over such a range gives its addresses in its own `pointer_fields` and shortens the module.
+
+| Module | Data |
+|---|---|
+| `tools/formats/figures.py` | the figures of the battles (`C3`, `C8`, `C9`, `C1:6824-6CA0`): tables, lists of steps, pictures, groups of sprites, addresses of pixels, rectangles in `C0` |
+| `tools/formats/tile_pictures.py` | the pictures out of tiles of the effects in `C5` |
+
 ## A new codec
 
 `tools/formats/plugin.py` finds every directory in `tools/formats/` that has a `cli.py`; there is no list to change.

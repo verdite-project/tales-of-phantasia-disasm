@@ -2,5 +2,5 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C6:704F ^Packed_MapDirectory0214  # ptrarg bank (DMA source bank register) of the call at C6:7061
 C6:7053 .loword(Packed_MapDirectory0214)  # ptrarg $F1 of the call at C6:7061
-CA:9BBA .loword(Packed_WorldRows0)  # ptrimm, trace.txt:39
-CA:9BC6 ^Packed_WorldRows0  # ptrimm bank, trace.txt:39
+CA:9BBA .loword(Packed_WorldRows0)  # ptrimm, trace.txt:41
+CA:9BC6 ^Packed_WorldRows0  # ptrimm bank, trace.txt:41

@@ -209,6 +209,9 @@ FF:42D1-100:0000  unsorted  unsorted/bank_ff.s
 # game unpacks it to 7F:0000, where many other things are at other times; its place here is an address that nothing on the cartridge has.
 60:0000-60:B800  packing  packing/map_directory.s  image=mapdirectory
 extra packing map_directory/data.txt
+# The groups of enemies (block C9:E000, to 7F:C000) in the same way.
+74:0000-74:2BE6  packing  packing/battle_groups.s  image=battlegroups
+extra packing battle_groups/data.txt
 
 # The scripts that name colours in the ROM: blocks of E8 to EC, written as source like the directory. The game unpacks each to 7E:BFA0; the places here
 # are addresses that nothing on the cartridge has. Lines from `python tools/formats/script/cli.py fields`.

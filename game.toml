@@ -27,3 +27,6 @@ overlays = "tools/formats/packed/overlay.py"    # the directory of the maps, a p
 [pointers]
 # The routines pass their arguments in these: an address for some, a place on the screen or lengths for others.
 number_cells = [0x00, 0x1A, 0x20]
+
+[output]
+codec_steps = 6                 # build steps of the codecs side by side
