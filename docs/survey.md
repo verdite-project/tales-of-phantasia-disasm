@@ -23,7 +23,7 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 
 ## Code
 
-481,837 bytes of code, 207,061 instructions; 163 tables with 1,807 entries lead to parts of it (`trace.py --check`).
+481,813 bytes of code, 207,049 instructions; 163 tables with 1,807 entries lead to parts of it (`trace.py --check`).
 
 | Bank | Code | Addresses | What |
 |---|---|---|---|
