@@ -18,7 +18,7 @@ C5:01C3 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
 C5:0254 head Step 2. Clears VRAM $0000, asks for mode 7 by HDMA to BGMODE, and draws the lot against the power to withstand
 C5:0254 head death (level + $51, at most $A0, in 256): on a miss the next step is 8. Called with jsr. Needs 16-bit index;
 C5:0254 head returns with 8-bit A. Clobbers A, X, $00-$01, $92 and in what it calls more of the direct page; keeps Y.
-C5:0324 head Step 3. Draws the picture of the target into the tiles of mode 7 (Effect_DrawPicture), so that it can be turned
+C5:0324 head Step 3. Draws the picture of the target into the tiles of mode 7 (Distortion_DrawTarget), so that it can be turned
 C5:0324 head and scaled with the plane. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB and
 C5:0324 head in what it calls more of the direct page.
 C5:0328 head Draws the picture of the target, sprite by sprite, into tiles and tile words for the plane of mode 7. In:
