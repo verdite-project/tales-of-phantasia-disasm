@@ -11,9 +11,9 @@
 7E:1304 1 viewMovedXFraction
 7E:1307 1 viewMovedYFraction
 7E:12CC 2 viewScale            note=of the view from above, 256 is 1:1; larger numbers make the picture smaller
-7E:1357 2 viewHeight           note=of the flight above the ground; 0 on foot
+7E:1357 2 viewHeight           note=of the flight above the ground; 0 on foot, $70 after a landing
 7E:1359 2 viewLift             note=taken from the vertical scroll, a third of the height
-7E:135C 2 flightHeight         note=what viewHeight goes to, $90 to $100
+7E:135C 2 flightHeight         note=what viewHeight goes to when the party does not move, $8E to $101 in steps of 2
 7E:135E 1 viewAngleFraction
 7E:135F 1 viewAngle            note=256 steps for the whole circle
 7E:1360 2 horizonLine
@@ -33,7 +33,7 @@
 7E:1461 1 compassRadius        note=grows to 32 pixels and shrinks
 7E:1462 2 slideStep            note=how far the party goes to the side at a corner of the land
 7E:1464 2 walkTable            note=address of the first entry of the matrix table of the walk
-7E:1466 1 worldView            note=0 on foot, 1 flight, 2 far view
+7E:1466 1 worldView            note=0 on foot, 1 flight; 2, the far view, is never written
 7E:1467 2 worldZonesEnd        note=bytes used in worldZones
 7E:146C 2 squareAhead          note=offset in worldCells
 7E:1491 2 flightSpeed          note=0 to 255
