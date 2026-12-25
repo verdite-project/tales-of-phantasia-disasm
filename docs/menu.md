@@ -60,7 +60,7 @@ What each button does in each of the 86 states. A name without a module begins w
 | `$0F` | `AT_GIVE` | confirm `GiveConfirm`; cancel `GiveCancel`; target `ItemsChangeView`; left `GiveLeft`; right `GiveRight` |
 | `$10` | `AT_FOOD` | confirm `FoodConfirm`; cancel `FoodCancel`; up `FoodLeft`; down `FoodRight` |
 | `$11` | `AT_ORDER_SWAP` | confirm `SwapBegin`; cancel `BackToMain`; down `OrderToParty`; left `OrderToRestore`; right `OrderToOk` |
-| `$12` | `AT_FITTING` | confirm `FittingChoose`; cancel `EquipListCancel`; target `SwapElements`; L `FittingPageUp`; R `FittingPageDown`; up `FittingUp`; down `FittingDown` |
+| `$12` | `AT_FITTING` | confirm `FittingChoose`; cancel `EquipListCancel`; target `FittingChangeView`; L `FittingPageUp`; R `FittingPageDown`; up `FittingUp`; down `FittingDown` |
 | `$13` | `AT_ASK_FIRST` | confirm `AskMemberConfirm`; cancel `AskMemberCancel`; up, down `AskToThird`; left, right `AskToSecond` |
 | `$14` | `AT_ASK_SECOND` | confirm `AskMemberConfirm`; cancel `AskMemberCancel`; up, down `AskToFourth`; left, right `AskToFirst` |
 | `$15` | `AT_ASK_THIRD` | confirm `AskMemberConfirm`; cancel `AskMemberCancel`; up, down `AskToFirst`; left, right `AskToFourth` |
@@ -69,11 +69,11 @@ What each button does in each of the 86 states. A name without a module begins w
 | `$18` | `AT_EQUIP_BEST` | confirm, down `EquipChoose`; cancel `BackToMain`; left `EquipToTakeOff`; right `EquipToPutOn` |
 | `$19` | `AT_STATUS` | confirm `StatusConfirm`; cancel `BackToMain`; up `StatusUp`; down `StatusDown`; left `StatusPrevious`; right `StatusNext` |
 | `$1A` | `AT_EQUIP_MEMBER` | confirm `BestEquipment`; cancel `EquipCancel`; up `EquipToLastPlace`; down `EquipToFirstPlace`; left `EquipLeft`; right `EquipRight` |
-| `$1B` | `AT_EQUIP_PLACES` | confirm `OpenFitting`; cancel `EquipCancel`; target `SwapElements`; up `EquipPlaceUp`; down `EquipPlaceDown` |
+| `$1B` | `AT_EQUIP_PLACES` | confirm `OpenFitting`; cancel `EquipCancel`; target `FittingChangeView`; up `EquipPlaceUp`; down `EquipPlaceDown` |
 | `$1C` | `AT_ORDER_RESTORE` | confirm `OrderRestore`; cancel `BackToMain`; down `OrderToParty`; left `OrderToOk`; right `OrderRightOfRestore` |
 | `$1D` | `AT_ORDER_PARTY` | confirm `OrderPickUp`; cancel `OrderPutBack`; up `OrderToOk`; left `OrderLeft`; right `OrderRight` |
 | `$1E` | `AT_ITEMS_LIST` | confirm `ItemsConfirm`; cancel `ItemsCancel`; target `ItemsChangeView`; L `ItemsPageUp`; R `ItemsPageDown`; up `ItemsUp`; down `ItemsDown`; left `ItemsLeft`; right `ItemsRight` |
-| `$1F` | `AT_TAKE_OFF_PLACES` | confirm `TakeOff`; cancel `EquipCancel`; target `SwapElements`; up `TakeOffUp`; down `TakeOffDown` |
+| `$1F` | `AT_TAKE_OFF_PLACES` | confirm `TakeOff`; cancel `EquipCancel`; target `FittingChangeView`; up `TakeOffUp`; down `TakeOffDown` |
 | `$20` | `AT_ORDER_CARRY` | confirm `OrderPutDown`; cancel `OrderWalkBack`; left `OrderWalkLeft`; right `OrderWalkRight` |
 | `$21` | `AT_TEXT_SPEED` | cancel `BackToMain`; up `SettingToOk`; down `SettingToConfirm`; left `TextSpeedDown`; right `TextSpeedUp` |
 | `$22` | `AT_TOP_RED` | cancel `BackToMain`; up `SettingFromBelow`; down `SettingToTopGreen`; left `ColourLess`; right `ColourMore` |
@@ -124,10 +124,10 @@ What each button does in each of the 86 states. A name without a module begins w
 | `$4F` | `AT_SELL_LIST` | confirm `ListConfirm`; cancel `ListCancel`; target `ChangeView`; L `PageUp`; R `PageDown`; up `Up`; down `Down`; left `Less`; right `More` |
 | `$50` | `AT_SHOP_YES` | confirm `Pay`; cancel `PayCancel`; L `PageUpAsked`; R `PageDownAsked`; up `UpAsked`; down `DownAsked`; left, right `PayOtherChoice` |
 | `$51` | `AT_SHOP_NO` | confirm, cancel `PayCancel`; L `PageUpAsked`; R `PageDownAsked`; up `UpAsked`; down `DownAsked`; left, right `PayOtherChoice` |
-| `$52` | `AT_SWAP_FIRST` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFourth`; left, right `SwapToFirst` |
-| `$53` | `AT_SWAP_SECOND` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFirst`; left, right `SwapToFourth` |
-| `$54` | `AT_SWAP_THIRD` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToSecond`; left, right `SwapToThird` |
-| `$55` | `AT_SWAP_FOURTH` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToThird`; left, right `SwapToSecond` |
+| `$52` | `AT_SWAP_SECOND` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFourth`; left, right `SwapToFirst` |
+| `$53` | `AT_SWAP_THIRD` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToFirst`; left, right `SwapToFourth` |
+| `$54` | `AT_SWAP_FOURTH` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToSecond`; left, right `SwapToThird` |
+| `$55` | `AT_SWAP_FIRST` | confirm `SwapConfirm`; cancel `SwapCancel`; up, down `SwapToThird`; left, right `SwapToSecond` |
 
 <!-- end of buttons -->
 
@@ -387,7 +387,7 @@ Loading reckons the values of the members anew, so attack, defence and the like 
 | 0.0 | 4 bits | `+$01` | `kind` |
 | 0.4 | 2 bits | `+$B2` | `strategy` |
 | 0.6 | 1 bit | `+$D1` | `absent` |
-| 0.7 | 2 bits | `+$AB` |  |
+| 0.7 | 2 bits | `+$AB` | `spellList` |
 | 1.1 | 5 bits | `+$1B` | `ailments` |
 | 2 | 2 | `+$3B` | `hpOwn` |
 | 4 | 2 | `+$3D` | `hpMax` |
@@ -443,5 +443,6 @@ Played in `menuplay.py faults` and `load`, if nothing else is said.
 | `Menu_FoodConfirm` `C2:1CB5` | What does not fit into the bags is lost without a word | put food into a bag with little room |
 | `Menu_BattlesConfirm` `C2:23DA` | `$10E` on a map without battles does not clear the steps of `$F9` or `$FA`: the choice ends with them (`menuplay.py things`) | use `$F9`, then `$10E` in a town |
 | `Shop_SellFilters` `C2:34B8` | Every shop buys everything; five routines for kinds of shops are there and unused | sell a weapon where food is sold |
-| `Menu_DescribeThing` `C2:C9AB`, `C9C9`, `C9F4` | "At least 2" is asked of the upper half of a byte without moving it down, so 1, which means double harm, would show the sign for protection. No thing has a 1 there: only with changed data; read, not played | |
-| `SoundTest_DrawLength` `C0:CB2E` | Two numbers of the clock are drawn, but nothing counts them; read, not played | they stay 0 |
+| `Menu_DescribeThing` `C2:C9AB`, `C9C9`, `C9F4` | "At least 2" is asked of the upper half of a byte without moving it down, so 1, which means double harm, shows the sign for protection. No thing has a 1 there; played with changed data | give a body armour `against1 = 1` in `things.toml` and look at its values among the things |
+| `SoundTest_Shuffle` `C0:D196` | The exchanges reach only the first 30 places (the random number has five bits), so in the order by chance the songs 32 to 65 come last, one after the other; read, not played | let the order by chance run past 30 songs |
+| `Title_Restart` `C0:BFDE`, `SoundTest_Reset` `C0:CF8E` | The levels of the curve of loudness go to the places 0, 2 ... 18 of the sound chip, but its places are 0, 4 ... 32; read, not played | the curve differs from the settings until it is changed by hand |

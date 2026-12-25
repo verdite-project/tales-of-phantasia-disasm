@@ -436,7 +436,7 @@ C2:8DF3 local notAbsent
 C2:8E56 local hero
 C2:8EBB local common
 C2:9182 local done
-C2:9186 data Menu_ElementMasks
+C2:9186 data Menu_TitleMasks
 C2:9198 routine Menu_OpenOrder
 C2:92F0 routine Menu_DrawOrderMembers
 C2:942D routine Menu_BeginGradient
@@ -550,9 +550,9 @@ C2:C89D routine Menu_DescribeThing
 C2:C8E2 local otherKind
 C2:C956 local words
 C2:C979 local values
-C2:C99C local jewelElements
+C2:C99C local armourElements
 C2:CA03 local labels
-C2:CB6D local priced
+C2:CB6D local food
 C2:CB97 local done
 C2:CB9A routine Menu_SortPart
 C2:CC59 routine Menu_DrawTargets
@@ -589,8 +589,8 @@ C2:E6C0 data Shop_FramePlaces
 C2:E6F0 table Menu_CompareRoutines
 C2:E708 routine Menu_CompareNone
 C2:E709 routine Menu_CompareWeapon
-C2:E738 entry Menu_CompareBetter
-C2:E740 entry Menu_CompareWorse
+C2:E738 entry Menu_CompareWorse
+C2:E740 entry Menu_CompareBetter
 C2:E748 entry Menu_CompareSame
 C2:E74D routine Menu_CompareBody
 C2:E752 routine Menu_CompareHead
@@ -631,7 +631,7 @@ C2:EFB5 routine Menu_FittingDown
 C2:F00E entry Menu_FittingScroll
 C2:F020 entry Menu_FittingDone
 C2:F021 routine Menu_DrawFittingRow
-C2:F135 routine Menu_SwapElements
+C2:F135 routine Menu_FittingChangeView
 C2:F149 routine Menu_OpenFitting
 C2:F22C local done
 C2:F22D routine Menu_ItemsPageUp

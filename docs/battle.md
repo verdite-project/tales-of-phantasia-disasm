@@ -19,7 +19,7 @@ A "frame" is a step of the battle, and that is two pictures of the screen: the l
 |---|---|---|
 | `Fighter` | 7E:6A91, six of $100 bytes | the members; the first four stand in a battle, the first is the hero |
 | `Fighter` | 7E:8169, eight of $100 bytes | the enemies. Up to `$4F` both sides have the same fields, but `$4C` is thrust for a member and defence for an enemy |
-| `Missile` | 7E:2000, $30 bytes | arrows, spells, states that show |
+| `Missile` | 7E:C7A0, 64 of $30 bytes | arrows, spells, states that show |
 | `Sprite` | 7E:BFA0, 64 of $20 bytes | small pictures |
 | `Number` | 7E:2F00, eight of $50 bytes | the numbers that jump up |
 | `Monster` | 7F:8000, 176 of $3C bytes | the kinds of enemies, unpacked for each battle |
@@ -29,7 +29,7 @@ Most values stand twice in a `Fighter`: the one that counts now, and the full on
 
 ## Chance
 
-`Random_Next` (C3:E793) goes through a table of 55 words (7E:103C) and makes it new when it has come to the end (C3:E7B7). There is one generator for rules and pictures, so a number
+`Random_Next` (C3:E793) goes through a table of 55 words (7E:103E) and makes it new when it has come to the end (C3:E7B7). There is one generator for rules and pictures, so a number
 depends on all that was drawn before.
 
 ## Flow
@@ -122,7 +122,7 @@ Blow at an enemy C1:C160, at a member C1:C248; spells and arrows C1:C329 and C1:
 4. Factor 0 as it is, 1 one and a half times, 2 twice.
 5. -9999 to 9999. A negative number heals.
 
-At C1:C2B1 the member version takes the eighth from the number with its sign, so that at C1:C2F3 the sum comes out positive, and the check for the lowest number makes -9999 of it: a blow of an element
+At C1:C2A9 the member version takes the eighth from the number with its sign, so that at C1:C2F3 the sum comes out positive, and the check for the lowest number makes -9999 of it: a blow of an element
 that a member turns round heals it completely, whatever the blow. Spells do not have this fault.
 
 Damage is taken in C1:3D7B; 0 HP begin the death of the target, healing stops at the greatest HP. The number of blows in a row (7E:0730, shown from 2 on by C1:D144) changes nothing in the damage.
@@ -173,7 +173,7 @@ the loss of the thing goes by chance.
 |---|---|
 | 1, 2, 3 | 60 % of the greatest HP, TP, both (CA:378F, CA:3814) |
 | 4, 7 | the enemies stand still for 301, 151 frames, counted anew when they do already (C1:E40D, C1:E4C4) |
-| 5 | five missiles of strength 2000 without element (CA:5861) |
+| 5 | five missiles of strength 2000 without element (CA:5861), thrown up to 32 pixels beside the enemy at random (C1:E453), so some may miss |
 | 6 | shows the values of an enemy (C1:E84C) |
 | 8, 17 | brings back with a quarter, half of the HP (CA:5CB9, CA:5B93) |
 | 9 | attack +30 % for 450 frames (C0:6BBA) |
@@ -186,7 +186,7 @@ the loss of the thing goes by chance.
 ## The hero
 
 By the pad. A blow: C1:2CE9, near the enemy that is chosen at once, else he runs there. An art: C1:2E46 takes one of four, by the distance to the enemy ($80 pixels) and "Up"; it costs its TP (C1:E0A2) and counts its use, up
-to 101. An art of the first list (`masterable`) that was used 100 times is mastered after the battle; an art of the second list is learned when both of its parts are mastered.
+to 100. An art of the first list (`masterable`) that was used 100 times is mastered after the battle; an art of the second list is learned when both of its parts are mastered.
 
 ## What the other members do
 
@@ -207,7 +207,7 @@ Member 4 shoots with a weapon of kind 4 only; with any other it strikes. Member 
 
 **Curing** (C0:4A44): the dead $30, petrified or paralysed $28, poisoned $23, weakened $2A.
 
-**Help** (C0:4B3E): $2E when an enemy is three levels above the hero, $21 when one has his level, $2D for a fast one, $29 for the hero after a hard blow of an enemy, $27 after a weak one of his own.
+**Help** (C0:4B3E): $2E when an enemy is at least three levels above the hero, else $21 when one has at least his level, $2D for a fast one, $29 for the hero after a hard blow of an enemy, $27 after a weak one of his own. Nothing asks whether the help still works, so the same spell comes again.
 
 **Spells of the members 3 and 6** (C0:5AF8, C0:5BC3). A value for each spell that is known, on, and cheaper than the TP left: n x 2^n + base (`Battle_WitchPowers`), base $FFFF: 3000 with rnd < $4000, else 0. By what was learned about this kind
 of enemy (`knownElements`, written when such a spell was cast before): half, nothing, twice. Wanted: the HP of the enemy, half of it with strategy 1 and 2. The smallest value that is enough wins, or the greatest when
@@ -240,7 +240,7 @@ halved or 70 % with a power of the party. So an escape takes 14 x `fleeNeeded` f
 
 - **Money**: sum of `money`, 32767 at most, +20 % or +10 %; 9,999,999 is the most one can have.
 - **Experience**: sum of `experience`, 65535 at most, divided by the number of members who are neither petrified nor dead and rounded up, +20 % or +10 %. Each of them gets it but the paralysed, whose part is lost; the hero twice or one and a half times
-  with a power.
+  with a power (with both one and a half times).
 - **TP**: 5 % of the greatest (C1:733D).
 - **Loot** (C1:741E), for each enemy: average luck of the members / 16 - 7 is added to `loot1Chance`, 0 to 255; the lower byte of rnd less than that: `loot1`. If not, the same with `loot2`. 15 of a kind is the most.
 
@@ -285,4 +285,4 @@ So it is not the time that decides but whether a name was shown before in this b
 against them are set by chance (all of 0 to 5, up to nine elements). Others: an escape, four things from the menu, members who die and come back, members with what keeps states away. `fightlog.py mod` changes twelve values in the files and
 says beforehand what HP, defence, attack, money, experience, loot and TP must be.
 
-Not played, read from the code only: the uses 4 to 10, 16 and 17 of things, the loss of a thing that breaks, the help and the curing of member 2, flight with a power of the party.
+Also played, by changed cells of a battle and not by the tool: each use of a thing from 4 to 17 but 12 to 15, the things that break, the curing of member 2 (all four spells) and the help (all five), the escape with each of the two powers of the party (needed 12: 6 and 8).

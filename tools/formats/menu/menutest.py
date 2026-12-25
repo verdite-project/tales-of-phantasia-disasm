@@ -88,6 +88,7 @@ def mod(build):
 BAD = [
     ("texts.toml", "x = 10, y = 2", "x = 32, y = 2"), ("texts.toml", "x = 10, y = 2", "x = 10, y = 64"), ("texts.toml", 'map = "windows"', 'map = "window"'),
     ("texts.toml", "palette = 0", "palette = 8"), ("texts.toml", "palette = 0, ", ""), ("texts.toml", "[main]", "[mine]"),
+    ("texts.toml", "text = 0x7530", "text = 29999"), ("texts.toml", "text = 0x7530", "text = 0"), ("layers_main.toml", "main = 0x16", "main = 0x40"),
     ("texts.toml", "rows = [\n", 'rows = [\n  { palette = 0, text = 0x7530, map = "windows", x = 17, y = 4 },\n'),
     ("windows.toml", '"25F4 25F5', '"25F4 25F'), ("windows.toml", '"25F4 25F5', '"25F5'), ("windows.toml", "rows = [\n", 'rows = [\n  "0000 0000 0000 0000 0000 0000 0000 0000",\n'),
     ("scroll.toml", "lines = 8,", "lines = 128,"), ("scroll.toml", "lines = 8,", "lines = 0,"), ("scroll.toml", "scroll = -1", "scroll = 40000"),

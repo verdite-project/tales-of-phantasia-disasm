@@ -462,9 +462,12 @@ def reckon(name, o, draws):
         states = [None if v == "-" else int(v) for v in o["states"].split(",")]
         able = sum(v is not None and not v & 0x0A for v in states)
         v = raised(-(-reward(o, 0xFFFF) // able), o["powers"])
+        hero = v * 2 if o["double"] & 0x80 else v
+        if o["half"] & 4 and hero <= 0xFFFF:                # with both powers one and a half times is what counts (C1:7A2B)
+            hero = v + (v >> 1)
         new = []
         for n, (state, old) in enumerate(zip(states, o["before"].split(","))):
-            part = min(0xFFFF, v * 2 if o["double"] & 0x80 else v + (v >> 1) if o["half"] & 4 else v) if n == 0 else v
+            part = min(0xFFFF, hero) if n == 0 else v
             new.append("-" if state is None else old if state & 0x0E else str(min(9999999, int(old) + part)))
         return ",".join(new)
     if name == "rest":
@@ -791,7 +794,11 @@ def spells(rom):
 
 
 def show(action, rom, state, frames, seed, profile):
-    lines = run({"state": state, "action": json.loads(action), "frames": frames, "seed": seed, "profile": profile}, rom, "build/fightlog/show")
+    try:
+        action = json.loads(action or "")
+    except ValueError as e:
+        raise SystemExit("fightlog: the action is no JSON, like {\"battle\": \"A\"}: %s" % e) from None
+    lines = run({"state": state, "action": action, "frames": frames, "seed": seed, "profile": profile}, rom, "build/fightlog/show")
     for kind, o, got, want, good in judge(lines):
         what = " ".join("%s=%s" % (k, v) for k, v in o.items() if not isinstance(v, (bytes, list)))
         print("%-14s %s -> %s%s" % (kind, what, "level %d" % got[0x47] if isinstance(got, bytes) else got, "" if good else "   NOT as reckoned: %s" % (want,)))
