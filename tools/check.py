@@ -36,6 +36,7 @@ def parts(build):
     yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
     yield "maps-errors", [py, "tools/formats/maps/cli.py", "errors"]
     yield "gfx", [py, "tools/formats/gfx/cli.py", "verify", "--build-dir", build + "-gfx"]
+    yield "figure", [py, "tools/formats/figure/cli.py", "verify", "--build-dir", build + "-figure"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 

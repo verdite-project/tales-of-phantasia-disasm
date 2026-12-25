@@ -1,0 +1,6 @@
+# Which registers point to a record, and that the names of the battle hold (docs/figure.md)
+C7:0000-C7:F4CF scope=battle Y=Fighter:enemy
+C3:0000-C3:ABE2 scope=battle Y=Fighter:member
+C9:0000-C9:CEF2 scope=battle Y=Fighter:enemy
+CA:0000-CA:13E0 scope=battle Y=Fighter:enemy
+C1:F3E0-C1:FD44 scope=battle
