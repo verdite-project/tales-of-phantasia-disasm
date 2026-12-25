@@ -550,6 +550,8 @@ def parse_condition(s):
             if not isinstance(b, Var) and a.size == 1 and natural(b) > 1:
                 raise ScriptError("%s has two bytes: numbers from -32768 to 32767" % a)
         link = t.take() if t.look() in ("and", "or") else None
+        if link and parts and link != parts[-1][3]:          # C4:0837 never looks at what stands behind the change
+            raise ScriptError("`and` and `or` cannot be mixed in one `if`: the game would never look at what stands behind the second; use another `if`")
         parts.append((op, a, b, link))
         if not link:
             break

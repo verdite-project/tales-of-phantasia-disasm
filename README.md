@@ -70,8 +70,8 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | Persons on maps | 97 behaviours, how they go and collide; 255 pictures with 2,891 poses and 31 animations as text; sprites and ways compared with the running game | [docs/actor.md](docs/actor.md), `python tools/game/actorview.py maps`, `walk` |
 | Figures and effects | 53 figures of enemies, 10 of members and guests, 115 kinds of missiles, 58 pictures of spells: poses, films and pictures as text, rebuilt byte-identical; 227,875 pictures of running battles against the files, 5 not as in them | [docs/figure.md](docs/figure.md), [docs/effect.md](docs/effect.md), `python tools/game/figureview.py battle GROUP...`, `spell SKILL...` |
 | Engine | from power-on to the frame, interrupts, copies, memory; one changed value predicted and played | [docs/engine.md](docs/engine.md), `python tools/emu/frame.py map` |
-| Scenes in code | 142, each with what it shows and the scripts that start it, all played | [docs/scene.md](docs/scene.md), `python tools/game/scenepage.py check` |
+| Scenes in code | 142, each with what it shows and the scripts that start it; 151 jobs start them | [docs/scene.md](docs/scene.md), `python tools/game/scenepage.py check` |
 | Stage of a battle | how it begins and ends, 45 backgrounds, what is sent in the blank | [docs/backdrop.md](docs/backdrop.md), `python tools/game/backdrops.py check` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes without the scenes; 1,870 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
-| Names | 6,867; all code stands in named modules | `python tools/lint.py` |
+| Names | 6,869; all code stands in named modules, 515 routines, most of them of battles, have a header or an address but no name yet | `python tools/lint.py` |

@@ -105,11 +105,12 @@ C4:0789 head Script command $06 `return`, jumps. Back behind the last `call`. Wi
 C4:0789 head the events. Clobbers A, $D5-$D6.
 C4:0791 head Script command $02 `++`, goes on at once. `v96++`: one more. Operands: variable. Clobbers A, $02, $0E, $10-$12.
 C4:07E4 head Script command $03 `--`, goes on at once. `v96--`: one less. Operands: variable. Clobbers A, $02, $0E, $10-$12.
-C4:0837 head Script command $07 `if`, jumps. `if v96 == 3 and v97 else L5`: goes on, or at the label if the conditions do not
-C4:0837 head hold. Two offsets come first: where to go when the condition holds and when it does not. Each part is a
-C4:0837 head comparison (Script_TestCondition); behind it 0 stands for `or`, 1 for `and`, $80 and more for the end. A part
-C4:0837 head that decides ends the test: true before `or`, false before `and`. So the parts group from the right: `a and b or
-C4:0837 head c` is a and (b or c).
+C4:0837 head Script command $07 `if`, jumps. `if v96 == 3 and v97 else L5`: goes on, or to the label when the conditions do not
+C4:0837 head hold. Two offsets come first: where to go when the condition holds and where when not; then comparison by
+C4:0837 head comparison (Script_TestCondition); behind it 0 stands for `or`, 1 for `and`, bit 7 for the end. The first part
+C4:0837 head that decides ends the test: true before `or`, false before `and`. The second part of a pair is tested by the
+C4:0837 head operator in front of it and ends the test the same way. So where `and` and `or` are mixed, nothing behind
+C4:0837 head the first change is ever looked at: `a and b or c` is a and b (played). No script of the game mixes them.
 C4:0891 head One comparison of `if`. Called with jsr; 16-bit registers, D = 0, DB = $7E. In: Y = its place: number of the comparison, first
 C4:0891 head value, second value. Out: carry clear when it holds, Y behind it. Clobbers A, X, $02, $10-$12, $20-$26, $88.
 C4:08AC head Comparison `==`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value

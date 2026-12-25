@@ -35,7 +35,7 @@ WRONG = [       # body of a script, line of the error in it, words of the messag
     ("    walk 1, 2, 3", 4, "walk has 4 values"), ("    wlak 1, 2, 3, 4", 4, "no command"), ("    goto b", 4, "no label b"), ("    wait 5000000", 4, "too large"),
     ("    say\n    end", 5, "no text"), ('    say\n        "漢€"', 5, "no letter"), ('    say\n        "{nmae 1}"', 5, "not known"), ('    "abc"', 4, "without a command"),
     ("    v1 = 300", 4, "does not fit"), ("    v300 = 1", 4, "no variable"), ("    set_flag 512", 4, "512"), ("    wait:\n        1", 4, "cannot have rows"),
-    ("    if v1 = 2 else a", 4, ""), ("    if v1 == 2", 4, "LABEL"), ("    set_flag door", 4, "door"), ("a:\n    end", 8, "in line 4 as well"), ("    colours 0, 5", 4, "address of the ROM"),
+    ("    if v1 = 2 else a", 4, ""), ("    if v1 == 2", 4, "LABEL"), ("    if v1 == 2 and v2 == 3 or v3 == 1 else a", 4, "cannot be mixed"), ("    if v1 or v2 and v3 else a", 4, "cannot be mixed"), ("    set_flag door", 4, "door"), ("a:\n    end", 8, "in line 4 as well"), ("    colours 0, 5", 4, "address of the ROM"),
     ("    turn 1, north", 4, "north"), ("    v1 = (v2 + 3", 4, "too early"), ("    zone:\n    end", 5, "no rows"), ("\tset_flag $4214D0", 4, "address"),
     ("    set_flag 1 -> v3", 4, "system variable"), ("    wait 70000", 4, "-32768 to 32767"), ("    start_scene 142", 4, "0 to 141"), ("    go_map 548, 0, 1, 1, up", 4, "0 to 547"),
     ("    song 80, 0, 0", 4, "0 to 79"), ("    battle 372, 0", 4, "0 to 371"), ("    give_item 320, 1", 4, "1 to 319"), ("    learn 137", 4, "0 to 136"), ("    v255.w = 1", 4, "no variable"),

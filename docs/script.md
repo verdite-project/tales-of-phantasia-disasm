@@ -84,7 +84,7 @@ A value is a number, a variable, or for some commands a name (`up`, `right`, `do
 | `gald`, `map`, `battleGround`, `stepsToBattle`, `mapSong`, `worldHeight` ... | cells of the game: the table `C4:2DEF`, names in `tools/formats/script/scriptlang.py` |
 
 `v96 = v111.w - 1`, `v96 += 2`, `v96++` give a value; `* / | &` and brackets work as well. `if v96 == 3 and v97 >= 2 else L5` goes on in the next line if the
-conditions hold and to the label if not. `and` and `or` are taken in their order, and the first part that decides ends the test: `a and b or c` is a and (b or c), `a or b and c` is a or (b and c). There are no brackets in conditions. `if v97 else L5` asks if it is not 0. Values are compared without a sign.
+conditions hold and to the label if not. One `if` takes several `and` or several `or`, not both: the game never looks at what stands behind the first change (played: `a and b or c` is `a and b`), so the tool refuses it; use a second `if`. There are no brackets in conditions. `if v97 else L5` asks if it is not 0. Values are compared without a sign.
 
 ### Persons
 
