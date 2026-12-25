@@ -2,6 +2,7 @@
 
 # Asked for by any code, done and cleared by the vertical interrupt
 7E:0090 1 stepLeft            note=pixels that the player still has to go in this step
+7E:0090 1 padStillFrames      in=C0:7915-C0:A309,C1:0000-C1:FDE8   note=title and battle: frames since the pad changed, up to 10; then a held direction repeats
 7E:0091 1 vramCopies          note=on maps: 1 row and 2 column of the front layer, 4 and 8 of the ground, $10 and $20 of the third, $40 part of a window, $80 texts
 7E:0092 1 hdmaChannels        note=for HDMAEN in this frame
 7E:00DA 1 frameCopies         note=1 moving tiles, 2 colours from shownColours, 4 four rows of text
@@ -41,7 +42,7 @@
 7E:133B 1 frontHeight
 7E:133C 2 groundWidth         note=in cells of 16 pixels; also the width of a world map
 7E:133E 2 groundHeight
-7E:1340 1 thirdWidth          note=on world maps two bytes, width * height - 1
+7E:1340 1 thirdWidth          note=on world maps two bytes, width * 64 - 1: the last offset in worldCells
 7E:1341 1 thirdHeight
 7E:1342 2 centreX             note=pixels of the ground layer
 7E:1344 2 centreY
@@ -64,9 +65,9 @@
 
 # What is in memory: a block that is still there is not unpacked again
 7E:1382 3 lowTiles            in=C6:6E4A-C6:DDF4   note=address of the packed tiles in VRAM $0000-$1FFF
-7E:138E 3 mapColours          in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4   note=address of the colours of the backgrounds
-7E:1391 3 highTiles           in=C6:6E4A-C6:DDF4   note=the same for VRAM $2000 on
-7E:1394 3 thirdTiles          in=C6:6E4A-C6:DDF4
+7E:138E 3 mapColours          in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B,C4:3DBA-C4:FE2C,CA:74BA-CA:A671   note=address of the colours of the backgrounds
+7E:1391 3 highTiles           in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=the same for VRAM $2000 on
+7E:1394 3 thirdTiles          in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671
 
 # From the record of the map
 7E:1397 2 groundPlace         note=offset of the ground layer in mapLayers
@@ -114,22 +115,22 @@
 7E:1503 16 keptChanges        note=a bit for each change of a map that lasts, 0 to 127
 7E:1597 8 temporaryChanges    note=a bit for each change that is forgotten when the map is left
 
-7E:2000 3840 mapObjects       of=MapObject in=C4:0962-C4:0C62,C4:0F4B-C4:154F,C4:1F64-C4:2D71,C4:38BD-C4:3DBA,C6:6E4A-C6:DDF4,CA:74BA-CA:A671
-7E:2F00 768 smallSprites      in=C8:E099-C8:E35A,C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=6 bytes each: x, y, tile word, depth, flags
+7E:2000 3840 mapObjects       of=MapObject in=C4:0962-C4:0C62,C4:0F4B-C4:154F,C4:1F64-C4:2D71,C4:38BD-C4:3DBA,C6:6E4A-C6:DDF4,CA:74BA-CA:A671,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B,C4:3DBA-C4:FE2C
+7E:2F00 768 smallSprites      in=C8:E099-C8:E35A,C6:6E4A-C6:DDF4,CA:74BA-CA:A671,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B,C2:0000-C2:1106,C4:3DBA-C4:FE2C   note=6 bytes each: x, y, tile word, depth, flags
 7E:3180 2048 frontTileWords   in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=the screen, and later new rows and columns
 7E:3980 2048 groundTileWords  in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4
 7E:4180 2048 thirdTileWords   in=C4:0D76-C4:1F64,C6:6E4A-C6:A864
-7E:9E4B 4096 groundKinds      in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4   note=a byte for each cell: kind of ground, bit 7 a zone
-7E:AE4B 4096 groundZones      in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4   note=a byte for each cell: number of the zone
-7F:0000 32768 mapLayers       in=C4:0D76-C4:1F64,C6:6E4A-C6:7836,C6:7947-C6:DDF4   note=front, ground and third layer, each with 8 bytes in front
+7E:9E4B 4096 groundKinds      in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B   note=a byte for each cell: kind of ground, bit 7 a zone
+7E:AE4B 4096 groundZones      in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4,C4:3DBA-C4:FE2C   note=a byte for each cell: number of the zone
+7F:0000 32768 mapLayers       in=C4:0D76-C4:1F64,C6:6E4A-C6:7836,C6:7947-C6:DDF4,C6:00DC-C6:6E32,C4:4D36-C4:4E4C   note=front, ground and third layer, each with 8 bytes in front
 7F:8200 256 squareKinds       in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=kind of ground for each metatile of the ground layer
 7F:8300 2048 frontSquares     in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=four tile words for each metatile
 7F:8B00 2048 groundSquares    in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4
 7F:9300 2048 thirdSquares     in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4
 7F:9B00 12288 movingPictures  in=C6:6E4A-C6:DDF4   note=3072 bytes for each set
-7F:CB00 512 shownColours      in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=copied to CGRAM when bit 1 of frameCopies is set
-7F:CD00 512 fullColours       in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=the colours without fades and flashes
-7F:CF00 512 objectsByNumber   in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=address of the person with each number
+7F:CB00 512 shownColours      in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B,C4:3DBA-C4:FE2C,C7:F724-C7:FF9E   note=copied to CGRAM when bit 1 of frameCopies is set
+7F:CD00 512 fullColours       in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B,C4:3DBA-C4:FE2C,C7:F724-C7:FF9E   note=the colours without fades and flashes
+7F:CF00 512 objectsByNumber   in=C4:0000-C4:3DBA,C6:6E4A-C6:DDF4,CA:74BA-CA:A671,C6:00DC-C6:6E32,C6:8C8C-C6:9ACD,C6:A765-C6:A864,C6:ACAD-C6:CC4F,C6:DDF4-C6:E91B,C4:3DBA-C4:FE2C   note=address of the person with each number
 
 # Work of the drawing
 7E:0002 2 drawX               in=C6:86D3-C6:8C50   note=first cell

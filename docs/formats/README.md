@@ -10,6 +10,7 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | `gfx` | the other pictures as PNG, tile maps as text | [gfx.md](gfx.md) |
 | `figure` | poses, films, pictures and sprites of the fighters, missiles and sparks as text | [figure.md](figure.md), and what the game does with them: [../figure.md](../figure.md) |
 | `effect` | pictures of the spells out of tiles as text | [effect.md](effect.md), [../effect.md](../effect.md) |
+| `actor` | persons and things of the maps: which part of which sheet each pose is, animations, lists of sprites, numbers | [actor.md](actor.md), and what they mean: [actor.md](../actor.md) |
 | `stats` | enemies and groups, things, arts, spells, levels, encounters, shops as TOML | [stats.md](stats.md) |
 | `menu` | words, windows, places, scrolling and lists of the menus, prices of the goods to trade with | [menu.md](menu.md), and what they mean: [menu.md](../menu.md) |
 | `sound` | songs and effects as text, samples and voices as WAV, the program of the sound CPU as assembly | [sound.md](sound.md) |
@@ -24,6 +25,8 @@ python tools/build.py --build-dir build/x --strict-assets             the ROM fr
 python tools/build.py --build-dir build/x --mod --assets DIR          the ROM from changed files
 ```
 
+The text files of `packed`, `maps`, `gfx` and `sound` are UTF-8, with or without a byte order mark; both kinds of line end are read. A file that is missing from a tree is put back from the ROM by `build.py`, with a note; `--strict-assets` makes it an error.
+
 For changes copy `assets/` with its hidden files (`cp -r assets DIR`): they record what was extracted, and by that the build knows what
 was edited.
 
@@ -35,7 +38,6 @@ Some data that has no files yet is full of addresses. These modules walk through
 | Module | Data |
 |---|---|
 | `tools/formats/figures.py` | the figures of the battles (`C3`, `C8`, `C9`, `C1:6824-6CA0`): tables, lists of steps, pictures, groups of sprites, addresses of pixels, rectangles in `C0` |
-| `tools/formats/field_figures.py` | the figures outside the battles (`CA:A693`): for each kind its pictures and the addresses of their pixels |
 | `tools/formats/tile_pictures.py` | the pictures out of tiles of the effects in `C5` |
 
 ## A new codec

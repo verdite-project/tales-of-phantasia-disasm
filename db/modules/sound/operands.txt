@@ -31,3 +31,5 @@ C0:27D5 SND_TRACK_VOLUME
 # The bank of a sample.
 C0:1C24 Sound_SampleTable+2
 C0:273F Sound_SampleTable+2
+C0:1C62 SND_SAMPLE_BEGIN
+C0:2174 SND_SAMPLE_BYTES

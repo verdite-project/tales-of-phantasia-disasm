@@ -2,18 +2,15 @@
 # <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
 
 # Whole routines of the game that no jump, table or far address in the ROM leads to (tier 2 and 3 in db/seeds.txt and seeds.auto.txt)
-C0:0269  code   sub_C00269
+C0:0269  code   Unused_IrqBottom
 C0:1F26  code   sub_C01F26
 C0:214E  code   sub_C0214E
 C0:4912  code   sub_C04912
-C0:85B1  code   Title_PutStar
-C0:85B1  code   sub_C085B1
 C0:9A7D  code   Title_MakeTurnFar
-C0:9A7D  code   sub_C09A7D
-C0:A404  code   sub_C0A404
-C0:A4A4  code   sub_C0A4A4
-C0:AD1E  code   sub_C0AD1E
-C0:AD3C  code   sub_C0AD3C
+C0:A404  code   Unused_MultiplySigned
+C0:A4A4  code   Unused_JoinWindows
+C0:AD1E  code   Unused_SetPoint
+C0:AD3C  code   Unused_WaveEdges
 C0:C36B  code   Title_WindowTest
 C0:C3FD  code   Title_ChooseGroup
 C0:DC79  code   SoundTest_ForgetChannel
@@ -26,7 +23,7 @@ C1:6807  code   sub_C16807
 C1:9D17  code   sub_C19D17
 C1:C7D3  code   sub_C1C7D3
 C1:D256  code   sub_C1D256
-C2:1041  code   sub_C21041
+C2:1041  code   Unused_SpriteTakeFar
 C2:240E  code   Menu_LeaveBattles
 C2:34CC  code   Shop_SellWeapons
 C2:34E1  code   Shop_SellArmour
@@ -52,10 +49,10 @@ C2:9B84  code   Menu_GetButtonTile
 C2:B779  code   Menu_ShowYesNo
 C2:B838  code   Menu_HideYesNo
 C2:E7AF  code   Menu_ShowThing
-C3:B61A  code   sub_C3B61A
-C3:E54C  code   sub_C3E54C
-C3:E670  code   sub_C3E670
-C3:E6F7  code   sub_C3E6F7
+C3:B61A  code   Unused_MapLowSwapped
+C3:E54C  code   Unused_MultiplyPpu
+C3:E670  code   Unused_SquareRoot
+C3:E6F7  code   Unused_RandomSimple
 C4:04FD  code   sub_C404FD
 C4:81BC  code   sub_C481BC
 C4:F7FC  code   sub_C4F7FC
@@ -93,7 +90,7 @@ C8:8428  code   sub_C88428
 C8:8510  code   sub_C88510
 C8:8605  code   sub_C88605
 C8:8708  code   sub_C88708
-C8:F88E  code   sub_C8F88E
+C8:F88E  code   Unused_WindowSetPoint
 C9:D23F  code   sub_C9D23F
 C9:D24F  code   sub_C9D24F
 CA:18F4  code   sub_CA18F4
@@ -143,6 +140,11 @@ C6:F891  table  data_C6F891
 56:FEEA  codec  Packed_Unused0720
 5B:E027  codec  Packed_Unused1010
 
+# module system: tables that no operand names (docs/engine.md, "What nothing uses")
+C2:10FC  raw    Unused_SpriteWords
+C3:E84B  typed  Unused_Circle
+C7:FEDE  raw    Sine_Table64
+
 # Data of the menus and the title that nothing reads (docs/menu.md)
 C0:E249  raw    SoundTest_PowersLong
 C2:83B3  raw    Menu_EquipScroll
@@ -153,3 +155,13 @@ DE:FCB4  codec  Gfx_FightersDEFCB4
 
 # module effect: 12 bytes behind the last picture out of tiles (docs/effect.md)
 C5:FFF4  raw    Effect_UnusedTail
+
+# Small tables of colour mathematics that no address in the ROM leads to
+CA:A67E  raw    ColourLines_LessFront
+
+# module backdrop: heads of the tables for the third layer, which BattleText_MakeRows writes itself (docs/backdrop.md)
+C3:B23B  typed  BattleText_Rows
+C3:B264  typed  BattleText_RowsDown
+C3:B297  typed  BattleText_RowsUp
+C3:B2CA  typed  BattleText_RowsPage
+C3:B2FD  typed  BattleText_RowsLast

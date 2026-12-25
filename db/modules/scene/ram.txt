@@ -1,0 +1,21 @@
+# RAM of the scenes: what they use beside the records of their objects (docs/scene.md). The rest is named in system and map.
+7E:13B9 1 captionMainScreen    in=C4:8C5C-C4:91EC   note=layers of the map while a caption is shown
+7E:13BA 1 captionSubScreen     in=C4:8C5C-C4:91EC
+
+# Work space for the shapes of windows: corners of a polygon (count, then x and y as words), and the edges of a shape, left and right for each line
+7E:3180 128 ovalCorners        in=C4:5D93-C4:5DBF
+7E:3200 128 starCorners        in=C4:434A-C4:4398
+7E:3580 32 polygonCorners      in=C4:63C0-C4:6BBE
+7E:3580 448 beamEdges          in=C4:F43E-C4:F4C5
+7E:4180 448 windowEdges        in=C4:3DBA-C4:FE2C
+7E:4200 448 starEdges          in=C4:434A-C4:4398
+7E:4580 448 windowEdges2       in=C4:4687-C4:F43E
+7E:4580 32 beamCorners         in=C4:F43E-C4:F4C5
+7E:6180 1024 sceneBuffer       in=C4:3DBA-C4:FE2C   note=corners of bolts and beams, colours of a gradient, waves, stars; free on a map that is loaded
+7E:5180 2048 captionMap        in=C4:8C5C-C4:91EC,C4:BE3C-C4:BF6F   note=map of the third layer or of the last picture
+
+# HDMA tables. A second set stands 2048 bytes behind; scenes write one while the other is shown
+7E:8C4B $600 sceneTables       in=C4:3DBA-C4:FE2C
+7E:924B $1000 windowTables     in=C4:3DBA-C4:FE2C
+7E:5180 $2000 longTables       in=C4:5B1E-C4:5D93,C4:D828-C4:D8C4,C4:F281-C4:F4F6
+7F:0000 $3C00 planetPicture    in=C4:87C0-C4:8930,C4:9580-C4:960F   note=tiles for mode 7

@@ -1,0 +1,23 @@
+# Player
+7E:008C 2 currentStepButtons  in=C6:8C8C-C6:9ACD   note=the buttons of the step of 8 pixels that is under way
+7E:008E 2 walkButtons         in=C6:8C8C-C6:9ACD,C6:BAC4-C6:CC4F,C6:CC4F-C6:DDF4   note=buttons as the player sees them; the high byte chooses the pose
+7E:145D 1 fastWalk            note=not 0: the player goes twice as fast, without the ring
+7E:145E 2 ignoredButtons      note=while a block is held only the buttons of its direction count
+7E:146E 2 playerShiftX        note=added to the place of the player on the screen for one frame
+
+7E:1473 1 songMark            note=the last mark that the song has sent (docs/formats/sound.md)
+
+7E:1497 2 broomTiles          note=tile word of the broom in flight
+7E:9C4B 96 solidObjects       in=C6:8C8C-C6:8CC2,C6:DDF4-C6:E91B   note=addresses of the objects that stand in the way, closed by $FFFF
+
+# Tables of the change to a fight
+7E:8C4B 512 wipeFrontLines    in=C6:AF28-C6:BAC4   note=vertical scroll of the front layer; the other half 2048 bytes higher
+7E:8E4B 512 wipeGroundLines   in=C6:AF28-C6:BAC4
+7E:904B 512 wipeThirdLines    in=C6:AF28-C6:BAC4
+7E:BFA0 2048 wipeWindow1      in=C6:AF28-C6:BAC4   note=edges of window 1, two halves of 4096 bytes
+7E:C7A0 2048 wipeWindow2      in=C6:AF28-C6:BAC4
+
+# Figures of light: corners of a figure and what becomes of them
+7E:3180 4096 figureCorners    in=C6:24E8-C6:48E9   note=their number, then x and y of each
+7E:5180 1024 coneCorners      in=C6:49EA-C6:4C00
+7E:924B 2048 windowTable      in=C6:24E8-C6:6E32   note=HDMA table of a window; the other half 2048 bytes higher

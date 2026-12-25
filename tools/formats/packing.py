@@ -412,8 +412,15 @@ def main(args):
         packed_list.show()
         return 0
     if len(args) == 3 and args[0] == "unpack":
+        try:
+            off = to_off(parse_addr(args[1]))
+            if off is None:
+                raise PackError("no address in the ROM")
+            data = unpack(profile.current().read_rom(), off)[0]
+        except (PackError, ValueError) as e:
+            raise SystemExit("error: %s: %s" % (args[1], e)) from None
         with open(args[2], "wb") as f:
-            f.write(unpack(profile.current().read_rom(), to_off(parse_addr(args[1])))[0])
+            f.write(data)
         return 0
     print(__doc__)
     return 2

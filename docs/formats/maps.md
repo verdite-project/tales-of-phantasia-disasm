@@ -24,6 +24,8 @@ the two areas of colours. The records of the worlds are source.
 | `world/` | the four world maps |
 | `look/` | tilesets and pictures for Tiled, made from the rest. Nothing reads them back |
 
+A `.tmx`, `.txt` or `.png` file in `map`, `metatiles`, `tiles` or `palettes` whose name is none of these is refused: it would change nothing. A set cannot be added, only changed.
+
 A thing that several maps use exists once, under its name. The names count the blocks of each kind in the order of the ROM.
 
 ## A map
@@ -42,7 +44,8 @@ Whether a tile is before or behind the persons and the other layer is said by it
 - A layer of another size than the map has its width and height as properties; the cells beyond it stay empty.
 - 544 maps have 492 layouts. The first map with a layout has the cells; another one has the property `cellsOf` with the number of that map, and no layer. `thirdCellsOf` is the same
   for the block of a third layer. The number of blocks is that of the ROM: a map can take the cells of another map, but a file with `cellsOf` cannot get cells of its own.
-- The properties of the map are its record; [map.md](../map.md#the-record-of-a-map) has them all. A name of a set can be replaced by another name of the same kind. The flags that only say which parts are there follow from the parts.
+- The properties of the map are its record; [map.md](../map.md#the-record-of-a-map) has them all. A name of a set can be replaced by another name of the same kind. Numbers that lead nowhere in the program are refused: there are 50 scripts, 45 backgrounds of fights, 80 sets of groups of enemies, and a set of
+  moving tiles must hold all its pictures. The flags that only say which parts are there follow from the parts.
 - The ground layer has at most 4,096 cells.
 
 ## Metatiles
@@ -51,7 +54,7 @@ Whether a tile is before or behind the persons and the other layer is said by it
 017: 114/2 115/2 130/2h 131/2!  33
 ```
 
-The four tiles upper left, upper right, lower left, lower right: number / palette, then `h`, `v` for turned over and `!` for in front. In a set `ground_NN` the kind of the ground follows, with a list of the kinds at the top of the file.
+The four tiles upper left, upper right, lower left, lower right: number / palette, then `h`, `v` for turned over and `!` for in front. In a set `ground_NN` the kind of the ground follows, with a list of the kinds at the top of the file. Kinds 21 to 30 are refused: the game has no routine for them and would jump into other data (`C6:CD5E`).
 
 ## Tiles
 
@@ -78,7 +81,7 @@ The first lines say which list a number stands for. In a list `x,y=m` is one cel
 ## The world maps
 
 `world_1024.tmx` to `world_1027.tmx` have 256 x 256 squares. All four use `metatiles.txt`, `tiles.png` (256 colours, the index is the colour) and `water.png`, eight pictures of the tiles 240 to 255. `battles.txt` has for each 16 x 16 squares of the first three
-worlds a number, and what it stands for: for each kind of ground the background of the fight and the enemies.
+worlds a number, and what it stands for: for each kind of ground the background of the fight and the enemies. The 20 lists have room for 70 kinds of ground together, and the original uses all of it: a new line needs another one to go.
 
 ## Changed maps in a game
 
@@ -91,4 +94,4 @@ python tools/build.py --build-dir build/my-game --mod --assets my-assets
   anew is usually too much.
 - `packedtest.py mod`, a part of `make check`, changes three layouts, a set of tiles and a background, builds that game and reads it, without the emulator.
 - In the emulator: map 2 with a changed ground and its tileset `low_33` with 24 changed tiles showed in all 53,760 pixels what `maprender.py` draws from the changed files, on the four maps that use them
-  (`python tools/formats/maps/mapcompare.py compare OUT --assets my-assets/maps`).
+  (`python tools/formats/maps/mapcompare.py compare OUT --assets my-assets/maps`). Map 8 with four other cells in `front` and `ground`: no different pixel, and the party stops in front of the cells of kind 32.

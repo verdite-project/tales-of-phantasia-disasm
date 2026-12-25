@@ -118,8 +118,8 @@ def encode(names, values):
     def put(v, n=2):
         out.extend(v.to_bytes(n, "little"))
 
-    def value(name, size=1):
-        put(number(take(name), 256 ** size - 1, "property %s" % name), size)
+    def value(name, size=1, most=None):
+        put(number(take(name), 256 ** size - 1 if most is None else most, "property %s" % name), size)
 
     def two(name, text=None):
         parts = (take(name) if text is None else text).split()
@@ -144,7 +144,7 @@ def encode(names, values):
     flags = sum(v for n, v in FLAGS.items() if n in bits) | (THIRD if third else 0)
     more = sum(v for n, v in FLAGS2.items() if n in bits) | number(take("colourMath"), 255, "property colourMath")
     more |= (LATER if "enemiesLater" in values else 0) | (OFFSET if "thirdFrom" in values else 0) | (OWN_LAYOUT if "thirdLayout" in values else 0)
-    value("script", 2)
+    value("script", 2, B.SCRIPTS - 1)
     ground = values.get("metatilesGround", "").strip()
     names_ground = names.find("MapMetatilesUpper", ground)
     put(kinds_of(names, names.name["MapMetatilesUpper", names_ground]), 3)
@@ -165,11 +165,12 @@ def encode(names, values):
         two(s)
     put(flags)
     put(more)
-    for n in ("mirrorDistance", "battleGround", "battleSteps"):
-        value(n)
-    value("enemies", 2)
+    value("mirrorDistance")
+    value("battleGround", 1, B.GROUNDS - 1)
+    value("battleSteps")
+    value("enemies", 2, B.ENEMIES - 1)
     if more & LATER:
-        value("enemiesLater", 2)
+        value("enemiesLater", 2, B.ENEMIES - 1)
     if flags & FLAGS["movingTiles"]:
         for n in range(1, SETS + 1):
             what = "moving%d" % n
@@ -181,7 +182,7 @@ def encode(names, values):
             if list(given) != [k for k, _top in MOVING]:
                 raise MapError("property %s: want NAME %s" % (what, " ".join(k + "=" for k, _top in MOVING)))
             for k, top in MOVING:
-                put(number(given[k], top, "property %s, %s" % (what, k)), 2 if top > 255 else 1)
+                put(number(given[k], top, "property %s, %s" % (what, k), 1 if k in ("bytes", "pictures") else 0), 2 if top > 255 else 1)
     for name, mask in DRIFTS:
         if flags & mask:
             two(name)

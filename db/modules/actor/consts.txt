@@ -1,0 +1,31 @@
+# Bits of MapObject::drawFlags
+DRAW_PRIORITY    $03  ActorDrawFlag
+DRAW_AWAY        $04  ActorDrawFlag
+DRAW_UNCOVERED   $08  ActorDrawFlag
+DRAW_SHADOW      $10  ActorDrawFlag
+DRAW_STANDS      $20  ActorDrawFlag
+DRAW_PUSHED      $40  ActorDrawFlag
+DRAW_ASIDE       $80  ActorDrawFlag
+# Bits of MapObject::stepFlags
+STEP_MOVES       $01  ActorStepFlag
+STEP_TO_PLACE    $02  ActorStepFlag
+STEP_MIRROR      $04  ActorStepFlag
+STEP_CENTRE_X    $08  ActorStepFlag
+STEP_CENTRE_Y    $10  ActorStepFlag
+STEP_HALF_SPEED  $40  ActorStepFlag
+STEP_SCALED      $80  ActorStepFlag
+# Bits of MapObject::moveFlags
+MOVE_UPPER       $01  ActorMoveFlag
+MOVE_NOT         $02  ActorMoveFlag
+MOVE_HIDDEN      $04  ActorMoveFlag
+MOVE_FLICKERS    $08  ActorMoveFlag
+MOVE_THROUGH     $10  ActorMoveFlag
+MOVE_POSE_SET    $20  ActorMoveFlag
+MOVE_FLOATS      $40  ActorMoveFlag
+MOVE_ANIMATED    $80  ActorMoveFlag
+# Bits of MapObject::coverFlags
+COVER_NEVER      $01  ActorCoverFlag
+COVER_NO_WALLS   $02  ActorCoverFlag
+COVER_OTHER_FOOT $04  ActorCoverFlag
+COVER_THROUGH_3  $08  ActorCoverFlag
+COVER_KEEPS      $20  ActorCoverFlag

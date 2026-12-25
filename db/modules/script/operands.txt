@@ -1,0 +1,6 @@
+# Columns of tables of the module actor
+C4:09F7 2+Picture_Records
+C4:0A03 1+Picture_Records
+C4:0A09 5+Picture_Records
+C4:0A0F 4+Picture_Records
+C4:11EF Behaviours+2

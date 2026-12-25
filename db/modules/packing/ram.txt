@@ -39,5 +39,5 @@
 7E:13CD 2 mapScriptNumber  note=the script that is in memory
 7E:1434 2 mapTextLength    note=bytes of the unpacked texts of the script, 0 without texts
 7E:6180 256 mapRecord      note=copy of the record of the map
-7E:BFA0 2 mapScript        note=start of the unpacked events; the texts follow
+7E:BFA0 4 mapScript        in=C4:0000-C4:3DBA,C6:6E4A-C6:ACAD,C6:DBFD-C6:DDF4,CA:74BA-CA:A671   note=start of the unpacked events: place where the commands begin, place of the first command counted from there; then the starts; the texts follow the events
 7E:00D7 3 mapTexts         note=address of the unpacked texts

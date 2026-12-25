@@ -62,6 +62,11 @@ def show(rom):
         size = sum(len(data[n]) - samples.HEAD for n in mine)
         print("  rate %d, %d bytes a frame, %d Hz, ring of %d blocks: %d streams, %.1f seconds" % (
             kind, group, samples.stream_rate(group), records.RINGS[kind], len(mine), size / group / samples.FRAMES))
+    title = [(int(n, 16), int(g)) for n, g in re.findall(r"sample (\w+) rate (\d+)", re.search(r"^effect 127: .*\n(?:    .*\n)*", recs, re.M)[0]) if int(n, 16)]
+    size = sum(len(data[n]) - samples.HEAD for n, _g in title)
+    print("effect 127, the title song: %d pieces, %d samples, %d bytes, %.1f seconds; end inside a block: %s" % (
+        len(title), len({n for n, _g in title}), size, sum((len(data[n]) - samples.HEAD) / g for n, g in title) / samples.FRAMES,
+        ", ".join("%02X" % n for n, d in data.items() if (len(d) - samples.HEAD) % 9)))
     lists = records.write_lists(L.block(rom, L.LISTS, L.RECORDS), L.list_starts(rom), B.sizes(data))
     print("lists of samples: %d, unused %d" % (len(re.findall(r"^song", lists, re.M)), len(re.findall(r"^unused", lists, re.M))))
     print("banks:")

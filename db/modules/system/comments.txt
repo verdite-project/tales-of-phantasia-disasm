@@ -1,0 +1,315 @@
+C0:0000 head The NMI. Works by nmiMode: 1 and 2 send the sprite list to OAM through DMA channel 2, 1 also ten bytes of
+C0:0000 head colours (from colour $DB on, out of flightColours) and counts framesPassed; 3 the sprite list and the turning
+C0:0000 head fixed colour; 0 and everything else does nothing. Only the flight before the title and Scene_IslandRises switch
+C0:0000 head the NMI on; maps, menus, battles and the world map wait for the blank by HVBJOY, and their clock is the IRQ.
+C0:0000 head Keeps all registers.
+C0:00B2 head sends the sprite list through channel 0 and turns the fixed colour: one of red, green, blue rises while another
+C0:00B2 head falls; rainbowPhase says which.
+C0:0124 head What Irq_DriftClouds puts into the sprite list: 16 sprites of 64 pixels in four rows and four columns (x, y,
+C0:0124 head tile, attributes), then $FF.
+C0:0166 head The IRQ, asked for by the line counter (VTIME). Jumps by irqMode: 1 Irq_RunBattle, 2 Irq_RunSoundTest, 3
+C0:0166 head Irq_RunMap, 4 Irq_DriftClouds, 5 Irq_TurnRiver; 0 and everything else returns at once, and then no sound is
+C0:0166 head made. DB and D are 0 in all of them. Keeps all registers; what the modes change: Clobbers $34, $3A-$41, $43-$48,
+C0:0166 head $4A-$4C, $4E-$59, $5E-$60, $62-$67, $B1, $C1, $CA, $E2-$E5.
+C0:0193 head The rest of the jumps of Irq_Run, for the modes 4 and 5. In: A = irqMode less 4, 8 bits wide. Needs 8-bit A and
+C0:0193 head 16-bit index.
+C0:0199 head Takes back the registers that Irq_Run has pushed. Keeps all registers. Needs 16-bit index.
+C0:01A1 head Two interrupts in each frame of a battle, irqHalf says which. irqHalf not 0, at line $0F: asks for line $D0
+C0:01A1 head next, waits for the next line gap and switches the picture on with battleBrightness; counts framesPassed and the
+C0:01A1 head time played, and lets the sound work. irqHalf 0, at line $D0: asks for line $0F, switches the picture off and
+C0:01A1 head changes the two sets of HDMA tables (battleTables). So a battle shows 193 lines, and has all lines from $D0 to
+C0:01A1 head $0F for transfers. Needs 16-bit index.
+C0:01D5 head line $D0: the picture goes off
+C0:0269 head An older lower half of Irq_RunBattle without the tables, or the interrupt of another part: asks for line $0F and
+C0:0269 head switches the picture off, then jumps into Irq_Run at the modes 4 and 5. Nothing leads here. Needs 16-bit index.
+C0:0287 head The sound test: while soundTestState is not 0 and not 3 it counts two clocks (seconds and minutes since the song
+C0:0287 head began, 7E:0322 and 7E:0325), then the sound works. Needs 8-bit A and 16-bit index.
+C0:02D8 head Maps, menus and the world map: counts framesPassed and the time played, and lets the sound work. NMITIMEN is $21
+C0:02D8 head with VTIME 0, so it comes once a frame at line 0. Needs 8-bit A and 16-bit index.
+C0:02EB head The last picture of the flight before the title goes on while the title is loaded: the 16 large sprites of
+C0:02EB head Irq_CloudSprites go to the sprite list at scroll cloudScroll, which falls by one each frame, and every eighth
+C0:02EB head frame flightColours turns by one place. The NMI in mode 1 sends both. The time played and the sound have their
+C0:02EB head turn only in those eighth frames. Needs 8-bit A and 16-bit index.
+C0:03B2 head The far view of the flight scene (Scene_IslandRises): fills the sprite list with 64 sprites of 32 pixels that
+C0:03B2 head cover the picture, all with the same tile out of eight, the next one every eighth frame (riverPicture). Then
+C0:03B2 head time played and sound. Needs 8-bit A and 16-bit index.
+C0:0455 head First tile of each of the eight pictures of the water.
+C0:045D head Place of each of the 64 sprites, x and y.
+C0:04DD head Counts the time played by one frame: playFrames, playSeconds, playMinutes, playHours. The hours stay at $FE at
+C0:04DD head most. Called with jsr. Needs 8-bit A. Clobbers A, $E2-$E5; keeps X, Y.
+C0:A309 head 32-bit product of two words without signs, with the multiplier of the console. In: $20, $22. Out: $24-$27.
+C0:A309 head Called with jsr. Any widths. Clobbers A, $24-$27; keeps X, Y.
+C0:A365 head Product of a word and a byte without signs. In: $20 = word, $22 = byte. Out: $24-$26 (24 bits). Called with jsr.
+C0:A365 head Needs 8-bit A; returns with 16-bit A. Clobbers A, $24-$27; keeps X, Y.
+C0:A38F head Divides two words without signs. In: $20 = dividend, $22 = divisor. Out: $20 = quotient, $22 = rest. Called with
+C0:A38F head jsr. Needs 16-bit A and index. Clobbers A, $20-$25; keeps X, Y.
+C0:A3AF head Divides two words with signs. In: $20 = dividend, $22 = divisor. Out: $20 = quotient, rounded toward 0, $22 =
+C0:A3AF head rest without sign. Called with jsr. Needs 16-bit A and index. Clobbers A, $20-$23; keeps X, Y.
+C0:A404 head Shape_MultiplySigned for other banks. Nothing calls it. Called with jsl. Any widths. Clobbers A, $20-$27; keeps
+C0:A404 head X, Y.
+C0:A408 head 32-bit product of two words with signs. In: $20, $22. Out: $24-$27; $20 and $22 lose their signs. Called with
+C0:A408 head jsr. Any widths. Clobbers A, $20-$27; keeps X, Y.
+C0:A4A4 head Lays two tables of window edges over each other: in each of 128 lines the smaller left and the larger right
+C0:A4A4 head edge. In: X, Y = tables in bank $7E, WMADD = where the third goes. D = 0. Nothing calls it. The same for maps:
+C0:A4A4 head Window_Join. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $20-$24, $26, $28, $2A, $2C.
+C0:A4F9 head Cuts a table of window edges to a rectangle, and closes the lines outside. In: X = table, WMADD = where the new
+C0:A4F9 head one goes, $20 left, $22 top, $24 right, $26 bottom (bytes, lines of the table). Called with jsl. Needs 16-bit
+C0:A4F9 head index. Clobbers A, X, $22, $26, $28, $2A; keeps Y.
+C0:A556 head Makes an HDMA table for the window registers out of the edges of 128 lines: $10 lines closed, then 127 lines,
+C0:A556 head then the last, then closed again. In: X = edges in bank $7E, Y = where the table goes (264 bytes). Called with
+C0:A556 head jsl. Needs 16-bit index. Clobbers A, X, Y, $20-$21.
+C0:A59E head Closes the window in all 128 lines: left edge $FF, right edge 0. In: X = table in bank $7E. Called with jsl.
+C0:A59E head Needs 16-bit index. Clobbers A, X; keeps Y.
+C0:A5EC head Uses the table at 7E:8E4B for window 1 through HDMA channel 4: the light effect of a battle inside the shape.
+C0:A5EC head In: $02 = 0 add the fixed colour, else subtract it; $04 = value for COLDATA, goes to battleTint too. Called with
+C0:A5EC head jsl. Needs 16-bit index. Clobbers A, X, $92, $CA; keeps Y.
+C0:A648 head Writes the edges of an ellipse, one line after the other, to WMADD; lines above are closed, lines below are not
+C0:A648 head written. In: $00 = half its width, $02 = height above the middle, $04 = height below it, $06 = x and $08 = y of
+C0:A648 head the middle. The curve is the quarter circle at the end of Gfx_FightersFF8CF9 (bytes, 0 to $FF). Called with jsl.
+C0:A648 head Needs 16-bit index. Clobbers A, X, $10-$13, $20-$31; keeps Y.
+C0:A75B head Draws a closed polygon into a table of window edges: each side widens the lines that it meets. Sides that leave
+C0:A75B head the picture are cut, and the piece of the edge between is drawn too. In: X = table (Shape_Clear before it),
+C0:A75B head $88-$8A = address of the list: number of sides, then the corners (x, y as words) with the first one again at the
+C0:A75B head end. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $16-$17, $1A-$1D, $88-$89 and in what it calls more
+C0:A75B head of the direct page.
+C0:A86B head Slopes of a side in 64ths. In: lineX1, lineY1, lineX2, lineY2. Out: $10 = height, $12 = width, $28 = height /
+C0:A86B head width, $2A = width / height, 0 where the divisor is 0. Called with jsr. Needs 16-bit A and index. Clobbers A,
+C0:A86B head $10-$13, $20-$23, $28-$2B; keeps X, Y.
+C0:A8B0 head Moves the first end of a side to the edge of the picture. In: what Shape_GetSlopes gives, lineOutside1. Y = list
+C0:A8B0 head of the edge pieces. Out: lineX1, lineY1, and an entry in the list when the side leaves to the left or right.
+C0:A8B0 head Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$27; keeps X.
+C0:A8E4 head the side is level and leaves to the left or right. The two tests below look at lineY2 but change lineY1; the
+C0:A8E4 head copy for the second end does it right.
+C0:A9E0 head The same for the second end. In: as Shape_CutStart, with lineOutside2. Out: lineX2, lineY2. Called with jsr.
+C0:A9E0 head Needs 16-bit A and index. Clobbers A, Y, $1C-$27; keeps X.
+C0:AB10 head Takes the product of a slope in 64ths to whole pixels in $25: two places up. In: $24-$27. Out: A is 2 larger,
+C0:AB10 head which nobody uses. Called with jsr. Needs 16-bit A. Clobbers A, $24-$27; keeps X, Y.
+C0:AB1B head Adds a piece of the left or right edge to the list, from the old y ($1E) to the new one. In: Y = list, lineX1,
+C0:AB1B head lineY1. Out: Y behind the entry, $1C one more. Called with jsr. Needs 16-bit A and index. Clobbers A, Y,
+C0:AB1B head $1C-$1D; keeps X.
+C0:AB40 head The same for the second end. In: Y = list, lineX2, lineY2, $1E. Out: Y behind the entry, $1C one more. Called
+C0:AB40 head with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$1D; keeps X.
+C0:AB65 head For a side that lies outside with both ends: adds the edge beside it to the list, or nothing when it lies wholly
+C0:AB65 head above or below. In: Y = list, the four ends. Out: Y, $1C. Called with jsr. Needs 16-bit A and index. Clobbers A,
+C0:AB65 head Y, $1C-$1D; keeps X.
+C0:ABBA head Draws a line into the table of edges: in each line the left edge falls to it and the right edge rises to it. In:
+C0:ABBA head $16 = table, lineX1 to lineY2, inside the picture. The slope is reckoned with the divider of the console, 127
+C0:ABBA head pixels at most in 256ths. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $20-$21,
+C0:ABBA head $28-$31; keeps Y.
+C0:AD1E head One point of Shape_Line. In: $16 = table, $21 = x, $23 = line, D = 0. Nothing calls it. Called with jsr. Needs
+C0:AD1E head 16-bit A and index. Clobbers A, X; keeps Y.
+C0:AD3C head Bends a table of edges by a wave out of data_E0FE3C. In: Y = table, $00 = height of the wave, $02 = step, $04 =
+C0:AD3C head length, $06 = shift, $08 = lines. Nothing calls it. Called with jsl. Needs 16-bit index. Clobbers A, $10-$17,
+C0:AD3C head $1A-$27; keeps X, Y.
+C0:AE51 head Writes a rectangle into a table of edges. In: X = table, $00 left, $02 top, $04 right, $06 bottom; what lies
+C0:AE51 head outside is cut. Called with jsl. Needs 16-bit index. Clobbers A, $00-$05, $10-$11; keeps X, Y.
+C0:AEBC head Makes a list for Shape_Polygon: corners at equal distances on a circle. In: $00, $02 = middle, $04 = number of
+C0:AEBC head corners, $06 = radius, $08 = angle of the first in degrees, Y = where the list goes. Out: the first corner again
+C0:AEBC head behind the last. The circle is the table E0:6A62: cosine and minus sine of each degree as words. Called with
+C0:AEBC head jsl. Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27; keeps X.
+C0:AF5B head The same on an ellipse. In: $00, $02 = middle, $04 = number of corners, $06 = half the width, $08 = half the
+C0:AF5B head height, $0A = angle, Y = list. Called with jsl. Needs 16-bit index. Clobbers A, Y, $04-$05, $10-$17, $20-$27;
+C0:AF5B head keeps X.
+C0:AFFA head Tilts a list of corners round a level line, as if it lay on a board seen from the front: what turns away shrinks
+C0:AFFA head toward the middle. In: Y = list, $00 = y of the line, $02 = how far the board stands from it, $04 = angle in
+C0:AFFA head degrees, $06 = x of the middle. Out: the list is changed. Called with jsl. Needs 16-bit index. Clobbers A, Y,
+C0:AFFA head $0E-$19, $1C-$27; keeps X.
+C1:FD44 head One frame of all objects: for each of the 48 records from mapObjects on whose kind is not 0, its routine in
+C1:FD44 head Object_Routines is called. Before it channel 0 is set up to fill work RAM of bank $7F, which many of them use.
+C1:FD44 head DB must be $00 or $7E. Needs 16-bit A and index. Clobbers A, X, Y, DB and in what it calls more of the direct
+C1:FD44 head page. What it calls through a pointer is not counted.
+C1:FD95 head The routine of the kinds 0 and 1. Called with jsl. Any widths. All registers are kept.
+C1:FD96 head The same on the world map, for the first 18 records only. Called with jsl. Needs 16-bit index; returns with
+C1:FD96 head 16-bit A. Clobbers A, X; keeps Y. What it calls through a pointer is not counted.
+C1:FDE8 head Looks for a free record, from the seventh on (7E:21E0). Out: carry clear: X = record; carry set: there is none.
+C1:FDE8 head The kind is not set, so asking twice gives the same record. Called with jsl. Needs 16-bit index. Clobbers A, X;
+C1:FDE8 head keeps Y.
+C1:FE12 head Routine of each kind of object, a far address each: 151 kinds. In: X = record, A 16 bits wide, DB as the caller
+C1:FE12 head had it. A routine may change everything: Objects_Run keeps X, Y and DB.
+C2:0000 head Puts all 128 sprites of the sprite list below the picture (y = $E1). Called with jsl. Any widths. Clobbers A;
+C2:0000 head keeps X, Y.
+C2:0187 head Makes the sprite list of a frame out of smallSprites. A sprite goes into one of 128 levels: (y + 16) / 4 +
+C2:0187 head depth. Higher levels come first in the list and so lie in front; in one level the last one asked for comes
+C2:0187 head first. Those with bit 6 of the flags stay behind the one before them. Runs with DB = $7E. Called with jsl. Needs
+C2:0187 head 16-bit index. Clobbers A, X, Y, $00-$03, $06-$07, $10-$13.
+C2:0297 head The same for the world map: behind the first 48 sprites, which the world map writes itself
+C2:0297 head (World_PrepareCopies). Only while irqMode is 3. Runs with DB = $7E. Called with jsl. Needs 16-bit index.
+C2:0297 head Clobbers A, X, Y, $00-$03, $06-$07, $10-$13.
+C2:03B4 head Asks for the sprites of an object: picture, mirrored picture and shadow. The picture comes from CA:A693 by
+C2:03B4 head `picture`, `pose` and its size; its tiles are copied to 7F:E000 only when they are not there yet (field $1B,
+C2:03B4 head $1C). Not drawn every second frame, or not at all, by the bits 2 and 3 of moveFlags. In: X = object, $20, $22 =
+C2:03B4 head place on the picture, $13 = bits of the attributes. DB = $7E. Called with jsl. Needs 16-bit index. Clobbers A,
+C2:03B4 head X, Y, $10-$13, $26-$27, $2C, $2E-$30, $88-$89 and in what it calls more of the direct page. What it calls
+C2:03B4 head through a pointer is not counted.
+C2:04AD head Object_Draw for a picture of 8 pixels; four of them share the tiles of one large sprite (smallPiece,
+C2:04AD head smallPieceTile). Called with jsr. Needs 16-bit index. Clobbers A, Y, $20-$23, $2A-$2B, $30; keeps X.
+C2:05FA head Object_Draw for one large sprite. Called with jsr. Needs 16-bit index. Clobbers A, Y, $20-$25, $2A-$2B, $30-$31;
+C2:05FA head keeps X. What it calls through a pointer is not counted.
+C2:06FC head Object_Draw for a column of large sprites, from the foot up. Called with jsr. Needs 16-bit index. Clobbers A, Y,
+C2:06FC head $10-$11, $20-$27, $2A-$2C, $30-$31; keeps X. What it calls through a pointer is not counted.
+C2:0886 head The same, upside down. Called with jsr. Needs 16-bit index. Clobbers A, Y, $10-$11, $20-$25, $2A-$2C, $30-$31;
+C2:0886 head keeps X. What it calls through a pointer is not counted.
+C2:09F1 head Puts the round shadow below an object that has bit 4 of drawFlags, `height` pixels below it. Called with jsr.
+C2:09F1 head Needs 16-bit index. Clobbers A, Y, $20-$25, $30-$31; keeps X.
+C2:0A54 head Object_Draw for all larger pictures: rows of large sprites from the foot up, and the shadow in as many pieces as
+C2:0A54 head `sizeKind` says. Called with jsr. Needs 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
+C2:0A54 head page. What it calls through a pointer is not counted.
+C2:0D66 head Copies the tiles of one large sprite, two rows of 64 bytes, to spritePictures in line gaps, and counts it in
+C2:0D66 head spriteCopyCount. In: $10-$12 = source, $2A = tile. Called with jsr. Any widths. Clobbers A, $2A; keeps X, Y.
+C2:0DC6 head In place of Sprites_CopyPiece when the tiles are there already: only counts. Called with jsr. Any widths.
+C2:0DC6 head Clobbers $2A.
+C2:0DD2 head Object_Draw for an object with bit 7 of stepFlags: copies its tiles line by line, field $15 (in 256ths of a
+C2:0DD2 head line) further each time: below 256 it is stretched, above it is pressed together. Called with jsr. Needs 16-bit
+C2:0DD2 head index; returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
+C2:1019 head Asks for one small sprite for this frame. In: $20 = x, $21 = y, $22 = tile and attributes, $26 = depth, $27 =
+C2:1019 head flags without bit 7. DB is kept. When there are 128 already nothing happens. Called with jsl. Needs 16-bit
+C2:1019 head index. Clobbers A, Y; keeps X.
+C2:1041 head Sprite_Take for other banks. Nothing calls it. Called with jsl. Needs 16-bit index. Clobbers A, Y; keeps X.
+C2:1045 head Takes the next record of smallSprites. Out: carry clear: Y = its offset; carry set: there are 128 already.
+C2:1045 head Called with jsr. Needs 16-bit index. Clobbers A, Y; keeps X.
+C2:1065 head Like Sprite_Take, but takes nothing. Out: carry, Y. Called with jsr. Needs 16-bit index. Clobbers A, Y; keeps X.
+C2:1076 head In the blank: copies the pictures of the sprites (spriteCopyBytes from 7F:E000) to VRAM $6000 and the sprite
+C2:1076 head list to OAM, both through channel 0. When there are more than spriteCopyLimit the picture stays on and it waits
+C2:1076 head for the next blank first. DB = $00. Called with jsl. Needs 16-bit index. Clobbers A, X; keeps Y.
+C2:10FC head Two words that nothing reads.
+C2:1100 head Tile and attributes of the pieces of a shadow: one of 16 pixels, or two halves (the first index is twice
+C2:1100 head sizeKind).
+C3:E3A7 head How far two points are apart, about: the larger difference and a quarter of the smaller. In: $00, $02 and $04,
+C3:E3A7 head $06 = x, y of the points. Out: A. $00 and $02 become the differences. Called with jsl. Needs 16-bit A. Clobbers
+C3:E3A7 head A, $00-$07; keeps X, Y.
+C3:E3AB head Math_Distance for its own bank. Called with jsr. Needs 16-bit A. Clobbers A, $00-$07; keeps X, Y.
+C3:E3DB head The direction from one point to another in steps of 10 degrees: 0 right, 9 down, 18 left, 27 up. In: $00, $02 =
+C3:E3DB head from, $04, $06 = to; differences above 255 count as 255. Out: $00. Called with jsl. Needs 16-bit A and index.
+C3:E3DB head Clobbers A, X, $00-$01, $08-$0D; keeps Y.
+C3:E3DF head Math_Angle for its own bank. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $08-$0D; keeps
+C3:E3DF head Y.
+C3:E47A head Cosine and sine of an angle in steps of 10 degrees, 256 = 1. In: $00 = angle, 0 to 35. Out: $02 = cosine, $00 =
+C3:E47A head sine. Called with jsl. Needs 16-bit A and index. Clobbers A, $00-$03; keeps X, Y.
+C3:E47E head Math_CosineSine for its own bank. Called with jsr. Needs 16-bit A and index. Clobbers A, $00-$03; keeps X, Y.
+C3:E492 head The same in steps of 2.5 degrees. In: $00 = angle, 0 to 143. Out: $02 = cosine, $00 = sine. Called with jsl.
+C3:E492 head Needs 16-bit A and index. Clobbers A, $00-$03; keeps X, Y.
+C3:E496 head Math_CosineSineFine for its own bank. Called with jsr. Needs 16-bit A and index. Clobbers A, $00-$03; keeps X,
+C3:E496 head Y.
+C3:E4AA head Turns a direction by one step toward a point, the shorter way round. In: $08 = direction now (0 to 35), $00, $02
+C3:E4AA head = from, $04, $06 = to. Out: $00 = new direction. Going up it steps from 34 to 0: 35 is left out. Called with
+C3:E4AA head jsl. Needs 16-bit A and index. Clobbers A, X, $00-$01, $0A-$0D; keeps Y.
+C3:E4AE head Math_TurnTo for its own bank. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$01, $0A-$0D; keeps
+C3:E4AE head Y.
+C3:E4EC head 32-bit product of two words without signs. In: $00, $02. Out: $04-$07. Called with jsl. Any widths. Clobbers A,
+C3:E4EC head $04-$07; keeps X, Y.
+C3:E4F0 head Math_Multiply for its own bank. Called with jsr. Any widths. Clobbers A, $04-$07; keeps X, Y.
+C3:E54C head Product of the words $00 and $02 (this one with sign) by the multiplier of the picture chip, to $04. In: 8-bit
+C3:E54C head A, D = 0. Nothing calls it. Called with jsl. Needs 16-bit A; returns with 8-bit A. Clobbers A, $04-$07; keeps X,
+C3:E54C head Y.
+C3:E550 head The same for its own bank. Called with jsr. Needs 16-bit A; returns with 8-bit A. Clobbers A, $04-$07; keeps X,
+C3:E550 head Y.
+C3:E597 head Product of a word and a byte, both with signs. In: $00 = word, $02 = byte. Out: $20-$22 (24 bits). Called with
+C3:E597 head jsl. Any widths. Clobbers A, $20-$23; keeps X, Y.
+C3:E59B head Math_MultiplySignedByte for its own bank. Called with jsr. Any widths. Clobbers A, $20-$23; keeps X, Y.
+C3:E61A head Divides two words without signs. In: $00 = dividend, $02 = divisor. Out: $00 = quotient, $02 = rest. By 0: $FFFF
+C3:E61A head and the dividend. Called with jsl. Needs 16-bit A and index. Clobbers A, $00-$03; keeps X, Y.
+C3:E61E head Math_Divide for its own bank. Called with jsr. Needs 16-bit A and index. Clobbers A, $00-$03; keeps X, Y.
+C3:E643 head Divides 32 bits by 16. In: $20-$23 = dividend, $24 = divisor. Out: $20-$23 = quotient, $24 = rest. Called with
+C3:E643 head jsl. Needs 16-bit A and index. Clobbers A, $20-$25; keeps X, Y.
+C3:E647 head Math_DivideLong for its own bank. Called with jsr. Needs 16-bit A and index. Clobbers A, $20-$25; keeps X, Y.
+C3:E670 head Square root of $00, counted by taking off the odd numbers. In: 16-bit A, D = 0. Out: A. Nothing calls it. Called
+C3:E670 head with jsl. Needs 16-bit A. Clobbers A, $02-$03; keeps X, Y.
+C3:E674 head The same for its own bank. Called with jsr. Needs 16-bit A. Clobbers A, $02-$03; keeps X, Y.
+C3:E688 head Product of a word with sign and a byte without. In: $00 = word, $02 = byte. Out: $20-$22 (24 bits). Called with
+C3:E688 head jsl. Any widths. Clobbers A, $20-$23; keeps X, Y.
+C3:E68C head Math_MultiplyByte for its own bank. Called with jsr. Any widths. Clobbers A, $20-$23; keeps X, Y.
+C3:E6F7 head Another source of chance: randomSeed = randomSeed * 5 + $3711. Out: A = its upper byte. In: 16-bit index, D = 0.
+C3:E6F7 head Nothing calls it. Called with jsl. Any widths. Clobbers A, $83-$84; keeps X, Y.
+C3:E70C head Fills the 55 random numbers out of one, and mixes them three times. In: A = start value, 16 bits. The same value
+C3:E70C head gives the same chance for the whole game. Out: randomNumbers, randomPlace. Called with jsl. Needs 16-bit index.
+C3:E70C head Clobbers A, $85; keeps X, Y.
+C3:E793 head The next random number. Out: A 16 bits (with 8-bit A the lower byte is the number and B the upper one). After 55
+C3:E793 head numbers they are mixed anew. Called with jsl. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C3:E7B7 head Mixes the 55 numbers: each loses the one 31 places further, or, from the 25th on, the one 24 places before. A
+C3:E7B7 head subtractive generator with the distances 24 and 55. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+C3:E7B7 head Clobbers A, X; keeps Y.
+C3:E7E7 head Divides two words with signs. In: $20 = dividend, $22 = divisor. Out: $20 = quotient, rounded toward 0, $22 =
+C3:E7E7 head rest without sign. Called with jsl. Needs 16-bit index. Clobbers A, $20-$23; keeps X, Y.
+C3:E7EB head Math_DivideSigned for its own bank. Called with jsr. Needs 16-bit index. Clobbers A, $20-$23; keeps X, Y.
+C3:E84B head Tangent, cosine and sine of 0 to 80 degrees in steps of 10, three words each, 256 = 1. No operand names these
+C3:E84B head bytes.
+C3:E881 head Tangent of 5, 15, ... degrees and the step of 10 degrees that begins there (Math_Angle), words.
+C3:E8A5 head Cosine and sine of 0 to 350 degrees in steps of 10, 256 = 1.
+C3:E939 head Cosine and sine in steps of 2.5 degrees, 144 pairs.
+C7:F724 head The game on maps, on the world map and in its menu: starts it (Game_Start) and turns once a frame until
+C7:F724 head sceneFlags has bit 3, or, in the demonstration, a button is pressed. In: $00 = 0 new game, 1 load a saved game,
+C7:F724 head 2 the scenes before the title. Out: the picture is off, HDMA, colour effects and sound effects are stopped; $22
+C7:F724 head says to Title_Restart what comes next. Clobbers everything. Called with jsl. Needs 16-bit index; returns with
+C7:F724 head 8-bit A. Clobbers A, X, Y, DB, $B0, $C1 and in what it calls more of the direct page. What it calls through a
+C7:F724 head pointer is not counted.
+C7:F84D head Waits until a new blank begins: first until none is on. So a frame that was late waits for the one after. Called
+C7:F84D head with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+C7:F85A head Reads the first pad: pad1Pressed = buttons that are new, pad1Held = those that are down, pad1Fresh = new ones
+C7:F85A head and, from the 20th frame on, those that are held, every second frame. X and B are not held back: they repeat at
+C7:F85A head once (the first test reads pad1Fresh in place of pad1Pressed). DB = $00 or $7E. Called with jsr. Any widths.
+C7:F85A head Clobbers A, $00-$01, $A2-$A7; keeps X, Y.
+C7:F919 head here pad1Fresh is tested twice; the other buttons test pad1Pressed first
+C7:F9E2 head the same as at button X
+C7:FA01 head One frame of a fade (fadeKind). fadePause frames pass between two steps; with fadePause 0 two steps are done in
+C7:FA01 head a frame. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $88-$89; keeps Y.
+C7:FA43 head Routine of each kind of fade, fadeKind less 1.
+C7:FA4D head fadeKind 5: full brightness in one step. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C7:FA59 head fadeKind 1: brightness up to 15. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C7:FA6D head fadeKind 2: brightness down to 0. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+C7:FA87 head fadeKind 3: all colours begin white and go down to fullColours in 32 steps, one step of each of red, green and
+C7:FA87 head blue at a time. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $00, $02-$09, $DA;
+C7:FA87 head keeps Y.
+C7:FB6E head fadeKind 4: the colours begin at fullColours and go up to white in 32 steps. Called with jsr. Needs 16-bit
+C7:FB6E head index; returns with 8-bit A. Clobbers A, X, $00, $02-$05, $08-$09, $DA; keeps Y.
+C7:FC00 head Two values that change by chance: every now and then (windWait, up to 255 frames) windDirection turns by one of
+C7:FC00 head eight steps and windForce goes up or down by one, 0 to 3. The flags and weather cocks of maps follow them.
+C7:FC00 head Called with jsr. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
+C7:FC4A head Sets up the game: clears 7E:12EE-15A3, puts a wrong number of the last save slot right (saveSlot from 3 on
+C7:FC4A head becomes 0), then by $00: 2 the scenes before the title: hero alone, map 4, demoRuns; 1 the menu opens at the
+C7:FC4A head page for loading a saved game; else a new game: default settings, map script $FFFF, text speed 3, time played 0,
+C7:FC4A head name entry (Menu_OpenName). In: $00. DB is kept. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$01,
+C7:FC4A head $20, $E2-$E5 and in what it calls more of the direct page.
+C7:FD5E head Sine as words, 256 = 1: 128 steps for a circle, then half a circle more for cosines (64 steps further on). It
+C7:FD5E head goes on at C7:FEDE with a circle of 64 steps and a half.
+C8:EFEA head Shape_Multiply for this bank. In: $20, $22. Out: $24-$27. Called with jsr. Any widths. Clobbers A, $24-$27;
+C8:EFEA head keeps X, Y.
+C8:F046 head Shape_MultiplyByte for this bank. In: $20 = word, $22 = byte. Out: $24-$26. Called with jsr. Any widths; returns
+C8:F046 head with 16-bit A. Clobbers A, $24-$27; keeps X, Y.
+C8:F072 head Shape_Divide for this bank. In: $20, $22. Out: $20 = quotient, $22 = rest. Called with jsr. Needs 16-bit A and
+C8:F072 head index. Clobbers A, $20-$25; keeps X, Y.
+C8:F092 head Shape_DivideSigned for this bank. In: $20, $22. Out: $20 = quotient, $22 = rest without sign. Called with jsr.
+C8:F092 head Needs 16-bit A and index. Clobbers A, $20-$23; keeps X, Y.
+C8:F0E7 head Shape_MultiplySigned for this bank. In: $20, $22. Out: $24-$27. Called with jsr. Any widths. Clobbers A,
+C8:F0E7 head $20-$27; keeps X, Y.
+C8:F183 head Shape_Ellipse for the 224 lines of a map: writes left and right edge of each line to WMADD. In: $00 = half the
+C8:F183 head width, $02 = height above the middle, $04 = below it, $06, $08 = the middle. Called with jsl. Needs 16-bit
+C8:F183 head index. Clobbers A, X, $10-$13, $20-$31; keeps Y.
+C8:F294 head Makes an HDMA table out of the edges of 224 lines: twice $70 lines, each with its values. In: X = edges in bank
+C8:F294 head $7E, Y = where the table goes (451 bytes). Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+C8:F2C1 head Shape_Polygon for the 224 lines of a map. In: X = edges (Window_Clear before it), $88-$8A = address of the list
+C8:F2C1 head of corners. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $16-$17, $1A-$1D, $88-$89 and in what it
+C8:F2C1 head calls more of the direct page.
+C8:F3D1 head As Shape_GetSlopes. Called with jsr. Needs 16-bit A and index. Clobbers A, $10-$13, $20-$23, $28-$2B; keeps X,
+C8:F3D1 head Y.
+C8:F416 head As Shape_CutStart, for 224 lines. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$27; keeps X.
+C8:F546 head As Shape_CutEnd, for 224 lines. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$27; keeps X.
+C8:F676 head As Shape_Scale. Called with jsr. Needs 16-bit A. Clobbers A, $24-$27; keeps X, Y.
+C8:F681 head As Shape_AddEdge1. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$1D; keeps X.
+C8:F6A8 head As Shape_AddEdge2. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$1D; keeps X.
+C8:F6CF head As Shape_AddOutside. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $1C-$1D; keeps X.
+C8:F72A head As Shape_Line. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, $20-$21, $28-$31;
+C8:F72A head keeps Y.
+C8:F88E head One point of Window_Line. In: $16 = table, $21 = x, $23 = line, D = 0. Nothing calls it. Called with jsr. Needs
+C8:F88E head 16-bit A and index. Clobbers A, X; keeps Y.
+C8:F8AC head Closes the window in all 224 lines. In: X = edges in bank $7E. Called with jsl. Needs 16-bit index. Clobbers A,
+C8:F8AC head X; keeps Y.
+C8:F8FA head Lays two tables of edges over each other: in each of 224 lines the smaller left and the larger right edge. In:
+C8:F8FA head X, Y = tables in bank $7E, WMADD = where the third goes. Called with jsl. Needs 16-bit index. Clobbers A, X, Y,
+C8:F8FA head $20-$24, $26, $28, $2A, $2C.
+40:F000 head An endless loop, behind Vector_Cop.
+40:F002 head COP, BRK and the vectors that nothing uses: brightness 15 with SETINI 1, then the endless loop. The code never
+40:F002 head runs into it.
+40:F012 head Jumps to Nmi_Run.
+40:F016 head Jumps to Irq_Run.
+40:F01A head Power-on and reset: native mode, stack at $01FF, all registers of the picture and of the CPU to their start
+40:F01A head values, fast ROM, VTIME $0106, then Title_Boot (C0:BF73). Never returns.

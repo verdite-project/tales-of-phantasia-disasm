@@ -505,7 +505,7 @@ unit CA:3B87-CA:3BC7   # +2, CA:3B53
 unit CA:A01F-CA:A06B   # +C +E +F, CA:9F5F
 unit CA:A07D-CA:A1D9   # +2 +4, CA:9D31
 unit CA:A1D9-CA:A226   # +1 +2 +4, CA:9D78
-unit CA:A693-CA:F24F   # distances from its start to the records behind them, and columns +1 to +A, C2:03EC (tools/formats/field_figures.py)
+unit CA:A693-CA:F24F   # distances from its start to the records behind them, and columns +1 to +A, C2:03EC (docs/formats/actor.md)
 unit CB:0000-CB:0060   # four records of 24 bytes, X from the list CB:0060 (CA:7A95): columns at +0 to +16
 notptr CB:0060-CB:0068   # 0, 24, 48, 72: distances from the start of the records, which every read names (`lda World_Records+n,x`)
 unit CB:0060-CB:02D4   # +8, C4:6DC1

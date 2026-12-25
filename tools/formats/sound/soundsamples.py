@@ -27,6 +27,7 @@ import os
 import struct
 import wave
 
+import textfile
 from soundevents import SoundError
 
 BLOCK = 9
@@ -231,11 +232,7 @@ def _read_text(name, text):
 
 def read_files(path, rate=None, ring=None):
     """-> (head and blocks, changed blocks)."""
-    try:
-        with open(path + ".blocks", encoding="utf-8") as f:
-            values, odd, rest, heads = _read_text(path + ".blocks", f.read())
-    except OSError:
-        raise SoundError("%s.blocks is missing" % path) from None
+    values, odd, rest, heads = _read_text(path + ".blocks", textfile.read(path + ".blocks", SoundError))
     try:
         with wave.open(path + ".wav", "rb") as w:
             if w.getnchannels() != 1 or w.getsampwidth() != 2:
@@ -243,10 +240,12 @@ def read_files(path, rate=None, ring=None):
             if rate and w.getframerate() != rate:
                 raise SoundError("%s.wav: want %d values a second, the rate at which the game sends it, not %d" % (path, rate, w.getframerate()))
             raw = w.readframes(w.getnframes())
-    except OSError:
+    except FileNotFoundError:
         raise SoundError("%s.wav is missing" % path) from None
+    except OSError as e:
+        raise SoundError("%s.wav cannot be read: %s" % (path, e.strerror)) from None
     except (wave.Error, EOFError) as e:
-        raise SoundError("%s.wav: %s" % (path, e)) from None
+        raise SoundError("%s.wav is no WAV file with 16-bit PCM%s" % (path, ": %s" % e if str(e) else "")) from None
     pcm = list(struct.unpack("<%dh" % (len(raw) // 2), raw[:len(raw) // 2 * 2]))
     pcm += [0] * (-len(pcm) % VALUES)
     count = len(pcm) // VALUES

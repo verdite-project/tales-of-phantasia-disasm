@@ -179,3 +179,7 @@ C6:F999-C6:FAD4 X=Fighter:member Y=Fighter:member
 C6:FAEF-C6:FB3F X=Fighter:member
 C6:FB58-C6:FBC5 Y=Fighter:member
 C6:FBEE-C6:FCBD X=Fighter:member Y=Fighter:member
+C4:5406-C4:541F X=MapObject
+C4:541F-C4:5435 X=NightAtInnObject
+C4:5435-C4:543C X=MapObject
+C4:543C-C4:5452 X=ColoursRunFadeObject

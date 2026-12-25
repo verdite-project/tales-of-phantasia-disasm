@@ -1,0 +1,73 @@
+# <range> <type>
+C4:432A-C4:434A words cols=2       # speed x, speed y
+C4:4FE1-C4:5011 bytes cols=16
+C4:513F-C4:5193 words cols=14
+C4:633A-C4:635A bytes cols=16
+C4:7D0A-C4:7D2E words cols=2       # x, y
+C4:7D2E-C4:7D30 words
+C4:7D30-C4:7D3A ptr16
+C4:7D3A-C4:7D3C words
+C4:7D3C-C4:7D46 ptr16
+C4:7D46-C4:7D48 words
+C4:7D48-C4:7D52 ptr16
+C4:7D52-C4:7D54 words
+C4:7D54-C4:7D5E ptr16
+C4:7D5E-C4:7D60 words
+C4:7D60-C4:7D83 bytes cols=7       # three pieces of direction and place, $FF
+C4:7D83-C4:7D86 bytes
+C4:7D86-C4:7D9B bytes cols=7
+C4:7D9B-C4:7D9E bytes
+C4:7D9E-C4:7DE4 bytes cols=7
+C4:7DE4-C4:7E02 bytes cols=5       # tile, x (word), y (word)
+C4:7E02-C4:7E03 bytes
+C4:7E03-C4:7E17 bytes cols=5
+C4:7E17-C4:7E18 bytes
+C4:806D-C4:8135 bytes cols=25      # attributes, eight times tile, x, y
+C4:933D-C4:934A bytes cols=3       # lines, left, right
+C4:9382-C4:938E bytes cols=2       # x, y
+C4:9951-C4:997B bytes cols=3       # lines, colour
+C4:997B-C4:997C bytes
+C4:A06D-C4:A08D bytes cols=16
+C4:AED6-C4:AEE6 bytes cols=2       # x, y
+C4:BE1B-C4:BE3C bytes cols=3       # x, y, tile
+C4:C266-C4:C276 bytes cols=16
+C4:D59F-C4:D5AB bytes cols=3       # x, y, attributes
+C4:D5AB-C4:D5D5 bytes cols=3       # lines, colour
+C4:D5D5-C4:D5D6 bytes
+C4:D7F2-C4:D828 words cols=3       # x, y, tile and attributes
+C4:DBF3-C4:DBF8 bytes cols=2       # lines, value
+C4:DC65-C4:DC75 words cols=8
+C4:DC75-C4:DC8B bytes cols=22      # size and high bits, then x, y, tile, attributes; closed by $FF
+C4:DC8B-C4:DC9D bytes cols=18
+C4:DC9D-C4:DCB3 bytes cols=22
+C4:DCB3-C4:DCC9 bytes cols=22
+C4:DCC9-C4:DCDF bytes cols=22
+C4:DCDF-C4:DCF1 bytes cols=18
+C4:DCF1-C4:DD07 bytes cols=22
+C4:DD07-C4:DD1D bytes cols=22
+C4:E415-C4:E495 bytes cols=8       # x, y of four sparks
+C4:E5B8-C4:E5F6 bytes cols=2       # lines, value
+C4:E5F6-C4:E5F7 bytes
+C4:E5F7-C4:E659 bytes cols=2       # lines, value
+C4:E659-C4:E65A bytes
+C4:F053-C4:F093 bytes cols=16
+C4:F70C-C4:F728 words cols=14
+C4:F728-C4:F737 bytes cols=5       # y, tile; closed by $FF
+C4:F737-C4:F776 bytes cols=7
+C4:F776-C4:F77B bytes
+C4:F77B-C4:F77E bytes
+C4:FB3E-C4:FB46 bytes cols=2       # x, y
+C4:FB46-C4:FB56 words cols=8
+C4:FB56-C4:FB9E bytes cols=6       # x, y, tile, attributes, size and high bits
+C4:FB9E-C4:FB9F bytes
+C4:FB9F-C4:FBD5 bytes cols=6
+C4:FBD5-C4:FBD6 bytes
+C4:FBD6-C4:FC0C bytes cols=6
+C4:FC0C-C4:FC0D bytes
+C4:FC0D-C4:FC55 bytes cols=6
+C4:FC55-C4:FC56 bytes
+C4:FC56-C4:FC8C bytes cols=6
+C4:FC8C-C4:FC8D bytes
+C4:FC8D-C4:FCC3 bytes cols=6
+C4:FCC3-C4:FCC4 bytes
+C4:FDDF-C4:FDFD words cols=3       # drift x, drift y, frames

@@ -56,6 +56,13 @@ out the scenes of the opening: A held, B with A, and Start do not get further th
 `prove` writes the slot of the game anew from what it has read, and compares; then it changes many cells, lets the game load the file and compares the work RAM. The example is
 made on the spot and not tracked.
 
+## The order of a frame
+
+    python tools/emu/frame.py map|world|menu|battle|scene      calls of the loop, interrupts, DMA, HDMA, each with the line of the picture
+    python tools/emu/frame.py pad                              in which frames a held button counts
+
+What it shows is explained in [engine.md](engine.md).
+
 ## Jobs
 
 `python tools/emu/joblists/make.py` writes the lists; its first lines say what each is.
@@ -77,8 +84,9 @@ requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/ex
 | `things_a`, `things_b` | 319 | 204,160 | 319 things in the menu: 238 used or put on |
 | `shops.jsonl` | 56 | 42,560 | 56 windows of the scripts: the keys for buying and selling, and control again behind it |
 | `menu.jsonl` | 24 | 21,600 | the eight entries of the menu, three ways each |
+| `scenes.jsonl` | 151 | 83,930 | the 142 scenes in code, begun by the interpreter; an address in each that runs only near its end or at the step it is played for: [scene.md](scene.md#played) |
 
-1,719 jobs, 1,454,540 frames; `jobcmp.py run` prints the time of each list.
+1,870 jobs, 1,538,470 frames; `jobcmp.py run` prints the time of each list.
 
 Some requirements prove less than others: `shops`, `menu` ask that the window was opened and, for shops, that the player had control again, not that something was bought or
 changed. A battle counts when the group was there and somebody lost life. That takes up to 2,400 frames with the groups in `SLOW`, 1,000 with the others. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.
@@ -91,8 +99,8 @@ What the jobs met:
 - Voices: ten skills send a sample to the sound CPU that no other skill sends (`VOICES` in `make.py`); their jobs ask for it with the requirement `voice`.
 - The menu and the shops use 7E:BFA0 on for themselves, and the game unpacks the script of the map again behind them. What the plug-in wrote behind the script is lost then, and is written anew (`keep`).
 - The skills 22 and 27 can only be chosen for a member with bit 0 of the state set, 2F with bit 1 or 3 (C1:55C6).
-- On map 010F the hero can sit; his direction is then $12, and A before the first step stops the game: C6:DC16 takes the way from a table of four with the direction as its index and
-  jumps into data. Seen after the way out of 0110, 0114 and 0119 with a story that was not there yet, not shown to happen in a game played from the start.
+- A way out of the forest (maps 0110 to 011D) after a warp into it leads to map 010F, and the player has the direction $12 there; A before the first step stops the game. The scripts of the forest find the next room from `v9`, the
+  number of this one, which only the two entrances set: with 0 they read beside their tables. It cannot happen in a game played from the start ([actor.md](actor.md), "Faults of the original").
 - The skills 67 and 75 on the hero's button stop the game when he begins one in the first 160 frames of a battle: the routine C9:D4CB (its stores C9:D569, C9:D610) writes over the records of the monsters
   (7E:8169 on), and the program jumps into data (BRK at C7:9907). From about 190 frames on they work. The two have no name, and the game draws what stands there instead:
   [battle.md](battle.md), "Two arts that do not exist".
@@ -101,4 +109,6 @@ What the jobs met:
 
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
 
-All lists together, but without `skill_88`, run 338,396 of the 481,767 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
+All lists together, but without `scenes` and `skill_88`, run 338,396 of the 481,759 bytes that the code map had then (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
+
+These runs showed one stretch that the code map lacked, C6:0A16-0A35 (script command $0A, by the constant of C4:1D65). It is in the map now.

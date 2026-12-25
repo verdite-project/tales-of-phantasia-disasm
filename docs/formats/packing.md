@@ -89,15 +89,15 @@ A loader has the address of a block as constants (146 blocks, `ptrarg` in `db/mo
 
 | Table | Entries | Used by |
 |---|---|---|
-| `C0:2ABE` | 5 bytes: address and a word; 80 blocks of samples, numbers 1-80 | `C0:1FF9`, to `7F:D100` |
+| `C0:2AB9` `Sound_SongTable` | 5 bytes: address of a packed song, address of its list of samples; 80 songs, numbers 1-80 | `Sound_PlaySong` (`C0:1FB7`), to `7F:D100` |
 | `C1:EB3E` `Packing_NumberedBlocks` | 3 bytes; numbers 1-86, 0 for none | `Packing_GetNumberedBlock`, called at `C1:CE0D` and `C1:E7DF`, to `7F:8000` |
-| `C2:8D57` | 3 bytes, 8 blocks | `C2:8CAB`, to `7F:D100` and VRAM |
+| `C2:8D57` `Menu_Portraits` | 3 bytes, 8 entries, two of them the same block | `Menu_SendPortraitOf` (`C2:8CAB`), to `7F:D100` and VRAM |
 | `C6:6BEF` | 3 bytes, 12 blocks | `C6:6BB7`, the same |
 | `E8:0000` `Map_ScriptBlocks` | 6 bytes, 50 scripts: events, texts | `Map_LoadScript`, to `7E:BFA0`, the texts behind the events |
-| `CB:0000` `World_Records` | 24 bytes, 4 worlds | `CA:7545`, `CA:7EE6` |
-| the directory of the maps | 544 maps | `C6:7089`, `C6:7C0A`, `C6:8052` |
+| `CB:0000` `World_Records` | 24 bytes, 4 worlds | `World_LoadParts`, `World_Swap` |
+| the directory of the maps | 544 maps | `Map_Load`, `Map_Reload`, `Map_Swap` |
 
-A record of a world: [map.md](../map.md#the-world-maps). `CA:79B4` loads `EE:2123` when `$1466` is 2, else `EC:D000`.
+A record of a world: [map.md](../map.md#the-world-maps). `World_LoadPerspective` (`CA:79B4`) loads `EE:2123` when `worldView` is 2, else `EC:D000`.
 
 ### The directory of the maps
 
@@ -108,7 +108,7 @@ without gaps up to `$B358`, except for 12 bytes at `$1627`; two maps have the sa
 What stands in a record: [map.md](../map.md#the-record-of-a-map).
 
 The build has the directory as source (`db/modules.txt`, `image=mapdirectory`; an `overlay` of the toolkit at the fictitious address
-`60:0000`), so its 2,227 pointers follow the blocks, and packs it again.
+`60:0000`), so its 7,044 pointers (4,266 to blocks, 2,778 to colours) follow what they lead to, and packs it again.
 
 ### The groups of enemies
 
@@ -118,14 +118,16 @@ enemy (kind, a byte, x, y, a byte), a byte 0, one more byte, and the addresses o
 
 ### Is the list complete?
 
-- 186 chains of blocks follow one another without a gap; the archive of the maps, `4C:0000-5E:D5BF`, is full but for a few bytes at the ends of the banks.
+- 186 chains of blocks follow one another without a gap; the archive of the maps, `4C:0000-5E:D5BF`, is full but for up to 27 bytes at the ends of the banks and the leftovers
+  in `56` and `5B`.
 - `packed_list.py search` tries every byte outside the blocks as the head of one: no block of kind `$81` or `$83` is left. 21 places have a byte `$80` and
   two equal lengths; all of them lie in graphics that are not packed.
 - **No table, record or constant names** `56:FEEA` (277 bytes) and `5B:E027` (206 bytes). Both unpack without fault and lie between blocks of maps.
-- Three places hold pieces of older versions of blocks, without a head: `4B:C000-FFFF`, `56:F676-FEE9`, `5E:D5C0-FFFF`. `search` shows for each a piece of
-  more than 1,000 bytes that stands in a block as well.
-- All writers to `WMDATA` and all `mvn` in banks `$C0`-`$CA` and `40:F000` were read, also in code that is not traced. Apart from the forms above they fill tables for
-  windows, copy names and colours, or make letters: `C8:E6C0`, `C8:E999` and `C9:D4CB` add a border or a second column to the letters of the font in bank `$F0`.
+- Four places hold pieces of older versions of blocks, without a head: `4B:C000-FFFF`, `56:F676-FEE9`, `5E:D5C0-FFFF`, `5B:FAC8-FFFF`. `search` shows for each of the
+  first three a piece of more than 1,000 bytes that stands in a block as well. In `5B` six of seven bytes are those at the same distance in `5D:E0B0-E4E7` and `5E:BC6D-BD6C`.
+- All writers to `WMDATA` and all `mvn` of the code found were read. Apart from the forms above they fill tables for windows (`C0:A4A4`, `C8:F183` and others), copy
+  records, names and colours, or make letters: `Text_DrawGlyphInBank` (`C8:E6D7`), `Text_DrawGlyphSprite` (`C8:E999`) and `Text_DrawOutlinedGlyph` (`C9:D4CB`) add a border or
+  a second column to the letters of the font in bank `$F0`.
 
 ## What the banks hold
 
@@ -134,21 +136,21 @@ them is not known where the table does not say so. "Noise" is what an empty chip
 
 | Banks | |
 |---|---|
-| `C0`-`C2`, `C4`-`C8` | code and tables, not yet parted; noise from `C2:F200`, `C8:F900`. `C0:2AB9` table of sounds, `C1:EB3E` and `C2:8D57` and `C6:6BEF` tables of blocks |
-| `C3` | code of the scenes of the fights from `C3:AE31` on; before it records of 8 bytes with addresses of tiles in `CB`-`E0`, `FF` and `40`-`4B`; noise from `C3:EC00` |
+| `C0`-`C2`, `C4`-`C8` | code and tables ([survey.md](../survey.md)); noise from `C2:F2A8`, `C8:F94F`. `C0:2AB9` table of the songs, `C1:EB3E` and `C2:8D57` and `C6:6BEF` tables of blocks |
+| `C3` | code of the scenes of the fights from `C3:AE31` on; before it records of 8 bytes with addresses of tiles in `CB`-`E0`, `FF` and `40`-`4B`; noise from `C3:EB79` |
 | `C9` | code and tables; `C9:DA44-DFFF` noise, `C9:E000` the groups of enemies; noise from `F82F` |
-| `CA` | code, among it the world map; noise from `CA:F200` |
-| `CB` | `CB:0000` worlds, tables up to `2FFF`; tiles from `3000` |
+| `CA` | code, among it the world map; noise from `CA:F260` |
+| `CB` | `CB:0000` worlds, tables up to `29E8`, noise up to `2FFF`; tiles from `3000` |
 | `CC` | tiles |
-| `CD`-`D7` | blocks with the backgrounds of the fights (32,768 bytes each, loaded from `C3`) and further scenes; tiles between them |
-| `D8`-`E0` | blocks with effects, title (`D6:0000`, `D7:3E25`, `DB:A0E0`, `E0:A9B5`, `FF:82DD`, loaded from `C0:7A00`-`C0:7C22`) and scenes; tiles between them; palettes in `DA` |
+| `CD`-`D7` | blocks with the backgrounds of the fights (up to 32,768 bytes each, loaded from `C3`) and further scenes; tiles between them |
+| `D8`-`E0` | blocks with effects, title (`D6:0000`, `D7:3E25`, `DB:A0E0`, `E0:A9B5`, `FF:82DD`, loaded from `C0:7AA2`-`C0:7BA2`) and scenes; tiles between them; palettes in `DA` |
 | `E1`-`E7`, `F1`-`F7` | samples (BRR), not packed. `E2:FF9F`, `F6:FF33` blocks of samples; `F3:BA66` the program of the sound CPU |
 | `E8`-`EC` | `E8:0000` table, then the blocks of the 50 scripts up to `EC:C030`; `EC:C031-CFFF` noise; `EC:D000` block of a world map, `EC:FA50`, `EC:FF99` |
 | `ED` | rows of the second, the fourth and the first world (`0000`, `9811`, `E781`), tiles of the world map (`C006`), two small blocks |
 | `EE` | rows of the third world (`0000`), block of a world map (`2123`), tiles in blocks and as they are |
-| `EF` | tiles, `EF:1800` metatiles of the world map, small blocks, `EF:3800` directory of the maps, `EF:370C` attributes of the world map, `EF:7000`-`F003` texts and names; noise at `694D-6FFF` and from `F000` |
+| `EF` | tiles, `EF:1400` a sine for the flight, `EF:1800` metatiles of the world map, small blocks, `EF:360C` the outline of a round window, `EF:3800` directory of the maps, `EF:370C` kinds of ground of the world map, `EF:7000`-`F003` texts and names; noise at `378D-37FF`, `694D-6FFF` and from `F004` |
 | `F0` | font, 1 bpp, up to `CBFF`; then noise |
-| `F8`-`FF` | blocks of samples and samples as they are, alternating; `FF:4EA0`-`FF:A136` tiles and small blocks; `FF:A137-DFFF` noise; `FF:E000` block that `C8:0015` loads together with `C9:E000`, records of numbers; noise from `F8B8` |
+| `F8`-`FF` | blocks of samples and samples as they are, alternating; `FF:42CF-47FF` noise; `FF:4800`-`FF:A136` tiles and small blocks; `FF:A137-DFFF` noise; `FF:E000` block that `C8:0015` loads together with `C9:E000`, records of numbers; noise from `F8B8` |
 | `40` | block `0000`-`A6F6` (a picture, `C4:BEAE`), tiles, code and tiles from `F000` |
 | `41` | a picture (`C4:905B`), sprites |
 | `42` | colours up to `6FFF`, tiles |

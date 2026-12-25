@@ -11,11 +11,13 @@ skills           each skill in a battle
 things_a, _b     each thing used or put on in the menu
 shops            each window that a script opens: bought, sold
 menu             each entry of the menu, three ways
+scenes           each scene written in code (scenes.py)
 """
 import json
 import os
 
 import gamedata
+import scenes
 from tools.game import emu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -199,6 +201,7 @@ def main():
     parts("events", event_jobs(maps), 2)
     parts("things", thing_jobs(), 2)
     write("menu", menu_jobs())
+    write("scenes", scenes.jobs(job, rom.d, entries(maps)))
 
 
 if __name__ == "__main__":

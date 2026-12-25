@@ -28,7 +28,7 @@ if HERE not in sys.path:
 from snesdis import profile                        # noqa: E402
 from snesdis.codec import registry                 # noqa: E402
 
-POINTERS = ("figures", "field_figures", "tile_pictures")
+POINTERS = ("figures", "tile_pictures")
 CODEC_NAMES = tuple(sorted(d for d in os.listdir(HERE) if os.path.isfile(os.path.join(HERE, d, "cli.py"))))
 
 
