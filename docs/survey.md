@@ -23,12 +23,12 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 
 ## Code
 
-481,759 bytes of code, 207,026 instructions; 163 tables with 1,807 entries lead to parts of it (`trace.py --check`).
+481,837 bytes of code, 207,061 instructions; 163 tables with 1,807 entries lead to parts of it (`trace.py --check`).
 
 | Bank | Code | Addresses | What |
 |---|---|---|---|
 | C0 | 44,946 | 268 | `0000` NMI, `0166` IRQ, `0508-283C` sound, title and opening, objects and drawing of the battles, `BF73` start after reset |
-| C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FDE8` a new effect, 151 kinds of effects (`FE12`) |
+| C1 | 61,816 | 1,155 | battle: persons, enemies and what they do, `B556` who is hit, `FD44`, `FDE8`, `FE12` things on maps, 151 kinds |
 | C2 | 55,796 | 1,877 | battle: windows and tests; persons outside the battle, 86 kinds with 10 routines each (`15E8`); menus |
 | C3 | 18,013 | 292 | `0000` steps through lists of pictures; figures of the battles; `AE31` on: pictures behind the battles and scenes |
 | C4 | 58,254 | 1,002 | `0000-2D70` commands of the map scripts; scenes with pictures and texts |
@@ -36,8 +36,8 @@ Packed blocks and what is in them bank by bank: [formats/packing.md](formats/pac
 | C6 | 60,504 | 892 | maps: loading, persons, moving tiles; `E000` on: behaviour of the persons |
 | C7 | 63,612 | 1,128 | figures of the battles; `F4CF` the unpacker |
 | C8 | 18,923 | 676 | figures of the battles, letters and windows of the texts |
-| C9 | 5,812 | 8 | routines that draw the figures of the battles; `CEF2` colours from bank DA, `D952` and `D967` wait for the picture |
-| CA | 41,444 | 300 | figures of the battles, the world map (`7500` on) |
+| C9 | 5,812 | 8 | which picture a figure of a battle shows; `CEF2` colours from bank DA, `D952` and `D967` wait for the picture |
+| CA | 41,444 | 300 | enemies and missiles of the battles, the world map (`7500` on) |
 | 40 | 390 | 0 | `F000` reset, `F002` the handler of the other interrupts, `F0F0` upload of the sound program |
 
 `C0:F000-FFFF` is a copy of `40:F000-FFFF` except for the checksum. Nothing calls it, reads it or runs in it.
@@ -53,7 +53,7 @@ The habit of this program is a call through a cell: `lda table,x : sta $88 : per
 | Place | What |
 |---|---|
 | `C4:2E5E` | commands of the map scripts, 256 words; the script is at `7E:BFA0` |
-| `C1:FE12` | kinds of the effects of a battle, 151 far addresses; the records of the objects are at `7E:2000` |
+| `C1:FE12` | kinds of the things on maps, 151 far addresses; the records of the objects are at `7E:2000` |
 | `C2:15E8` | kinds of persons outside the battle: 86 records of 10 routines (start, step, ...) |
 | `C7:0045` | what a figure of a battle does in each frame: 177 words, by the number at `+1` of its record |
 | `C8:023B` | how a figure of a battle is drawn: 175 far addresses in bank C9 and an empty one, used by nine `jml [$0088]` in bank C7 |
@@ -94,10 +94,10 @@ the first control) through an address taken from other data.
 | C4:7D0A-7E17 | places and lengths for the pictures of scenes | C4:7BA6 |
 | C4:C959-CF58 | three tables of 128 colours for the lines of the picture (HDMA), four bytes each | C4:C899, C4:C8B1, C4:C8C8 |
 | C4:FB3E-FCC3 | places and groups of sprites of a scene | C4:F9E1, C4:FA08 |
-| C5:69E9-86CD | pictures out of tiles for effects: width, height, words; and lines of brightness (`69FF`) | C5:148A*, C5:2B1C |
+| C5:69E9-86CD, F11A-FFF3 | pictures out of tiles for spells ([formats/effect.md](formats/effect.md)), in front of them tables for HDMA | C5:13F2, C5:146F, C5:1552, C5:2B1C |
 | C6:283B-2954, 5DB4, 6165, 6D12, C494 | groups of sprites, and places for them | C6:27A1, C6:5DA3, C6:6CFD, C6:C2A4 |
 | C7:FD5E-FF9D | sine, 256 steps for a circle, and the first quarter again | C4:7F0B, CA:A492 |
-| C8:068E-0CF9, 0E60-8093 | lists of pictures for figures, as in C3 | C8:067B, C8:0D0F |
+| C8:068E-0CF9, 0E60-8093 | lists of pictures for sparks and for missiles, as in C3 | C8:067B, C8:0D0F |
 | C8:9BA1-C73E | records that the menus and the battles read, fields up to `+$21` | C2:278A, C2:86F1, C8:9730 |
 | C8:CB09-D236 | codes of letters to tiles | C8:C9E8 |
 | C9:0FE5, 120F, 181E, 2261, 290D, 2B7C-BF92, C0AC-CEF1 | lists of pictures for figures, as in C3 | C9:0FA9 ... C9:2B65, C9:C095 |
@@ -127,7 +127,7 @@ addresses have many bits set and those at odd ones few, or the other way round, 
 
 No code names a byte in these ranges, and none was read in the run above. They are not `filler` lines yet: a moved build does not use them.
 
-`C5:F118-FFFF` is no such noise. It has pictures out of tiles in the form of `C5:69E9`, but no code names them.
+`C5:F11A-FFF3` is no such noise: pictures out of tiles, which the code names by constants.
 
 ## Code that nothing reaches
 
@@ -138,7 +138,6 @@ Their register widths are taken from what they do (tier 2 and 3 in `db/seeds.txt
 
 ## What is not known
 
-- What `C5:F118-FFFF` is for. No operand, table or constant in the code has an address in it, and the run above does not read it.
 - The descriptions of the data above come from the code that reads it, not from edits. "Records" without fields are not decoded yet.
 - `python tools/emu/audit.py --inputs FILE` lists the words in data that the game uses as addresses and the database does not name yet. A build with
   moved data is wrong wherever they point.

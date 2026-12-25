@@ -8,6 +8,8 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | `packed` | the packed blocks that no other codec has, unpacked | [packing.md](packing.md) |
 | `maps` | maps as TMX, metatiles, tiles, colours, changes, world maps | [maps.md](maps.md), and what they mean: [map.md](../map.md) |
 | `gfx` | the other pictures as PNG, tile maps as text | [gfx.md](gfx.md) |
+| `figure` | poses, films, pictures and sprites of the fighters, missiles and sparks as text | [figure.md](figure.md), and what the game does with them: [../figure.md](../figure.md) |
+| `effect` | pictures of the spells out of tiles as text | [effect.md](effect.md), [../effect.md](../effect.md) |
 | `stats` | enemies and groups, things, arts, spells, levels, encounters, shops as TOML | [stats.md](stats.md) |
 | `sound` | songs and effects as text, samples and voices as WAV, the program of the sound CPU as assembly | [sound.md](sound.md) |
 | `script` | the event scripts with the texts of the maps | [../script.md](../script.md), [script-commands.md](script-commands.md) |
