@@ -54,4 +54,5 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | Code found | 481,759 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
 | Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
+| Run in the emulator | 70.2 % of the code bytes, 1,718 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Names | begun | `python tools/lint.py` |
