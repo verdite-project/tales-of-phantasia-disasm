@@ -13,11 +13,15 @@ C0:BF72-C0:C4FF  title  title/start.s
 C0:C4FF-C0:E28C  title  title/sound_test.s
 C0:E28C-C0:F01A  save  save/slots.s
 C0:F01A-C1:0000  title  title/old_start.s
-C1:0000-C1:32AD  battle  battle/main.s
+C1:0000-C1:0707  battle  battle/main.s
+C1:0707-C1:0A45  backdrop  backdrop/camera.s
+C1:0A45-C1:32AD  battle  battle/hero_and_menu.s
 C1:32AD-C1:472C  battle  battle/hero.s
 C1:472C-C1:7C42  battle  battle/end_and_windows.s
 C1:7C42-C1:A7F2  battle  battle/arts.s
-C1:A7F2-C1:C12E  battle  battle/objects.s
+C1:A7F2-C1:AEFF  battle  battle/objects.s
+C1:AEFF-C1:AFA6  backdrop  backdrop/scroll.s
+C1:AFA6-C1:C12E  battle  battle/boxes.s
 C1:C12E-C1:E221  battle  battle/damage.s
 C1:E221-C1:F3E0  battle  battle/things_and_spells.s
 C1:F3E0-C1:FD44  figure  figure/sprites.s

@@ -75,4 +75,4 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes without the scenes; 1,871 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Moved ROMs | four layouts with 1.9 to 5.9 million bytes in another place play eight input scripts, 28,672 frames, with every picture the same; what else differs is explained | [docs/relocation.md](docs/relocation.md) |
-| Names | 6,869; all code stands in named modules, 515 routines, most of them of battles, have a header or an address but no name yet | `python tools/lint.py` |
+| Names | 7,480; every routine has a name and a header | `python tools/lint.py` |

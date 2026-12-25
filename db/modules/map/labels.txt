@@ -48,7 +48,19 @@ C6:A101 routine Map_TakeThirdColumn
 C6:A10B routine Map_TakeThirdRow
 C6:A113 entry Map_TakeThird
 C6:A13C routine Map_PlaceCamera
+C6:A192 routine Unused_AddFrontX
+C6:A197 routine Unused_AddFrontY
+C6:A19C routine Unused_AddGroundX
+C6:A1A1 routine Unused_AddGroundY
+C6:A1A6 routine Unused_AddThirdX
+C6:A1AB routine Unused_AddThirdY
 C6:A1AE entry Map_AddToScroll
+C6:A1C1 routine Unused_SubtractFrontX
+C6:A1C6 routine Unused_SubtractFrontY
+C6:A1CB routine Unused_SubtractGroundX
+C6:A1D0 routine Unused_SubtractGroundY
+C6:A1D5 routine Unused_SubtractThirdX
+C6:A1DA routine Unused_SubtractThirdY
 C6:A1DD entry Map_SubtractFromScroll
 C6:A1F0 routine Map_DrawRowAbove
 C6:A219 routine Map_DrawRowBelow
@@ -91,6 +103,7 @@ C6:D775 routine Ground_ToLowerLevel
 C6:D793 routine Ground_ToUpperLevel
 C6:D7B1 routine Ground_SteepSlopeUpRight
 C6:D9D9 routine Ground_SteepSlopeDownRight
+C6:DBFD routine Unused_ZoneReturn
 C6:DBFE routine Zone_RunByButton
 C6:DCA7 routine Zone_LookUp
 C6:DCB0 routine Zone_LookDown

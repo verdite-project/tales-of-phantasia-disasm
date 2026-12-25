@@ -1,4 +1,14 @@
 # <address> <kind> <name>
+C1:0707 routine Backdrop_MoveCamera
+C1:0851 routine Backdrop_NextColumn1
+C1:08D1 routine Backdrop_NextColumn2
+C1:0956 routine Backdrop_MakeBandsFar
+C1:095A routine Backdrop_MakeBands
+C1:09C3 table Backdrop_HeatRoutines
+C1:09C5 routine Backdrop_TrembleInHeat
+C1:0A1A routine Backdrop_ShowBandsFar
+C1:0A1E routine Backdrop_ShowBands
+C1:AEFF routine Backdrop_SetScroll
 C3:ABE2 routine Battle_Play
 C3:AC35 routine Battle_FadeOut
 C3:AC76 table Battle_SongGroups

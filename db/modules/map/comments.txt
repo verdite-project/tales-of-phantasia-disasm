@@ -159,7 +159,31 @@ C6:A13C head ground. Called with jsl. In: DB shows the low cells, D = 0, any wid
 C6:A13C head cameraY. Clobbers A; keeps X, Y, $00, $01, DB and all flags.
 C6:A192 head Twelve routines that nothing calls: six add $20 to one of the scroll values and to what has moved, six take
 C6:A192 head it away. Those that take away use addresses one lower than those that add, with the fraction in the low
-C6:A192 head byte.
+C6:A192 head byte. This one: frontX and frontMovedX. In: $20 = distance. Called with jsr. Needs 16-bit A and index.
+C6:A192 head Clobbers A, X; keeps Y.
+C6:A197 head Adds $20 to frontY and frontMovedY. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with
+C6:A197 head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A19C head Adds $20 to groundX and groundMovedX. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with
+C6:A19C head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A1A1 head Adds $20 to groundY and groundMovedY. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with
+C6:A1A1 head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A1A6 head Adds $20 to thirdX and thirdMovedX. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with
+C6:A1A6 head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A1AB head Adds $20 to thirdY and thirdMovedY. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with
+C6:A1AB head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A1C1 head Takes $20 from the word at the fraction of frontX and from the one before frontMovedX, so by 256ths of a pixel.
+C6:A1C1 head Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with jsr. Needs 16-bit A and index.
+C6:A1C1 head Clobbers A, X; keeps Y.
+C6:A1C6 head The same for frontY. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with jsr. Needs 16-bit
+C6:A1C6 head A and index. Clobbers A, X; keeps Y.
+C6:A1CB head The same for groundX. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with jsr. Needs
+C6:A1CB head 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A1D0 head The same for groundY. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with jsr. Needs
+C6:A1D0 head 16-bit A and index. Clobbers A, X; keeps Y.
+C6:A1D5 head The same for thirdX. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with jsr. Needs 16-bit
+C6:A1D5 head A and index. Clobbers A, X; keeps Y.
+C6:A1DA head The same for thirdY. Nothing leads here (tools/unrefcheck.py). In: $20 = distance. Called with jsr. Needs 16-bit
+C6:A1DA head A and index. Clobbers A, X; keeps Y.
 C6:A1F0 head Writes the row of 16 cells above the screen as tile words, and its place in VRAM. Called with jsl. In:
 C6:A1F0 head 16-bit A = bit for vramCopies, the values of one of the Map_Take...Row routines; 16-bit index registers, D
 C6:A1F0 head = 0, DB shows the low cells. Out: $20 = offset of the row in the tile map, also in frontRowPlace,x, to
@@ -283,6 +307,8 @@ C6:D7B1 head Y, stepLeft, $20, $21, $8D, $8F, the step; keeps X.
 C6:D9D9 head Ground 10, a slope of 1:1 down to the right; as 6 in all else. Called through Ground_Actions. In: X = the
 C6:D9D9 head person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: 8 or 16-bit A. Clobbers A,
 C6:D9D9 head Y, stepLeft, $20, $21, $8D, $8F, the step; keeps X.
+C6:DBFD head Returns at once. Nothing leads here (no jump, table or far address; tools/unrefcheck.py); it stands before
+C6:DBFD head Zone_RunByButton. Called with jsr. Any widths. Keeps A, X, Y.
 C6:DBFE head The player presses the button: looks for a zone with a number below 96 in the cell before it (8 pixels up or
 C6:DBFE head left, 16 down or right), or in the one beside that when it stands between two cells, and begins its script.
 C6:DBFE head Called with jsl. In: X = the player, DB = $7E, D = 0, 16-bit index registers, any width of A. Out: carry

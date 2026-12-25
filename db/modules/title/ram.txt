@@ -3,7 +3,6 @@
 # The way into the game
 7E:008C 2 titlePad            in=C0:79DC-C0:8285,C0:C3FD-C0:E28C   note=JOY1L of this frame
 7E:008E 2 titlePadBefore      in=C0:79DC-C0:8285,C0:C3FD-C0:E28C
-7E:0090 1 crossFrames         in=C0:79DC-C0:8285   note=frames that the same buttons are held; from 10 on the choice moves by itself
 
 # Names that fly by
 7E:0700 2 flyerY              in=C0:7915-C0:A309,C0:BF72-C0:C4FF
