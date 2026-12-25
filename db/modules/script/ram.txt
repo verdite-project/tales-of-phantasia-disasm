@@ -1,0 +1,30 @@
+# The interpreter
+7E:13BE 2 scriptPos             note=place of the next command, counted from mapScript
+7E:13C0 2 scriptWait            note=frames until the script goes on; $FFFF: no event runs
+7E:13C2 1 plainOperands         note=so many operands that follow are single bytes
+7E:14A4 1 repeatsLeft           note=so many times the same command comes again with new operands
+7E:14B9 2 scriptResult          note=`result` in a script
+7E:14BB 8 scriptR               note=the variables r1 to r4, a word each
+7E:9D4B 256 scriptVariables     note=v0 to v255, the same for all maps; v0 to v95 are saved
+7E:00D5 2 scriptStack           note=address of the last word on the stack below 7E:BF80: places behind `call`, values
+7E:00DB 2 eventStack            note=address of the last event that was interrupted, below 7E:BFA0
+7E:137C 1 eventState            note=bit 7 an event runs, bit 6 one that was interrupted waits; bit 1 which half of the HDMA tables is used
+7E:137D 1 scriptFlags           note=bit 0 a caption is shown, bit 3 the script stands still, bit 6 recentItems starts anew
+7E:000E 1 assignmentForm        in=C4:00A2-C4:062B  note=size in bits 0 and 1, operator in bits 3 to 5
+7E:0010 3 variablePlace         in=C4:00A2-C4:0962
+7E:0014 3 assignedPlace         in=C4:00A2-C4:062B
+7E:0020 4 operand               in=C4:0000-C4:0D76,C4:0E88-C4:154F,C4:18DB-C4:1A8F,C4:1CE6-C4:1EB2,C4:1F64-C4:2D71
+7E:0024 4 firstOperand          in=C4:0891-C4:0962
+
+# Flags, a bit each; the masks are FlagMasks
+7E:14C3 64 storyFlags
+7E:1513 128 chestFlags          note=chests that are open, 0 to 1022
+7E:1593 4 keyItems              note=items 400 to 431
+
+# Items, and sounds of a place
+7E:1474 16 recentItems          note=the last eight kinds that were found
+7E:13CF 2 ambienceX
+7E:13D1 1 ambienceY
+7E:13D2 1 ambienceEffect
+7E:13D3 1 ambienceKind          note=0: none
+7E:13D4 1 ambiencePan

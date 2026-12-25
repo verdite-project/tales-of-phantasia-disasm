@@ -4,6 +4,7 @@
     python tools/formats/script/cli.py build    [--assets assets/script] [--build-dir build/default]    reads all files; the codec `packed` packs them
     python tools/formats/script/cli.py verify   [--build-dir build/script]  both, in a fresh directory, and the comparison with the ROM
     python tools/formats/script/cli.py stats                                counts the scripts, commands and texts
+    python tools/formats/script/cli.py room                                 the free bytes for longer scripts, in the banks and in RAM
     python tools/formats/script/cli.py flags    [NUMBER ...]                which script sets, clears and tests which flag
     python tools/formats/script/cli.py uses     [COMMAND ...]               how often each command stands in the scripts, and in which
     python tools/formats/script/cli.py handlers                             compares commands.txt with the code of the commands
@@ -52,7 +53,7 @@ def fields(check):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("extract", "build", "verify", "stats", "flags", "uses", "handlers", "docs", "fields"))
+    ap.add_argument("command", choices=("extract", "build", "verify", "stats", "room", "flags", "uses", "handlers", "docs", "fields"))
     ap.add_argument("what", nargs="*")
     ap.add_argument("--assets", default=F.assets_dir())
     ap.add_argument("--build-dir", default=os.path.join(profile.current().root, "build", "script"))

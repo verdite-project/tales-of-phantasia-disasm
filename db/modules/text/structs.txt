@@ -1,0 +1,36 @@
+# The window of a text (7E:20A0), one of the objects of the map: kind 4 opens or closes, 5 shows the text, 6 is a text without a window
+struct TextWindow size=$50
+  $00 1 kind
+  $01 1 row
+  $02 1 lines
+  $03 2 top
+  $05 1 bottom
+  $08 1 line
+  $09 2 pictureAt
+  $0B 1 column
+  $0C 1 colours
+  $0D 1 speed
+  $0E 1 phase
+  $0F 1 state
+  $10 1 flags
+  $11 2 arrowAt
+  $13 2 rollAt
+  $15 2 scrollAt
+  $17 2 scrollTable
+  $19 2 scrollUpper
+  $1B 2 scrollLower
+  $1D 8 digits
+  $29 1 openLines
+  $2A 1 openWay
+  $2B 1 letterFrames
+  $2C 1 rolledLines
+  $2D 1 rolledDots
+  $2E 1 emptyLines
+  $2F 1 digitAt
+  $30 2 closeFrames
+  $32 1 indent
+  $33 2 resumeAt
+  $35 1 arrowFrames
+  $36 2 pageFrames
+  $38 2 lastLetter
+end

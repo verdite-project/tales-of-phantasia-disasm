@@ -1,0 +1,284 @@
+C4:0000 head The event script of a frame. Called with jsl once in each frame while a map runs; any width of A, 16-bit index registers. Runs
+C4:0000 head commands from scriptPos on until one of them waits: scriptWait is a number of frames, or $FFFF when no event runs. Does nothing
+C4:0000 head while bit 3 of scriptFlags is set. A handler gets 16-bit A, X and Y, Y = the place of its first operand counted from mapScript, DB =
+C4:0000 head $7E, D = 0, and returns with rts, Y behind its operands. It may clobber A, X, $00-$26, $2E-$31 and $88. A number of $80 and more in
+C4:0000 head front of a command repeats it with new operands: repeatsLeft. Keeps DB and the flags; clobbers A, X, Y and all that the handlers do.
+C4:000B pre Runs the next command; scriptWait not 0 ends the share of this frame.
+C4:0034 pre $80 + n: the command behind it runs n times, each time with new operands.
+C4:0058 eol kept for the next row of a repeated command
+C4:006B head Script command $00 `nop`, goes on at once. Nothing. No script uses it.
+C4:006C head Script command $FF `end`, ends the event. Ends the event. An event that was interrupted goes on. Takes bit 7 of eventState away, and
+C4:006C head bit 6 with the last event on the stack at $DB. With something on the stack at $D5 an interrupted event goes on; else scriptWait =
+C4:006C head $FFFF and nothing runs.
+C4:00A2 head Script command $01 `assignment`, goes on at once. `v96 = v111.w - 1`: a variable gets the value of an expression. The first byte
+C4:00A2 head says which variable, its size and the operator of the assignment; terms follow in the order of a stack until $FF. The value is
+C4:00A2 head reckoned by one of four routines, by size (Script_Evaluators).
+C4:00CD head Reckons the terms of an assignment to a variable of 8 bits and stores the value. Jumped to from ScriptCmd_Assign. In: $14 = address
+C4:00CD head of the variable, $0E = the first byte of the command, Y = the first term, $D5 = the stack, 16-bit index registers. Out: Y behind the
+C4:00CD head $FF. Clobbers A, X, $00, $10-$12, $20-$23, $88. The operator of the assignment is in bits 3 to 5 of $0E (Script_AssignByte).
+C4:0129 head Terms and assignments with values of 8 bits: the value replaces the first one: `=`. ($D5) is the last value, the one before it lies
+C4:0129 head above. In and out: 8-bit A, D = 0, DB = $7E.
+C4:0130 head Terms and assignments with values of 8 bits: the sum of both.
+C4:013A head Terms and assignments with values of 8 bits: the last value is taken from the one before it. Keeps Y.
+C4:0149 head Terms and assignments with values of 8 bits: the low byte of the product, from the multiplier of the CPU.
+C4:0162 head Terms and assignments with values of 8 bits: the one before divided by the last value, without a sign; 0 for a division by 0. A
+C4:0162 head fault: the divisor stays on the stack of the CPU, so rts goes to a wrong place; no script divides bytes.
+C4:0195 head Terms and assignments with values of 8 bits: the bits of both.
+C4:019E head Terms and assignments with values of 8 bits: the bits that both have.
+C4:01A7 head Terms and assignments with values of 8 bits: one more, also in the variable whose address is in $10.
+C4:01AF head Terms and assignments with values of 8 bits: one less, also in the variable whose address is in $10.
+C4:01B7 head As Script_EvaluateByte, with 16 bits; also clobbers $02-$06 and, for a product or a quotient, what C3:E4EC and C3:E61A do.
+C4:0219 head Terms and assignments with values of 16 bits: the value replaces the first one: `=`. ($D5) is the last value, the one before it lies
+C4:0219 head above. In and out: 16-bit A, D = 0, DB = $7E.
+C4:0222 head Terms and assignments with values of 16 bits: the sum of both.
+C4:022E head Terms and assignments with values of 16 bits: the last value is taken from the one before it. Keeps Y.
+C4:023F head Terms and assignments with values of 16 bits: the low word of the product (C3:E4EC). Clobbers $00-$06.
+C4:0254 head Terms and assignments with values of 16 bits: the one before divided by the last value, with signs (C3:E61A); 0 for a division by 0.
+C4:0254 head Clobbers $00-$03.
+C4:029A head Terms and assignments with values of 16 bits: the bits of both.
+C4:02A5 head Terms and assignments with values of 16 bits: the bits that both have.
+C4:02B0 head Terms and assignments with values of 16 bits: one more, also in the variable whose address is in $10.
+C4:02B8 head Terms and assignments with values of 16 bits: one less, also in the variable whose address is in $10.
+C4:02C0 head As Script_EvaluateByte for a variable of 24 bits: reckons with 32 and stores three bytes. Clobbers $00-$0B as well.
+C4:0346 head Terms and assignments with values of 32 bits: the value replaces the first one: `=`. ($D5) is the last value, the one before it lies
+C4:0346 head above. In and out: 16-bit A, D = 0, DB = $7E. Keeps Y.
+C4:0362 head Terms and assignments with values of 32 bits: the sum of both. Keeps Y.
+C4:0383 head Terms and assignments with values of 32 bits: the last value is taken from the one before it. Keeps Y.
+C4:03A7 head Terms and assignments with values of 32 bits: the product (Script_MultiplyLongs). Keeps Y; clobbers $00-$0B.
+C4:03D0 head Product of $00-$03 and $04-$07, the low 32 bits, to $08-$0B. Called with jsr; keeps DB and the flags, clobbers A.
+C4:046A head Terms and assignments with values of 32 bits: the one before divided by the last value, with signs (Script_DivideLongs); nothing is
+C4:046A head reckoned for a division by 0. Keeps Y; clobbers $00-$0B.
+C4:04FD head Script_DivideLongs with any width of A, for jsl; keeps the flags. Nothing calls it.
+C4:0505 head $00-$03 divided by $04-$07, without signs. Called with jsr; 16-bit A, D = 0. Out: quotient in $00-$03, rest in $08-$0B. Keeps X and
+C4:0505 head Y; clobbers A. A fault: a rest with a larger upper and a smaller lower half than the divisor counts as too small, which can happen
+C4:0505 head for divisors from 32,769 on.
+C4:0535 head Terms and assignments with values of 32 bits: the bits of both. Keeps Y.
+C4:0555 head Terms and assignments with values of 32 bits: the bits that both have. Keeps Y.
+C4:0575 head Terms and assignments with values of 32 bits: one more, also in the variable whose address is in $10. Keeps Y.
+C4:058E head Terms and assignments with values of 32 bits: one less, also in the variable whose address is in $10. Keeps Y.
+C4:05A7 head As Script_EvaluateByte, with 32 bits. Clobbers $00-$0B as well.
+C4:062B head Reads the next operand of a command to $20-$23. Called with jsr, any width of A; D = 0, DB = $7E, 16-bit index registers. In: Y =
+C4:062B head its place. Out: Y behind it. A byte $F0 + n says that the next n + 1 operands are single bytes: plainOperands. Keeps the flags;
+C4:062B head clobbers A, $10-$12.
+C4:0652 head The same without the byte $F0 + n: a constant or a variable, for terms and conditions. $20-$23 = the value, with its sign spread to
+C4:0652 head 32 bits (a constant or a variable of 8 bits has none).
+C4:065B head Entered by bne from Script_ReadOperand with the flags pushed, 8-bit A and $20-$23 = 0: the byte at Y says what follows. Bit 7 clear:
+C4:065B head a constant of 1 to 3 bytes, bits 0 and 1; set: a variable.
+C4:0665 head Entered by bra: one byte at Y is the value.
+C4:066D head Entered by bne with A = the size less 1 and Y at the constant, of two or three bytes.
+C4:0695 head Entered by bmi: the value of the variable at Y, of 1, 2 or 3 bytes.
+C4:06D7 head Address of a variable to $10-$12. Called with jsr; any width of A, 16-bit index registers, D = 0, DB = $7E. In: Y = its place: a
+C4:06D7 head byte with the kind (bit 6: a cell of ScriptSystemVariables, else of scriptVariables) and the size (bits 0, 1), then its number in
+C4:06D7 head one byte, or two when bit 7 is set. Out: $02 = the first byte, Y behind the variable. Keeps X, $20 and the flags; clobbers A.
+C4:0764 head Script command $04 `goto`, jumps. Goes on at the label. Operands: label.
+C4:076D head Script command $13 `wait`, waits. Waits this many frames. Operands: frames.
+C4:0776 head Script command $05 `call`, jumps. Goes on at the label; `return` comes back. Operands: label. The place behind the command goes on
+C4:0776 head the stack at $D5.
+C4:0789 head Script command $06 `return`, jumps. Back behind the last `call`. Without one it takes what lies on the stack of the events.
+C4:0791 head Script command $02 `++`, goes on at once. `v96++`: one more. Operands: variable.
+C4:07E4 head Script command $03 `--`, goes on at once. `v96--`: one less. Operands: variable.
+C4:0837 head Script command $07 `if`, jumps. `if v96 == 3 and v97 else L5`: goes on, or at the label if the conditions do not hold. Two offsets
+C4:0837 head come first: where to go when the condition holds and when it does not. Each part is a comparison (Script_TestCondition); behind it 0
+C4:0837 head stands for `and`, 1 for `or`, $80 and more for the end. The parts are taken from left to right.
+C4:0891 head One comparison of `if`. Called with jsr; 16-bit registers, D = 0, DB = $7E. In: Y = its place: number of the comparison, first
+C4:0891 head value, second value. Out: carry clear when it holds, Y behind it. Clobbers A, X, $02, $10-$12, $20-$26, $88.
+C4:08AC head Comparison `==`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads the
+C4:08AC head second one. Without signs.
+C4:08C7 head Comparison `>`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads the
+C4:08C7 head second one. Without signs.
+C4:08E4 head Comparison `<`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads the
+C4:08E4 head second one. Without signs.
+C4:0901 head Comparison `!=`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads the
+C4:0901 head second one. Without signs.
+C4:091C head Comparison `>=`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads the
+C4:091C head second one. Without signs.
+C4:0939 head Comparison `<=`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads the
+C4:0939 head second one. Without signs. A fault: the upper halves are compared the wrong way round, so it is wrong for values from 65,536 on.
+C4:0956 head Comparison `v97`: carry clear when it holds. Not called: jumped to by Script_TestCondition with the first value in $20-$23; reads
+C4:0956 head the second one. Without signs. Reads no second value.
+C4:0962 head Script command $08 `create_person`, goes on at once. A person with this number, at x, y in dots (-1: where the leader stands).
+C4:0962 head `move` is the kind of its steps (object +$17), `speed` in quarters of a dot. Operands: person, x, y, dir, figure, move, speed.
+C4:0A92 head Script command $10 `walk_to`, goes on at once, sets scriptResult. The person walks to x, y in dots (-1: to the leader), without a
+C4:0A92 head look at what stands in the way. `result` is -1 if the place cannot be walked on. Operands: person, x, y, speed.
+C4:0B14 head Script command $11 `walk`, goes on at once, sets scriptResult. The person walks some tiles from where it stands. `result` as above.
+C4:0B14 head Operands: person, dir, tiles, speed.
+C4:0BB0 head The place some tiles away for `walk`: y less. Jumped to by ScriptCmd_Walk through ScriptAims. In: X = the object, $08, $0A = x and y
+C4:0BB0 head of its cell, $04 = pixels; 16-bit A. Out: +$39 and +$3B of the object = the place to go to. Clobbers A.
+C4:0BBE head The place some tiles away for `walk`: y more. Jumped to by ScriptCmd_Walk through ScriptAims. In: X = the object, $08, $0A = x and y
+C4:0BBE head of its cell, $04 = pixels; 16-bit A. Out: +$39 and +$3B of the object = the place to go to. Clobbers A.
+C4:0BCC head The place some tiles away for `walk`: x less. Jumped to by ScriptCmd_Walk through ScriptAims. In: X = the object, $08, $0A = x and y
+C4:0BCC head of its cell, $04 = pixels; 16-bit A. Out: +$39 and +$3B of the object = the place to go to. Clobbers A.
+C4:0BDA head The place some tiles away for `walk`: x more. Jumped to by ScriptCmd_Walk through ScriptAims. In: X = the object, $08, $0A = x and y
+C4:0BDA head of its cell, $04 = pixels; 16-bit A. Out: +$39 and +$3B of the object = the place to go to. Clobbers A.
+C4:0BE8 head Can the place at +$39, +$3B of the object X be walked on? Called with jsr, 16-bit index registers. Out: carry set when the kind of
+C4:0BE8 head the ground there (7E:9E4B) is $20 or more. Keeps X and the widths; clobbers A.
+C4:0C20 head Script command $14 `is_moving`, goes on at once, sets scriptResult. `result` is not 0 while the person walks (object +$36).
+C4:0C20 head Operands: person.
+C4:0C42 head Script command $1A `store_result`, goes on at once. Written behind a command: `test_flag 5 -> r1` puts `result` into a system
+C4:0C42 head variable. Operands: variable.
+C4:0C62 head Script command $3C `show_letters`, waits. A text without a window, its letters are sprites. Operands: text.
+C4:0C6D head Script command $39 `say_low`, waits. `say` in a window of type 1. Operands: text.
+C4:0C78 head Script command $25 `say_open`, waits. `say`, but at the end of the text the window stays open and nobody has to press a button:
+C4:0C78 head `wait_text` goes on then, for `choose`, more text or `close_window`. Operands: text.
+C4:0C83 head Script command $0E `say`, waits. Opens a window and starts the text; the script goes on at once, `wait_window` waits for the end.
+C4:0C83 head Waits while another text runs. Operands: text.
+C4:0C89 head The rest of the commands that show a text, reached by bra. In: 8-bit A, $22 = kind of the window; the byte at Y tells the number of
+C4:0C89 head the text. While a text runs (textPos is not 0) the command waits: scriptWait = 1 and Y back at the command.
+C4:0D2B head Script command $1C `get_direction`, goes on at once, sets scriptResult. The direction of a person. No script uses it. Operands:
+C4:0D2B head person, unread.
+C4:0D47 head Script command $1E `fade`, waits, sets scriptResult. 0 from black, 1 to black, 2 from white, 3 to white, 4 light at once; `frames`
+C4:0D47 head between two steps. Waits while another one runs. Operands: mode, frames.
+C4:0E88 head Script command $16 `close_window`, goes on at once. Closes the window of the text.
+C4:0E96 head Script command $0D `caption`, waits. One line of text in the middle at the top, all letters at once; it goes away after 240 frames
+C4:0E96 head or with a button. In the middle only up to 16 letters. Waits while another text runs. Operands: text.
+C4:0ED4 head Script command $24 `go_map`, goes on at once. Leaves for another map, at x, y in tiles. `way`: 0, 1 or 2, how the picture changes.
+C4:0ED4 head Operands: map, way, x, y, dir.
+C4:0F4B head Script command $26 `swap_map`, waits. Puts another map in without leaving the script. Operands: map, way, x, y.
+C4:0FA2 head Script command $28 `scroll_to`, goes on at once. The layers jump to x, y in tiles: 1 front, 2 ground (and the leader with it), 4
+C4:0FA2 head third. Operands: x, y, layers.
+C4:1100 head Script command $1D `ambience`, goes on at once. A sound that belongs to a place, x, y in tiles, or to the whole map: table C4:3901.
+C4:1100 head Operands: x, y, kind.
+C4:1125 head Script command $15 `battle`, waits, sets scriptResult. Waits until the leader stands on 8 dots and closes the window (not behind
+C4:1125 head `begin_scene`), then a battle. `result` is how it ended (7E:03C2). Operands: enemies, ground.
+C4:117D head Script command $2B `create_object`, goes on at once. An object of a kind of the table C6:6167; what a to f mean depends on the kind.
+C4:117D head Operands: person, kind, x, y, dir, figure, move, speed, a, b, c, d, e, f.
+C4:11FA head Script command $0F `start_scene`, goes on at once. Starts scene 0-141 of the table C4:9A4D: programs of their own. Operands: scene.
+C4:120C head Script command $2C `give_item`, goes on at once. Adds to the number of an item, at most 15; 128-255 takes away. From 400 on: key
+C4:120C head items, with a flag each. Operands: item, count.
+C4:1298 head Puts an item in front of recentItems, the last eight kinds that were found. Called with jsl, any width of A, 16-bit index registers.
+C4:1298 head In: $00 = its number. One that is among them already changes nothing; with bit 6 of scriptFlags the list starts anew. Keeps the
+C4:1298 head flags; clobbers A.
+C4:1330 head Sets the flag of a key item in keyItems. Called with jsl, any width of A, 16-bit index registers. In: $00 = number of the item less
+C4:1330 head 400. Keeps X and the flags; clobbers A, $02.
+C4:1359 head Script command $2D `begin_scene`, waits. The player cannot walk any more; the leader becomes a person of the script.
+C4:139C head Script command $2E `end_scene`, goes on at once. The player can walk again.
+C4:13C4 head Script command $2F `set_person`, goes on at once. Writes into the object of a person: cells 2, 5, 21 and 76 a word, 25 the speed, 20
+C4:13C4 head also turns it (255: against the direction of the leader, so that the two look at each other), else a byte. For 25 it waits until the
+C4:13C4 head person stands on 8 dots; in rows it must stand there already. Operands: person, cell, value.
+C4:147C head Script command $29 `move_camera`, goes on at once. The camera goes to x, y in dots (-1: to the leader), `speed` in quarters of a
+C4:147C head dot. While it goes the script stands still. Operands: x, y, speed.
+C4:1485 head Script command $2A `move_camera_x_first`, goes on at once. The same, first to the side and then up or down. Operands: x, y, speed.
+C4:148C head The rest of `move_camera` and `move_camera_x_first`, reached by bra behind the way of the camera's object (7E:2000): reads x, y (-1:
+C4:148C head those of the leader) and the speed and calls Map_SendCamera. scriptWait = 1, and the camera's object (C6:9A39) sets it again in each
+C4:148C head frame until it has arrived.
+C4:14BE head Sends the camera, the object 7E:2000, to a place. Called with jsl, any width of A, 16-bit index registers; D = 0, DB = $7E. In: $00
+C4:14BE head = x, $02 = y, $20 = speed in quarters of a pixel. x is kept 112 pixels off the left edge of the map and 128 off the right one, y 128
+C4:14BE head off the upper and 112 off the lower one. The front and the third layer get speeds that fit their own ones (+$3F, +$41 of the
+C4:14BE head object). Keeps the flags; clobbers A, $00-$06.
+C4:18DB head Script command $30 `choose`, waits, sets scriptResult. Lets the player choose with a hand beside the text: kind 0 and 2 have 2
+C4:18DB head answers, 3 has 3, 4 has 4 (1 has none: do not use it). `result` is the number of the answer from 0 on; with the cancel button -1,
+C4:18DB head for kind 0 1. Operands: person, kind.
+C4:1CE6 head Script command $0A `place_chest`, goes on at once. A chest or a thing to take, at x, y in tiles (+128: half a tile further), if the
+C4:1CE6 head flag of the chest is not set. 1023 has no flag and is always there. `figure` 250-252 are the pictures of a chest. Operands: chest,
+C4:1CE6 head x, y, content, figure.
+C4:1D6F head Script command $31 `set_flag`, goes on at once. Sets a flag of the story. Operands: flag.
+C4:1D8F head Script command $32 `clear_flag`, goes on at once. Clears it. Operands: flag.
+C4:1DB2 head Script command $33 `test_flag`, goes on at once, sets scriptResult. `result` = 1 if it is set. Operands: flag.
+C4:1DD9 head Script command $34 `text_state`, goes on at once, sets scriptResult. `result`: 0 no text, 1 a text runs, 2 the window opens or
+C4:1DD9 head closes, 3 the text has ended and the window is open.
+C4:1E0A head Script command $12 `animate`, goes on at once. The person shows an animation; 255 ends it. Operands: person, animation.
+C4:1E50 head Script command $35 `get_person`, goes on at once, sets scriptResult. Reads from the object of a person, as `set_person` writes.
+C4:1E50 head Operands: person, cell.
+C4:1F64 head Script command $17 `song`, goes on at once. Plays a song, if it does not play already. Operands: song, page, options.
+C4:1F8C head Sets +$1B of all persons (objects of the kinds $0C to $12) to $FF. Called with jsl, any width of A, 16-bit index registers. Keeps X
+C4:1F8C head and the flags; clobbers A, $13AF, $13B1 = 0.
+C4:1FBB head Script command $18 `fade_song`, goes on at once. The song gets quiet. Operands: speed.
+C4:1FD1 head Script command $19 `sound_command`, goes on at once. A command of the sound CPU (docs/formats/sound.md). Operands: command, a, b, c.
+C4:2018 head Script command $38 `sound`, goes on at once. Plays a sound effect; pan 0 to 128, 255: by the place of the leader. Operands: effect,
+C4:2018 head pan.
+C4:2044 head Script command $3A `set_floor`, goes on at once. What can walk on a tile (7E:9E4B, lower seven bits). Operands: x, y, kind.
+C4:2082 head Script command $3B `set_floor_area`, goes on at once. The same for a rectangle. Operands: x1, y1, x2, y2, kind.
+C4:20FA head Script command $41 `fly_to`, waits. An object moves the world map to x, y in tiles; x = -1: another object, which only gets `speed`.
+C4:20FA head Operands: person, x, y, speed.
+C4:21E0 head Script command $3F `set_height`, waits. An object moves the height of the world map. Operands: person, height, speed.
+C4:2254 head Script command $3D `turn_world`, waits. An object turns the world map to an angle; `speed` n: $40 * 2^n. Waits for a free object.
+C4:2254 head Operands: person, angle, speed, way.
+C4:22B9 head Script command $40 `zoom`, waits. An object changes the size of the world map, $100 is 1:1. Waits also while the map lies at a
+C4:22B9 head height (`set_height`). Operands: person, size, speed.
+C4:2312 head Script command $42 `test_change`, goes on at once, sets scriptResult. `result` = 1 if the change of the map 0-127 is in. Operands:
+C4:2312 head change.
+C4:233E head Script command $43 `open_menu`, waits. Opens a page of the menu (C2:B1E0): shops and the like. Operands: kind, number.
+C4:239F head Script command $44 `learn`, goes on at once. A member learns a technique or spell: 0-29 the third, 30-53 the second, 54-99 the
+C4:239F head sixth, from 100 on the first. Operands: skill.
+C4:2432 head Script command $45 `count_item`, goes on at once, sets scriptResult. `result` is the number of an item, or 1 if the key item is
+C4:2432 head there. Operands: item.
+C4:247D head Script command $46 `join`, goes on at once. The member comes into the first free place of the party. Operands: member.
+C4:24FC head Script command $47 `leave`, goes on at once. The member goes: to place 5 or 6 behind the party, if one is free; members 5 and 7 and
+C4:24FC head those written with +128 keep their place, which counts as empty until `swap_members` calls them back. 255 puts member 3 behind the
+C4:24FC head party and brings the one of place 5 back, 254 only brings that one back. Operands: member.
+C4:261A head Two members change their records: 256 bytes each from 7E:6A91 on and 32 bytes of what they have learned from 7E:7096 on. Called with
+C4:261A head jsr, any width of A, 16-bit index registers. In: $00 and $02 = their places. Uses 7F:D100. Keeps DB, X, Y and the flags; clobbers A.
+C4:2691 head Script command $48 `swap_members`, goes on at once. Two members change places; `other` 0: the member goes to an empty place. +64:
+C4:2691 head the member whose place counts as empty is back; +128: a new member in place `other` (0-5). Operands: member, other.
+C4:27D4 head Puts the members into their usual order for a battle: the places at 7E:064F, no orders at 7E:05CD, and the number of each in its
+C4:27D4 head record. Called with jsl, any width of A, 16-bit index registers. Keeps X, Y and the flags; clobbers A.
+C4:2827 head Script command $49 `in_party`, goes on at once, sets scriptResult. `result` = 1 if the member is in the party; 0: how many are in
+C4:2827 head it. Operands: member.
+C4:288B head Script command $4A `equip`, goes on at once. The member gets the item on, and the old one goes to the items. Operands: member, item.
+C4:2951 head Script command $4B `unequip`, goes on at once. The item in this place (0-6) goes to the items. Operands: member, place.
+C4:29BF head Script command $4C `equipped`, goes on at once, sets scriptResult. The item in this place; member 0: how many have the item `place`
+C4:29BF head on. Operands: member, place.
+C4:2A6D head Script command $4D `colours`, goes on at once. 112 colours from the ROM from colour `first` on, 16 if `first` is 128 or more.
+C4:2A6D head Operands: first, source.
+C4:2ABB head Script command $4E `wait_window`, waits. Waits until no window is open.
+C4:2ACE head Script command $50 `wait_text`, waits. Waits until the text has ended; the window stays.
+C4:2AE6 head Script command $4F `wait_person`, waits. Waits until the person stands. Operands: person.
+C4:2B0F head Script command $54 `turn`, waits. Waits until the person stands, then it looks into this direction. Operands: person, dir.
+C4:2B54 head Script command $55 `remove_standing`, waits. Waits until the person stands, then it goes away. Operands: person.
+C4:2B85 head Script command $51 `random`, goes on at once, sets scriptResult. A random number and the mask. Operands: mask.
+C4:2B94 head Script command $52 `lookup`, goes on at once, sets scriptResult. A number of a table (C4:3066, C4:30D6). Operands: table, index.
+C4:2BB2 head Script command $53 `remove`, goes on at once. The person goes away. Operands: person.
+C4:2BD0 head Script command $56 `move_person`, goes on at once. Puts the person to x, y in dots. Operands: person, x, y.
+C4:2BF9 head Script command $57 `face_up`, goes on at once. The person looks up. Operands: person.
+C4:2C14 head Script command $58 `face_right`, goes on at once. right. Operands: person.
+C4:2C31 head Script command $59 `face_down`, goes on at once. down. Operands: person.
+C4:2C4E head Script command $5A `face_left`, goes on at once. left. Operands: person.
+C4:2C6B head Script command $5B `test_chest`, goes on at once, sets scriptResult. `result` = 1 if the chest is open. Operands: chest.
+C4:2C95 head Script command $5C `knows`, goes on at once, sets scriptResult. `result` is not 0 if the technique or spell was learned. Operands:
+C4:2C95 head skill.
+C4:2D19 head Script command $5D `person_and`, goes on at once. A byte of the object of a person and the mask. Operands: person, cell, mask.
+C4:2D45 head Script command $5E `person_or`, goes on at once. A byte of the object of a person or the mask. Operands: person, cell, mask.
+C4:2DEF head Address, with its bank, of each system variable: three bytes, by number. Also used by the variables in texts.
+C4:2E5E head The handler of each command, by its number; 0: there is none.
+C4:3066 head Addresses of the tables that `lookup` reads.
+C4:38BD head Starts the sound of the kind ambienceKind, which `ambience` has set together with ambienceX and ambienceY. Called with jsl, any
+C4:38BD head width of A, 16-bit index registers. Keeps DB, Y and the flags; clobbers A, X, $00-$0A, $88, soundValue1 to 3.
+C4:38E1 head The share of a frame of the sound that runs. Called with jsl in each frame, any width of A, 16-bit index registers. Keeps the flags;
+C4:38E1 head clobbers A, X, $00-$0A, $88, soundValue1 to 3.
+C4:38FF head Two words for each kind of ambience: what runs in each frame, by kind from 1 on, and what starts it. The first of them, for kind 0,
+C4:38FF head lies in front of AmbienceStarts and is not read.
+C4:3933 head Ambience_Stop for jsl.
+C4:3937 head Kind 0: no sound of a place any more; sound command $1E with 8, 0, 0. ambienceKind = 0. Leaves 8-bit A.
+C4:394A head For kinds that need nothing in each frame.
+C4:394B head Kind 10: the same as kind 0 for the voice of kind 7; sound command $1E with 4, 0, 0.
+C4:395F head Kind 1: a sound that gets louder near its place and comes from its side. Leaves 8-bit A.
+C4:3975 head Kind 1, each frame: reckons the loudness again in 15 of 16 frames, but not while the player is in the middle of a step ($90).
+C4:3982 head Distance (C3:E3A7) and direction (C3:E3DB) from the player's object 7E:2140 to the place, both in half pixels: loudness 255 less the
+C4:3982 head distance, 20 to 255, times the volume of the effects, and the side. Sound command $1F; the voice is $0B, or $8B when the place lies
+C4:3982 head below the player. Leaves 8-bit A; clobbers A, X, $00-$0A.
+C4:3A15 head Kind 2: the song gets quieter near the place while a second one of its voices gets louder. Leaves 8-bit A.
+C4:3A39 head Kind 2, in 15 of 16 frames of the clock $8F.
+C4:3A45 head In the first two of four frames, when the place is 16 to 91 half pixels away: sound command $0D once for voice $31 and once for $0E,
+C4:3A45 head one the louder the farther, the other the reverse, times the volume of the songs. Keeps the flags; clobbers A, X, $00-$0A.
+C4:3AEE head Kind 3: ends what kinds 2 and 5 began; sound command $1E with $0E, 0, 0. ambienceKind = 0. Leaves 8-bit A.
+C4:3B02 head Kind 4: the countdown in ambienceY = 1; ambienceX = 3600, which nothing reads. Leaves 16-bit A.
+C4:3B11 head Kind 4: every 120 frames effect $11 and sound command $0D for voice $C0, the louder the farther left the player stands. Leaves 8-bit
+C4:3B11 head A.
+C4:3B65 head Kind 5: kind 2 with a second sound, sound commands $1E and $20.
+C4:3B99 head Kind 5: as kind 2; in one of four frames asks the sound CPU with command $1A and keeps its answer in 7E:1473.
+C4:3BCF head Kind 6: kind 1 with 192 as the greatest loudness and without up and down.
+C4:3BE5 head Kind 6, each frame, as kind 1.
+C4:3BF2 head As Ambience_TunePlace: loudness 192 less the distance, 20 to 192. Leaves 8-bit A; clobbers A, X, $00-$0A.
+C4:3C7A head Kind 7: a sound over the whole map, sound commands $1E with 4, 0, 1 and $1F with $0A, $FF, $40.
+C4:3C9F head Kind 8: a sound that is the louder the farther left the player stands.
+C4:3CC5 head Kind 8, each frame, as kind 1.
+C4:3CD2 head Loudness 255 less x of the player's object (at most 255), times the volume of the effects; sound command $0D. Leaves 8-bit A;
+C4:3CD2 head clobbers A, $00.
+C4:3D0E head Kind 9: a sound over the whole map, sound commands $1E with 8, 0, 1 and $1F with $0B, $FF, $40.
+C4:3D33 head Kind 11: effect $63 again and again, with pauses by chance.
+C4:3D3C head Kind 12: the same with effect $62.
+C4:3D43 head The rest of both, reached by bra: 120 frames until the first, four calls, a side by chance (C3:E793). Leaves 8-bit A.
+C4:3D5C head Kinds 11 and 12: plays the effect when ambienceX has counted down; 80 frames to the next, or 120 to 2167 by chance after the fourth.
+C4:3D5C head Clobbers A, $00.
+C4:3D99 head Starts a scene, a program of its own. Called with jsl, any width of A, 16-bit index registers. In: $00 = number of the scene, 0 to
+C4:3D99 head 141 (table C4:9A4D). The program gets 16-bit A, DB = $7E. Keeps DB, X, Y and the flags; clobbers A, $88 and what the scene does.

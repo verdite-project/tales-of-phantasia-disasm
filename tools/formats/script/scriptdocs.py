@@ -35,6 +35,28 @@ def stats(rom, _what, _check):
     return 0
 
 
+def _tight(data):
+    import packing
+    return len(packing.pack_tight(data))
+
+
+def room(rom, _what, _check):
+    """What the packer of the build gains over the bytes of the ROM, bank by bank, and the free bytes of each script in RAM."""
+    import multiprocessing
+    import packed_list
+    import packing
+    from snesdis.c816 import to_off
+    blocks = [b for b in packed_list.blocks(rom) if 0xE80000 <= b.address < 0xED0000]
+    with multiprocessing.Pool(4) as pool:
+        tight = pool.map(_tight, [packing.unpack(rom, to_off(b.address))[0] for b in blocks])
+    gain = collections.Counter()
+    for b, size in zip(blocks, tight, strict=True):
+        gain[b.address >> 16] += b.size - size
+    print("free for longer scripts, packed: " + ", ".join("bank $%X %d" % x for x in sorted(gain.items())))
+    print("free in RAM, unpacked: " + " ".join("%d:%d" % (i, R.LIMIT - len(e) - len(t)) for i, (e, t) in enumerate(R.unpacked(rom))))
+    return 0
+
+
 def _numbers(op):
     def deep(x):
         if isinstance(x, (tuple, list)):
@@ -75,9 +97,11 @@ def flags(rom, what, _check):
         if not what or str(n) in what:
             print("%-5s %-22s %s" % (n, names.get(("flag", n), ""), "; ".join("%s in %s" % (how, F.spans(table[n][how])) for how in FLAG.values() if table[n][how])))
     plain = [n for n in numbers if isinstance(n, int)]
-    odd = [n for n in plain if not table[n]["set"]], [n for n in plain if not table[n]["tested"]]
-    print("%d flags of 512 in the scripts, %d by a variable; tested but never set there: %s; set but never tested there: %s" % (
-        len(plain), len(numbers) - len(plain), F.spans(odd[0]) or "none", F.spans(odd[1]) or "none"))
+    kinds = (("tested, but never set or cleared", {"tested"}), ("tested and cleared, but never set", {"tested", "cleared"}), ("set, but never tested", {"set"}),
+             ("set and cleared, but never tested", {"set", "cleared"}), ("only cleared", {"cleared"}))
+    print("%d flags of 512 in the scripts, %d numbers out of a variable" % (len(plain), len(numbers) - len(plain)))
+    for text, how in kinds:
+        print("%s: %s" % (text, F.spans([n for n in plain if {h for h in FLAG.values() if table[n][h]} == how]) or "none"))
     return 0
 
 

@@ -1,0 +1,11 @@
+# The text that runs, and its window
+7E:13C4 2 textPos               note=place in the texts of the map; 0: no text runs
+7E:13C6 2 speaker               note=address of the person that talks
+7E:13C8 1 speakerDirection      note=where it looked before
+7E:13C9 1 textSpeed             note=frames for each letter, as the player has set it
+7E:13CA 2 letterCopy            note=place in the picture that goes to VRAM next; $FFFF: none
+7E:13B4 1 windowFlags           note=bits 0 and 1 a window is there or opens, bit 2 the script holds the player
+7E:1441 1 windowSteps           note=1 when a frame has done its second step
+7E:1442 1 windowTwice           note=not 0: two steps in each frame
+7E:146A 2 textByItself          note=not 0: pages go on after so many frames, without a button
+7E:20A0 80 textWindow           of=TextWindow

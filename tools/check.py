@@ -35,6 +35,7 @@ def parts(build):
     yield "packed-mod", [py, "tools/formats/packed/packedtest.py", "mod", "--build-dir", build + "-packed-mod"]
     yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
     yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
+    yield "script-fields", [py, "tools/formats/script/cli.py", "fields", "--check"]
     yield "script-handlers", [py, "tools/formats/script/cli.py", "handlers"]
     yield "script-errors", [py, "tools/formats/script/scripttest.py", "errors"]
     yield "script-mod", [py, "tools/formats/script/scripttest.py", "mod", "--build-dir", build + "-script-mod"]
