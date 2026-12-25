@@ -38,7 +38,6 @@
 7E:1380 2 mapNumber
 7E:13CD 2 mapScriptNumber  note=the script that is in memory
 7E:1434 2 mapTextLength    note=bytes of the unpacked texts of the script, 0 without texts
-7E:133E 2 worldHeight      note=rows of the world map
 7E:6180 256 mapRecord      note=copy of the record of the map
 7E:BFA0 2 mapScript        note=start of the unpacked events; the texts follow
 7E:00D7 3 mapTexts         note=address of the unpacked texts

@@ -1,0 +1,53 @@
+CB:0000 table World_Records
+CB:0060 table World_RecordPlaces
+# loading
+CA:74BA table World_FillLow
+CA:74BB table World_FillHigh
+CA:74BC table World_ZeroBytes
+CA:74BE routine World_Load
+CA:74E5 routine World_LoadParts
+CA:79B4 routine World_LoadPerspective
+CA:79E1 routine World_SetScreen
+CA:7C04 routine World_MakeFade
+CA:7CF9 routine World_SetMatrix
+CA:7E04 routine World_Swap
+# the party on a world map
+CA:8204 routine World_RunParty
+CA:83BD routine World_FindZone
+CA:8402 routine World_Walk
+CA:8890 routine World_LoadFlightSprites
+CA:88DE routine World_RunTakeOff
+CA:8A1C routine World_RunLanding
+CA:8C3C routine World_Fly
+CA:906A entry World_FinishFlight
+CA:90ED entry World_EndFlight
+CA:90F0 routine World_RunFlightColours
+# the matrix of mode 7
+CA:9209 routine World_FindMatrixColumns
+CA:9265 routine World_BuildFlightTables
+CA:9418 routine World_BuildFarTables
+CA:958C routine World_BuildWalkTables
+# new rows and columns
+CA:95F9 routine World_DrawRowAbove
+CA:9649 routine World_DrawRowBelow
+CA:9694 entry World_DrawRow
+CA:9773 routine World_DrawColumnLeft
+CA:9790 routine World_DrawColumnRight
+CA:97AB entry World_DrawColumn
+CA:987C routine World_PrepareCopies
+CA:9909 routine World_CopyFrame
+# the small map in the corner
+CA:9C41 routine SmallMap_AddSizeFar
+CA:9C47 routine SmallMap_AddSize
+CA:9C64 routine SmallMap_Run
+CA:A01F table SmallMap_TurnTiles
+CA:A02B table SmallMap_PartyMarks
+CA:A06B table SmallMap_OpeningFrames
+CA:A07D table SmallMap_OpeningSprites
+CA:A1D9 table SmallMap_FrameSprites
+# moves of the view that scripts ask for
+CA:A226 routine World_RunMove
+CA:A334 routine World_RunClimb
+CA:A3BE routine World_RunTurn
+CA:A565 routine World_RunZoom
+CA:A5CA routine World_RunFlight

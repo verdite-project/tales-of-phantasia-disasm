@@ -1,0 +1,18 @@
+# X or Y is the address of a person or thing of the map
+C6:6FC0-C6:7047 X=MapObject
+C6:70CF-C6:70E4 X=MapObject
+C6:7B58-C6:7B85 Y=MapObject
+C6:8021-C6:803C X=MapObject
+C6:9ACD-C6:9D67 X=MapObject
+C6:CC4F-C6:D042 X=MapObject
+C6:D0A3-C6:D0F7 X=MapObject
+C6:D149-C6:D190 X=MapObject
+C6:D1C3-C6:DD1F X=MapObject
+C6:DD7C-C6:DDF4 X=MapObject
+# X is the address of a record of a party member, or of a zone that runs
+C6:D042-C6:D088 X=ptr
+C6:D0FD-C6:D143 X=ptr
+C6:DD3A-C6:DD48 X=ptr
+# Y is an address in work RAM where tile words go
+C6:8AAD-C6:8C50 Y=ptr
+C6:A1F0-C6:A6C8 Y=ptr

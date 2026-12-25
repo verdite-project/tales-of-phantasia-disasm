@@ -499,6 +499,8 @@ unit CB:0060-CB:02D4   # +8, C4:6DC1
 unit CB:02D4-CB:16B5   # +2 +3 +4 +5 +6, C4:1617
 unit CB:23DF-CB:2565   # +1 +2 +3, CA:883B
 unit DA:4940-DA:4960   # +1, C2:71A3
+unit DA:4970-DA:4C00   # four colours for each of the numbers 1 to 82 in $067E: C1:CD47 reads number * 8; C7:EFF2 reads the costs CA:73D0 by the same number, up to the next table CA:7422
+unit DA:4CA8-DA:4CC8   # 16 colours, C0:8B69; the last five are read one by one too, C0:8B9E
 unit E0:6A62-E0:7002   # +2, C0:94C4
 unit E8:0000-E8:012C   # +2 +3 +5, C6:79D6
 unit EF:1400-EF:1800   # +2, CA:8D6F

@@ -20500,29 +20500,5 @@ CA:F237 +$3 ptr24  # field_figures
 CA:F23D +$3 ptr24  # field_figures
 CA:F243 +$3 ptr24  # field_figures
 CA:F249 +$3 ptr24  # field_figures
-CB:0002 +$3 ptr24  # ptrfield, trace.txt:34
-CB:0005 +$3 ptr24  # ptrfield, trace.txt:35
-CB:0008 +$3 ptr24  # ptrfield, trace.txt:36
-CB:000B +$3 ptr24  # ptrfield, trace.txt:37
-CB:000E +$3 ptr24  # ptrfield, trace.txt:38
-CB:0011 +$3 ptr24  # ptrfield, trace.txt:39
-CB:001A +$3 ptr24  # ptrfield, trace.txt:34
-CB:001D +$3 ptr24  # ptrfield, trace.txt:35
-CB:0020 +$3 ptr24  # ptrfield, trace.txt:36
-CB:0023 +$3 ptr24  # ptrfield, trace.txt:37
-CB:0026 +$3 ptr24  # ptrfield, trace.txt:38
-CB:0029 +$3 ptr24  # ptrfield, trace.txt:39
-CB:0032 +$3 ptr24  # ptrfield, trace.txt:34
-CB:0035 +$3 ptr24  # ptrfield, trace.txt:35
-CB:0038 +$3 ptr24  # ptrfield, trace.txt:36
-CB:003B +$3 ptr24  # ptrfield, trace.txt:37
-CB:003E +$3 ptr24  # ptrfield, trace.txt:38
-CB:0041 +$3 ptr24  # ptrfield, trace.txt:39
-CB:004A +$3 ptr24  # ptrfield, trace.txt:34
-CB:004D +$3 ptr24  # ptrfield, trace.txt:35
-CB:0050 +$3 ptr24  # ptrfield, trace.txt:36
-CB:0053 +$3 ptr24  # ptrfield, trace.txt:37
-CB:0056 +$3 ptr24  # ptrfield, trace.txt:38
-CB:0059 +$3 ptr24  # ptrfield, trace.txt:39
 E8:0000 +$12C ptr24  # loaded at C6:79D6/C6:79E4 as address and bank
 E8:0000 +$12C ptr24  # ptrfield, trace.txt:33

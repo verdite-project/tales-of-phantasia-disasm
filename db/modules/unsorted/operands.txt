@@ -4,25 +4,6 @@ C2:8CDA $D100
 C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B
 
 # The tables of the packed blocks (docs/formats/packing.md): the index register holds only the distance from the start of the bank or table.
-CA:76DD World_Records+2
-CA:76EB World_Records+4
-CA:7748 World_Records+13
-CA:7753 World_Records+11
-CA:7BAC World_Records+14
-CA:7BC2 World_Records+16
-CA:7BD6 World_Records+5
-CA:7BF2 World_Records+7
-CA:7EEC World_Records+16
-CA:7F00 World_Records+5
-CA:7F1C World_Records+7
-CA:7F30 World_Records+20
-CA:7F3D World_Records+22
-CA:7F55 World_Records+2
-CA:7F63 World_Records+4
-CA:7FDF World_Records+13
-CA:7FEA World_Records+11
-CA:771D World_Records+17
-CA:7733 World_Records+19
 C1:EB2D Packing_NumberedBlocks
 C1:EB35 Packing_NumberedBlocks+2
 C2:C7F2 $FFE0   # a distance for the letters of a text (C9:D746), as at C2:2696, C4:9195 and other calls
@@ -30,10 +11,5 @@ C2:81E0 data_420000   # X counts from 0
 C2:81E7 data_420000+1
 C2:884C data_420000   # X counts from 0
 C2:A910 data_420000   # X counts from 0
-CA:7A9C World_Records   # X from the list CB:0060, as at the other reads of the records
-CA:7AA9 World_Records+8
-CA:7AB1 World_Records+10
-CA:7EC7 World_Records
-CA:7ED6 World_Records+14
 C4:6DC6 World_Records+8
 C4:6DCC World_Records+10

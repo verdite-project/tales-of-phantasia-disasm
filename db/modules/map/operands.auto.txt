@@ -1,0 +1,13 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C6:6F1A ^(Map_Colours+64)  # ptr24 bank byte of the pointer at C6:6F1F
+C6:6F1F .loword(Map_Colours+64)  # ptr24 low word to C6:6F1F, used by [$4302]
+C6:6F35 .loword(Map_Colours+64)  # ptr24 low word to C6:6F35, used by [$4302]
+C6:6F46 ^Packed_Block0320  # ptrarg bank (DMA source bank register) of the call at C6:6F58
+C6:6F4A .loword(Packed_Block0320)  # ptrarg $F1 of the call at C6:6F58
+C6:6F82 ^Packed_Block0195  # ptrarg bank (DMA source bank register) of the call at C6:6F94
+C6:6F86 .loword(Packed_Block0195)  # ptrarg $F1 of the call at C6:6F94
+C6:70EE ^Map_ZeroBytes  # ptr24 bank byte of the pointer at C6:70F3
+C6:70F3 .loword(Map_ZeroBytes)  # ptr24 low word to C6:70F3, used by [$4302]
+C6:7B2A ^Map_ZeroBytes  # ptr24 bank byte of the pointer at C6:7B2F
+C6:7B2F .loword(Map_ZeroBytes)  # ptr24 low word to C6:7B2F, used by [$4302]

@@ -1,0 +1,312 @@
+# The pictures that are not of the maps (docs/formats/gfx.md). One line for each file of assets/gfx/:
+#
+#   name              the PNG (or, for tile maps, the text file)
+#   source            number of the packed block, or address+length of tiles that lie in the ROM as they are
+#   form              4, 2, 1: tiles of so many bits for each pixel; 8: 256 colours; m7: mode 7; map: a tile map as text
+#   width             tiles side by side
+#   cell              8x8 pixel tiles that belong together: 2x4 is 2 wide and 4 high, row by row; with c column by column; - for single tiles
+#   palette           address of the colours (first colour before a colon, count behind a *); grey: only the running game knows them
+#   what              what it shows, and what loads it
+
+# ---- backgrounds of the fights, loaded by the routines of the scenes C3:BE6D-C3:DE80; far: BG with 32 tiles in a row; near: the ground, 16 tiles down, then the next column
+fights/far_0021        0021  4 32 -     DA:4EC8     C3:C0C3
+fights/near_0006       0006  4 32 1x16  DA:4EE8     C3:C0C3
+fights/far_0030        0030  4 32 -     DA:4F28     C3:C259
+fights/near_0009       0009  4 32 1x16  DA:4F88     C3:C259
+fights/far_0062        0062  4 32 -     DA:4D68     C3:BE6D
+fights/near_0014       0014  4 32 1x16  DA:4D88     C3:BE6D
+fights/far_0023        0023  4 32 -     DA:4FA8     C3:C3EB
+fights/near_0002       0002  4 32 1x16  DA:4F48     C3:C3EB
+fights/far_0042        0042  4 32 -     DA:4FE8     C3:C5FC
+fights/near_0007       0007  4 32 1x16  DA:5008     C3:C5FC
+fights/far_0029        0029  4 32 -     DA:5048     C3:C8F2
+fights/near_0031       0031  4 32 -     DA:5048     C3:C8F2
+fights/far_0032        0032  4 32 -     DA:56E8     C3:CA65
+fights/near_0012       0012  4 32 -     DA:5708     C3:CA65
+fights/far_0035        0035  4 32 -     DA:5068     C3:CC61
+fights/near_1185       1185  4 32 1x16  DA:5068     C3:CC61
+fights/far_0044        0044  4 32 -     DA:50C8     C3:CDDB
+fights/near_0008       0008  4 32 1x16  DA:50C8     C3:CDDB
+fights/far_0049        0049  4 32 -     DA:50E8     C3:CF55
+fights/near_1184       1184  4 32 1x16  DA:5108     C3:CF55
+fights/far_0013        0013  4 32 -     DA:51E8     C3:D091
+fights/near_0041       0041  4 32 -     DA:5208     C3:D091
+fights/far_0028        0028  4 32 -     DA:52A8     C3:D25C
+fights/near_0037       0037  4 32 -     DA:52C8     C3:D25C
+fights/far_0033        0033  4 32 -     DA:5468     C3:D4C7
+fights/near_0001       0001  4 32 1x16  DA:5488     C3:D4C7
+fights/far_0045        0045  4 32 -     DA:5428     C3:D5C0
+fights/near_0075       0075  4 32 -     DA:5448     C3:D5C0
+fights/far_0020        0020  4 32 -     DA:55E8     C3:D74E
+fights/near_0024       0024  4 32 1x16  DA:5608     C3:D74E
+fights/far_0036        0036  4 32 -     DA:5748     C3:D898
+fights/near_0025       0025  4 32 1x16  DA:5768     C3:D898
+fights/far_0018        0018  4 32 -     DA:5788     C3:DA1F
+fights/far_0053        0053  4 32 -     DA:57C8     C3:DC15
+fights/near_0004       0004  4 32 1x16  DA:57E8     C3:DC15
+fights/far_0055        0055  4 32 -     DA:5868     C3:DDB5
+fights/near_0019       0019  4 32 -     DA:5888     C3:DDB5
+fights/signs           0060  4 16 -     DA:58A8     digits, status and marks; C3:ACF0, to VRAM $7600
+fights/letters         0061  2 16 -     DA:4940*4   letters in the fights and the opening; C3:ACF0, C0:C3FD, C0:C4FF
+
+# ---- pictures of the effects in fights: table C1:EB3E, 4 colours, loaded to 7F:8000; the effect sets the colours
+effects/0010           0010  2 16 -     grey        number 31
+effects/0015           0015  2 16 -     grey        number 20
+effects/0022           0022  2 16 -     grey        numbers 18 and 62
+effects/0040           0040  2 16 -     grey        number 17
+effects/0048           0048  2 16 -     grey        number 4
+effects/0050           0050  4 16 -     grey        number 75
+effects/0051           0051  2 16 -     grey        number 15
+effects/0052           0052  2 16 -     grey        number 10
+effects/0056           0056  2 16 -     grey        number 6
+effects/0057           0057  2 16 -     grey        number 23
+effects/0058           0058  2 16 -     grey        number 14
+effects/0063           0063  2 16 -     grey        number 12
+effects/0065           0065  2 16 -     grey        number 8
+effects/0066           0066  2 16 -     grey        number 19
+effects/0068           0068  2 16 -     grey        number 11
+effects/0070           0070  2 16 -     grey        number 55
+effects/0071           0071  2 16 -     grey        number 7
+effects/0079           0079  2 16 -     grey        number 36
+effects/0083           0083  2 16 -     grey        number 5
+effects/0295           0295  2 16 -     grey        numbers 43 and 44
+effects/0297           0297  2 16 -     grey        number 45
+effects/0298           0298  2 16 -     grey        number 47
+effects/0301           0301  2 16 -     DA:4A40*4   numbers 74 and 78, and C5:6467
+effects/0302           0302  2 16 -     DA:4B60*4   C5:8E81
+effects/0059           0059  2 16 -     DA:4A30*4   C5:53FA
+effects/0064           0064  2 16 -     DA:4BD8*4   C5:CBA4, C5:CEBB
+effects/0074           0074  2 16 -     DA:4A18*4   C5:4A17
+effects/0076           0076  4 16 -     grey        C5:4D21, for sprites
+effects/0296           0296  4 16 -     DA:5948     C5:B9A9, C4:D5D6, for sprites
+
+# ---- title and opening
+title/back_1           0027  4 32 -     DA:4C28     C0:79DC, to VRAM $0000
+title/back_2           0034  4 32 -     DA:4C08     C0:79DC, to VRAM $1C00
+title/name_1           0046  4 16 -     DA:4C08     C0:79DC, for sprites
+title/name_2           0080  4 16 -     DA:4C48     C0:79DC, for sprites
+title/name_3           0054  4 16 -     DA:4C08     C0:79DC, C0:86E7
+title/rights           0299  2 16 -     DA:4940*4   C0:79DC
+title/plants           0081  4 16 -     DA:4C08     C0:79DC
+opening/ground         0039  m7 32 -    DA:4C88     C0:8AD9, mode 7
+opening/sprites_1      0072  4 16 -     DA:4CC8     C0:8AD9
+opening/sprites_2      0047  4 16 -     DA:4CC8     C0:8AD9
+opening/clouds         0038  4 16 -     DA:4CA8     C0:8AD9
+opening/letters_1      0078  4 16 -     DA:4C88     C0:8AD9
+opening/letters_2      0082  4 16 -     DA:4C88     C0:8AD9
+opening/marks          0303  4 16 -     DA:4D28     C0:C4FF
+opening/firms          0067  2 16 -     DA:4968*4   letters and the names of the firms, C8:C73F
+
+# ---- what all maps and menus need
+common/signs           0320  4 16 -     42:0040     sprites over the maps; C6:6F0A, to VRAM $6C00
+common/letters         0195  2 16 -     DA:4940*4   C6:6F0A, to VRAM $7A00
+menu/items             0313  4 16 -     grey        C2:795E, to VRAM $6800
+menu/name              0312  2 16 -     DA:4940*4   C2:6FA0, to VRAM $4800
+menu/sprites           0194  4 16 2x4   grey        small figures; C2:727C and in flight CA:8890, to VRAM $6000
+menu/mark              0314  2 16 -     grey        C2:960E, to VRAM $79D0
+
+# ---- the portraits: table C2:8D57, 64 x 64 pixels; colours from the table C2:BF0F
+portraits/person_1     0322  4 8 -      42:0710     and person 8, which has colours at 42:07D0
+portraits/person_2     0331  4 8 -      42:0730
+portraits/person_3     0317  4 8 -      42:0750
+portraits/person_4     0333  4 8 -      42:0770
+portraits/person_5     0311  4 8 -      42:0790
+portraits/person_6     0321  4 8 -      42:07B0
+portraits/person_7     0318  4 8 -      42:07D0
+# signs of the zodiac: table C6:6BEF, 64 x 64 pixels
+portraits/sign_01      0330  4 8 -      grey
+portraits/sign_02      0327  4 8 -      grey
+portraits/sign_03      0338  4 8 -      grey
+portraits/sign_04      0337  4 8 -      grey
+portraits/sign_05      0336  4 8 -      grey
+portraits/sign_06      0332  4 8 -      grey
+portraits/sign_07      0324  4 8 -      grey
+portraits/sign_08      0328  4 8 -      grey
+portraits/sign_09      0334  4 8 -      grey
+portraits/sign_10      0335  4 8 -      grey
+portraits/sign_11      0325  4 8 -      grey
+portraits/sign_12      0339  4 8 -      grey
+
+# ---- pictures of the scenes in maps, loaded by the programs of the objects
+scenes/picture_1       0307  8 32 16x2  16:42:050A*131   the whole screen, C4:BE3C
+scenes/picture_2       0308  8 32 16x2  16:42:0458*89    the whole screen, C4:8FD6
+scenes/ground         0310  m7 16 -    grey        C4:84CA, C4:B207, mode 7
+scenes/letters_1       0326  2 16 -     42:030A*4   C4:8D0A
+scenes/letters_2       0309  2 16 -     grey        C4:8EFF
+scenes/letters_3       0341  4 16 -     42:0630     C4:BC87
+scenes/0069            0069  2 16 -     grey        C4:D192, and number 21 of the effects
+scenes/0186            0186  4 16 -     grey        C6:50C4
+scenes/0187            0187  4 16 -     grey        C4:A9FE
+scenes/0189            0189  4 16 -     grey        C6:5C26, C6:5C59
+scenes/0190            0190  4 16 -     grey        C4:ACFE
+scenes/0193            0193  4 16 -     grey        C4:7F36
+scenes/0199            0199  4 16 -     grey        C4:5AF5
+scenes/0200            0200  4 16 -     grey        C4:827A
+scenes/0201            0201  4 16 -     42:0148     C4:5585, C4:6E9D, C4:9E05
+scenes/0202            0202  4 16 -     grey        C4:75EF, C4:763F
+scenes/0204            0204  4 16 -     grey        C4:AD74
+scenes/0205            0205  4 16 -     42:0AD0     C4:84CA
+scenes/0206            0206  4 16 -     grey        C4:997C
+scenes/0209            0209  4 16 -     grey        C4:8452, C4:F0D9
+scenes/0211            0211  4 16 -     grey        C4:81BC, C6:30CC
+scenes/0315            0315  4 16 -     grey        C6:5A7E
+scenes/0316            0316  4 16 -     42:07F0     C4:F5AB
+scenes/0319            0319  4 16 -     grey        C6:54CA
+scenes/0323            0323  4 16 -     42:07F0     C4:F584
+scenes/0329            0329  4 16 -     grey        C4:FDFD
+scenes/0340            0340  4 16 -     42:08D0     C6:6A1B
+scenes/0342            0342  4 16 -     grey        C6:5FEB
+scenes/0343            0343  4 16 -     grey        C4:9A05
+scenes/0344            0344  4 16 -     grey        C4:99DE
+scenes/0346            0346  4 16 -     grey        C4:F201
+scenes/0348            0348  4 16 -     grey        C4:F909
+scenes/0349            0349  4 16 -     grey        C4:99B7, C4:EFAF
+scenes/0350            0350  4 16 -     grey        C4:B536
+scenes/0351            0351  4 16 -     grey        C6:540F
+scenes/0352            0352  4 16 -     grey        C6:55D1
+scenes/0353            0353  4 16 -     42:0A30     C4:D192
+scenes/0364            0364  4 16 -     grey        C6:655E
+
+# ---- in flight over the world
+flight/clouds          0197  4 16 -     grey        CA:74E5, to VRAM $4000
+flight/haze            0203  4 16 -     grey        CA:74E5, to VRAM $5000
+flight/signs           0192  4 16 -     42:00E8     compass and small map, sprites; CA:79E1, to VRAM $6C00
+
+# ---- tile maps: number/palette, h v turned over, ! in front, 32 in a line
+maps/scene_1           0207  map 32 -   grey        C4:C5AA, to 7F:6000
+maps/scene_2           0208  map 32 -   grey        C4:C5AA, to 7F:5000
+maps/flight_1          0210  map 32 -   grey        CA:74E5, to VRAM $55C0 and $59C0
+maps/flight_2          0212  map 32 -   grey        CA:74E5, to VRAM $4D80
+maps/menu_0345         0345  map 32 -   grey        C2:960E
+maps/menu_0347         0347  map 32 -   grey        C2:6FA0, to VRAM $4400
+maps/menu_0354         0354  map 32 -   grey        C2:9198
+maps/menu_0355         0355  map 32 -   grey        C2:74E8
+maps/menu_0356         0356  map 32 -   grey        C2:8161
+maps/menu_0357         0357  map 32 -   grey        C2:9D31
+maps/menu_0358         0358  map 32 -   grey        C2:A028
+maps/menu_0359         0359  map 32 -   grey        C2:87EE
+maps/menu_0360         0360  map 32 -   grey        C2:7E18
+maps/menu_0362         0362  map 32 -   grey        C2:AEE7
+maps/menu_0363         0363  map 32 -   grey        C2:B1E0
+maps/menu_0365         0365  map 32 -   grey        C2:AEE7
+maps/menu_0366         0366  map 32 -   grey        C2:A892
+maps/menu_0367         0367  map 32 -   grey        C2:25AD, C6:F285, C6:F761, C6:F895
+
+# ---- tiles that lie in the ROM as they are
+font                   F0:0000+CC00    1 32 2x2c  grey    letters of 16 x 16 pixels
+# sprites of the maps: persons and things, mostly in pictures of 16 x 32 pixels
+actors/40_A6F7         40:A6F7+4900    4 32 2x4   grey
+actors/41_9804         41:9804+6700    4 32 2x4   grey
+actors/42_7100         42:7100+8F00    4 32 2x4   grey
+actors/43_0000         43:0000+10000   4 32 2x4   grey
+actors/44_0000         44:0000+10000   4 32 2x4   grey
+actors/45_0000         45:0000+E080    4 32 2x4   grey
+actors/45_EC85         45:EC85+C00     4 32 2x4   grey
+actors/46_0000         46:0000+A000    4 32 2x4   grey
+actors/46_AA8A         46:AA8A+5100    4 32 2x4   grey
+actors/47_0000         47:0000+AA00    4 32 2x4   grey
+actors/47_BD09         47:BD09+42E0    4 32 2x4   grey
+actors/48_0000         48:0000+10000   4 32 2x4   grey
+actors/49_0000         49:0000+5A00    4 32 2x4   grey
+actors/49_6A12         49:6A12+1000    4 32 2x4   grey
+actors/49_81F2         49:81F2+780     4 32 2x4   grey
+actors/49_97D9         49:97D9+700     4 32 2x4   grey
+actors/49_AC86         49:AC86+6A0     4 32 2x4   grey
+actors/49_FF75         49:FF75+80      4 32 2x4   grey
+actors/4A_18D4         4A:18D4+7B00    4 32 2x4   grey
+actors/4A_9881         4A:9881+4680    4 32 2x4   grey
+actors/4A_EC15         4A:EC15+1200    4 32 2x4   grey
+actors/4B_0000         4B:0000+3300    4 32 2x4   grey
+actors/4B_4140         4B:4140+500     4 32 2x4   grey
+actors/4B_489A         4B:489A+3500    4 32 2x4   grey
+actors/4B_8D92         4B:8D92+1000    4 32 2x4   grey
+actors/4B_9F69         4B:9F69+4C0     4 32 2x4   grey
+actors/EE_3E15         EE:3E15+1C00    4 32 2x4   grey
+actors/EE_93C4         EE:93C4+C00     4 32 2x4   grey
+actors/EE_B349         EE:B349+1000    4 32 2x4   grey
+actors/EE_DDAA         EE:DDAA+600     4 32 2x4   grey
+actors/EE_F030         EE:F030+C00     4 32 2x4   grey
+actors/EF_0000         EF:0000+1400    4 32 2x4   grey
+actors/EF_2C78         EF:2C78+200     4 32 2x4   grey
+actors/EF_3271         EF:3271+180     4 32 2x4   grey
+actors/EF_350C         EF:350C+100     4 32 2x4   grey
+# sprites of the fights: tiles in the order in which their pictures were cut up
+fighters/CB_3000       CB:3000+D000    4 16 -     grey
+fighters/CC_0000       CC:0000+10000   4 16 -     grey
+fighters/CD_0000       CD:0000+4DC0    4 16 -     grey
+fighters/CD_92ED       CD:92ED+4500    4 16 -     grey
+fighters/CD_FFC4       CD:FFC4+20      4 16 -     grey
+fighters/CE_0000       CE:0000+BDE0    4 16 -     grey
+fighters/CE_F892       CE:F892+740     4 16 -     grey
+fighters/CF_0000       CF:0000+3A60    4 16 -     grey
+fighters/CF_7472       CF:7472+39E0    4 16 -     grey
+fighters/CF_E7EF       CF:E7EF+1800    4 16 -     grey
+fighters/D0_0000       D0:0000+3980    4 16 -     grey
+fighters/D0_A72E       D0:A72E+5760    4 16 -     grey
+fighters/D1_66CD       D1:66CD+3200    4 16 -     grey
+fighters/D1_CA10       D1:CA10+3140    4 16 -     grey
+fighters/D2_0000       D2:0000+FF80    4 16 -     grey
+fighters/D3_2FA9       D3:2FA9+B7A0    4 16 -     grey
+fighters/D4_0000       D4:0000+2A80    4 16 -     grey
+fighters/D4_A8D6       D4:A8D6+5720    4 16 -     grey
+fighters/D5_0000       D5:0000+2620    4 16 -     grey
+fighters/D5_4B84       D5:4B84+4AC0    4 16 -     grey
+fighters/D5_BACC       D5:BACC+2480    4 16 -     grey
+fighters/D6_244F       D6:244F+2420    4 16 -     grey
+fighters/D6_8E6B       D6:8E6B+21A0    4 16 -     grey
+fighters/D6_F172       D6:F172+E80     4 16 -     grey
+fighters/D7_5CC8       D7:5CC8+3CA0    4 16 -     grey
+fighters/D7_D56A       D7:D56A+2A80    4 16 -     grey
+fighters/D8_0000       D8:0000+73C0    4 16 -     grey
+fighters/D8_8F50       D8:8F50+1B80    4 16 -     grey
+fighters/D8_E14A       D8:E14A+1EA0    4 16 -     grey
+fighters/D9_1ADA       D9:1ADA+82C0    4 16 -     grey
+fighters/D9_CFF0       D9:CFF0+18C0    4 16 -     grey
+fighters/DA_0000       DA:0000+4920    4 16 -     grey
+fighters/DA_6108       DA:6108+2EE0    4 16 -     grey
+fighters/DA_A6B3       DA:A6B3+4000    4 16 -     grey
+fighters/DA_FB73       DA:FB73+480     4 16 -     grey
+fighters/DB_0000       DB:0000+A0E0    4 16 -     grey
+fighters/DB_B44A       DB:B44A+4BA0    4 16 -     grey
+fighters/DC_11F0       DC:11F0+23A0    4 16 -     grey
+fighters/DC_4746       DC:4746+3420    4 16 -     grey
+fighters/DC_8BDF       DC:8BDF+20C0    4 16 -     grey
+fighters/DC_CD4B       DC:CD4B+2F80    4 16 -     grey
+fighters/DD_0000       DD:0000+F80     4 16 -     grey
+fighters/DD_2E22       DD:2E22+2C00    4 16 -     grey
+fighters/DD_6832       DD:6832+1C00    4 16 -     grey
+fighters/DD_922C       DD:922C+50A0    4 16 -     grey
+fighters/DD_FC54       DD:FC54+3A0     4 16 -     grey
+fighters/DE_0000       DE:0000+3200    4 16 -     grey
+fighters/DE_3E17       DE:3E17+6F60    4 16 -     grey
+fighters/DE_B7DC       DE:B7DC+A60     4 16 -     grey
+fighters/DE_CC2F       DE:CC2F+13A0    4 16 -     grey
+fighters/DE_E98D       DE:E98D+9A0     4 16 -     grey
+fighters/DE_FCB4       DE:FCB4+340     4 16 -     grey
+fighters/DF_0964       DF:0964+940     4 16 -     grey
+fighters/DF_1BCB       DF:1BCB+1240    4 16 -     grey
+fighters/DF_3719       DF:3719+900     4 16 -     grey
+fighters/DF_48FB       DF:48FB+1AA0    4 16 -     grey
+fighters/DF_6C6A       DF:6C6A+8C0     4 16 -     grey
+fighters/DF_7DD4       DF:7DD4+880     4 16 -     grey
+fighters/DF_8ECE       DF:8ECE+860     4 16 -     grey
+fighters/DF_9F83       DF:9F83+1080    4 16 -     grey
+fighters/DF_B83D       DF:B83D+4700    4 16 -     grey
+fighters/E0_0000       E0:0000+780     4 16 -     grey
+fighters/E0_0E80       E0:0E80+3EA0    4 16 -     grey
+fighters/E0_530E       E0:530E+11A0    4 16 -     grey
+fighters/E0_7002       E0:7002+1060    4 16 -     grey
+fighters/E0_85B1       E0:85B1+FC0     4 16 -     grey
+fighters/E0_9A96       E0:9A96+520     4 16 -     grey
+fighters/E0_A4D5       E0:A4D5+4E0     4 16 -     grey
+fighters/E0_B350       E0:B350+E40     4 16 -     grey
+fighters/E0_C5FA       E0:C5FA+8A0     4 16 -     grey
+fighters/E0_D2BC       E0:D2BC+2B80    4 16 -     grey
+fighters/FF_4800       FF:4800+6A0     4 16 -     grey
+fighters/FF_57C1       FF:57C1+1A00    4 16 -     grey
+fighters/FF_747D       FF:747D+E60     4 16 -     grey
+fighters/FF_8517       FF:8517+600     4 16 -     grey
+fighters/FF_8CF9       FF:8CF9+E00     4 16 -     grey
+fighters/FF_9C0F       FF:9C0F+200     4 16 -     grey
+fighters/FF_A031       FF:A031+60      4 16 -     grey
+fighters/5F_0000       5F:0000+6D00    4 16 -     grey

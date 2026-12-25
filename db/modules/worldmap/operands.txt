@@ -1,0 +1,35 @@
+# Fields of a record of World_Records; the index register holds its place.
+CA:7526 World_Records+20
+CA:7531 World_Records+22
+CA:76DD World_Records+2
+CA:76EB World_Records+4
+CA:771D World_Records+17
+CA:7733 World_Records+19
+CA:7748 World_Records+13
+CA:7753 World_Records+11
+CA:7A9C World_Records
+CA:7AA9 World_Records+8
+CA:7AB1 World_Records+10
+CA:7BAC World_Records+14
+CA:7BC2 World_Records+16
+CA:7BD6 World_Records+5
+CA:7BF2 World_Records+7
+CA:7EC7 World_Records
+CA:7ED6 World_Records+14
+CA:7EEC World_Records+16
+CA:7F00 World_Records+5
+CA:7F1C World_Records+7
+CA:7F30 World_Records+20
+CA:7F3D World_Records+22
+CA:7F55 World_Records+2
+CA:7F63 World_Records+4
+CA:7FDF World_Records+13
+CA:7FEA World_Records+11
+# Fields of the entries of the lists of sprites
+CA:9D49 SmallMap_OpeningSprites+4
+CA:9D52 SmallMap_OpeningSprites+2
+CA:9D86 SmallMap_FrameSprites+1
+CA:9D90 SmallMap_FrameSprites+4
+CA:9D99 SmallMap_FrameSprites+2
+CA:9DF1 SmallMap_PartyMarks+2
+CA:9DFB SmallMap_PartyMarks+3

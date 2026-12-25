@@ -1,0 +1,160 @@
+# RAM of module map. Fractions: a scroll value of a map has 8 bits behind the point.
+
+# Asked for by any code, done and cleared by the vertical interrupt
+7E:0090 1 stepLeft            note=pixels that the player still has to go in this step
+7E:0091 1 vramCopies          note=on maps: 1 row and 2 column of the front layer, 4 and 8 of the ground, $10 and $20 of the third, $40 part of a window, $80 texts
+7E:0092 1 hdmaChannels        note=for HDMAEN in this frame
+7E:00DA 1 frameCopies         note=1 moving tiles, 2 colours from shownColours, 4 four rows of text
+
+# Position of the picture. Bytes in front of these are a fraction more on world maps.
+7E:12EF 2 frontX
+7E:12F2 2 frontY
+7E:12F5 2 groundX
+7E:12F8 2 groundY
+7E:12FB 2 thirdX
+7E:12FE 2 thirdY
+7E:1305 2 frontMovedX         note=since the last new column; from 16 pixels on a column is drawn
+7E:1308 2 frontMovedY
+7E:130B 2 groundMovedX
+7E:130E 2 groundMovedY
+7E:1311 2 thirdMovedX
+7E:1314 2 thirdMovedY
+7E:1316 2 frontDriftX         note=own motion of the layer, added in each frame
+7E:1318 2 frontDriftY
+7E:131A 2 groundDriftX        note=loaded, but not read
+7E:131C 2 groundDriftY
+7E:131E 2 thirdDriftX
+7E:1320 2 thirdDriftY
+7E:1322 2 frontSpeedX         note=how far the layer goes with the player; 512 is as far as the ground
+7E:1324 2 frontSpeedY
+7E:1326 2 groundSpeedX
+7E:1328 2 groundSpeedY
+7E:132A 2 thirdSpeedX
+7E:132C 2 thirdSpeedY
+7E:132E 2 frontCellX          note=cell of the layer under the middle of the screen; on world maps the square of the party
+7E:1330 2 frontCellY
+7E:1332 2 groundCellX
+7E:1334 2 groundCellY
+7E:1336 2 thirdCellX
+7E:1338 2 thirdCellY
+7E:133A 1 frontWidth          note=in cells; on world maps two bytes, width - 1
+7E:133B 1 frontHeight
+7E:133C 2 groundWidth         note=in cells of 16 pixels; also the width of a world map
+7E:133E 2 groundHeight
+7E:1340 1 thirdWidth          note=on world maps two bytes, width * height - 1
+7E:1341 1 thirdHeight
+7E:1342 2 centreX             note=pixels of the ground layer
+7E:1344 2 centreY
+7E:1346 2 cameraX             note=upper left corner of the screen, for the sprites
+7E:1348 2 cameraY
+7E:134A 1 frontShakeX         note=added to the scroll registers for one frame
+7E:134B 1 frontShakeY
+7E:134C 1 groundShakeX
+7E:134D 1 groundShakeY
+7E:134E 1 thirdShakeX
+7E:134F 1 thirdShakeY
+7E:1350 6 nextShakes          note=the six values of the next frame
+
+7E:1364 2 frontRowPlace       in=C6:6E4A-C6:DDF4   note=address in VRAM of the row to copy
+7E:1366 2 frontColumnPlace    in=C6:6E4A-C6:DDF4
+7E:136C 2 groundRowPlace      in=C6:6E4A-C6:DDF4
+7E:136E 2 groundColumnPlace   in=C6:6E4A-C6:DDF4
+7E:1374 2 thirdRowPlace       in=C6:6E4A-C6:DDF4
+7E:1376 2 thirdColumnPlace    in=C6:6E4A-C6:DDF4
+
+# What is in memory: a block that is still there is not unpacked again
+7E:1382 3 lowTiles            in=C6:6E4A-C6:DDF4   note=address of the packed tiles in VRAM $0000-$1FFF
+7E:138E 3 mapColours          in=C6:6E4A-C6:DDF4   note=address of the colours of the backgrounds
+7E:1391 3 highTiles           in=C6:6E4A-C6:DDF4   note=the same for VRAM $2000 on
+7E:1394 3 thirdTiles          in=C6:6E4A-C6:DDF4
+
+# From the record of the map
+7E:1397 2 groundPlace         note=offset of the ground layer in mapLayers
+7E:1399 2 thirdPlace
+7E:139B 2 mapFlags            note=bit 0 third layer, 1/2 front, 3/4 ground, 5/6 third layer move by themselves, 7 front repeats, 8 steps, 9 third repeats, 10 third added, 11 third covers, 12 sprites in front, 14 moving tiles, 15 all covered
+7E:139D 2 mapColourMath       note=low byte for CGADSUB; bit 8 third layer has own cells, 9 lights, 11 priority of a person before a mirror wall by its height, 12 third tiles begin farther on, 13 second list of enemies
+7E:13B5 1 mainScreen          note=for TM
+7E:13B6 1 subScreen
+7E:13B7 1 mainScreenWindow
+7E:13B8 1 subScreenWindow
+7E:13BD 1 screenMode          note=for BGMODE
+7E:13CC 1 mirrorDistance
+7E:1429 1 doorPictureNarrow   note=picture of an opening door one cell wide
+7E:142A 1 doorPictureWide
+7E:142B 1 lastFloorZone       note=zone the player stands in, 0: none; it runs again when left and entered again
+7E:1438 1 mapBattleGround
+7E:1439 2 mapEnemies
+7E:143B 1 battleSteps         note=0: no fights by chance
+7E:143C 1 stepsToBattle
+
+# Moving tiles
+7E:13D8 2 movingSource        note=the copy of this frame
+7E:13DA 2 movingPlace
+7E:13DC 2 movingBytes
+7E:13DE 56 movingTiles        of=MovingTiles in=C6:6E4A-C6:DDF4
+7E:1416 1 movingSet           note=the set whose turn it is, 0 to 3
+
+# Copies of the vertical interrupt for texts, windows and sprites
+7E:1443 8 textSources         note=four addresses
+7E:144B 8 textPlaces          note=four addresses in VRAM
+7E:1453 1 spriteCopyLimit     note=from so many on the sprites' tiles wait for the next blank
+7E:1454 2 spriteCopyBytes
+7E:1456 2 windowBytes
+7E:1458 2 windowSource
+7E:145A 2 windowPlace
+7E:13AF 1 spriteCopyCount     note=pieces of 128 bytes at 7F:E000 that go to VRAM $6000
+7E:141B 14 hdmaTables         note=addresses of tables in bank 7E, for the channels
+7E:142C 1 brightness          note=for INIDISP
+
+7E:13B0 1 frameCounter
+7E:13B1 1 smallSpriteCount
+7E:13B2 2 smallSpriteEnd      note=offset behind the last one in smallSprites
+7E:14A0 2 checkedX            note=where the player stood when the ground was looked at
+7E:14A2 2 checkedY
+7E:1503 16 keptChanges        note=a bit for each change of a map that lasts, 0 to 127
+7E:1597 8 temporaryChanges    note=a bit for each change that is forgotten when the map is left
+
+7E:2000 3840 mapObjects       of=MapObject in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671
+7E:2F00 768 smallSprites      in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=6 bytes each: x, y, tile word, depth, flags
+7E:3180 2048 frontTileWords   in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=the screen, and later new rows and columns
+7E:3980 2048 groundTileWords  in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4
+7E:4180 2048 thirdTileWords   in=C4:0D76-C4:1F64,C6:6E4A-C6:A864
+7E:9E4B 4096 groundKinds      in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=a byte for each cell: kind of ground, bit 7 a zone
+7E:AE4B 4096 groundZones      in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=a byte for each cell: number of the zone
+7F:0000 32768 mapLayers       in=C4:0D76-C4:1F64,C6:6E4A-C6:7836,C6:7947-C6:DDF4   note=front, ground and third layer, each with 8 bytes in front
+7F:8200 256 squareKinds       in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=kind of ground for each metatile of the ground layer
+7F:8300 2048 frontSquares     in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4   note=four tile words for each metatile
+7F:8B00 2048 groundSquares    in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4
+7F:9300 2048 thirdSquares     in=C4:0D76-C4:1F64,C6:6E4A-C6:DDF4
+7F:9B00 12288 movingPictures  in=C6:6E4A-C6:DDF4   note=3072 bytes for each set
+7F:CB00 512 shownColours      in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=copied to CGRAM when bit 1 of frameCopies is set
+7F:CD00 512 fullColours       in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=the colours without fades and flashes
+7F:CF00 512 objectsByNumber   in=C6:6E4A-C6:DDF4,CA:74BA-CA:A671   note=address of the person with each number
+
+# Work of the drawing
+7E:0002 2 drawX               in=C6:86D3-C6:8C50   note=first cell
+7E:0004 2 drawY               in=C6:86D3-C6:8C50
+7E:000A 2 drawWidth           in=C6:86D3-C6:8C50   note=size of the layer in cells
+7E:000C 2 drawHeight          in=C6:86D3-C6:8C50
+7E:0010 2 drawLayer           in=C6:86D3-C6:8C50   note=offset of the layer in mapLayers
+7E:0012 2 drawSquares         in=C6:86D3-C6:8C50   note=offset of its metatiles in frontSquares
+7E:0030 2 drawRepeats         in=C6:86D3-C6:8C50   note=bit of mapFlags that lets the layer repeat, or 0
+
+7E:000C 1 lineWidth           in=C6:9D67-C6:A13C,C6:A1F0-C6:A273,C6:A43E-C6:A4C5   note=size of the layer in cells
+7E:000D 1 lineHeight          in=C6:9D67-C6:A13C,C6:A1F0-C6:A27A,C6:A43E-C6:A4D7
+7E:000E 2 lineRepeats         in=C6:9D67-C6:A13C,C6:A1F0-C6:A6C8   note=bit of mapFlags that lets the layer repeat, or 0
+7E:0010 2 lineSquares         in=C6:9D67-C6:A13C,C6:A1F0-C6:A6C8
+7E:0014 2 lineLayer           in=C6:9D67-C6:A13C,C6:A1F0-C6:A6C8
+7E:0018 2 lineWords           in=C6:9D67-C6:A13C,C6:A1F0-C6:A6C8   note=where the tile words go in bank 7E
+7E:0024 2 lineCopyBit         in=C6:A1F0-C6:A6C8   note=for vramCopies
+
+# The step of the player: how far each layer goes in this frame, 8 bits behind the point, and the way
+7E:0000 2 frontStepX          in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D2DE-C6:DBFD
+7E:0002 2 frontStepY          in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D2DE-C6:DBFD
+7E:0004 2 groundStepX         in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D2DE-C6:DBFD
+7E:0006 2 groundStepY         in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D2DE-C6:DBFD
+7E:0008 2 thirdStepX          in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D2DE-C6:DBFD
+7E:000A 2 thirdStepY          in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D2DE-C6:DBFD
+7E:000C 2 stepButtons         in=C6:9ACD-C6:9D67,C6:CED8-C6:CF1E,C6:D01D-C6:D0F7,C6:D2DE-C6:DBFD   note=as in JOY1L: high byte 8 up, 4 down, 2 left, 1 right
+7E:0024 2 groundCell          in=C6:CC4F-C6:DBFD   note=offset of the cell in groundKinds
+7E:0030 1 slopeKind           in=C6:D2DE-C6:D775

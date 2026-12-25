@@ -73,8 +73,8 @@ C6:7A0C eol no block starts so
 C6:7A1E pre The texts go right behind the events.
 CA:9BAC head Writes a row of a world map, 128 words, to work RAM through WMDATA. Called with jsr. In: Y = row * 2, worldRows ($10-$12) =
 CA:9BAC head address of the table of rows of this map, WMADD = where to; D = 0; DB shows the low cells; 16-bit A and index registers.
-CA:9BAC head Clobbers A and Y; keeps X and DB. A word of the table is counted from its end, worldHeight * 2 bytes behind its start; $FFFF: the row
-CA:9BAC head is that of the map at ED:0000.
+CA:9BAC head Clobbers A and Y; keeps X and DB. A word of the table is counted from its end, groundHeight * 2 bytes behind its start;
+CA:9BAC head $FFFF: the row is that of the map at ED:0000.
 CA:9BE2 head Writes a packed row of 128 words through WMDATA (docs/formats/packing.md). Called with jsl. In: A (low byte) = bank of the row, Y =
 CA:9BE2 head its address, WMADD = where to; D = 0; 16-bit index registers, any width of A. Clobbers A and Y; keeps X, DB, $00, $01, $04, $05 and all flags.
 CA:9BF9 pre Bit 7 clear: a word that is written n + 1 times.

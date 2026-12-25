@@ -1,0 +1,42 @@
+# A person or thing of a map, 48 records of 80 bytes from 7E:2000 on; the fifth is the player. From $1D on each kind has its own use of
+# the bytes; named are those that the ground uses for persons.
+struct MapObject size=$50
+  $00 1 kind
+  $01 1 xFraction
+  $02 2 xPos
+  $04 1 yFraction
+  $05 2 yPos
+  $07 1 height
+  $08 1 picture
+  $0B 1 depth
+  $0C 1 pose
+  $0D 1 drawFlags
+  $0E 1 stepFlags
+  $0F 1 moveFlags
+  $10 1 coverFlags
+  $11 1 number
+  $14 1 direction
+  $19 2 speed
+  $36 1 leavesFootprints
+  $3D 1 lastGround
+  $3F 2 slopeX
+  $41 2 slopeY
+  $43 2 slopeRise
+  $45 1 slopeDirection
+  $46 2 slopeEnd
+  $4B 1 mirrorPose
+  $4E 1 mirrorPicture
+end
+
+# A set of moving tiles, four from 7E:13DE on
+struct MovingTiles size=$E
+  $00 3 graphics
+  $03 2 shown
+  $05 2 place
+  $07 2 bytes
+  $09 1 pictures
+  $0A 1 frames
+  $0B 1 pause
+  $0C 1 countdown
+  $0D 1 current
+end
