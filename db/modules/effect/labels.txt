@@ -231,8 +231,8 @@ C5:525B data Indignation_RumbleTiles
 C5:526B data Indignation_Rumbles
 C5:5273 routine Indignation_Lighten
 C5:52B8 routine Indignation_End
-C5:52E5 routine Volt_BurstEnemy
-C5:5303 routine Volt_ShowBurst
+C5:52E5 routine Indignation_BurstEnemy
+C5:5303 routine Indignation_ShowBurst
 C5:53A4 routine Charm_Start
 C5:53E7 routine Charm_Run
 C5:53F2 data Charm_Steps

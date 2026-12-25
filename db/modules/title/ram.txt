@@ -12,7 +12,7 @@
 7E:0706 2 nameCount           in=C0:7915-C0:A309,C0:BF72-C0:C4FF   note=frames of the step
 7E:0708 2 nameSide            in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 7E:070A 2 nameText            in=C0:7915-C0:A309,C0:BF72-C0:C4FF   note=address in bank C0
-7E:070C 2 nameStep            in=C0:7915-C0:A309,C0:BF72-C0:C4FF   note=offset in Title_NameRoutines
+7E:070C 2 nameStep            in=C0:7915-C0:A309,C0:BF72-C0:C4FF   note=offset in Title_NameStepsA or Title_NameStepsB
 7E:070E 2 nameNumber          in=C0:7915-C0:A309,C0:BF72-C0:C4FF
 7E:0710 2 sparkSprites        in=C0:7915-C0:A309,C0:BF72-C0:C4FF   note=place in spriteList
 7E:C7A0 $C00 sparks           of=Spark in=C0:7915-C0:A309,C0:BF72-C0:C4FF

@@ -77,7 +77,7 @@ class Tree:
         if not os.path.isfile(path):
             raise FigureError("%s: the file is missing" % self.shown(path))
         try:
-            with open(path, encoding="utf-8") as f:
+            with open(path, encoding="utf-8-sig") as f:             # an editor may have put a mark in front
                 return f.read()
         except UnicodeDecodeError as e:
             raise FigureError("%s: this is not text in UTF-8 (%s)" % (self.shown(path), e)) from None

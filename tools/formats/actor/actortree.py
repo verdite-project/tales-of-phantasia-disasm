@@ -59,7 +59,7 @@ def extract(rom, top, only_missing=False):
 def build(top, files=FILES):
     out = {}
     for name in files:
-        out.update(FILES[name][1](os.path.join(top, name)))
+        out.update(FILES[name][1](os.path.join(top, name).replace("\\", "/")))
     return out
 
 

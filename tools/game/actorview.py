@@ -4,7 +4,7 @@
     python tools/game/actorview.py check                             every pose can be drawn, every list too; no emulator
     python tools/game/actorview.py maps [MAP...|all] [--every N] [--frames N] [--rom ROM] [--tree DIR]
                                                                      the sprites of these maps (hexadecimal; without one: a choice of 64) against
-                                                                     smallSprites, OAM, VRAM and CGRAM; a picture of the last step in build/actorview/
+                                                                     smallSprites, OAM, VRAM and CGRAM; a picture of the last step in build/actorview/maps_*/
     python tools/game/actorview.py walk [MAP...|all] [--rom ROM] [--tree DIR]
                                                                      where the persons and the player go, pose by pose, against the records in work RAM
 
@@ -21,6 +21,7 @@ import os
 import shutil
 import struct
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
@@ -41,7 +42,7 @@ STATE = "build/cmp/states/base/party.mss"
 RECORD, PLAYER = 80, 0x2140
 OAM, SPRITE_TILES, CGRAM = 544, 0x2000, 512
 SHADOWS = 0xC21100              # three tile words, of the module system: from the ROM
-OUT = "build/actorview"
+OUT = "build/actorview"          # "maps" and "walk" have a folder of their own in it for each run
 
 
 def word(b, at):
@@ -441,6 +442,29 @@ end)
 EMULATOR = None
 
 
+def own_folder(path):
+    """In each process of a run: everything goes to the folder of the run."""
+    global OUT
+    OUT = path
+
+
+def begin_run(command):
+    """A new folder for this run, so that several can go at the same time; what finished runs of the command have left is taken away."""
+    for old in glob.glob(os.path.join(OUT, command + "_*")):
+        if os.path.exists(os.path.join(old, "finished")) or time.time() - os.path.getmtime(old) > 86400:
+            shutil.rmtree(old, ignore_errors=True)
+    path = os.path.join(OUT, "%s_%d" % (command, os.getpid()))
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    own_folder(path)
+
+
+def end_run():
+    with open(os.path.join(OUT, "finished"), "w"):
+        pass
+    print("what was written: %s" % OUT.replace("\\", "/"))
+
+
 def emulator(rom):
     """The one emulator of this process: its library can be started only once."""
     global EMULATOR
@@ -633,7 +657,7 @@ def in_blocks(a, function, *rest):
     todo = jobs_of(a.names, a.frames)
     for at in range(0, len(todo), 64):
         block = todo[at:at + 64]
-        with cf.ProcessPoolExecutor(a.jobs) as pool:
+        with cf.ProcessPoolExecutor(a.jobs, initializer=own_folder, initargs=(OUT,)) as pool:
             yield from list(pool.map(function, block, *([v] * len(block) for v in rest)))
         for home in glob.glob(os.path.join(OUT, "home*")):
             shutil.rmtree(home, ignore_errors=True)
@@ -894,10 +918,11 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     rom = a.rom or os.path.join(ROOT, "baserom.sfc")
-    if a.command == "maps":
-        return run_maps(a, rom, a.tree)
-    if a.command == "walk":
-        return run_walk(a, rom, a.tree)
+    if a.command in ("maps", "walk"):
+        begin_run(a.command)
+        bad = (run_maps if a.command == "maps" else run_walk)(a, rom, a.tree)
+        end_run()
+        return bad
     files = files_of(rom, a.tree)
     if a.command == "check":
         return check(files)

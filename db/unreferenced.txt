@@ -145,7 +145,6 @@ C6:F891  table  data_C6F891
 # module system: tables that no operand names (docs/engine.md, "What nothing uses")
 C2:10FC  raw    Unused_SpriteWords
 C3:E84B  typed  Unused_Circle
-C7:FEDE  raw    Sine_Table64
 
 # Data of the menus and the title that nothing reads (docs/menu.md)
 C0:E249  raw    SoundTest_PowersLong

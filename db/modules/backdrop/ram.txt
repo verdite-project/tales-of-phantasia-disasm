@@ -2,10 +2,12 @@
 7E:00B3 2 largeTextBytes       in=C1:0000-C1:E221,C3:ABE2-C3:E3A7,C9:CEF2-C9:D974   note=large letters: how much of 7E:7969 is drawn and goes to VRAM $48A0
 7E:00B5 2 largeTextTile        in=C1:0000-C1:E221,C3:ABE2-C3:E3A7,C9:CEF2-C9:D974   note=the first tile of the line that is drawn
 7E:00B7 1 battleCopies         in=C0:458E-C0:7915,C1:0000-C1:E221,C3:ABE2-C3:E3A7   note=what Battle_Run sends in the next blank (docs/backdrop.md)
-7E:00B8 1 battleCopies2        in=C1:0000-C1:0B40,C3:ABE2-C3:E3A7,C5:0000-C6:0000   note=the same for spells: bit 0 colours of the windows, 1 and 2 tables of the channels 2 and 3, 3 colours $30 to $7F
+7E:00B8 1 battleCopies2        in=C1:0000-C1:0B40,C3:ABE2-C3:E3A7,C5:0000-C6:0000   note=the same for spells: bit 0 colours of the windows, 1 and 2 tables of the channels 2 and 3, 3 colours $30 to $7F, 4 the tiles effectTileSource
 7E:0397 13 layerBands          scope=battle   note=HDMA channel 7: lines and which layers are seen in them
 7E:03A4 11 layerBandsWindow    scope=battle   note=the same with a window at the top
-7E:03AF 13 layerBandsTall      scope=battle   note=the same with a window of two rows
+7E:03AF 11 layerBandsTall      scope=battle   note=the same with a window of two rows
+7E:03BB 2 openingStep          note=the opening battle and the show before the title: step of their end, 0 not yet, $FFFF over
+7E:03BD 2 openingFrames        note=frames of the steps that wait for a time
 7E:03CA 1 layer1Speed          scope=battle   note=pixels of 32 that the camera goes
 7E:03CB 1 layer2Speed          scope=battle
 7E:03CC 2 layer1Tiles          scope=battle   note=picture of the layer in bank 7F, 512 bytes for a column of 16 tiles

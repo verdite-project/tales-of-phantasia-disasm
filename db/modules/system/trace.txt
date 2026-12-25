@@ -1,0 +1,2 @@
+# Nothing calls these two. They write a word to M7A and M7B byte by byte, so A has 8 bits.
+seed C3:E54C m8 x16

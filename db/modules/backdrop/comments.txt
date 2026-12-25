@@ -27,19 +27,21 @@ C1:AEFF head layer 1 and 111 lines into it for layer 2, both less the shift of a
 C1:AEFF head set frontOwnScroll, frontX to groundY. The first two bands of layerBands are $10 + quakeShift + windowTall and
 C1:AEFF head $7F less both. In: quakeShift, windowTall. Out: M7SEL from mode7Outside when it is not 0. Called with jsl. Any
 C1:AEFF head widths. Clobbers A, $00-$01, $04-$05; keeps X, Y.
-C3:ABE2 head A whole battle: Battle_SetUp, Battle_Run, Battle_FadeOut; then colour math and HDMA are off again. battleGroup,
-C3:ABE2 head battleBackground and battleMode say which one, battleResult how it ended. The video memory and most of the work
-C3:ABE2 head RAM are used up; who calls it loads its picture again. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, D,
-C3:ABE2 head $92, $CA and in what it calls more of the direct page. What it calls through a pointer is not counted.
+C3:ABE2 head A whole battle: Battle_SetUp, Battle_Run, Battle_FadeOut; then colour math and HDMA are off again.
+C3:ABE2 head battleGroup, battleBackground and battleMode say which one, battleResult how it ended. The video memory and
+C3:ABE2 head most of the work RAM are used up; who calls it loads its picture again. Called with jsl. Needs 16-bit
+C3:ABE2 head index. Clobbers A, X, Y, $92, $CA and in what it calls more of the direct page; keeps DB. What it calls
+C3:ABE2 head through a pointer is not counted.
 C3:AC35 head Darker by one level a frame, down to a closed picture, and battlePlaces from the copy of the beginning. When the
 C3:AC35 head show before the title has run to its end ($00 = 0) the picture closes at once. Called with jsr. Any widths.
 C3:AC35 head Clobbers A, $B2; keeps X, Y.
 C3:AC76 head Groups with a song of their own: group, song; 0 behind the last. All others have song $23.
-C3:ACF0 head Picture off; song, the cells of a battle, letters and signs ($4220, $7600), colours, windows ($5C00), the HDMA
-C3:ACF0 head tables of the channels 5 to 7, the background (Backdrop_Routines), then the IRQ at line $D0. Group $152 always
-C3:ACF0 head has the background $2C, background $23 lets the hero ride. Called with jsr. Needs 16-bit index; returns with
-C3:ACF0 head 16-bit A. Clobbers A, X, Y, DB, $00-$05, $20-$25, $8C-$8D, $92, $A1, $B0-$B2, $C5, $DD-$DE and in what it calls
-C3:ACF0 head more of the direct page.
+C3:ACF0 head Picture off; the song (of Battle_SongGroups for the group, else $23; none with battleMode 2 or
+C3:ACF0 head battleKeepsSong; battleMode 1 fades song 3 in), the cells of a battle, letters and signs ($4220, $7600),
+C3:ACF0 head colours, windows ($5C00), the HDMA tables of the channels 5 to 7, the background (Backdrop_Routines), then
+C3:ACF0 head the IRQ at line $D0. Group $152 always has the background $2C, background $23 lets the hero ride. Called
+C3:ACF0 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $00-$05, $20-$25, $8C-$8D, $92,
+C3:ACF0 head $A1, $B0-$B2, $C5, $DD-$DE and in what it calls more of the direct page.
 C3:B1E1 head A routine for each of the 45 backgrounds, by battleBackground. All fill the tile map of the layers 1 and 2 at
 C3:B1E1 head $5400, the tiles at $0010 and $2120, the colours $30 to $7F and the cells from layer1Speed on.
 C3:B23B head Five tables for the rows of the third layer (HDMA channel 6: lines, x, y), each with a head of 15 bytes that
@@ -54,8 +56,9 @@ C3:B4F6 head the camera moves. In: $0E = look, as the upper byte. Called with js
 C3:B4F6 head $00-$05; keeps Y.
 C3:B571 head The same with tiles row by row, 32 to a row; both screens are the same. In: $0E = look. Called with jsr. Needs
 C3:B571 head 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
-C3:B5A6 head The same, but the second screen is the first one turned left to right. In: $0E = look. Called with jsr. Needs
-C3:B5A6 head 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
+C3:B5A6 head The same, but the second screen is the first one turned left to right, and not quite (docs/backdrop.md,
+C3:B5A6 head faults): it begins four tiles too late, and from its column 14 on it shows what stands two rows lower. In:
+C3:B5A6 head $0E = look. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
 C3:B5E5 head The upper half ($5400 on, rows 0 to 15), row by row, both screens the same. In: $0E = look. Called with jsr.
 C3:B5E5 head Needs 16-bit A and index. Clobbers A, X, $00-$05; keeps Y.
 C3:B61A head Like Backdrop_MapLowRows, with the left and the right half of each row changed. Nothing calls it. In: $0E =
@@ -80,15 +83,15 @@ C3:B9EF head Sends $B3 bytes of large letters from 7E:7969 to VRAM $48A0, in a b
 C3:B9EF head with jsl. Needs 16-bit index. Clobbers A, X, $00; keeps Y.
 C3:BA30 head By the bits 5 to 7 of the length. All eight do the same but for the number that they leave in $00, which nothing
 C3:BA30 head reads.
-C3:BA40 head Waits for the next line and starts the copy. Pulls DB and P of LargeText_Send. Called with jsl. Needs 8-bit A.
-C3:BA40 head Clobbers A, DB, $00; keeps X, Y.
-C3:BA56 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
-C3:BA6E head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
-C3:BA86 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
-C3:BA9E head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
-C3:BAB6 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
-C3:BACE head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
-C3:BAE6 head As LargeText_Send0. Called with jsl. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA40 head Waits for the next line and starts the copy. Pulls DB and P of LargeText_Send. Reached by the jump of
+C3:BA40 head LargeText_Send, whose caller it goes back to. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA56 head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA6E head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA86 head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BA9E head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BAB6 head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BACE head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
+C3:BAE6 head As LargeText_Send0. Needs 8-bit A. Clobbers A, DB, $00; keeps X, Y.
 C3:BAFE head Sends the map of the windows, 7E:5180, $800 bytes, to VRAM $5C00, timed to the middle of a line. To be called in
 C3:BAFE head a blank. Called with jsl. Needs 16-bit index. Clobbers A, X; keeps Y.
 C3:BB77 head Brings a new table of rows (battleRowsNew, if battleRowsLength is not 0) to the one that is shown, and behind it

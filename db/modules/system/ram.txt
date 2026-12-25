@@ -81,7 +81,7 @@
 
 # What the interrupts of the title use
 7E:080B 2 cloudScroll          in=C0:02EB-C0:03B2
-7E:8169 10 flightColours       in=C0:0000-C0:0455   note=colours $DB to $DF
+7E:8169 10 flightColours       in=C0:0000-C0:0455,C4:6D5B-C4:6E1A   note=colours $DB to $DF
 7E:1443 1 rainbowRed           in=C0:00B2-C0:0124
 7E:1444 1 rainbowGreen         in=C0:00B2-C0:0124
 7E:1445 1 rainbowPhase         in=C0:00B2-C0:0124   note=0 red to green, 1 green to blue, 2 blue to red

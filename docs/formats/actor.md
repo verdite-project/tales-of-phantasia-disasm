@@ -46,7 +46,7 @@ picture 0: palette 7  size 1 2  shadow 1  depth 39
 ## animations.txt
 
 `pose frames` shows a pose for so many frames after the first; `on N` goes on with line N, and takes a frame; `end D` turns the person to `up`, `right`, `down` or `left` and lets it walk again, `end stay` keeps
-the pose. The script command `animate person, n` starts one. All 31 together have 1,188 bytes and bank `C2` has no room behind them: a longer animation needs a shorter one elsewhere.
+the pose. While the person is outside the picture (x not from -32 to 255 or y not from -48 to 239) its animation waits, `C6:C663`. The script command `animate person, n` starts one. All 31 together have 1,188 bytes and bank `C2` has no room behind them: a longer animation needs a shorter one elsewhere.
 
 ## sprites.txt and numbers.txt
 

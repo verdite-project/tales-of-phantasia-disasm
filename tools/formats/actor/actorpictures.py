@@ -178,6 +178,7 @@ def read_pictures(path, pointers=None):
 
 # --- animations.txt
 
+ANIMATIONS = 31           # the scripts name them by number
 ANIMATIONS_HEAD = """# The animations of the persons, by number (docs/formats/actor.md). A script starts one with the command `animate`.
 #
 #   animation N:
@@ -227,4 +228,6 @@ def read_animations(path):
             else:
                 w = line.whole(first, 0, 255, "the pose"), line.whole(value, 0, 255, "the number of frames")
             steps += w[0].to_bytes(2, "little") + w[1].to_bytes(2, "little")
+    if len(starts) < ANIMATIONS:
+        raise ActorError("%s: animation %d is missing: there must be at least %d, because the scripts name them by number" % (path, len(starts), ANIMATIONS))
     return {"animations": b"".join(s.to_bytes(2, "little") for s in starts), "steps": bytes(steps)}

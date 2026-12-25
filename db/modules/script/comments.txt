@@ -14,12 +14,12 @@ C4:006C head modeFlags away, and bit 6 with the last event on the stack at $DB. 
 C4:006C head interrupted event goes on; else scriptWait = $FFFF and nothing runs. Clobbers A, X, $D5-$D6, $DB.
 C4:00A2 head Script command $01 `assignment`, goes on at once. `v96 = v111.w - 1`: a variable gets the value of an
 C4:00A2 head expression. The first byte says which variable, its size and the operator of the assignment; terms follow in the
-C4:00A2 head order of a stack until $FF. The value is reckoned by one of four routines, by size (Script_Evaluators). Clobbers
+C4:00A2 head order of a stack until $FF. The value is reckoned by one of four routines, by size (ScriptEvaluators). Clobbers
 C4:00A2 head A, X, $00-$0B, $0E, $10-$12, $14-$16, $20-$23, $88-$89, $D5-$D6.
 C4:00CD head Reckons the terms of an assignment to a variable of 8 bits and stores the value. Jumped to from
 C4:00CD head ScriptCmd_Assign. In: $14 = address of the variable, $0E = the first byte of the command, Y = the first term,
 C4:00CD head $D5 = the stack, 16-bit index registers. Out: Y behind the $FF. Clobbers A, X, Y, $00, $10-$12, $20-$23,
-C4:00CD head $88-$89, $D5. The operator of the assignment is in bits 3 to 5 of $0E (Script_AssignByte). On return A is 8-bit.
+C4:00CD head $88-$89, $D5. The operator of the assignment is in bits 3 to 5 of $0E (ScriptByteAssignments). On return A is 8-bit.
 C4:0129 head Terms and assignments with values of 8 bits: the value replaces the first one: `=`. ($D5) is the last value, the
 C4:0129 head one before it lies above. In and out: 8-bit A, D = 0, DB = $7E. Clobbers A, $D5.
 C4:0130 head Terms and assignments with values of 8 bits: the sum of both. In: 8-bit A. Clobbers A, $D5.

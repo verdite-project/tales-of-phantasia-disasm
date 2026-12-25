@@ -1,8 +1,8 @@
 # Tales of Phantasia (Super Famicom, Japan): disassembly
 
 A disassembly of *Tales of Phantasia* for the Super Famicom, the Japanese release of 1995, as ca65 assembly source. Assembled and
-linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Work in progress: see
-[Where it stands](#where-it-stands).
+linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Every routine is named and described,
+the data are files that can be changed, and the ROM can be moved: see [Where it stands](#where-it-stands).
 
 - **You need your own ROM.** This repository contains no ROM and no game data. What is not code is extracted from your ROM
   into the gitignored `assets/` and `build/`.
@@ -75,4 +75,4 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes without the scenes; 1,871 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Moved ROMs | four layouts with 1.9 to 5.9 million bytes in another place play eight input scripts, 28,672 frames, with every picture the same; what else differs is explained | [docs/relocation.md](docs/relocation.md) |
-| Names | 7,480; every routine has a name and a header | `python tools/lint.py` |
+| Names | 7,481; every routine has a name and a header | `python tools/lint.py` |

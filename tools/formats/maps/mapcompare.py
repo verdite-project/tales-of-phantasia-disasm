@@ -139,7 +139,7 @@ def compare(t, m, out):
         return m, None, "the picture is dark", "no picture"
     width, height, game = picture_words(shot)
     game = game[(height - 224) // 2:][:224]
-    best, tried, around, scenes = None, set(), [], {}
+    best, tried, around, scenes, coloured = None, set(), [], {}, False
     for w in seen[1:-1]:
         shown = tuple(w[MOVING + 14 * i - FIRST] for i in range(4)) if t.map(m).values.get("moving1") else (0, 0, 0, 0)
         if shown not in scenes:
@@ -162,12 +162,13 @@ def compare(t, m, out):
             best, around = (wrong, places, shown), mine
         if not wrong:
             break
+        # With other colours all places and moving tiles are equally wrong, so the game's own colours are tried on each of them.
+        scene.words, kept = own, scene.words
+        coloured = coloured or own != kept and count(maprender.screen(scene, places), game) == 0
+        scene.words = kept
     kind = "same"
     if best[0]:
-        scene = scenes[best[2]]
-        scene.words, kept = own, scene.words
-        mine = maprender.screen(scene, best[1])
-        if own != kept and count(mine, game) == 0:
+        if coloured:
             kind = "colours"
         elif state[0x13B4 - FIRST] & 0x8F or state[0x137D - FIRST]:
             kind = "scene"

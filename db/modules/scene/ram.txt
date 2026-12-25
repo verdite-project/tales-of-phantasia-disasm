@@ -16,6 +16,7 @@
 
 # HDMA tables. A second set stands 2048 bytes behind; scenes write one while the other is shown
 7E:8C4B $600 sceneTables       in=C4:3DBA-C4:FE2C
-7E:924B $1000 windowTables     in=C4:3DBA-C4:FE2C
-7E:5180 $2000 longTables       in=C4:5B1E-C4:5D93,C4:D828-C4:D8C4,C4:F281-C4:F4F6
+7E:924B $A00 windowTables      in=C4:3DBA-C4:FE2C
+7E:5180 $1000 longTables       in=C4:5B1E-C4:5D93,C4:D828-C4:D8C4,C4:F281-C4:F4F6
 7F:0000 $3C00 planetPicture    in=C4:87C0-C4:8930,C4:9580-C4:960F   note=tiles for mode 7
+7E:8169 224 innColours         in=C4:53D5-C4:5585   note=colours 16 to 127 of the map during a night at an inn
