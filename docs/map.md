@@ -212,6 +212,8 @@ python tools/formats/maps/mapcompare.py compare OUT
 | 7 | something else that the program does, see below |
 | 1 | 108: the game shows it black |
 
+One of the twelve is 047, whose tiles move at the same time: scene 13 (`Scene_Colours3`, script 10) sets the colours 16 to 111.
+
 The cause of each of the seven was found in the running game, and drawn with it the picture has no different pixel any more:
 
 | Map | What the game does | Drawn again |
