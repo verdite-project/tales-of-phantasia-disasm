@@ -140,3 +140,9 @@ C6:F891  table  data_C6F891
 # module packing: two packed blocks whose address stands nowhere in the ROM (docs/formats/packing.md)
 56:FEEA  codec  Packed_Unused0720
 5B:E027  codec  Packed_Unused1010
+
+# Small tables of colour mathematics that no address in the ROM leads to
+CA:A67E  raw    ColourLines_LessFront
+CA:A687  raw    ColourLines_HalfOutside
+CA:A68B  raw    ColourLines_HalfAllOutside
+CA:A68F  raw    ColourLines_MoreOutside

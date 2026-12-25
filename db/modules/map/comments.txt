@@ -304,3 +304,12 @@ C6:DD7C head Is a person behind the layers? Always on a map with bit 15 of mapFl
 C6:DD7C head with bit 11, where the third layer is not empty. Never when it is 32 or more above the ground or has bit 0
 C6:DD7C head of coverFlags. Called with jsl. In: X = the person, DB = $7E, D = 0, 16-bit index registers, any width of
 C6:DD7C head A. Out: carry set and bit 3 of drawFlags: covered. Clobbers A; keeps X, Y, DB and all other flags.
+CA:A671 head HDMA tables for channel 6, which writes CGWSEL and CGADSUB: a number of lines, then the two bytes; a 0 ends a table and
+CA:A671 head the registers keep what they have. This one is for a world map seen in perspective: the front layer gets the second screen
+CA:A671 head added, for 61 lines below the horizon half of it.
+CA:A67E head The second screen is taken away from the front layer. No reader is known.
+CA:A682 head The second screen is added to the sprites. Used by a scene in C4.
+CA:A686 head An empty table: the registers stay as they are. For a world map seen from above.
+CA:A687 head Outside the window half of the front layer and half of the fixed colour. No reader is known, as for the next two.
+CA:A68B head Outside the window half of the front layer, the sprites and the backdrop, and half of the fixed colour.
+CA:A68F head Outside the window the fixed colour is added to the front layer.

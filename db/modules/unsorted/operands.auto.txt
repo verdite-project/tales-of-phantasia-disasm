@@ -396,8 +396,8 @@ C4:55E6 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call 
 C4:55EA .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:55F8
 C4:5AFA ^Packed_Block0199  # ptrarg bank (DMA source bank register) of the call at C4:5B0C
 C4:5AFE .loword(Packed_Block0199)  # ptrarg $F1 of the call at C4:5B0C
-C4:6E2E .loword(data_CAA682)  # ptr24 low word to C4:6E2E, used by [$4362]
-C4:6E37 ^data_CAA682  # ptr24 bank byte of the pointer at C4:6E2E
+C4:6E2E .loword(ColourLines_MoreSprites)  # ptr24 low word to C4:6E2E, used by [$4362]
+C4:6E37 ^ColourLines_MoreSprites  # ptr24 bank byte of the pointer at C4:6E2E
 C4:6F09 ^Packed_Block0201  # ptrarg bank (DMA source bank register) of the call at C4:6F1B
 C4:6F0D .loword(Packed_Block0201)  # ptrarg $F1 of the call at C4:6F1B
 C4:754D .loword(Map_Colours+4048)  # ptr24 low word to C4:754D, used by [$0010]
@@ -619,46 +619,6 @@ C5:F029 .loword(data_C5F0FD)  # ptr24 low word to C5:F029, used by [$4302]
 C5:F02F ^data_C5F0FD  # ptr24 bank byte of the pointer at C5:F029
 C5:F04F .loword(data_C5F0FD)  # ptr24 low word to C5:F04F, used by [$4302]
 C5:F055 ^data_C5F0FD  # ptr24 bank byte of the pointer at C5:F04F
-C6:3103 ^Packed_Block0211  # ptrarg bank (DMA source bank register) of the call at C6:3115
-C6:3107 .loword(Packed_Block0211)  # ptrarg $F1 of the call at C6:3115
-C6:4DF7 ^data_C64E0B  # ptr24 bank byte of the pointer at C6:4DFC
-C6:4DFC .loword(data_C64E0B)  # ptr24 low word to C6:4DFC, used by [$0010]
-C6:50DF ^Packed_Block0186  # ptrarg bank (DMA source bank register) of the call at C6:50F1
-C6:50E3 .loword(Packed_Block0186)  # ptrarg $F1 of the call at C6:50F1
-C6:5137 ^data_C65267  # ptr24 bank byte of the pointer at C6:513B
-C6:513B .loword(data_C65267)  # ptr24 low word to C6:513B, used by [$0010]
-C6:51D5 ^data_C652B5  # ptr24 bank byte of the pointer at C6:51DA
-C6:51DA .loword(data_C652B5)  # ptr24 low word to C6:51DA, used by [$0010]
-C6:523E ^data_C6528B  # ptr24 bank byte of the pointer at C6:5243
-C6:5243 .loword(data_C6528B)  # ptr24 low word to C6:5243, used by [$0010]
-C6:5251 ^data_C652BB  # ptr24 bank byte of the pointer at C6:5256
-C6:5256 .loword(data_C652BB)  # ptr24 low word to C6:5256, used by [$0010]
-C6:541A ^Packed_Block0351  # ptrarg bank (DMA source bank register) of the call at C6:542C
-C6:541E .loword(Packed_Block0351)  # ptrarg $F1 of the call at C6:542C
-C6:54DD ^Packed_Block0319  # ptrarg bank (DMA source bank register) of the call at C6:54EF
-C6:54E1 .loword(Packed_Block0319)  # ptrarg $F1 of the call at C6:54EF
-C6:55DF ^Packed_Block0352  # ptrarg bank (DMA source bank register) of the call at C6:55F1
-C6:55E3 .loword(Packed_Block0352)  # ptrarg $F1 of the call at C6:55F1
-C6:5A83 ^Packed_Block0315  # ptrarg bank (DMA source bank register) of the call at C6:5A95
-C6:5A87 .loword(Packed_Block0315)  # ptrarg $F1 of the call at C6:5A95
-C6:5C36 ^Packed_Block0189  # ptrarg bank (DMA source bank register) of the call at C6:5C48
-C6:5C3A .loword(Packed_Block0189)  # ptrarg $F1 of the call at C6:5C48
-C6:5C64 ^Packed_Block0189  # ptrarg bank (DMA source bank register) of the call at C6:5C76
-C6:5C68 .loword(Packed_Block0189)  # ptrarg $F1 of the call at C6:5C76
-C6:5FF6 ^Packed_Block0342  # ptrarg bank (DMA source bank register) of the call at C6:6008
-C6:5FFA .loword(Packed_Block0342)  # ptrarg $F1 of the call at C6:6008
-C6:6336 ^data_C66383  # ptr24 bank byte of the pointer at C6:6348
-C6:6348 .loword(data_C66383)  # ptr24 low word to C6:6348, used by [$0010]
-C6:6569 ^Packed_Block0364  # ptrarg bank (DMA source bank register) of the call at C6:657B
-C6:656D .loword(Packed_Block0364)  # ptrarg $F1 of the call at C6:657B
-C6:6A37 ^Packed_Block0340  # ptrarg bank (DMA source bank register) of the call at C6:6A49
-C6:6A3B .loword(Packed_Block0340)  # ptrarg $F1 of the call at C6:6A49
-C6:6AA7 .loword(data_C66ABB)  # ptr24 low word to C6:6AA7, used by [$0010]
-C6:6AAC ^data_C66ABB  # ptr24 bank byte of the pointer at C6:6AA7
-C6:6C36 .loword(data_C66C4A)  # ptr24 low word to C6:6C36, used by [$0010]
-C6:6C3B ^data_C66C4A  # ptr24 bank byte of the pointer at C6:6C36
-C6:C316 .loword(data_C6C578)  # ptr24 low word to C6:C316, used by [$0010]
-C6:C364 ^data_C6C578  # ptr24 bank byte of the pointer at C6:C316
 C6:F29F ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F2B1
 C6:F2A3 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F2B1
 C6:F6CE ^data_C6F6EE  # ptr24 bank byte of the pointer at C6:F6D4

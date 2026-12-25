@@ -1,6 +1,0 @@
-# X: the members in records of a battle (db/modules/battle/structs.txt)
-C6:9439-C6:9465 X=Fighter:member
-C6:94F7-C6:951D X=Fighter:member
-C6:98EC-C6:9918 X=Fighter:member
-C6:993A-C6:9968 X=Fighter:member
-C6:99C5-C6:9A00 X=Fighter:member
