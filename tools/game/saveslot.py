@@ -29,7 +29,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path[:0] = [os.path.join(ROOT, "toolkit"), ROOT]
+sys.path[:0] = [os.path.join(ROOT, "tools"), ROOT]
 
 SIZE, FIRST, SLOT, SLOTS = 0x2000, 0x100, 0xA00, 3
 HEAD = 8

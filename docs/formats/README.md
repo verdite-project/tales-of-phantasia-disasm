@@ -5,7 +5,9 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 
 | Codec | Files in `assets/` | Page |
 |---|---|---|
-| `packed` | all packed blocks, unpacked; the directory of the maps; the rows of the world maps | [packing.md](packing.md) |
+| `packed` | the packed blocks that no other codec has, unpacked | [packing.md](packing.md) |
+| `maps` | maps as TMX, metatiles, tiles, colours, changes, world maps | [maps.md](maps.md), and what they mean: [map.md](../map.md) |
+| `gfx` | the other pictures as PNG, tile maps as text | [gfx.md](gfx.md) |
 | `sound` | songs and effects as text, samples and voices as WAV, the program of the sound CPU as assembly | [sound.md](sound.md) |
 
 ```

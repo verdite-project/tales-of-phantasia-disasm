@@ -97,9 +97,7 @@ A loader has the address of a block as constants (146 blocks, `ptrarg` in `db/mo
 | `CB:0000` `World_Records` | 24 bytes, 4 worlds | `CA:7545`, `CA:7EE6` |
 | the directory of the maps | 544 maps | `C6:7089`, `C6:7C0A`, `C6:8052` |
 
-A record of a world: +0 number of the script, +2 tiles (to `7F:0000`, then the high bytes of VRAM), +5 metatiles `EF:1800`, not packed, +8 colours in bank
-`$42`, not packed, +`$B` rows, +`$E` a block for `7E:E000`, +`$11` attributes (to `7F:8200`), +`$14` width, +`$16` height. All four use the same tiles, block and attributes.
-`CA:79B4` loads `EE:2123` when `$1466` is 2, else `EC:D000`.
+A record of a world: [map.md](../map.md#the-world-maps). `CA:79B4` loads `EE:2123` when `$1466` is 2, else `EC:D000`.
 
 ### The directory of the maps
 
@@ -107,21 +105,7 @@ The block `EF:3800` is unpacked to `7F:0000` each time a map is loaded; `Map_Loa
 `7E:6180`. Word 0: where the records start (`$442`); words 1-544: the distance of the record of each map from there. 543 records follow one another
 without gaps up to `$B358`, except for 12 bytes at `$1627`; two maps have the same one.
 
-| Part of a record | |
-|---|---|
-| word | number of the script |
-| 3 bytes | block of attributes, to `7F:8200` |
-| 7 x 3 | palettes of 32 bytes in banks `$42` and `$DA`, not packed |
-| 3 | block of tiles, to VRAM `$0000` |
-| 3 | block of further tiles, to VRAM `$2000` |
-| 3 | block of the layout, to `7F:0000` |
-| 3, 3 | blocks of metatiles, as tile words: to `7F:8300` and `7F:8B00` |
-| 3 | `$E0` bytes of colours in bank `$42`, not packed |
-| 2, 17 | values for `$1429`-`$142A`, `$1322`-`$1328`, `$139B` (flags), `$139D` (flags), `$13CC`, `$1438`, `$143B`, `$1439` |
-| 2 | with `$139D` & `$2000` |
-| 4 x (3 + 7) | with `$139B` & `$4000`: tiles that move, to `7F:9B00` + `$C00` * n; only 3 bytes when there are none |
-| 4 each | with `$139B` & 6, & `$18`, & `$60` |
-| third layer | with `$139B` & 1: a word, a word with `$139D` & `$1000`, block of a layout with `$139D` & `$100`, block of tiles, block of metatiles (to `7F:9300`), 4 bytes |
+What stands in a record: [map.md](../map.md#the-record-of-a-map).
 
 The build has the directory as source (`db/modules.txt`, `image=mapdirectory`; an `overlay` of the toolkit at the fictitious address
 `60:0000`), so its 2,227 pointers follow the blocks, and packs it again.
@@ -169,10 +153,8 @@ them is not known where the table does not say so. "Noise" is what an empty chip
 
 ## The files
 
-`assets/packed/NNNN.bin` has the unpacked bytes of block NNNN, counted in the order of the ROM. `directory.bin` is the directory of the maps, with
-the addresses of the original; the build translates them. It must keep its size. `world_XXXXXX.bin` is a world map, 256 rows of 128 words.
-
-What is inside the blocks is left to other codecs: they hand them over through the hook `packed_blocks` ([README.md](README.md)).
+`assets/packed/NNNN.bin` has the unpacked bytes of block NNNN, counted in the order of the ROM. Blocks that another codec hands over through the hook `packed_blocks` ([README.md](README.md)) have no file here: those of the maps, the directory of
+the maps and the rows of the world maps are in [maps.md](maps.md), pictures in [gfx.md](gfx.md).
 
 ## Changed blocks in a build
 
@@ -183,5 +165,5 @@ what each bank can gain: in the archive of the maps 350 to 1,500 bytes, in many 
 
 When a changed directory or one of a moved ROM packs to more than its place holds, it is packed as short as possible too.
 
-`python tools/formats/packed/packedtest.py mod` changes four blocks, builds that game and reads it: every block must unpack to its file at its new
+`python tools/formats/packed/packedtest.py mod` changes five blocks, those of other codecs through their files, builds that game and reads it: every block must unpack to its file at its new
 address, and every pointer in the directory of the maps must lead to the block it led to before.
