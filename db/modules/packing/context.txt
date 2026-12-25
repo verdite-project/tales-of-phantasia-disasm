@@ -1,0 +1,7 @@
+# D is 0 wherever a block is unpacked: only the interrupts, C5:2A1B and C9:CF04 load another value, and none of them calls these routines.
+# X or Y is the address in work RAM or in the bank of the block.
+C7:F4CF-C7:F6D4 D=$0000 X=ptr
+C7:F6D4-C7:F722 X=ptr
+C9:D974-C9:DA44 X=ptr
+CA:9BE2-CA:9C41 Y=ptr
+C6:78CF-C6:7906 Y=ptr
