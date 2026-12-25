@@ -1,1 +1,7 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
+# Columns of tables of the module actor
+C4:8BE0 Flight_Riders+2
+C4:8C2D Flight_Riders+6
+C2:03F4 6+Picture_Records
+C2:03FA 8+Picture_Records
+C2:0400 $A+Picture_Records

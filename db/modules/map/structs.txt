@@ -1,30 +1,66 @@
-# A person or thing of a map, 48 records of 80 bytes from 7E:2000 on; the fifth is the player. From $1D on each kind has its own use of
-# the bytes; named are those that the ground uses for persons.
+# A person or thing of a map, 48 records of 80 bytes from 7E:2000 on (docs/actor.md, "The record of an object"); the first is the camera,
+# the fifth the player. From $1D on each kind and each behaviour has its own use of the bytes: view=person are those of persons, view=camera
+# those of the first record, view=mapExit those of the record behind the player when it changes the map.
 struct MapObject size=$50
-  $00 1 kind
+  $00 1 kind            note=0 none; Object_Routines
   $01 1 xFraction
-  $02 2 xPos
+  $02 2 xPos note=pixels in the ground layer, upper left corner of 16 by 16 pixels
   $04 1 yFraction
   $05 2 yPos
-  $07 1 height
-  $08 1 picture
-  $0B 1 depth
-  $0C 1 pose
-  $0D 1 drawFlags
-  $0E 1 stepFlags
-  $0F 1 moveFlags
-  $10 1 coverFlags
-  $11 1 number
-  $14 1 direction
-  $19 2 speed
-  $36 1 leavesFootprints
-  $3D 1 lastGround
-  $3F 2 slopeX
-  $41 2 slopeY
-  $43 2 slopeRise
-  $45 1 slopeDirection
-  $46 2 slopeEnd
-  $4B 1 mirrorPose
+  $07 1 height note=above the ground
+  $08 1 picture note=Picture_Records
+  $09 1 palette note=of the sprites, 0 to 7; 4 less when it is covered
+  $0A 1 shadowWidth note=in sprites, less 1
+  $0B 1 depth note=added to the order of the sprites
+  $0C 1 pose note=of the picture
+  $0D 1 drawFlags note=DRAW_
+  $0E 1 stepFlags note=STEP_
+  $0F 1 moveFlags note=MOVE_
+  $10 1 coverFlags note=COVER_
+  $10 1 exitDirection   view=mapExit
+  $11 1 number note=that the script gives; $FF none, $FE a chest
+  $11 2 exitMap         view=mapExit
+  $12 1 pictureWidth    note=in pixels, from the head of the picture; C6:DF79 reads both, and nothing uses what it read
+  $13 1 pictureHeight
+  $13 1 exitWay         view=mapExit
+  $14 1 direction note=0 up, 1 right, 2 down, 3 left
+  $14 1 exitX           view=mapExit
+  $15 2 scale note=256 the true height; with STEP_SCALED
+  $15 1 exitY           view=mapExit
+  $17 1 steps note=Person_StepKinds
+  $18 1 behaviour note=Behaviours
+  $19 2 speed note=256 a pixel in each frame
+  $1A 1 fadeState       view=mapExit
+  $1B 1 copyPlace note=place of its tiles in the copy + 1, $FF none
+  $1B 1 fadeWait        view=mapExit
+  $1C 1 copyPose note=pose of those tiles + 1
+  $1D 24 own            note=for each kind and each behaviour, from $24 on what a script gives it
+  $1D 1 walkStep        view=person note=0 to 3
+  $1D 1 cameraMoves     view=camera
+  $1F 1 stepWait        view=person note=frames that the step stays
+  $21 1 stepState       view=person note=walks about: steps left; walks to a place: Person_TargetStates
+  $23 1 follows         view=person note=number of the person
+  $33 1 lastDirection   view=person note=in the end after a defeat
+  $35 1 asideDirection note=that it was pushed to
+  $36 1 moving note=1 it walks, 3 it walks to a place
+  $37 2 ownWord
+  $37 2 lastButtons     view=person note=of the player
+  $39 2 targetX note=that it walks to
+  $3B 2 targetY
+  $3D 11 ownMore
+  $3D 1 lastGround      view=person note=kind of the ground that it stood on
+  $3F 2 slopeX          view=person
+  $3F 2 frontSpeed      view=camera
+  $41 2 slopeY          view=person
+  $41 2 thirdSpeed      view=camera
+  $43 2 slopeRise       view=person
+  $45 1 slopeDirection  view=person
+  $46 2 slopeEnd        view=person
+  $48 1 animation note=Animations; $FF: its pose is set by others
+  $49 1 animationStep
+  $4A 1 animationWait
+  $4B 1 turn note=added to the direction for the pose
+  $4C 2 floatTime note=frames that it still floats, 0 for ever
   $4E 1 mirrorPicture
 end
 

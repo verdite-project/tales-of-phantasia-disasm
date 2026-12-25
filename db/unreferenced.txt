@@ -151,3 +151,8 @@ DE:FCB4  codec  Gfx_FightersDEFCB4
 
 # module effect: 12 bytes behind the last picture out of tiles (docs/effect.md)
 C5:FFF4  raw    Effect_UnusedTail
+
+# Small tables of colour mathematics that no address in the ROM leads to
+CA:A67E  raw    ColourLines_LessFront
+CA:A68B  raw    ColourLines_HalfAllOutside
+CA:A68F  raw    ColourLines_MoreOutside

@@ -17,13 +17,13 @@ CA:79C7 .loword(Packed_Block0185)  # ptrimm, trace.txt:38
 CA:79CC ^Packed_Block0185  # ptrimm bank, trace.txt:38
 CA:79D2 .loword(Packed_Block0191)  # ptrarg $F1 of the call at CA:79DB
 CA:79D7 ^Packed_Block0191  # ptrarg bank (DMA source bank register) of the call at CA:79DB
-CA:7A59 .loword(data_CAA671)  # ptr24 low word to CA:7A59, used by [$4362]
-CA:7A5F ^data_CAA671  # ptr24 bank byte of the pointer at CA:7A59
+CA:7A59 .loword(ColourLines_WorldSky)  # ptr24 low word to CA:7A59, used by [$4362]
+CA:7A5F ^ColourLines_WorldSky  # ptr24 bank byte of the pointer at CA:7A59
 CA:7AFE ^Packed_Block0192  # ptrarg bank (DMA source bank register) of the call at CA:7B10
 CA:7B02 .loword(Packed_Block0192)  # ptrarg $F1 of the call at CA:7B10
 CA:7C14 .loword(Map_Colours+3216)  # mvn source of CA:7C1D
 CA:7C1D Map_Colours+3216,$7F0000  # mvn bank of CA:7C1D
-CA:7EAA .loword(data_CAA686)  # ptr24 low word to CA:7EAA, used by [$4362]
-CA:7EB0 ^data_CAA686  # ptr24 bank byte of the pointer at CA:7EAA
+CA:7EAA .loword(ColourLines_None)  # ptr24 low word to CA:7EAA, used by [$4362]
+CA:7EB0 ^ColourLines_None  # ptr24 bank byte of the pointer at CA:7EAA
 CA:8893 ^Packed_Block0194  # ptrarg bank (DMA source bank register) of the call at CA:88A5
 CA:8897 .loword(Packed_Block0194)  # ptrarg $F1 of the call at CA:88A5
