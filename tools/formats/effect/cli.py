@@ -129,8 +129,13 @@ class Tree:
         self.path = os.path.join(top, FILE)
         known = {i.name: i for i in items()}
         found, line_starts = {}, {}
-        with open(self.path, encoding="utf-8") as f:
-            rows = f.read().split("\n")
+        try:
+            with open(self.path, encoding="utf-8-sig") as f:        # an editor may have put a mark in front
+                rows = f.read().split("\n")
+        except FileNotFoundError:
+            raise EffectError("%s is missing" % self.path.replace("\\", "/")) from None
+        except UnicodeDecodeError as e:
+            raise EffectError("%s: this is not text in UTF-8 (%s)" % (self.path.replace("\\", "/"), e)) from None
         blocks = []
         for n, text in enumerate(rows, 1):
             text = text.split("#")[0].rstrip()
@@ -194,11 +199,13 @@ class Tree:
                 raise EffectError("list.txt: %06X has %d bytes and not %d" % (start, len(out), length))
             self.data[start], self.fields[start] = out, []
         for n, i, width, height, where in heads:
-            name, _, k = where.partition("+")
+            name, plus, k = where.partition("+")
             to = known.get(name)
             if to is None or to.kind != "lines" or to.lines_kind != i.kind:
                 self.fail(n, "%s names the lines %s, and there are none of this kind" % (i.name, name))
-            k = int(k) if k.isdigit() else 0
+            if plus and not re.fullmatch("[0-9]+", k):
+                self.fail(n, "'%s' should be a name, or a name, + and the number of a line" % where)
+            k = int(k or 0)
             body = next(b for m, w, b in blocks if w[1] == name)
             if k + height > len(body):
                 self.fail(n, "%s wants %d lines from line %d of %s, which has %d" % (i.name, height, k, name, len(body)))
@@ -239,7 +246,7 @@ class Tree:
         return int(text[1:], 16)
 
     def number(self, n, text):
-        if not text.isdigit() or int(text) > 255:
+        if not re.fullmatch("[0-9]+", text) or int(text) > 255:
             self.fail(n, "'%s' is no number from 0 to 255" % text)
         return int(text)
 
@@ -271,6 +278,7 @@ WRONG = (
     ("more lines than there are", r"^(packed StoneWall2 .*lines \w+).*", r"\1+15", "wants 3 lines from line 15"),
     ("a line of tiles for a picture of another width", r"^packed Indignation1 6,", "packed Indignation1 7,", "a line for 6 tiles"),
     ("a flag that is none", r"^(flags ThunderBlade .*\n  )\S+", r"\1h", "neither . nor a number"),
+    ("a line of the lines that is no number", r"^(packed StoneWall2 .*lines \w+).*", r"\1+x", "the number of a line"),
     ("a run too high", r"^(lines Steps\n  run1) \d+", r"\1 256", "no number from 0 to 255"),
 )
 RIGHT = (

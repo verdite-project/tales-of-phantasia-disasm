@@ -271,7 +271,7 @@ maze (script 44, maps 015C to 0168) from its four: only directions 0 to 3. All o
 
 ```
 python tools/formats/actor/cli.py verify              the files give the ROM's bytes: 61 ranges, 23,716 bytes
-python tools/formats/actor/actortest.py errors        28 wrong files, each refused with file and line
+python tools/formats/actor/actortest.py errors        28 wrong files, each refused with file and line; four empty ones, refused with the file
 python tools/formats/actor/actortest.py mod           13 changes in 4 files, built and read again from the ROM
 python tools/game/actorview.py check                  2,891 poses and 35 lists can be drawn
 python tools/game/actorview.py maps all --every 8     all maps in the emulator, 4 processes

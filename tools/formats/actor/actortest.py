@@ -143,11 +143,23 @@ def errors():
             print("%s, %s: %r was taken" % (name, block, new))
             bad += 1
         except ActorError as e:
-            m = re.match(re.escape(path) + r", line (\d+): ", str(e))
+            m = re.match(re.escape(path.replace("\\", "/")) + r", line (\d+): ", str(e))
             if not m or words not in str(e) or abs(int(m[1]) - at) > (20 if words == "must have 12" else 1000 if words == "twice" else 1):
                 print("%s, line %d: the message is %s" % (name, at, e))
                 bad += 1
     print("actortest errors: %d of %d wrong files are refused with file and line" % (len(BAD) - bad, len(BAD)))
+    for name in A.FILES:
+        path = os.path.join(top, name)
+        with open(path, "w", encoding="utf-8"):
+            pass
+        try:
+            A.build(top, [name])
+            print("%s: an empty file was taken" % name)
+            bad += 1
+        except ActorError as e:
+            if not str(e).startswith(path.replace("\\", "/")) or "missing" not in str(e):
+                print("%s, empty: the message is %s" % (name, e))
+                bad += 1
     return int(bool(bad))
 
 

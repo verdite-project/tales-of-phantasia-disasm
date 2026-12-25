@@ -47,7 +47,7 @@ sprites shadow0_1 size 7,2 fixed  tiles that lie in VRAM all the time, by their 
 - `at` may be left out, and then the picture has no two bytes for it. `boxes` has the box of the body and that of the weapon, `none` for no box; without the word the picture has no room for them, and the program must not ask.
 - A tile is `SHEET/NUMBER`: the file `assets/gfx/fighters/SHEET.png` and the tile counted in 8 x 8 as the sheet has them. A sprite of 16 x 16 takes four tiles one behind the other: upper left, upper right, lower left, lower right.
 - A name of another file is written `file:name`. All that a film or picture names must lie in the same bank (C3 members, C9 enemies, C8 missiles and sparks), since the addresses have 16 bits.
-- `bytes` keeps what is no such thing. Names with `unused_` belong to what nothing leads to; it may be taken out.
+- `bytes` keeps what is no such thing. Names with `unused_` belong to what nothing leads to; it may be taken out. The banks C3 and C9 are full: a longer film or picture there needs that room, else the build says how many bytes are missing.
 - Boxes: `body` left, top, right, bottom from the place of the figure; `strike` first the width with which it is turned, then the same four.
 
 ## Changes
