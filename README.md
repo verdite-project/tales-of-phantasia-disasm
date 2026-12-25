@@ -73,5 +73,6 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | Scenes in code | 142, each with what it shows and the scripts that start it; 151 jobs start them | [docs/scene.md](docs/scene.md), `python tools/game/scenepage.py check` |
 | Stage of a battle | how it begins and ends, 45 backgrounds, what is sent in the blank | [docs/backdrop.md](docs/backdrop.md), `python tools/game/backdrops.py check` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
-| Run in the emulator | 70.2 % of the code bytes without the scenes; 1,870 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
+| Run in the emulator | 70.2 % of the code bytes without the scenes; 1,871 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
+| Moved ROMs | four layouts with 1.9 to 5.9 million bytes in another place play eight input scripts, 28,672 frames, with every picture the same; what else differs is explained | [docs/relocation.md](docs/relocation.md) |
 | Names | 6,869; all code stands in named modules, 515 routines, most of them of battles, have a header or an address but no name yet | `python tools/lint.py` |

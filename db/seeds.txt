@@ -589,11 +589,8 @@ filler C2:F2A8-C3:0000   # behind the last routine
 filler C3:EC00-C4:0000   # behind the curves; the last byte that a run read is C3:EB7C
 filler C4:FE2C-C5:0000   # behind the last routine
 filler C7:FF9E-C8:0000
-filler C8:F94F-C9:0000   # behind the last routine
 filler C9:DA44-C9:E000   # between the last routine and the packed block at C9:E000
 filler C9:F82F-CA:0000   # behind that block
-filler EF:694D-EF:7000   # behind the packed directory of the maps
-filler EF:F004-F0:0000
 filler FF:A217-FF:E000   # behind the last pictures; random bytes
 filler FF:F8B8-100:0000   # behind the packed block at FF:E000
 filler 40:F186-40:F1C0   # between the start-up code and the sprites
