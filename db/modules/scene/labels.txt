@@ -15,7 +15,7 @@ C4:3F16 local moreRight
 C4:3F22 local narrow
 C4:3F28 local place
 C4:3F39 local return
-C4:3F3A routine Door_Run
+C4:3F3A routine SceneDoor_Run
 C4:3F52 local opens
 C4:3F75 local open
 C4:3F8F local closes
@@ -47,7 +47,7 @@ C4:434A routine Scene_StarWindow
 C4:4355 routine Scene_OvalStarWindow
 C4:435E entry Scene_ShowPolygon
 C4:4398 routine Spark_Add
-C4:4419 routine Spark_Run
+C4:4419 routine SceneSpark_Run
 C4:44BA routine Scene_Pale
 C4:453A routine Scene_LightAtPlayer
 C4:457C routine LightAtPlayer_Run
@@ -236,7 +236,7 @@ C4:827A routine Scene_LoadBlock200
 C4:82A1 routine Scene_Quake
 C4:82F3 local nextHeight
 C4:8347 local sound
-C4:8358 routine Quake_Run
+C4:8358 routine SceneQuake_Run
 C4:83AB local holds
 C4:83BB local dies
 C4:83CA local draw
@@ -595,8 +595,8 @@ C4:F4F6 routine BeamSparks_Run
 C4:F582 local return
 C4:F584 routine Scene_LoadBlock323
 C4:F5AB routine Scene_Explosions
-C4:F62A routine Explosions_Run
-C4:F687 routine Explosion_Run
+C4:F62A routine SceneExplosions_Run
+C4:F687 routine SceneExplosion_Run
 C4:F70C data Explosion_Starts
 C4:F728 data Explosion_Sprites
 C4:F729 data Explosion_SpriteTiles

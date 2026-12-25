@@ -1,5 +1,4 @@
 C4:3E39-C4:3E3A X=MapObject
-C4:5399-C4:53CE X=Fighter:member
 C4:824E-C4:8273 X=Fighter:member
 C4:D8DE-C4:D930 Y=Fighter:member
 C4:3E14-C4:3E48 X=MapObject

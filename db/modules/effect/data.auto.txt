@@ -1,0 +1,4447 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C5:1B0E +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B16 +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B1E +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B26 +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B2E +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B36 +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B3E +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B46 +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B4E +$2 ptr16 bank=C5  # ptrfield, trace.txt:12
+C5:1B5E +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B66 +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B6E +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B76 +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B7E +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B86 +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B8E +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B96 +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1B9E +$2 ptr16 bank=C5  # ptrfield, trace.txt:13
+C5:1BAE +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BB6 +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BBE +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BC6 +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BCE +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BD6 +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BDE +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BE6 +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:1BEE +$2 ptr16 bank=C5  # ptrfield, trace.txt:14
+C5:25D0 +$10 ptr16 bank=C5  # ptrfield, trace.txt:15
+C5:2CCE +$14 ptr16 bank=C5  # ptrfield, trace.txt:16
+C5:36E8 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:36EC +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:36F0 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:36F4 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:36F8 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:36FC +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:3700 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:3704 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:3708 +$2 ptr16 bank=C5  # ptrfield, trace.txt:17
+C5:4CD4 +$C ptr16 bank=C5  # ptrfield, trace.txt:18
+C5:51B3 +$2 ptr16 bank=C5  # ptrfield, trace.txt:19
+C5:51B9 +$2 ptr16 bank=C5  # ptrfield, trace.txt:19
+C5:51BF +$2 ptr16 bank=C5  # ptrfield, trace.txt:19
+C5:51C5 +$2 ptr16 bank=C5  # ptrfield, trace.txt:19
+C5:51CB +$2 ptr16 bank=C5  # ptrfield, trace.txt:19
+C5:51D5 +$2 ptr16 bank=C5  # ptrfield, trace.txt:20
+C5:51DB +$2 ptr16 bank=C5  # ptrfield, trace.txt:20
+C5:51E1 +$2 ptr16 bank=C5  # ptrfield, trace.txt:20
+C5:51E7 +$2 ptr16 bank=C5  # ptrfield, trace.txt:20
+C5:51ED +$2 ptr16 bank=C5  # ptrfield, trace.txt:20
+C5:51F7 +$2 ptr16 bank=C5  # ptrfield, trace.txt:21
+C5:51FD +$2 ptr16 bank=C5  # ptrfield, trace.txt:21
+C5:5203 +$2 ptr16 bank=C5  # ptrfield, trace.txt:21
+C5:5209 +$2 ptr16 bank=C5  # ptrfield, trace.txt:21
+C5:520F +$2 ptr16 bank=C5  # ptrfield, trace.txt:21
+C5:5219 +$2 ptr16 bank=C5  # ptrfield, trace.txt:22
+C5:521F +$2 ptr16 bank=C5  # ptrfield, trace.txt:22
+C5:5225 +$2 ptr16 bank=C5  # ptrfield, trace.txt:22
+C5:522B +$2 ptr16 bank=C5  # ptrfield, trace.txt:22
+C5:5231 +$2 ptr16 bank=C5  # ptrfield, trace.txt:22
+C5:523B +$2 ptr16 bank=C5  # ptrfield, trace.txt:23
+C5:5245 +$2 ptr16 bank=C5  # ptrfield, trace.txt:24
+C5:524F +$2 ptr16 bank=C5  # ptrfield, trace.txt:25
+C5:5259 +$2 ptr16 bank=C5  # ptrfield, trace.txt:26
+C5:5263 +$2 ptr16 bank=C5  # ptrfield, trace.txt:27
+C5:5269 +$2 ptr16 bank=C5  # ptrfield, trace.txt:27
+C5:526B +$8 ptr16 bank=C5  # ptrfield, trace.txt:28
+C5:591E +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5924 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:592A +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5930 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5936 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:593C +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5942 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5948 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:594E +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5954 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:595A +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:5960 +$2 ptr16 bank=C5  # ptrfield, trace.txt:29
+C5:641E +$28 ptr16 bank=C5  # ptrfield, trace.txt:30
+C5:6D0E +$2 ptr16 bank=C5  # effect
+C5:6D14 +$2 ptr16 bank=C5  # effect
+C5:6D62 +$2 ptr16 bank=C5  # effect
+C5:6DB0 +$2 ptr16 bank=C5  # effect
+C5:6DBA +$2 ptr16 bank=C5  # effect
+C5:6DC8 +$2 ptr16 bank=C5  # effect
+C5:6DCE +$2 ptr16 bank=C5  # effect
+C5:6DEF +$2 ptr16 bank=C5  # effect
+C5:6E24 +$2 ptr16 bank=C5  # effect
+C5:6E2E +$2 ptr16 bank=C5  # effect
+C5:6E34 +$2 ptr16 bank=C5  # effect
+C5:6E3A +$2 ptr16 bank=C5  # effect
+C5:6E40 +$2 ptr16 bank=C5  # effect
+C5:6E46 +$2 ptr16 bank=C5  # effect
+C5:6E4C +$2 ptr16 bank=C5  # effect
+C5:6E52 +$2 ptr16 bank=C5  # effect
+C5:6E58 +$2 ptr16 bank=C5  # effect
+C5:7A5A +$2 ptr16 bank=C5  # effect
+C5:7A60 +$2 ptr16 bank=C5  # effect
+C5:7A66 +$2 ptr16 bank=C5  # effect
+C5:7A6C +$2 ptr16 bank=C5  # effect
+C5:7AB2 +$2 ptr16 bank=C5  # effect
+C5:7AF8 +$2 ptr16 bank=C5  # effect
+C5:7B3E +$2 ptr16 bank=C5  # effect
+C5:7B56 +$2 ptr16 bank=C5  # effect
+C5:7BC4 +$2 ptr16 bank=C5  # effect
+C5:7C80 +$2 ptr16 bank=C5  # effect
+C5:7D76 +$2 ptr16 bank=C5  # effect
+C5:7D88 +$2 ptr16 bank=C5  # effect
+C5:7D8E +$2 ptr16 bank=C5  # effect
+C5:7D94 +$2 ptr16 bank=C5  # effect
+C5:7D9A +$2 ptr16 bank=C5  # effect
+C5:7DA0 +$2 ptr16 bank=C5  # effect
+C5:7DA6 +$2 ptr16 bank=C5  # effect
+C5:7DAC +$2 ptr16 bank=C5  # effect
+C5:7DB2 +$2 ptr16 bank=C5  # effect
+C5:7DB8 +$2 ptr16 bank=C5  # effect
+C5:7DBE +$2 ptr16 bank=C5  # effect
+C5:7DC4 +$2 ptr16 bank=C5  # effect
+C5:7DDE +$2 ptr16 bank=C5  # effect
+C5:7DF0 +$2 ptr16 bank=C5  # effect
+C5:7E1E +$2 ptr16 bank=C5  # effect
+C5:7E5C +$2 ptr16 bank=C5  # effect
+C5:7E8A +$2 ptr16 bank=C5  # effect
+C5:7EC8 +$2 ptr16 bank=C5  # effect
+C5:7F30 +$2 ptr16 bank=C5  # effect
+C5:7FA2 +$2 ptr16 bank=C5  # effect
+C5:800A +$2 ptr16 bank=C5  # effect
+C5:807C +$2 ptr16 bank=C5  # effect
+C5:80F2 +$2 ptr16 bank=C5  # effect
+C5:81A8 +$2 ptr16 bank=C5  # effect
+C5:821E +$2 ptr16 bank=C5  # effect
+C5:82D4 +$2 ptr16 bank=C5  # effect
+C5:82FA +$2 ptr16 bank=C5  # effect
+C5:8AE2 +$2 ptr16 bank=C5  # ptrfield, trace.txt:31
+C5:8AE9 +$2 ptr16 bank=C5  # ptrfield, trace.txt:31
+C5:8AF0 +$2 ptr16 bank=C5  # ptrfield, trace.txt:31
+C5:8AF7 +$2 ptr16 bank=C5  # ptrfield, trace.txt:31
+C5:8AFE +$2 ptr16 bank=C5  # ptrfield, trace.txt:31
+C5:A890 +$10 ptr16 bank=C5  # ptrfield, trace.txt:32
+C5:AAF2 +$8 ptr16 bank=C5  # ptrfield, trace.txt:33
+C5:AD2A +$8 ptr16 bank=C5  # ptrfield, trace.txt:34
+C5:B452 +$2 ptr16 bank=C5  # ptrfield, trace.txt:35
+C5:B45A +$2 ptr16 bank=C5  # ptrfield, trace.txt:35
+C5:B462 +$2 ptr16 bank=C5  # ptrfield, trace.txt:35
+C5:B46A +$2 ptr16 bank=C5  # ptrfield, trace.txt:35
+C5:B472 +$2 ptr16 bank=C5  # ptrfield, trace.txt:35
+C5:B476 +$2 ptr16 bank=C5  # ptrfield, trace.txt:36
+C5:B47A +$2 ptr16 bank=C5  # ptrfield, trace.txt:36
+C5:B47E +$2 ptr16 bank=C5  # ptrfield, trace.txt:36
+C5:B482 +$2 ptr16 bank=C5  # ptrfield, trace.txt:36
+C5:B486 +$2 ptr16 bank=C5  # ptrfield, trace.txt:36
+C5:B715 +$C ptr16 bank=C5  # ptrfield, trace.txt:37
+C5:F4E6 +$2 ptr16 bank=C5  # effect
+C5:F714 +$2 ptr16 bank=C5  # effect
+C5:F71A +$2 ptr16 bank=C5  # effect
+C5:F73E +$2 ptr16 bank=C5  # effect
+C5:F90C +$2 ptr16 bank=C5  # effect
+C5:F912 +$2 ptr16 bank=C5  # effect
+C5:F918 +$2 ptr16 bank=C5  # effect
+C5:F91E +$2 ptr16 bank=C5  # effect
+C5:FA54 +$2 ptr16 bank=C5  # effect
+C5:FAE2 +$2 ptr16 bank=C5  # effect
+C5:FB00 +$2 ptr16 bank=C5  # effect
+C5:FB3E +$2 ptr16 bank=C5  # effect
+C5:FBB0 +$2 ptr16 bank=C5  # effect
+C5:FC0A +$2 ptr16 bank=C5  # effect
+C5:FC30 +$2 ptr16 bank=C5  # effect
+C5:FC4B +$2 ptr16 bank=C5  # effect
+C5:FC66 +$2 ptr16 bank=C5  # effect
+C5:FC78 +$2 ptr16 bank=C5  # effect
+C5:FC7E +$2 ptr16 bank=C5  # effect
+C5:FC84 +$2 ptr16 bank=C5  # effect
+C5:FCA2 +$2 ptr16 bank=C5  # effect
+C5:FCBC +$2 ptr16 bank=C5  # effect
+C5:FCEE +$2 ptr16 bank=C5  # effect
+C5:FD59 +$2 ptr16 bank=C5  # effect
+C5:FDC5 +$2 ptr16 bank=C5  # effect
+C5:FE30 +$2 ptr16 bank=C5  # effect
+C5:FE85 +$2 ptr16 bank=C5  # effect
+C5:FECA +$2 ptr16 bank=C5  # effect
+C5:FF20 +$2 ptr16 bank=C5  # effect
+C5:FFF2 +$2 ptr16 bank=C5  # effect
+C8:068E +$64 ptr16 bank=C8  # figure
+C8:06F3 +$2 ptr16 bank=C8  # figure
+C8:06F6 +$2 ptr16 bank=C8  # figure
+C8:06FA +$2 ptr16 bank=C8  # figure
+C8:0707 +$2 ptr16 bank=C8  # figure
+C8:0714 +$2 ptr16 bank=C8  # figure
+C8:0717 +$2 ptr16 bank=C8  # figure
+C8:071B +$2 ptr16 bank=C8  # figure
+C8:071E +$2 ptr16 bank=C8  # figure
+C8:0724 +$2 ptr16 bank=C8  # figure
+C8:0729 +$2 ptr16 bank=C8  # figure
+C8:0740 +$2 ptr16 bank=C8  # figure
+C8:0743 +$2 ptr16 bank=C8  # figure
+C8:0746 +$2 ptr16 bank=C8  # figure
+C8:0749 +$2 ptr16 bank=C8  # figure
+C8:074D +$2 ptr16 bank=C8  # figure
+C8:0750 +$2 ptr16 bank=C8  # figure
+C8:0753 +$2 ptr16 bank=C8  # figure
+C8:0756 +$2 ptr16 bank=C8  # figure
+C8:0759 +$2 ptr16 bank=C8  # figure
+C8:075C +$2 ptr16 bank=C8  # figure
+C8:0762 +$2 ptr16 bank=C8  # figure
+C8:0767 +$2 ptr16 bank=C8  # figure
+C8:07A8 +$2 ptr16 bank=C8  # figure
+C8:07AB +$2 ptr16 bank=C8  # figure
+C8:07AE +$2 ptr16 bank=C8  # figure
+C8:07B2 +$2 ptr16 bank=C8  # figure
+C8:07B5 +$2 ptr16 bank=C8  # figure
+C8:07B8 +$2 ptr16 bank=C8  # figure
+C8:07BB +$2 ptr16 bank=C8  # figure
+C8:07C1 +$2 ptr16 bank=C8  # figure
+C8:07C6 +$2 ptr16 bank=C8  # figure
+C8:07CB +$2 ptr16 bank=C8  # figure
+C8:07D0 +$2 ptr16 bank=C8  # figure
+C8:07D3 +$2 ptr16 bank=C8  # figure
+C8:07D6 +$2 ptr16 bank=C8  # figure
+C8:07D9 +$2 ptr16 bank=C8  # figure
+C8:07DC +$2 ptr16 bank=C8  # figure
+C8:07E2 +$2 ptr16 bank=C8  # figure
+C8:07E7 +$2 ptr16 bank=C8  # figure
+C8:07EC +$2 ptr16 bank=C8  # figure
+C8:07F1 +$2 ptr16 bank=C8  # figure
+C8:07F4 +$2 ptr16 bank=C8  # figure
+C8:07F8 +$2 ptr16 bank=C8  # figure
+C8:07FB +$2 ptr16 bank=C8  # figure
+C8:07FF +$2 ptr16 bank=C8  # figure
+C8:0802 +$2 ptr16 bank=C8  # figure
+C8:0805 +$2 ptr16 bank=C8  # figure
+C8:0808 +$2 ptr16 bank=C8  # figure
+C8:080B +$2 ptr16 bank=C8  # figure
+C8:080F +$2 ptr16 bank=C8  # figure
+C8:0812 +$2 ptr16 bank=C8  # figure
+C8:0815 +$2 ptr16 bank=C8  # figure
+C8:0818 +$2 ptr16 bank=C8  # figure
+C8:081B +$2 ptr16 bank=C8  # figure
+C8:081E +$2 ptr16 bank=C8  # figure
+C8:0821 +$2 ptr16 bank=C8  # figure
+C8:0824 +$2 ptr16 bank=C8  # figure
+C8:0828 +$2 ptr16 bank=C8  # figure
+C8:082B +$2 ptr16 bank=C8  # figure
+C8:082E +$2 ptr16 bank=C8  # figure
+C8:0831 +$2 ptr16 bank=C8  # figure
+C8:0834 +$2 ptr16 bank=C8  # figure
+C8:0837 +$2 ptr16 bank=C8  # figure
+C8:083A +$2 ptr16 bank=C8  # figure
+C8:083E +$2 ptr16 bank=C8  # figure
+C8:0841 +$2 ptr16 bank=C8  # figure
+C8:0844 +$2 ptr16 bank=C8  # figure
+C8:0847 +$2 ptr16 bank=C8  # figure
+C8:084A +$2 ptr16 bank=C8  # figure
+C8:084D +$2 ptr16 bank=C8  # figure
+C8:0851 +$2 ptr16 bank=C8  # figure
+C8:0854 +$2 ptr16 bank=C8  # figure
+C8:0857 +$2 ptr16 bank=C8  # figure
+C8:085A +$2 ptr16 bank=C8  # figure
+C8:085D +$2 ptr16 bank=C8  # figure
+C8:0860 +$2 ptr16 bank=C8  # figure
+C8:0863 +$2 ptr16 bank=C8  # figure
+C8:0866 +$2 ptr16 bank=C8  # figure
+C8:0869 +$2 ptr16 bank=C8  # figure
+C8:086C +$2 ptr16 bank=C8  # figure
+C8:086F +$2 ptr16 bank=C8  # figure
+C8:0874 +$2 ptr16 bank=C8  # figure
+C8:0877 +$2 ptr16 bank=C8  # figure
+C8:088E +$2 ptr16 bank=C8  # figure
+C8:0891 +$2 ptr16 bank=C8  # figure
+C8:0894 +$2 ptr16 bank=C8  # figure
+C8:0897 +$2 ptr16 bank=C8  # figure
+C8:089A +$2 ptr16 bank=C8  # figure
+C8:089D +$2 ptr16 bank=C8  # figure
+C8:08A0 +$2 ptr16 bank=C8  # figure
+C8:08A3 +$2 ptr16 bank=C8  # figure
+C8:08A6 +$2 ptr16 bank=C8  # figure
+C8:08A9 +$2 ptr16 bank=C8  # figure
+C8:08B0 +$2 ptr16 bank=C8  # figure
+C8:08B5 +$2 ptr16 bank=C8  # figure
+C8:08CC +$2 ptr16 bank=C8  # figure
+C8:08CF +$2 ptr16 bank=C8  # figure
+C8:08D2 +$2 ptr16 bank=C8  # figure
+C8:08D5 +$2 ptr16 bank=C8  # figure
+C8:08D8 +$2 ptr16 bank=C8  # figure
+C8:08DB +$2 ptr16 bank=C8  # figure
+C8:08DE +$2 ptr16 bank=C8  # figure
+C8:08E1 +$2 ptr16 bank=C8  # figure
+C8:08E4 +$2 ptr16 bank=C8  # figure
+C8:08E7 +$2 ptr16 bank=C8  # figure
+C8:08EE +$2 ptr16 bank=C8  # figure
+C8:08F3 +$2 ptr16 bank=C8  # figure
+C8:090A +$2 ptr16 bank=C8  # figure
+C8:090F +$2 ptr16 bank=C8  # figure
+C8:0912 +$2 ptr16 bank=C8  # figure
+C8:0915 +$2 ptr16 bank=C8  # figure
+C8:0918 +$2 ptr16 bank=C8  # figure
+C8:091B +$2 ptr16 bank=C8  # figure
+C8:091F +$2 ptr16 bank=C8  # figure
+C8:0922 +$2 ptr16 bank=C8  # figure
+C8:0925 +$2 ptr16 bank=C8  # figure
+C8:0928 +$2 ptr16 bank=C8  # figure
+C8:092B +$2 ptr16 bank=C8  # figure
+C8:092E +$2 ptr16 bank=C8  # figure
+C8:0931 +$2 ptr16 bank=C8  # figure
+C8:0934 +$2 ptr16 bank=C8  # figure
+C8:0938 +$2 ptr16 bank=C8  # figure
+C8:093B +$2 ptr16 bank=C8  # figure
+C8:0952 +$2 ptr16 bank=C8  # figure
+C8:0955 +$2 ptr16 bank=C8  # figure
+C8:0958 +$2 ptr16 bank=C8  # figure
+C8:095E +$2 ptr16 bank=C8  # figure
+C8:0963 +$2 ptr16 bank=C8  # figure
+C8:0968 +$2 ptr16 bank=C8  # figure
+C8:0989 +$2 ptr16 bank=C8  # figure
+C8:098C +$2 ptr16 bank=C8  # figure
+C8:098F +$2 ptr16 bank=C8  # figure
+C8:0992 +$2 ptr16 bank=C8  # figure
+C8:0996 +$2 ptr16 bank=C8  # figure
+C8:0999 +$2 ptr16 bank=C8  # figure
+C8:099C +$2 ptr16 bank=C8  # figure
+C8:099F +$2 ptr16 bank=C8  # figure
+C8:09A2 +$2 ptr16 bank=C8  # figure
+C8:09A5 +$2 ptr16 bank=C8  # figure
+C8:09A8 +$2 ptr16 bank=C8  # figure
+C8:09AB +$2 ptr16 bank=C8  # figure
+C8:09AF +$2 ptr16 bank=C8  # figure
+C8:09B2 +$2 ptr16 bank=C8  # figure
+C8:09B5 +$2 ptr16 bank=C8  # figure
+C8:09B8 +$2 ptr16 bank=C8  # figure
+C8:09BB +$2 ptr16 bank=C8  # figure
+C8:09BE +$2 ptr16 bank=C8  # figure
+C8:09C1 +$2 ptr16 bank=C8  # figure
+C8:09C4 +$2 ptr16 bank=C8  # figure
+C8:09C7 +$2 ptr16 bank=C8  # figure
+C8:09CA +$2 ptr16 bank=C8  # figure
+C8:09CD +$2 ptr16 bank=C8  # figure
+C8:09D0 +$2 ptr16 bank=C8  # figure
+C8:09D4 +$2 ptr16 bank=C8  # figure
+C8:09D7 +$2 ptr16 bank=C8  # figure
+C8:09DA +$2 ptr16 bank=C8  # figure
+C8:09DD +$2 ptr16 bank=C8  # figure
+C8:09E0 +$2 ptr16 bank=C8  # figure
+C8:09E3 +$2 ptr16 bank=C8  # figure
+C8:09E6 +$2 ptr16 bank=C8  # figure
+C8:09E9 +$2 ptr16 bank=C8  # figure
+C8:09EC +$2 ptr16 bank=C8  # figure
+C8:09EF +$2 ptr16 bank=C8  # figure
+C8:09F2 +$2 ptr16 bank=C8  # figure
+C8:09F5 +$2 ptr16 bank=C8  # figure
+C8:09F8 +$2 ptr16 bank=C8  # figure
+C8:09FB +$2 ptr16 bank=C8  # figure
+C8:09FF +$2 ptr16 bank=C8  # figure
+C8:0A02 +$2 ptr16 bank=C8  # figure
+C8:0A05 +$2 ptr16 bank=C8  # figure
+C8:0A08 +$2 ptr16 bank=C8  # figure
+C8:0A0B +$2 ptr16 bank=C8  # figure
+C8:0A0E +$2 ptr16 bank=C8  # figure
+C8:0A11 +$2 ptr16 bank=C8  # figure
+C8:0A14 +$2 ptr16 bank=C8  # figure
+C8:0A17 +$2 ptr16 bank=C8  # figure
+C8:0A1A +$2 ptr16 bank=C8  # figure
+C8:0A1D +$2 ptr16 bank=C8  # figure
+C8:0A20 +$2 ptr16 bank=C8  # figure
+C8:0A26 +$2 ptr16 bank=C8  # figure
+C8:0A2B +$2 ptr16 bank=C8  # figure
+C8:0A42 +$2 ptr16 bank=C8  # figure
+C8:0A45 +$2 ptr16 bank=C8  # figure
+C8:0A48 +$2 ptr16 bank=C8  # figure
+C8:0A4B +$2 ptr16 bank=C8  # figure
+C8:0A4E +$2 ptr16 bank=C8  # figure
+C8:0A51 +$2 ptr16 bank=C8  # figure
+C8:0A54 +$2 ptr16 bank=C8  # figure
+C8:0A57 +$2 ptr16 bank=C8  # figure
+C8:0A5D +$2 ptr16 bank=C8  # figure
+C8:0A62 +$2 ptr16 bank=C8  # figure
+C8:0A67 +$2 ptr16 bank=C8  # figure
+C8:0A6C +$2 ptr16 bank=C8  # figure
+C8:0A71 +$2 ptr16 bank=C8  # figure
+C8:0A76 +$2 ptr16 bank=C8  # figure
+C8:0A7B +$2 ptr16 bank=C8  # figure
+C8:0A80 +$2 ptr16 bank=C8  # figure
+C8:0A83 +$2 ptr16 bank=C8  # figure
+C8:0A86 +$2 ptr16 bank=C8  # figure
+C8:0A89 +$2 ptr16 bank=C8  # figure
+C8:0A8F +$2 ptr16 bank=C8  # figure
+C8:0A94 +$2 ptr16 bank=C8  # figure
+C8:0A99 +$2 ptr16 bank=C8  # figure
+C8:0ABA +$2 ptr16 bank=C8  # figure
+C8:0ABD +$2 ptr16 bank=C8  # figure
+C8:0AC0 +$2 ptr16 bank=C8  # figure
+C8:0AC6 +$2 ptr16 bank=C8  # figure
+C8:0ACB +$2 ptr16 bank=C8  # figure
+C8:0AD0 +$2 ptr16 bank=C8  # figure
+C8:0AF1 +$2 ptr16 bank=C8  # figure
+C8:0AF4 +$2 ptr16 bank=C8  # figure
+C8:0AF7 +$2 ptr16 bank=C8  # figure
+C8:0AFA +$2 ptr16 bank=C8  # figure
+C8:0AFD +$2 ptr16 bank=C8  # figure
+C8:0B00 +$2 ptr16 bank=C8  # figure
+C8:0B03 +$2 ptr16 bank=C8  # figure
+C8:0B07 +$2 ptr16 bank=C8  # figure
+C8:0B0A +$2 ptr16 bank=C8  # figure
+C8:0B0D +$2 ptr16 bank=C8  # figure
+C8:0B10 +$2 ptr16 bank=C8  # figure
+C8:0B13 +$2 ptr16 bank=C8  # figure
+C8:0B16 +$2 ptr16 bank=C8  # figure
+C8:0B19 +$2 ptr16 bank=C8  # figure
+C8:0B1C +$2 ptr16 bank=C8  # figure
+C8:0B22 +$2 ptr16 bank=C8  # figure
+C8:0B2F +$2 ptr16 bank=C8  # figure
+C8:0B32 +$2 ptr16 bank=C8  # figure
+C8:0B35 +$2 ptr16 bank=C8  # figure
+C8:0B38 +$2 ptr16 bank=C8  # figure
+C8:0B3C +$2 ptr16 bank=C8  # figure
+C8:0B3F +$2 ptr16 bank=C8  # figure
+C8:0B42 +$2 ptr16 bank=C8  # figure
+C8:0B45 +$2 ptr16 bank=C8  # figure
+C8:0B48 +$2 ptr16 bank=C8  # figure
+C8:0B4B +$2 ptr16 bank=C8  # figure
+C8:0B4E +$2 ptr16 bank=C8  # figure
+C8:0B51 +$2 ptr16 bank=C8  # figure
+C8:0B54 +$2 ptr16 bank=C8  # figure
+C8:0B57 +$2 ptr16 bank=C8  # figure
+C8:0B5D +$2 ptr16 bank=C8  # figure
+C8:0B62 +$2 ptr16 bank=C8  # figure
+C8:0B67 +$2 ptr16 bank=C8  # figure
+C8:0B6C +$2 ptr16 bank=C8  # figure
+C8:0B71 +$2 ptr16 bank=C8  # figure
+C8:0B76 +$2 ptr16 bank=C8  # figure
+C8:0B79 +$2 ptr16 bank=C8  # figure
+C8:0B7C +$2 ptr16 bank=C8  # figure
+C8:0B7F +$2 ptr16 bank=C8  # figure
+C8:0B82 +$2 ptr16 bank=C8  # figure
+C8:0B85 +$2 ptr16 bank=C8  # figure
+C8:0B88 +$2 ptr16 bank=C8  # figure
+C8:0B8E +$2 ptr16 bank=C8  # figure
+C8:0B93 +$2 ptr16 bank=C8  # figure
+C8:0B98 +$2 ptr16 bank=C8  # figure
+C8:0B9D +$2 ptr16 bank=C8  # figure
+C8:0BA2 +$2 ptr16 bank=C8  # figure
+C8:0BA7 +$2 ptr16 bank=C8  # figure
+C8:0BAA +$2 ptr16 bank=C8  # figure
+C8:0BAD +$2 ptr16 bank=C8  # figure
+C8:0BB0 +$2 ptr16 bank=C8  # figure
+C8:0BB3 +$2 ptr16 bank=C8  # figure
+C8:0BB6 +$2 ptr16 bank=C8  # figure
+C8:0BB9 +$2 ptr16 bank=C8  # figure
+C8:0BBF +$2 ptr16 bank=C8  # figure
+C8:0BC4 +$2 ptr16 bank=C8  # figure
+C8:0BC9 +$2 ptr16 bank=C8  # figure
+C8:0BCE +$2 ptr16 bank=C8  # figure
+C8:0BD3 +$2 ptr16 bank=C8  # figure
+C8:0BD8 +$2 ptr16 bank=C8  # figure
+C8:0BDB +$2 ptr16 bank=C8  # figure
+C8:0BDE +$2 ptr16 bank=C8  # figure
+C8:0BE1 +$2 ptr16 bank=C8  # figure
+C8:0BE5 +$2 ptr16 bank=C8  # figure
+C8:0BE8 +$2 ptr16 bank=C8  # figure
+C8:0BEB +$2 ptr16 bank=C8  # figure
+C8:0BEE +$2 ptr16 bank=C8  # figure
+C8:0BF1 +$2 ptr16 bank=C8  # figure
+C8:0BF7 +$2 ptr16 bank=C8  # figure
+C8:0BFC +$2 ptr16 bank=C8  # figure
+C8:0BFF +$2 ptr16 bank=C8  # figure
+C8:0C02 +$2 ptr16 bank=C8  # figure
+C8:0C05 +$2 ptr16 bank=C8  # figure
+C8:0C08 +$2 ptr16 bank=C8  # figure
+C8:0C0E +$2 ptr16 bank=C8  # figure
+C8:0C13 +$2 ptr16 bank=C8  # figure
+C8:0C18 +$2 ptr16 bank=C8  # figure
+C8:0C1D +$2 ptr16 bank=C8  # figure
+C8:0C20 +$2 ptr16 bank=C8  # figure
+C8:0C26 +$2 ptr16 bank=C8  # figure
+C8:0C33 +$2 ptr16 bank=C8  # figure
+C8:0C37 +$2 ptr16 bank=C8  # figure
+C8:0C3A +$2 ptr16 bank=C8  # figure
+C8:0C3D +$2 ptr16 bank=C8  # figure
+C8:0C41 +$2 ptr16 bank=C8  # figure
+C8:0C44 +$2 ptr16 bank=C8  # figure
+C8:0C47 +$2 ptr16 bank=C8  # figure
+C8:0C4A +$2 ptr16 bank=C8  # figure
+C8:0C4D +$2 ptr16 bank=C8  # figure
+C8:0C51 +$2 ptr16 bank=C8  # figure
+C8:0C54 +$2 ptr16 bank=C8  # figure
+C8:0C57 +$2 ptr16 bank=C8  # figure
+C8:0C5A +$2 ptr16 bank=C8  # figure
+C8:0C5D +$2 ptr16 bank=C8  # figure
+C8:0C60 +$2 ptr16 bank=C8  # figure
+C8:0C64 +$2 ptr16 bank=C8  # figure
+C8:0C67 +$2 ptr16 bank=C8  # figure
+C8:0C6A +$2 ptr16 bank=C8  # figure
+C8:0C6D +$2 ptr16 bank=C8  # figure
+C8:0C70 +$2 ptr16 bank=C8  # figure
+C8:0C73 +$2 ptr16 bank=C8  # figure
+C8:0C76 +$2 ptr16 bank=C8  # figure
+C8:0C79 +$2 ptr16 bank=C8  # figure
+C8:0C7C +$2 ptr16 bank=C8  # figure
+C8:0C7F +$2 ptr16 bank=C8  # figure
+C8:0C82 +$2 ptr16 bank=C8  # figure
+C8:0C85 +$2 ptr16 bank=C8  # figure
+C8:0C89 +$2 ptr16 bank=C8  # figure
+C8:0C8F +$2 ptr16 bank=C8  # figure
+C8:0C9C +$2 ptr16 bank=C8  # figure
+C8:0CA2 +$2 ptr16 bank=C8  # figure
+C8:0CAF +$2 ptr16 bank=C8  # figure
+C8:0CB5 +$2 ptr16 bank=C8  # figure
+C8:0CC2 +$2 ptr16 bank=C8  # figure
+C8:0CC8 +$2 ptr16 bank=C8  # figure
+C8:0CD5 +$2 ptr16 bank=C8  # figure
+C8:0CD8 +$2 ptr16 bank=C8  # figure
+C8:0CDB +$2 ptr16 bank=C8  # figure
+C8:0CDF +$2 ptr16 bank=C8  # figure
+C8:0CE2 +$2 ptr16 bank=C8  # figure
+C8:0CE5 +$2 ptr16 bank=C8  # figure
+C8:0CE8 +$2 ptr16 bank=C8  # figure
+C8:0CEB +$2 ptr16 bank=C8  # figure
+C8:0CEE +$2 ptr16 bank=C8  # figure
+C8:0CF2 +$2 ptr16 bank=C8  # figure
+C8:0CF5 +$2 ptr16 bank=C8  # figure
+C8:0CF8 +$2 ptr16 bank=C8  # figure
+C8:0E60 +$42 ptr16 bank=C8  # figure
+C8:0EA6 +$6C ptr16 bank=C8  # figure
+C8:0F14 +$42 ptr16 bank=C8  # figure
+C8:0F57 +$2 ptr16 bank=C8  # figure
+C8:0F5D +$2 ptr16 bank=C8  # figure
+C8:0F5F +$2 ptr16 bank=C0  # figure
+C8:0F62 +$2 ptr16 bank=C8  # figure
+C8:0F65 +$2 ptr16 bank=C8  # figure
+C8:0F69 +$2 ptr16 bank=C8  # figure
+C8:0F6B +$2 ptr16 bank=C0  # figure
+C8:0F6E +$2 ptr16 bank=C8  # figure
+C8:0F70 +$2 ptr16 bank=C0  # figure
+C8:0F73 +$2 ptr16 bank=C8  # figure
+C8:0F76 +$2 ptr16 bank=C8  # figure
+C8:0F7A +$2 ptr16 bank=C8  # figure
+C8:0F7C +$2 ptr16 bank=C0  # figure
+C8:0F7F +$2 ptr16 bank=C8  # figure
+C8:0F81 +$2 ptr16 bank=C0  # figure
+C8:0F84 +$2 ptr16 bank=C8  # figure
+C8:0F87 +$2 ptr16 bank=C8  # figure
+C8:0F8B +$2 ptr16 bank=C8  # figure
+C8:0F8D +$2 ptr16 bank=C0  # figure
+C8:0F90 +$2 ptr16 bank=C8  # figure
+C8:0F92 +$2 ptr16 bank=C0  # figure
+C8:0F95 +$2 ptr16 bank=C8  # figure
+C8:0F98 +$2 ptr16 bank=C8  # figure
+C8:0F9C +$2 ptr16 bank=C8  # figure
+C8:0F9E +$2 ptr16 bank=C0  # figure
+C8:0FA1 +$2 ptr16 bank=C8  # figure
+C8:0FA3 +$2 ptr16 bank=C0  # figure
+C8:0FA6 +$2 ptr16 bank=C8  # figure
+C8:0FA9 +$2 ptr16 bank=C8  # figure
+C8:0FAC +$2 ptr16 bank=C8  # figure
+C8:0FAF +$2 ptr16 bank=C8  # figure
+C8:0FB2 +$2 ptr16 bank=C8  # figure
+C8:0FB5 +$2 ptr16 bank=C8  # figure
+C8:0FB8 +$2 ptr16 bank=C8  # figure
+C8:0FBB +$2 ptr16 bank=C8  # figure
+C8:0FBE +$2 ptr16 bank=C8  # figure
+C8:0FC1 +$2 ptr16 bank=C8  # figure
+C8:0FC4 +$2 ptr16 bank=C8  # figure
+C8:0FC8 +$2 ptr16 bank=C8  # figure
+C8:0FCD +$2 ptr16 bank=C8  # figure
+C8:0FD2 +$2 ptr16 bank=C8  # figure
+C8:0FD7 +$2 ptr16 bank=C8  # figure
+C8:0FDC +$2 ptr16 bank=C8  # figure
+C8:0FE1 +$2 ptr16 bank=C8  # figure
+C8:0FE6 +$2 ptr16 bank=C8  # figure
+C8:0FE8 +$2 ptr16 bank=C0  # figure
+C8:0FEB +$2 ptr16 bank=C8  # figure
+C8:0FED +$2 ptr16 bank=C0  # figure
+C8:0FF0 +$2 ptr16 bank=C8  # figure
+C8:0FF5 +$2 ptr16 bank=C8  # figure
+C8:0FF8 +$2 ptr16 bank=C8  # figure
+C8:0FFB +$2 ptr16 bank=C8  # figure
+C8:0FFF +$2 ptr16 bank=C8  # figure
+C8:1002 +$2 ptr16 bank=C8  # figure
+C8:1005 +$2 ptr16 bank=C8  # figure
+C8:1008 +$2 ptr16 bank=C8  # figure
+C8:100B +$2 ptr16 bank=C8  # figure
+C8:100E +$2 ptr16 bank=C8  # figure
+C8:1011 +$2 ptr16 bank=C8  # figure
+C8:1014 +$2 ptr16 bank=C8  # figure
+C8:1017 +$2 ptr16 bank=C8  # figure
+C8:101A +$2 ptr16 bank=C8  # figure
+C8:101D +$2 ptr16 bank=C8  # figure
+C8:1020 +$2 ptr16 bank=C8  # figure
+C8:1023 +$2 ptr16 bank=C8  # figure
+C8:1026 +$2 ptr16 bank=C8  # figure
+C8:1029 +$2 ptr16 bank=C8  # figure
+C8:102C +$2 ptr16 bank=C8  # figure
+C8:102F +$2 ptr16 bank=C8  # figure
+C8:1033 +$2 ptr16 bank=C8  # figure
+C8:1038 +$2 ptr16 bank=C8  # figure
+C8:103D +$2 ptr16 bank=C8  # figure
+C8:1042 +$2 ptr16 bank=C8  # figure
+C8:1047 +$2 ptr16 bank=C8  # figure
+C8:104C +$2 ptr16 bank=C8  # figure
+C8:1051 +$2 ptr16 bank=C8  # figure
+C8:1056 +$2 ptr16 bank=C8  # figure
+C8:1058 +$2 ptr16 bank=C0  # figure
+C8:105B +$2 ptr16 bank=C8  # figure
+C8:105E +$2 ptr16 bank=C8  # figure
+C8:1061 +$2 ptr16 bank=C8  # figure
+C8:1064 +$2 ptr16 bank=C8  # figure
+C8:1067 +$2 ptr16 bank=C8  # figure
+C8:106A +$2 ptr16 bank=C8  # figure
+C8:106D +$2 ptr16 bank=C8  # figure
+C8:1070 +$2 ptr16 bank=C8  # figure
+C8:1073 +$2 ptr16 bank=C8  # figure
+C8:1076 +$2 ptr16 bank=C8  # figure
+C8:1079 +$2 ptr16 bank=C8  # figure
+C8:107C +$2 ptr16 bank=C8  # figure
+C8:1082 +$2 ptr16 bank=C8  # figure
+C8:1089 +$2 ptr16 bank=C8  # figure
+C8:1090 +$2 ptr16 bank=C8  # figure
+C8:1097 +$2 ptr16 bank=C8  # figure
+C8:109E +$2 ptr16 bank=C8  # figure
+C8:10A5 +$2 ptr16 bank=C8  # figure
+C8:10AC +$2 ptr16 bank=C8  # figure
+C8:10B3 +$2 ptr16 bank=C8  # figure
+C8:10B8 +$2 ptr16 bank=C8  # figure
+C8:10BD +$2 ptr16 bank=C8  # figure
+C8:10C2 +$2 ptr16 bank=C8  # figure
+C8:10C7 +$2 ptr16 bank=C8  # figure
+C8:10C9 +$2 ptr16 bank=C0  # figure
+C8:10CC +$2 ptr16 bank=C8  # figure
+C8:10CF +$2 ptr16 bank=C8  # figure
+C8:10D3 +$2 ptr16 bank=C8  # figure
+C8:10D5 +$2 ptr16 bank=C0  # figure
+C8:10D8 +$2 ptr16 bank=C8  # figure
+C8:10DA +$2 ptr16 bank=C0  # figure
+C8:10DD +$2 ptr16 bank=C8  # figure
+C8:10E0 +$2 ptr16 bank=C8  # figure
+C8:10E3 +$2 ptr16 bank=C8  # figure
+C8:10E7 +$2 ptr16 bank=C8  # figure
+C8:10E9 +$2 ptr16 bank=C0  # figure
+C8:10EC +$2 ptr16 bank=C8  # figure
+C8:10EE +$2 ptr16 bank=C0  # figure
+C8:10F1 +$2 ptr16 bank=C8  # figure
+C8:10F3 +$2 ptr16 bank=C0  # figure
+C8:10F6 +$2 ptr16 bank=C8  # figure
+C8:10FA +$2 ptr16 bank=C8  # figure
+C8:10FC +$2 ptr16 bank=C0  # figure
+C8:10FF +$2 ptr16 bank=C8  # figure
+C8:1102 +$2 ptr16 bank=C8  # figure
+C8:1106 +$2 ptr16 bank=C8  # figure
+C8:1108 +$2 ptr16 bank=C0  # figure
+C8:110B +$2 ptr16 bank=C8  # figure
+C8:110D +$2 ptr16 bank=C0  # figure
+C8:1110 +$2 ptr16 bank=C8  # figure
+C8:1113 +$2 ptr16 bank=C8  # figure
+C8:1117 +$2 ptr16 bank=C8  # figure
+C8:111A +$2 ptr16 bank=C8  # figure
+C8:111E +$2 ptr16 bank=C8  # figure
+C8:1121 +$2 ptr16 bank=C8  # figure
+C8:1125 +$2 ptr16 bank=C8  # figure
+C8:1128 +$2 ptr16 bank=C8  # figure
+C8:112B +$2 ptr16 bank=C8  # figure
+C8:112E +$2 ptr16 bank=C8  # figure
+C8:1131 +$2 ptr16 bank=C8  # figure
+C8:1134 +$2 ptr16 bank=C8  # figure
+C8:1137 +$2 ptr16 bank=C8  # figure
+C8:113A +$2 ptr16 bank=C8  # figure
+C8:113D +$2 ptr16 bank=C8  # figure
+C8:1140 +$2 ptr16 bank=C8  # figure
+C8:1143 +$2 ptr16 bank=C8  # figure
+C8:1147 +$2 ptr16 bank=C8  # figure
+C8:114A +$2 ptr16 bank=C8  # figure
+C8:114D +$2 ptr16 bank=C8  # figure
+C8:1150 +$2 ptr16 bank=C8  # figure
+C8:1153 +$2 ptr16 bank=C8  # figure
+C8:1156 +$2 ptr16 bank=C8  # figure
+C8:1159 +$2 ptr16 bank=C8  # figure
+C8:115C +$2 ptr16 bank=C8  # figure
+C8:115F +$2 ptr16 bank=C8  # figure
+C8:1162 +$2 ptr16 bank=C8  # figure
+C8:1165 +$2 ptr16 bank=C8  # figure
+C8:1168 +$2 ptr16 bank=C8  # figure
+C8:116B +$2 ptr16 bank=C8  # figure
+C8:116E +$2 ptr16 bank=C8  # figure
+C8:1171 +$2 ptr16 bank=C8  # figure
+C8:1174 +$2 ptr16 bank=C8  # figure
+C8:1177 +$2 ptr16 bank=C8  # figure
+C8:117A +$2 ptr16 bank=C8  # figure
+C8:117E +$2 ptr16 bank=C8  # figure
+C8:1180 +$2 ptr16 bank=C0  # figure
+C8:1183 +$2 ptr16 bank=C8  # figure
+C8:1185 +$2 ptr16 bank=C0  # figure
+C8:1188 +$2 ptr16 bank=C8  # figure
+C8:118A +$2 ptr16 bank=C0  # figure
+C8:118D +$2 ptr16 bank=C8  # figure
+C8:118F +$2 ptr16 bank=C0  # figure
+C8:1192 +$2 ptr16 bank=C8  # figure
+C8:1194 +$2 ptr16 bank=C0  # figure
+C8:1197 +$2 ptr16 bank=C8  # figure
+C8:1199 +$2 ptr16 bank=C0  # figure
+C8:119C +$2 ptr16 bank=C8  # figure
+C8:119E +$2 ptr16 bank=C0  # figure
+C8:11A1 +$2 ptr16 bank=C8  # figure
+C8:11A3 +$2 ptr16 bank=C0  # figure
+C8:11A6 +$2 ptr16 bank=C8  # figure
+C8:11A9 +$2 ptr16 bank=C8  # figure
+C8:11AC +$2 ptr16 bank=C8  # figure
+C8:11AF +$2 ptr16 bank=C8  # figure
+C8:11B2 +$2 ptr16 bank=C8  # figure
+C8:11B5 +$2 ptr16 bank=C8  # figure
+C8:11B8 +$2 ptr16 bank=C8  # figure
+C8:11BC +$2 ptr16 bank=C8  # figure
+C8:11BF +$2 ptr16 bank=C8  # figure
+C8:11C2 +$2 ptr16 bank=C8  # figure
+C8:11C5 +$2 ptr16 bank=C8  # figure
+C8:11C8 +$2 ptr16 bank=C8  # figure
+C8:11CB +$2 ptr16 bank=C8  # figure
+C8:11CE +$2 ptr16 bank=C8  # figure
+C8:11D1 +$2 ptr16 bank=C8  # figure
+C8:11D4 +$2 ptr16 bank=C8  # figure
+C8:11D7 +$2 ptr16 bank=C8  # figure
+C8:11DA +$2 ptr16 bank=C8  # figure
+C8:11DE +$2 ptr16 bank=C8  # figure
+C8:11E1 +$2 ptr16 bank=C8  # figure
+C8:11E4 +$2 ptr16 bank=C8  # figure
+C8:11E7 +$2 ptr16 bank=C8  # figure
+C8:122E +$2 ptr16 bank=C8  # figure
+C8:1231 +$2 ptr16 bank=C8  # figure
+C8:1234 +$2 ptr16 bank=C8  # figure
+C8:1237 +$2 ptr16 bank=C8  # figure
+C8:123B +$2 ptr16 bank=C8  # figure
+C8:123E +$2 ptr16 bank=C8  # figure
+C8:1241 +$2 ptr16 bank=C8  # figure
+C8:1244 +$2 ptr16 bank=C8  # figure
+C8:128B +$2 ptr16 bank=C8  # figure
+C8:128F +$2 ptr16 bank=C8  # figure
+C8:1291 +$2 ptr16 bank=C0  # figure
+C8:1294 +$2 ptr16 bank=C8  # figure
+C8:1298 +$2 ptr16 bank=C8  # figure
+C8:129A +$2 ptr16 bank=C0  # figure
+C8:129D +$2 ptr16 bank=C8  # figure
+C8:12A0 +$2 ptr16 bank=C8  # figure
+C8:12A3 +$2 ptr16 bank=C8  # figure
+C8:12A6 +$2 ptr16 bank=C8  # figure
+C8:12A9 +$2 ptr16 bank=C8  # figure
+C8:12AC +$2 ptr16 bank=C8  # figure
+C8:12AF +$2 ptr16 bank=C8  # figure
+C8:12B3 +$2 ptr16 bank=C8  # figure
+C8:12B6 +$2 ptr16 bank=C8  # figure
+C8:12B9 +$2 ptr16 bank=C8  # figure
+C8:12BC +$2 ptr16 bank=C8  # figure
+C8:12BF +$2 ptr16 bank=C8  # figure
+C8:12C5 +$2 ptr16 bank=C8  # figure
+C8:12CA +$2 ptr16 bank=C8  # figure
+C8:12DE +$2 ptr16 bank=C8  # figure
+C8:12E1 +$2 ptr16 bank=C8  # figure
+C8:12E5 +$2 ptr16 bank=C8  # figure
+C8:12E7 +$2 ptr16 bank=C0  # figure
+C8:12EA +$2 ptr16 bank=C8  # figure
+C8:12F0 +$2 ptr16 bank=C8  # figure
+C8:12F3 +$2 ptr16 bank=C8  # figure
+C8:12F7 +$2 ptr16 bank=C8  # figure
+C8:12F9 +$2 ptr16 bank=C0  # figure
+C8:12FC +$2 ptr16 bank=C8  # figure
+C8:12FE +$2 ptr16 bank=C0  # figure
+C8:1301 +$2 ptr16 bank=C8  # figure
+C8:1304 +$2 ptr16 bank=C8  # figure
+C8:1307 +$2 ptr16 bank=C8  # figure
+C8:130A +$2 ptr16 bank=C8  # figure
+C8:130E +$2 ptr16 bank=C8  # figure
+C8:1310 +$2 ptr16 bank=C0  # figure
+C8:1313 +$2 ptr16 bank=C8  # figure
+C8:1315 +$2 ptr16 bank=C0  # figure
+C8:1318 +$2 ptr16 bank=C8  # figure
+C8:131A +$2 ptr16 bank=C0  # figure
+C8:131D +$2 ptr16 bank=C8  # figure
+C8:131F +$2 ptr16 bank=C0  # figure
+C8:1322 +$2 ptr16 bank=C8  # figure
+C8:1325 +$2 ptr16 bank=C8  # figure
+C8:1329 +$2 ptr16 bank=C8  # figure
+C8:132B +$2 ptr16 bank=C0  # figure
+C8:132E +$2 ptr16 bank=C8  # figure
+C8:1330 +$2 ptr16 bank=C0  # figure
+C8:1333 +$2 ptr16 bank=C8  # figure
+C8:1336 +$2 ptr16 bank=C8  # figure
+C8:1339 +$2 ptr16 bank=C8  # figure
+C8:133C +$2 ptr16 bank=C8  # figure
+C8:133F +$2 ptr16 bank=C8  # figure
+C8:1342 +$2 ptr16 bank=C8  # figure
+C8:1346 +$2 ptr16 bank=C8  # figure
+C8:1349 +$2 ptr16 bank=C8  # figure
+C8:134E +$2 ptr16 bank=C8  # figure
+C8:1353 +$2 ptr16 bank=C8  # figure
+C8:1358 +$2 ptr16 bank=C8  # figure
+C8:135D +$2 ptr16 bank=C8  # figure
+C8:1360 +$2 ptr16 bank=C8  # figure
+C8:1363 +$2 ptr16 bank=C8  # figure
+C8:1369 +$2 ptr16 bank=C8  # figure
+C8:136B +$2 ptr16 bank=C0  # figure
+C8:1370 +$2 ptr16 bank=C8  # figure
+C8:1372 +$2 ptr16 bank=C0  # figure
+C8:1375 +$2 ptr16 bank=C8  # figure
+C8:137B +$2 ptr16 bank=C8  # figure
+C8:137E +$2 ptr16 bank=C8  # figure
+C8:1381 +$2 ptr16 bank=C8  # figure
+C8:1385 +$2 ptr16 bank=C8  # figure
+C8:1387 +$2 ptr16 bank=C0  # figure
+C8:138A +$2 ptr16 bank=C8  # figure
+C8:138C +$2 ptr16 bank=C0  # figure
+C8:138F +$2 ptr16 bank=C8  # figure
+C8:1392 +$2 ptr16 bank=C8  # figure
+C8:1396 +$2 ptr16 bank=C8  # figure
+C8:1398 +$2 ptr16 bank=C0  # figure
+C8:139B +$2 ptr16 bank=C8  # figure
+C8:139D +$2 ptr16 bank=C0  # figure
+C8:13A0 +$2 ptr16 bank=C8  # figure
+C8:13A3 +$2 ptr16 bank=C8  # figure
+C8:13A6 +$2 ptr16 bank=C8  # figure
+C8:13AA +$2 ptr16 bank=C8  # figure
+C8:13AD +$2 ptr16 bank=C8  # figure
+C8:13B0 +$2 ptr16 bank=C8  # figure
+C8:13B4 +$2 ptr16 bank=C8  # figure
+C8:13B7 +$2 ptr16 bank=C8  # figure
+C8:13BA +$2 ptr16 bank=C8  # figure
+C8:13BE +$2 ptr16 bank=C8  # figure
+C8:13C1 +$2 ptr16 bank=C8  # figure
+C8:13C4 +$2 ptr16 bank=C8  # figure
+C8:13C8 +$2 ptr16 bank=C8  # figure
+C8:13CB +$2 ptr16 bank=C8  # figure
+C8:13CE +$2 ptr16 bank=C8  # figure
+C8:13D2 +$2 ptr16 bank=C8  # figure
+C8:13D5 +$2 ptr16 bank=C8  # figure
+C8:13D8 +$2 ptr16 bank=C8  # figure
+C8:13DC +$2 ptr16 bank=C8  # figure
+C8:13DF +$2 ptr16 bank=C8  # figure
+C8:13E2 +$2 ptr16 bank=C8  # figure
+C8:13E5 +$2 ptr16 bank=C8  # figure
+C8:13E8 +$2 ptr16 bank=C8  # figure
+C8:13EB +$2 ptr16 bank=C8  # figure
+C8:13EE +$2 ptr16 bank=C8  # figure
+C8:13F1 +$2 ptr16 bank=C8  # figure
+C8:13F4 +$2 ptr16 bank=C8  # figure
+C8:13F7 +$2 ptr16 bank=C8  # figure
+C8:13FA +$2 ptr16 bank=C8  # figure
+C8:13FD +$2 ptr16 bank=C8  # figure
+C8:1400 +$2 ptr16 bank=C8  # figure
+C8:1403 +$2 ptr16 bank=C8  # figure
+C8:1406 +$2 ptr16 bank=C8  # figure
+C8:1409 +$2 ptr16 bank=C8  # figure
+C8:140C +$2 ptr16 bank=C8  # figure
+C8:140F +$2 ptr16 bank=C8  # figure
+C8:1412 +$2 ptr16 bank=C8  # figure
+C8:1418 +$2 ptr16 bank=C8  # figure
+C8:141D +$2 ptr16 bank=C8  # figure
+C8:1420 +$2 ptr16 bank=C8  # figure
+C8:1423 +$2 ptr16 bank=C8  # figure
+C8:1429 +$2 ptr16 bank=C8  # figure
+C8:142E +$2 ptr16 bank=C8  # figure
+C8:1433 +$2 ptr16 bank=C8  # figure
+C8:1436 +$2 ptr16 bank=C8  # figure
+C8:1439 +$2 ptr16 bank=C8  # figure
+C8:143C +$2 ptr16 bank=C8  # figure
+C8:1442 +$2 ptr16 bank=C8  # figure
+C8:1447 +$2 ptr16 bank=C8  # figure
+C8:144C +$2 ptr16 bank=C8  # figure
+C8:144F +$2 ptr16 bank=C8  # figure
+C8:1452 +$2 ptr16 bank=C8  # figure
+C8:1455 +$2 ptr16 bank=C8  # figure
+C8:1458 +$2 ptr16 bank=C8  # figure
+C8:145B +$2 ptr16 bank=C8  # figure
+C8:145E +$2 ptr16 bank=C8  # figure
+C8:1461 +$2 ptr16 bank=C8  # figure
+C8:1465 +$2 ptr16 bank=C8  # figure
+C8:1468 +$2 ptr16 bank=C8  # figure
+C8:146B +$2 ptr16 bank=C8  # figure
+C8:146E +$2 ptr16 bank=C8  # figure
+C8:1471 +$2 ptr16 bank=C8  # figure
+C8:1474 +$2 ptr16 bank=C8  # figure
+C8:1477 +$2 ptr16 bank=C8  # figure
+C8:147B +$2 ptr16 bank=C8  # figure
+C8:147E +$2 ptr16 bank=C8  # figure
+C8:1481 +$2 ptr16 bank=C8  # figure
+C8:1484 +$2 ptr16 bank=C8  # figure
+C8:1487 +$2 ptr16 bank=C8  # figure
+C8:148A +$2 ptr16 bank=C8  # figure
+C8:148D +$2 ptr16 bank=C8  # figure
+C8:1493 +$2 ptr16 bank=C8  # figure
+C8:1498 +$2 ptr16 bank=C8  # figure
+C8:149D +$2 ptr16 bank=C8  # figure
+C8:14A2 +$2 ptr16 bank=C8  # figure
+C8:14A7 +$2 ptr16 bank=C8  # figure
+C8:14AC +$2 ptr16 bank=C8  # figure
+C8:14B1 +$2 ptr16 bank=C8  # figure
+C8:14B6 +$2 ptr16 bank=C8  # figure
+C8:14BB +$2 ptr16 bank=C8  # figure
+C8:14C0 +$2 ptr16 bank=C8  # figure
+C8:14C5 +$2 ptr16 bank=C8  # figure
+C8:14CA +$2 ptr16 bank=C8  # figure
+C8:14CF +$2 ptr16 bank=C8  # figure
+C8:14D4 +$2 ptr16 bank=C8  # figure
+C8:14D9 +$2 ptr16 bank=C8  # figure
+C8:14DE +$2 ptr16 bank=C8  # figure
+C8:14E3 +$2 ptr16 bank=C8  # figure
+C8:14E8 +$2 ptr16 bank=C8  # figure
+C8:14ED +$2 ptr16 bank=C8  # figure
+C8:14F2 +$2 ptr16 bank=C8  # figure
+C8:14F7 +$2 ptr16 bank=C8  # figure
+C8:14FA +$2 ptr16 bank=C8  # figure
+C8:14FD +$2 ptr16 bank=C8  # figure
+C8:1501 +$2 ptr16 bank=C8  # figure
+C8:1504 +$2 ptr16 bank=C8  # figure
+C8:1508 +$2 ptr16 bank=C8  # figure
+C8:150A +$2 ptr16 bank=C0  # figure
+C8:150D +$2 ptr16 bank=C8  # figure
+C8:150F +$2 ptr16 bank=C0  # figure
+C8:1512 +$2 ptr16 bank=C8  # figure
+C8:1517 +$2 ptr16 bank=C8  # figure
+C8:151C +$2 ptr16 bank=C8  # figure
+C8:151F +$2 ptr16 bank=C8  # figure
+C8:1522 +$2 ptr16 bank=C8  # figure
+C8:1528 +$2 ptr16 bank=C8  # figure
+C8:152A +$2 ptr16 bank=C0  # figure
+C8:152F +$2 ptr16 bank=C8  # figure
+C8:1531 +$2 ptr16 bank=C0  # figure
+C8:1536 +$2 ptr16 bank=C8  # figure
+C8:1538 +$2 ptr16 bank=C0  # figure
+C8:1559 +$2 ptr16 bank=C8  # figure
+C8:155C +$2 ptr16 bank=C8  # figure
+C8:155F +$2 ptr16 bank=C8  # figure
+C8:1563 +$2 ptr16 bank=C8  # figure
+C8:1565 +$2 ptr16 bank=C0  # figure
+C8:1568 +$2 ptr16 bank=C8  # figure
+C8:156A +$2 ptr16 bank=C0  # figure
+C8:156D +$2 ptr16 bank=C8  # figure
+C8:156F +$2 ptr16 bank=C0  # figure
+C8:1572 +$2 ptr16 bank=C8  # figure
+C8:1575 +$2 ptr16 bank=C8  # figure
+C8:1578 +$2 ptr16 bank=C8  # figure
+C8:157B +$2 ptr16 bank=C8  # figure
+C8:157E +$2 ptr16 bank=C8  # figure
+C8:1581 +$2 ptr16 bank=C8  # figure
+C8:1584 +$2 ptr16 bank=C8  # figure
+C8:1587 +$2 ptr16 bank=C8  # figure
+C8:158A +$2 ptr16 bank=C8  # figure
+C8:158D +$2 ptr16 bank=C8  # figure
+C8:1590 +$2 ptr16 bank=C8  # figure
+C8:1593 +$2 ptr16 bank=C8  # figure
+C8:1596 +$2 ptr16 bank=C8  # figure
+C8:1599 +$2 ptr16 bank=C8  # figure
+C8:159C +$2 ptr16 bank=C8  # figure
+C8:159F +$2 ptr16 bank=C8  # figure
+C8:15A5 +$2 ptr16 bank=C8  # figure
+C8:15AA +$2 ptr16 bank=C8  # figure
+C8:15AF +$2 ptr16 bank=C8  # figure
+C8:15B4 +$2 ptr16 bank=C8  # figure
+C8:15B9 +$2 ptr16 bank=C8  # figure
+C8:15BE +$2 ptr16 bank=C8  # figure
+C8:15C3 +$2 ptr16 bank=C8  # figure
+C8:15C8 +$2 ptr16 bank=C8  # figure
+C8:15CD +$2 ptr16 bank=C8  # figure
+C8:15D2 +$2 ptr16 bank=C8  # figure
+C8:15D7 +$2 ptr16 bank=C8  # figure
+C8:15DC +$2 ptr16 bank=C8  # figure
+C8:15E1 +$2 ptr16 bank=C8  # figure
+C8:15E6 +$2 ptr16 bank=C8  # figure
+C8:15EB +$2 ptr16 bank=C8  # figure
+C8:15F0 +$2 ptr16 bank=C8  # figure
+C8:15F3 +$2 ptr16 bank=C8  # figure
+C8:15F6 +$2 ptr16 bank=C8  # figure
+C8:15F9 +$2 ptr16 bank=C8  # figure
+C8:15FF +$2 ptr16 bank=C8  # figure
+C8:1604 +$2 ptr16 bank=C8  # figure
+C8:1609 +$2 ptr16 bank=C8  # figure
+C8:160F +$2 ptr16 bank=C8  # figure
+C8:1612 +$2 ptr16 bank=C8  # figure
+C8:1615 +$2 ptr16 bank=C8  # figure
+C8:1618 +$2 ptr16 bank=C8  # figure
+C8:161B +$2 ptr16 bank=C8  # figure
+C8:161E +$2 ptr16 bank=C8  # figure
+C8:1621 +$2 ptr16 bank=C8  # figure
+C8:1624 +$2 ptr16 bank=C8  # figure
+C8:1627 +$2 ptr16 bank=C8  # figure
+C8:162A +$2 ptr16 bank=C8  # figure
+C8:162F +$2 ptr16 bank=C8  # figure
+C8:1634 +$2 ptr16 bank=C8  # figure
+C8:1639 +$2 ptr16 bank=C8  # figure
+C8:163E +$2 ptr16 bank=C8  # figure
+C8:1643 +$2 ptr16 bank=C8  # figure
+C8:1648 +$2 ptr16 bank=C8  # figure
+C8:164B +$2 ptr16 bank=C8  # figure
+C8:164E +$2 ptr16 bank=C8  # figure
+C8:1653 +$2 ptr16 bank=C8  # figure
+C8:1658 +$2 ptr16 bank=C8  # figure
+C8:165B +$2 ptr16 bank=C8  # figure
+C8:165E +$2 ptr16 bank=C8  # figure
+C8:1661 +$2 ptr16 bank=C8  # figure
+C8:1664 +$2 ptr16 bank=C8  # figure
+C8:1668 +$2 ptr16 bank=C8  # figure
+C8:166A +$2 ptr16 bank=C0  # figure
+C8:166D +$2 ptr16 bank=C8  # figure
+C8:166F +$2 ptr16 bank=C0  # figure
+C8:1672 +$2 ptr16 bank=C8  # figure
+C8:1674 +$2 ptr16 bank=C0  # figure
+C8:1677 +$2 ptr16 bank=C8  # figure
+C8:1679 +$2 ptr16 bank=C0  # figure
+C8:167F +$2 ptr16 bank=C8  # figure
+C8:1682 +$2 ptr16 bank=C8  # figure
+C8:1685 +$2 ptr16 bank=C8  # figure
+C8:1688 +$2 ptr16 bank=C8  # figure
+C8:168B +$2 ptr16 bank=C8  # figure
+C8:168E +$2 ptr16 bank=C8  # figure
+C8:1691 +$2 ptr16 bank=C8  # figure
+C8:1694 +$2 ptr16 bank=C8  # figure
+C8:1697 +$2 ptr16 bank=C8  # figure
+C8:169A +$2 ptr16 bank=C8  # figure
+C8:169F +$2 ptr16 bank=C8  # figure
+C8:16A4 +$2 ptr16 bank=C8  # figure
+C8:16A9 +$2 ptr16 bank=C8  # figure
+C8:16AE +$2 ptr16 bank=C8  # figure
+C8:16B3 +$2 ptr16 bank=C8  # figure
+C8:16B8 +$2 ptr16 bank=C8  # figure
+C8:16BD +$2 ptr16 bank=C8  # figure
+C8:16C2 +$2 ptr16 bank=C8  # figure
+C8:16C7 +$2 ptr16 bank=C8  # figure
+C8:16CC +$2 ptr16 bank=C8  # figure
+C8:16CF +$2 ptr16 bank=C8  # figure
+C8:16D2 +$2 ptr16 bank=C8  # figure
+C8:16D5 +$2 ptr16 bank=C8  # figure
+C8:16DB +$2 ptr16 bank=C8  # figure
+C8:16DD +$2 ptr16 bank=C0  # figure
+C8:16E2 +$2 ptr16 bank=C8  # figure
+C8:16E4 +$2 ptr16 bank=C0  # figure
+C8:16E9 +$2 ptr16 bank=C8  # figure
+C8:16EB +$2 ptr16 bank=C0  # figure
+C8:16F1 +$2 ptr16 bank=C8  # figure
+C8:16F4 +$2 ptr16 bank=C8  # figure
+C8:16F7 +$2 ptr16 bank=C8  # figure
+C8:16FA +$2 ptr16 bank=C8  # figure
+C8:16FD +$2 ptr16 bank=C8  # figure
+C8:1700 +$2 ptr16 bank=C8  # figure
+C8:1703 +$2 ptr16 bank=C8  # figure
+C8:1706 +$2 ptr16 bank=C8  # figure
+C8:1709 +$2 ptr16 bank=C8  # figure
+C8:170C +$2 ptr16 bank=C8  # figure
+C8:1711 +$2 ptr16 bank=C8  # figure
+C8:1716 +$2 ptr16 bank=C8  # figure
+C8:171B +$2 ptr16 bank=C8  # figure
+C8:1720 +$2 ptr16 bank=C8  # figure
+C8:1725 +$2 ptr16 bank=C8  # figure
+C8:172A +$2 ptr16 bank=C8  # figure
+C8:172F +$2 ptr16 bank=C8  # figure
+C8:1734 +$2 ptr16 bank=C8  # figure
+C8:1739 +$2 ptr16 bank=C8  # figure
+C8:173E +$2 ptr16 bank=C8  # figure
+C8:1741 +$2 ptr16 bank=C8  # figure
+C8:1744 +$2 ptr16 bank=C8  # figure
+C8:1747 +$2 ptr16 bank=C8  # figure
+C8:174D +$2 ptr16 bank=C8  # figure
+C8:174F +$2 ptr16 bank=C0  # figure
+C8:1754 +$2 ptr16 bank=C8  # figure
+C8:1756 +$2 ptr16 bank=C0  # figure
+C8:175B +$2 ptr16 bank=C8  # figure
+C8:175D +$2 ptr16 bank=C0  # figure
+C8:1760 +$2 ptr16 bank=C8  # figure
+C8:1763 +$2 ptr16 bank=C8  # figure
+C8:1766 +$2 ptr16 bank=C8  # figure
+C8:176C +$2 ptr16 bank=C8  # figure
+C8:1771 +$2 ptr16 bank=C8  # figure
+C8:1776 +$2 ptr16 bank=C8  # figure
+C8:1779 +$2 ptr16 bank=C8  # figure
+C8:177D +$2 ptr16 bank=C8  # figure
+C8:177F +$2 ptr16 bank=C0  # figure
+C8:1782 +$2 ptr16 bank=C8  # figure
+C8:1785 +$2 ptr16 bank=C8  # figure
+C8:1788 +$2 ptr16 bank=C8  # figure
+C8:178B +$2 ptr16 bank=C8  # figure
+C8:178E +$2 ptr16 bank=C8  # figure
+C8:1791 +$2 ptr16 bank=C8  # figure
+C8:1794 +$2 ptr16 bank=C8  # figure
+C8:1798 +$2 ptr16 bank=C8  # figure
+C8:179D +$2 ptr16 bank=C8  # figure
+C8:17A2 +$2 ptr16 bank=C8  # figure
+C8:17A4 +$2 ptr16 bank=C0  # figure
+C8:17A7 +$2 ptr16 bank=C8  # figure
+C8:17A9 +$2 ptr16 bank=C0  # figure
+C8:17AC +$2 ptr16 bank=C8  # figure
+C8:17AF +$2 ptr16 bank=C8  # figure
+C8:17B2 +$2 ptr16 bank=C8  # figure
+C8:17B5 +$2 ptr16 bank=C8  # figure
+C8:17B9 +$2 ptr16 bank=C8  # figure
+C8:17BB +$2 ptr16 bank=C0  # figure
+C8:17BE +$2 ptr16 bank=C8  # figure
+C8:17C0 +$2 ptr16 bank=C0  # figure
+C8:17C3 +$2 ptr16 bank=C8  # figure
+C8:17C5 +$2 ptr16 bank=C0  # figure
+C8:17C8 +$2 ptr16 bank=C8  # figure
+C8:17CA +$2 ptr16 bank=C0  # figure
+C8:17CD +$2 ptr16 bank=C8  # figure
+C8:17D0 +$2 ptr16 bank=C8  # figure
+C8:17D3 +$2 ptr16 bank=C8  # figure
+C8:17D7 +$2 ptr16 bank=C8  # figure
+C8:17DA +$2 ptr16 bank=C8  # figure
+C8:17DD +$2 ptr16 bank=C8  # figure
+C8:17E0 +$2 ptr16 bank=C8  # figure
+C8:17E3 +$2 ptr16 bank=C8  # figure
+C8:17E6 +$2 ptr16 bank=C8  # figure
+C8:17E9 +$2 ptr16 bank=C8  # figure
+C8:17EC +$2 ptr16 bank=C8  # figure
+C8:17EF +$2 ptr16 bank=C8  # figure
+C8:17F2 +$2 ptr16 bank=C8  # figure
+C8:17F8 +$2 ptr16 bank=C8  # figure
+C8:17FD +$2 ptr16 bank=C8  # figure
+C8:1802 +$2 ptr16 bank=C8  # figure
+C8:1807 +$2 ptr16 bank=C8  # figure
+C8:180C +$2 ptr16 bank=C8  # figure
+C8:1811 +$2 ptr16 bank=C8  # figure
+C8:1816 +$2 ptr16 bank=C8  # figure
+C8:1819 +$2 ptr16 bank=C8  # figure
+C8:181C +$2 ptr16 bank=C8  # figure
+C8:181F +$2 ptr16 bank=C8  # figure
+C8:1822 +$2 ptr16 bank=C8  # figure
+C8:1828 +$2 ptr16 bank=C8  # figure
+C8:182A +$2 ptr16 bank=C0  # figure
+C8:182F +$2 ptr16 bank=C8  # figure
+C8:1831 +$2 ptr16 bank=C0  # figure
+C8:1836 +$2 ptr16 bank=C8  # figure
+C8:1838 +$2 ptr16 bank=C0  # figure
+C8:183D +$2 ptr16 bank=C8  # figure
+C8:183F +$2 ptr16 bank=C0  # figure
+C8:1842 +$2 ptr16 bank=C8  # figure
+C8:1845 +$2 ptr16 bank=C8  # figure
+C8:1848 +$2 ptr16 bank=C8  # figure
+C8:184E +$2 ptr16 bank=C8  # figure
+C8:1850 +$2 ptr16 bank=C0  # figure
+C8:1855 +$2 ptr16 bank=C8  # figure
+C8:1857 +$2 ptr16 bank=C0  # figure
+C8:185C +$2 ptr16 bank=C8  # figure
+C8:185E +$2 ptr16 bank=C0  # figure
+C8:1861 +$2 ptr16 bank=C8  # figure
+C8:1864 +$2 ptr16 bank=C8  # figure
+C8:1867 +$2 ptr16 bank=C8  # figure
+C8:186B +$2 ptr16 bank=C8  # figure
+C8:1878 +$2 ptr16 bank=C8  # figure
+C8:1885 +$2 ptr16 bank=C8  # figure
+C8:1892 +$2 ptr16 bank=C8  # figure
+C8:1895 +$2 ptr16 bank=C8  # figure
+C8:1898 +$2 ptr16 bank=C8  # figure
+C8:189C +$2 ptr16 bank=C8  # figure
+C8:18BE +$2 ptr16 bank=C8  # figure
+C8:18E0 +$2 ptr16 bank=C8  # figure
+C8:1902 +$2 ptr16 bank=C8  # figure
+C8:1905 +$2 ptr16 bank=C8  # figure
+C8:1908 +$2 ptr16 bank=C8  # figure
+C8:190E +$2 ptr16 bank=C8  # figure
+C8:1913 +$2 ptr16 bank=C8  # figure
+C8:1918 +$2 ptr16 bank=C8  # figure
+C8:191B +$2 ptr16 bank=C8  # figure
+C8:191E +$2 ptr16 bank=C8  # figure
+C8:1921 +$2 ptr16 bank=C8  # figure
+C8:1924 +$2 ptr16 bank=C8  # figure
+C8:192A +$2 ptr16 bank=C8  # figure
+C8:192F +$2 ptr16 bank=C8  # figure
+C8:1934 +$2 ptr16 bank=C8  # figure
+C8:1939 +$2 ptr16 bank=C8  # figure
+C8:193C +$2 ptr16 bank=C8  # figure
+C8:193F +$2 ptr16 bank=C8  # figure
+C8:1942 +$2 ptr16 bank=C8  # figure
+C8:1945 +$2 ptr16 bank=C8  # figure
+C8:1949 +$2 ptr16 bank=C8  # figure
+C8:194B +$2 ptr16 bank=C0  # figure
+C8:194E +$2 ptr16 bank=C8  # figure
+C8:1950 +$2 ptr16 bank=C0  # figure
+C8:1953 +$2 ptr16 bank=C8  # figure
+C8:1955 +$2 ptr16 bank=C0  # figure
+C8:1958 +$2 ptr16 bank=C8  # figure
+C8:195A +$2 ptr16 bank=C0  # figure
+C8:195D +$2 ptr16 bank=C8  # figure
+C8:1960 +$2 ptr16 bank=C8  # figure
+C8:1963 +$2 ptr16 bank=C8  # figure
+C8:1966 +$2 ptr16 bank=C8  # figure
+C8:1969 +$2 ptr16 bank=C8  # figure
+C8:196C +$2 ptr16 bank=C8  # figure
+C8:196F +$2 ptr16 bank=C8  # figure
+C8:1972 +$2 ptr16 bank=C8  # figure
+C8:1975 +$2 ptr16 bank=C8  # figure
+C8:1978 +$2 ptr16 bank=C8  # figure
+C8:197B +$2 ptr16 bank=C8  # figure
+C8:1981 +$2 ptr16 bank=C8  # figure
+C8:1986 +$2 ptr16 bank=C8  # figure
+C8:198B +$2 ptr16 bank=C8  # figure
+C8:1990 +$2 ptr16 bank=C8  # figure
+C8:1995 +$2 ptr16 bank=C8  # figure
+C8:199A +$2 ptr16 bank=C8  # figure
+C8:199D +$2 ptr16 bank=C8  # figure
+C8:19A0 +$2 ptr16 bank=C8  # figure
+C8:19A3 +$2 ptr16 bank=C8  # figure
+C8:19A6 +$2 ptr16 bank=C8  # figure
+C8:19A9 +$2 ptr16 bank=C8  # figure
+C8:19AC +$2 ptr16 bank=C8  # figure
+C8:19AF +$2 ptr16 bank=C8  # figure
+C8:19B2 +$2 ptr16 bank=C8  # figure
+C8:19B5 +$2 ptr16 bank=C8  # figure
+C8:19BA +$2 ptr16 bank=C8  # figure
+C8:19BF +$2 ptr16 bank=C8  # figure
+C8:19C1 +$2 ptr16 bank=C0  # figure
+C8:19C4 +$2 ptr16 bank=C8  # figure
+C8:19C6 +$2 ptr16 bank=C0  # figure
+C8:19C9 +$2 ptr16 bank=C8  # figure
+C8:19CB +$2 ptr16 bank=C0  # figure
+C8:19CE +$2 ptr16 bank=C8  # figure
+C8:19D3 +$2 ptr16 bank=C8  # figure
+C8:19D8 +$2 ptr16 bank=C8  # figure
+C8:19DD +$2 ptr16 bank=C8  # figure
+C8:19E0 +$2 ptr16 bank=C8  # figure
+C8:19E4 +$2 ptr16 bank=C8  # figure
+C8:19E6 +$2 ptr16 bank=C0  # figure
+C8:19E9 +$2 ptr16 bank=C8  # figure
+C8:19EB +$2 ptr16 bank=C0  # figure
+C8:19EE +$2 ptr16 bank=C8  # figure
+C8:19F1 +$2 ptr16 bank=C8  # figure
+C8:19F4 +$2 ptr16 bank=C8  # figure
+C8:19F7 +$2 ptr16 bank=C8  # figure
+C8:19FA +$2 ptr16 bank=C8  # figure
+C8:19FE +$2 ptr16 bank=C8  # figure
+C8:1A01 +$2 ptr16 bank=C8  # figure
+C8:1A04 +$2 ptr16 bank=C8  # figure
+C8:1A07 +$2 ptr16 bank=C8  # figure
+C8:1A0A +$2 ptr16 bank=C8  # figure
+C8:1A0D +$2 ptr16 bank=C8  # figure
+C8:1A10 +$2 ptr16 bank=C8  # figure
+C8:1A14 +$2 ptr16 bank=C8  # figure
+C8:1A16 +$2 ptr16 bank=C0  # figure
+C8:1A19 +$2 ptr16 bank=C8  # figure
+C8:1A1B +$2 ptr16 bank=C0  # figure
+C8:1A1E +$2 ptr16 bank=C8  # figure
+C8:1A20 +$2 ptr16 bank=C0  # figure
+C8:1A23 +$2 ptr16 bank=C8  # figure
+C8:1A26 +$2 ptr16 bank=C8  # figure
+C8:1A29 +$2 ptr16 bank=C8  # figure
+C8:1A2C +$2 ptr16 bank=C8  # figure
+C8:1A2F +$2 ptr16 bank=C8  # figure
+C8:1A32 +$2 ptr16 bank=C8  # figure
+C8:1A35 +$2 ptr16 bank=C8  # figure
+C8:1A38 +$2 ptr16 bank=C8  # figure
+C8:1A3B +$2 ptr16 bank=C8  # figure
+C8:1A3E +$2 ptr16 bank=C8  # figure
+C8:1A41 +$2 ptr16 bank=C8  # figure
+C8:1A47 +$2 ptr16 bank=C8  # figure
+C8:1A4E +$2 ptr16 bank=C8  # figure
+C8:1A55 +$2 ptr16 bank=C8  # figure
+C8:1A57 +$2 ptr16 bank=C0  # figure
+C8:1A5C +$2 ptr16 bank=C8  # figure
+C8:1A5E +$2 ptr16 bank=C0  # figure
+C8:1A63 +$2 ptr16 bank=C8  # figure
+C8:1A65 +$2 ptr16 bank=C0  # figure
+C8:1A6A +$2 ptr16 bank=C8  # figure
+C8:1A6C +$2 ptr16 bank=C0  # figure
+C8:1A71 +$2 ptr16 bank=C8  # figure
+C8:1A73 +$2 ptr16 bank=C0  # figure
+C8:1A78 +$2 ptr16 bank=C8  # figure
+C8:1A7A +$2 ptr16 bank=C0  # figure
+C8:1A7F +$2 ptr16 bank=C8  # figure
+C8:1A81 +$2 ptr16 bank=C0  # figure
+C8:1A86 +$2 ptr16 bank=C8  # figure
+C8:1A88 +$2 ptr16 bank=C0  # figure
+C8:1A8D +$2 ptr16 bank=C8  # figure
+C8:1A92 +$2 ptr16 bank=C8  # figure
+C8:1A95 +$2 ptr16 bank=C8  # figure
+C8:1A98 +$2 ptr16 bank=C8  # figure
+C8:1A9B +$2 ptr16 bank=C8  # figure
+C8:1A9E +$2 ptr16 bank=C8  # figure
+C8:1AA1 +$2 ptr16 bank=C8  # figure
+C8:1AA4 +$2 ptr16 bank=C8  # figure
+C8:1AAA +$2 ptr16 bank=C8  # figure
+C8:1AAF +$2 ptr16 bank=C8  # figure
+C8:1AB4 +$2 ptr16 bank=C8  # figure
+C8:1AB6 +$2 ptr16 bank=C0  # figure
+C8:1AB9 +$2 ptr16 bank=C8  # figure
+C8:1ABB +$2 ptr16 bank=C0  # figure
+C8:1ABE +$2 ptr16 bank=C8  # figure
+C8:1AC0 +$2 ptr16 bank=C0  # figure
+C8:1AC3 +$2 ptr16 bank=C8  # figure
+C8:1AC5 +$2 ptr16 bank=C0  # figure
+C8:1AC8 +$2 ptr16 bank=C8  # figure
+C8:1ACA +$2 ptr16 bank=C0  # figure
+C8:1ACD +$2 ptr16 bank=C8  # figure
+C8:1AD0 +$2 ptr16 bank=C8  # figure
+C8:1AD6 +$2 ptr16 bank=C8  # figure
+C8:1ADB +$2 ptr16 bank=C8  # figure
+C8:1ADE +$2 ptr16 bank=C8  # figure
+C8:1AE2 +$2 ptr16 bank=C8  # figure
+C8:1AE6 +$2 ptr16 bank=C8  # figure
+C8:1AEA +$2 ptr16 bank=C8  # figure
+C8:1AED +$2 ptr16 bank=C8  # figure
+C8:1AF0 +$2 ptr16 bank=C8  # figure
+C8:1AF2 +$2 ptr16 bank=C0  # figure
+C8:1AF5 +$2 ptr16 bank=C8  # figure
+C8:1AF8 +$2 ptr16 bank=C8  # figure
+C8:1AFB +$2 ptr16 bank=C8  # figure
+C8:1AFE +$2 ptr16 bank=C8  # figure
+C8:1B04 +$2 ptr16 bank=C8  # figure
+C8:1B08 +$2 ptr16 bank=C8  # figure
+C8:1B0B +$2 ptr16 bank=C8  # figure
+C8:1B0E +$2 ptr16 bank=C8  # figure
+C8:1B11 +$2 ptr16 bank=C8  # figure
+C8:1B14 +$2 ptr16 bank=C8  # figure
+C8:1B16 +$2 ptr16 bank=C0  # figure
+C8:1B19 +$2 ptr16 bank=C8  # figure
+C8:1B1C +$2 ptr16 bank=C8  # figure
+C8:1B1F +$2 ptr16 bank=C8  # figure
+C8:1B22 +$2 ptr16 bank=C8  # figure
+C8:1B25 +$2 ptr16 bank=C8  # figure
+C8:1B28 +$2 ptr16 bank=C8  # figure
+C8:1B2B +$2 ptr16 bank=C8  # figure
+C8:1B2E +$2 ptr16 bank=C8  # figure
+C8:1B31 +$2 ptr16 bank=C8  # figure
+C8:1B34 +$2 ptr16 bank=C8  # figure
+C8:1B38 +$2 ptr16 bank=C8  # figure
+C8:1B3D +$2 ptr16 bank=C8  # figure
+C8:1B3F +$2 ptr16 bank=C0  # figure
+C8:1B42 +$2 ptr16 bank=C8  # figure
+C8:1B44 +$2 ptr16 bank=C0  # figure
+C8:1B47 +$2 ptr16 bank=C8  # figure
+C8:1B4A +$2 ptr16 bank=C8  # figure
+C8:1B4E +$2 ptr16 bank=C8  # figure
+C8:1B50 +$2 ptr16 bank=C0  # figure
+C8:1B53 +$2 ptr16 bank=C8  # figure
+C8:1B55 +$2 ptr16 bank=C0  # figure
+C8:1B58 +$2 ptr16 bank=C8  # figure
+C8:1B5C +$2 ptr16 bank=C8  # figure
+C8:1B5F +$2 ptr16 bank=C8  # figure
+C8:1B63 +$2 ptr16 bank=C8  # figure
+C8:1B66 +$2 ptr16 bank=C8  # figure
+C8:1B69 +$2 ptr16 bank=C8  # figure
+C8:1B6C +$2 ptr16 bank=C8  # figure
+C8:1B70 +$2 ptr16 bank=C8  # figure
+C8:1B73 +$2 ptr16 bank=C8  # figure
+C8:1B76 +$2 ptr16 bank=C8  # figure
+C8:1B79 +$2 ptr16 bank=C8  # figure
+C8:1B7F +$2 ptr16 bank=C8  # figure
+C8:1B82 +$2 ptr16 bank=C8  # figure
+C8:1B88 +$2 ptr16 bank=C8  # figure
+C8:1B95 +$2 ptr16 bank=C8  # figure
+C8:1B98 +$2 ptr16 bank=C8  # figure
+C8:1B9B +$2 ptr16 bank=C8  # figure
+C8:1B9F +$2 ptr16 bank=C8  # figure
+C8:1BA1 +$2 ptr16 bank=C0  # figure
+C8:1BA4 +$2 ptr16 bank=C8  # figure
+C8:1BA6 +$2 ptr16 bank=C0  # figure
+C8:1BA9 +$2 ptr16 bank=C8  # figure
+C8:1BAB +$2 ptr16 bank=C0  # figure
+C8:1BAE +$2 ptr16 bank=C8  # figure
+C8:1BB1 +$2 ptr16 bank=C8  # figure
+C8:1BB4 +$2 ptr16 bank=C8  # figure
+C8:1BBA +$2 ptr16 bank=C8  # figure
+C8:1BBF +$2 ptr16 bank=C8  # figure
+C8:1BC4 +$2 ptr16 bank=C8  # figure
+C8:1BC7 +$2 ptr16 bank=C8  # figure
+C8:1BCD +$2 ptr16 bank=C8  # figure
+C8:1BD0 +$2 ptr16 bank=C8  # figure
+C8:1BD3 +$2 ptr16 bank=C8  # figure
+C8:1BD6 +$2 ptr16 bank=C8  # figure
+C8:1BD9 +$2 ptr16 bank=C8  # figure
+C8:1BDD +$2 ptr16 bank=C8  # figure
+C8:1BE0 +$2 ptr16 bank=C8  # figure
+C8:1BE3 +$2 ptr16 bank=C8  # figure
+C8:1BE6 +$2 ptr16 bank=C8  # figure
+C8:1BE9 +$2 ptr16 bank=C8  # figure
+C8:1BEC +$2 ptr16 bank=C8  # figure
+C8:1BEF +$2 ptr16 bank=C8  # figure
+C8:1BF3 +$2 ptr16 bank=C8  # figure
+C8:1BF5 +$2 ptr16 bank=C0  # figure
+C8:1BF8 +$2 ptr16 bank=C8  # figure
+C8:1BFA +$2 ptr16 bank=C0  # figure
+C8:1BFD +$2 ptr16 bank=C8  # figure
+C8:1BFF +$2 ptr16 bank=C0  # figure
+C8:1C02 +$2 ptr16 bank=C8  # figure
+C8:1C05 +$2 ptr16 bank=C8  # figure
+C8:1C08 +$2 ptr16 bank=C8  # figure
+C8:1C0B +$2 ptr16 bank=C8  # figure
+C8:1C0F +$2 ptr16 bank=C8  # figure
+C8:1C11 +$2 ptr16 bank=C0  # figure
+C8:1C14 +$2 ptr16 bank=C8  # figure
+C8:1C16 +$2 ptr16 bank=C0  # figure
+C8:1C19 +$2 ptr16 bank=C8  # figure
+C8:1C1B +$2 ptr16 bank=C0  # figure
+C8:1C1E +$2 ptr16 bank=C8  # figure
+C8:1C23 +$2 ptr16 bank=C8  # figure
+C8:1C26 +$2 ptr16 bank=C8  # figure
+C8:1C2A +$2 ptr16 bank=C8  # figure
+C8:1C2D +$2 ptr16 bank=C8  # figure
+C8:1C30 +$2 ptr16 bank=C8  # figure
+C8:1C34 +$2 ptr16 bank=C8  # figure
+C8:1C36 +$2 ptr16 bank=C0  # figure
+C8:1C43 +$2 ptr16 bank=C8  # figure
+C8:1C46 +$2 ptr16 bank=C8  # figure
+C8:1C49 +$2 ptr16 bank=C8  # figure
+C8:1C4F +$2 ptr16 bank=C8  # figure
+C8:1C52 +$2 ptr16 bank=C8  # figure
+C8:1C55 +$2 ptr16 bank=C8  # figure
+C8:1C58 +$2 ptr16 bank=C8  # figure
+C8:1C5B +$2 ptr16 bank=C8  # figure
+C8:1C5E +$2 ptr16 bank=C8  # figure
+C8:1C62 +$2 ptr16 bank=C8  # figure
+C8:1C65 +$2 ptr16 bank=C8  # figure
+C8:1C68 +$2 ptr16 bank=C8  # figure
+C8:1C6B +$2 ptr16 bank=C8  # figure
+C8:1C6E +$2 ptr16 bank=C8  # figure
+C8:1C71 +$2 ptr16 bank=C8  # figure
+C8:1C77 +$2 ptr16 bank=C8  # figure
+C8:1C7C +$2 ptr16 bank=C8  # figure
+C8:1C81 +$2 ptr16 bank=C8  # figure
+C8:1CCC +$2 ptr16 bank=C8  # figure
+C8:1CD0 +$2 ptr16 bank=C8  # figure
+C8:1CD3 +$2 ptr16 bank=C8  # figure
+C8:1CD6 +$2 ptr16 bank=C8  # figure
+C8:1CD9 +$2 ptr16 bank=C8  # figure
+C8:1CDF +$2 ptr16 bank=C8  # figure
+C8:1CE4 +$2 ptr16 bank=C8  # figure
+C8:1CE9 +$2 ptr16 bank=C8  # figure
+C8:1CEC +$2 ptr16 bank=C8  # figure
+C8:1CEF +$2 ptr16 bank=C8  # figure
+C8:1CF2 +$2 ptr16 bank=C8  # figure
+C8:1CF8 +$2 ptr16 bank=C8  # figure
+C8:1CFD +$2 ptr16 bank=C8  # figure
+C8:1D02 +$2 ptr16 bank=C8  # figure
+C8:1D05 +$2 ptr16 bank=C8  # figure
+C8:1D08 +$2 ptr16 bank=C8  # figure
+C8:1D0B +$2 ptr16 bank=C8  # figure
+C8:1D0E +$2 ptr16 bank=C8  # figure
+C8:1D12 +$2 ptr16 bank=C8  # figure
+C8:1D15 +$2 ptr16 bank=C8  # figure
+C8:1D18 +$2 ptr16 bank=C8  # figure
+C8:1D1B +$2 ptr16 bank=C8  # figure
+C8:1D1E +$2 ptr16 bank=C8  # figure
+C8:1D21 +$2 ptr16 bank=C8  # figure
+C8:1D24 +$2 ptr16 bank=C8  # figure
+C8:1D28 +$2 ptr16 bank=C8  # figure
+C8:1D2B +$2 ptr16 bank=C8  # figure
+C8:1D2E +$2 ptr16 bank=C8  # figure
+C8:1D31 +$2 ptr16 bank=C8  # figure
+C8:1D34 +$2 ptr16 bank=C8  # figure
+C8:1D37 +$2 ptr16 bank=C8  # figure
+C8:1D3A +$2 ptr16 bank=C8  # figure
+C8:1D3D +$2 ptr16 bank=C8  # figure
+C8:1D40 +$2 ptr16 bank=C8  # figure
+C8:1D46 +$2 ptr16 bank=C8  # figure
+C8:1D4B +$2 ptr16 bank=C8  # figure
+C8:1D50 +$2 ptr16 bank=C8  # figure
+C8:1D55 +$2 ptr16 bank=C8  # figure
+C8:1D5A +$2 ptr16 bank=C8  # figure
+C8:1D5C +$2 ptr16 bank=C0  # figure
+C8:1D5F +$2 ptr16 bank=C8  # figure
+C8:1D61 +$2 ptr16 bank=C0  # figure
+C8:1D64 +$2 ptr16 bank=C8  # figure
+C8:1D67 +$2 ptr16 bank=C8  # figure
+C8:1D6A +$2 ptr16 bank=C8  # figure
+C8:1D6D +$2 ptr16 bank=C8  # figure
+C8:1D70 +$2 ptr16 bank=C8  # figure
+C8:1D76 +$2 ptr16 bank=C8  # figure
+C8:1D79 +$2 ptr16 bank=C8  # figure
+C8:1D7C +$2 ptr16 bank=C8  # figure
+C8:1D7F +$2 ptr16 bank=C8  # figure
+C8:1D82 +$2 ptr16 bank=C8  # figure
+C8:1D85 +$2 ptr16 bank=C8  # figure
+C8:1D88 +$2 ptr16 bank=C8  # figure
+C8:1D8B +$2 ptr16 bank=C8  # figure
+C8:1D8E +$2 ptr16 bank=C8  # figure
+C8:1D92 +$2 ptr16 bank=C8  # figure
+C8:1D97 +$2 ptr16 bank=C8  # figure
+C8:1D99 +$2 ptr16 bank=C0  # figure
+C8:1D9C +$2 ptr16 bank=C8  # figure
+C8:1D9E +$2 ptr16 bank=C0  # figure
+C8:1DA1 +$2 ptr16 bank=C8  # figure
+C8:1DA3 +$2 ptr16 bank=C0  # figure
+C8:1DA6 +$2 ptr16 bank=C8  # figure
+C8:1DA9 +$2 ptr16 bank=C8  # figure
+C8:1DAC +$2 ptr16 bank=C8  # figure
+C8:1DAF +$2 ptr16 bank=C8  # figure
+C8:1DB2 +$2 ptr16 bank=C8  # figure
+C8:1DB5 +$2 ptr16 bank=C8  # figure
+C8:1DB8 +$2 ptr16 bank=C8  # figure
+C8:1DBB +$2 ptr16 bank=C8  # figure
+C8:1DBE +$2 ptr16 bank=C8  # figure
+C8:1DC1 +$2 ptr16 bank=C8  # figure
+C8:1DC4 +$2 ptr16 bank=C8  # figure
+C8:1DC7 +$2 ptr16 bank=C8  # figure
+C8:1DCA +$2 ptr16 bank=C8  # figure
+C8:1DCD +$2 ptr16 bank=C8  # figure
+C8:1DD0 +$2 ptr16 bank=C8  # figure
+C8:1DD3 +$2 ptr16 bank=C8  # figure
+C8:1DD7 +$2 ptr16 bank=C8  # figure
+C8:1DD9 +$2 ptr16 bank=C0  # figure
+C8:1DDC +$2 ptr16 bank=C8  # figure
+C8:1DDE +$2 ptr16 bank=C0  # figure
+C8:1DE1 +$2 ptr16 bank=C8  # figure
+C8:1DE3 +$2 ptr16 bank=C0  # figure
+C8:1DE6 +$2 ptr16 bank=C8  # figure
+C8:1DE8 +$2 ptr16 bank=C0  # figure
+C8:1DEB +$2 ptr16 bank=C8  # figure
+C8:1DED +$2 ptr16 bank=C0  # figure
+C8:1DF0 +$2 ptr16 bank=C8  # figure
+C8:1DF2 +$2 ptr16 bank=C0  # figure
+C8:1DF5 +$2 ptr16 bank=C8  # figure
+C8:1DF7 +$2 ptr16 bank=C0  # figure
+C8:1DFA +$2 ptr16 bank=C8  # figure
+C8:1DFC +$2 ptr16 bank=C0  # figure
+C8:1DFF +$2 ptr16 bank=C8  # figure
+C8:1E01 +$2 ptr16 bank=C0  # figure
+C8:1E04 +$2 ptr16 bank=C8  # figure
+C8:1E06 +$2 ptr16 bank=C0  # figure
+C8:1E09 +$2 ptr16 bank=C8  # figure
+C8:1E0B +$2 ptr16 bank=C0  # figure
+C8:1E0E +$2 ptr16 bank=C8  # figure
+C8:1E10 +$2 ptr16 bank=C0  # figure
+C8:1E13 +$2 ptr16 bank=C8  # figure
+C8:1E15 +$2 ptr16 bank=C0  # figure
+C8:1E18 +$2 ptr16 bank=C8  # figure
+C8:1E1A +$2 ptr16 bank=C0  # figure
+C8:1E1D +$2 ptr16 bank=C8  # figure
+C8:1E1F +$2 ptr16 bank=C0  # figure
+C8:1E22 +$2 ptr16 bank=C8  # figure
+C8:1E24 +$2 ptr16 bank=C0  # figure
+C8:1E27 +$2 ptr16 bank=C8  # figure
+C8:1E2A +$2 ptr16 bank=C8  # figure
+C8:1E2E +$2 ptr16 bank=C8  # figure
+C8:1E31 +$2 ptr16 bank=C8  # figure
+C8:1E34 +$2 ptr16 bank=C8  # figure
+C8:1E37 +$2 ptr16 bank=C8  # figure
+C8:1E3B +$2 ptr16 bank=C8  # figure
+C8:1E3D +$2 ptr16 bank=C0  # figure
+C8:1E40 +$2 ptr16 bank=C8  # figure
+C8:1E42 +$2 ptr16 bank=C0  # figure
+C8:1E83 +$2 ptr16 bank=C8  # figure
+C8:1E86 +$2 ptr16 bank=C8  # figure
+C8:1E89 +$2 ptr16 bank=C8  # figure
+C8:1E8D +$2 ptr16 bank=C8  # figure
+C8:1E8F +$2 ptr16 bank=C0  # figure
+C8:1E92 +$2 ptr16 bank=C8  # figure
+C8:1E94 +$2 ptr16 bank=C0  # figure
+C8:1E97 +$2 ptr16 bank=C8  # figure
+C8:1E99 +$2 ptr16 bank=C0  # figure
+C8:1E9C +$2 ptr16 bank=C8  # figure
+C8:1EA0 +$2 ptr16 bank=C8  # figure
+C8:1EA2 +$2 ptr16 bank=C0  # figure
+C8:1EA5 +$2 ptr16 bank=C8  # figure
+C8:1EA9 +$2 ptr16 bank=C8  # figure
+C8:1EAB +$2 ptr16 bank=C0  # figure
+C8:1EAE +$2 ptr16 bank=C8  # figure
+C8:1EB2 +$2 ptr16 bank=C8  # figure
+C8:1EB4 +$2 ptr16 bank=C0  # figure
+C8:1EB7 +$2 ptr16 bank=C8  # figure
+C8:1EBA +$2 ptr16 bank=C8  # figure
+C8:1EBD +$2 ptr16 bank=C8  # figure
+C8:1EC0 +$2 ptr16 bank=C8  # figure
+C8:1EC3 +$2 ptr16 bank=C8  # figure
+C8:1EC6 +$2 ptr16 bank=C8  # figure
+C8:1EC9 +$2 ptr16 bank=C8  # figure
+C8:1ECF +$2 ptr16 bank=C8  # figure
+C8:1ED1 +$2 ptr16 bank=C0  # figure
+C8:1ED4 +$2 ptr16 bank=C8  # figure
+C8:1ED6 +$2 ptr16 bank=C0  # figure
+C8:1ED9 +$2 ptr16 bank=C8  # figure
+C8:1EDB +$2 ptr16 bank=C0  # figure
+C8:1EDE +$2 ptr16 bank=C8  # figure
+C8:1EE0 +$2 ptr16 bank=C0  # figure
+C8:1EE3 +$2 ptr16 bank=C8  # figure
+C8:1EE5 +$2 ptr16 bank=C0  # figure
+C8:1EE8 +$2 ptr16 bank=C8  # figure
+C8:1EEA +$2 ptr16 bank=C0  # figure
+C8:1EED +$2 ptr16 bank=C8  # figure
+C8:1EEF +$2 ptr16 bank=C0  # figure
+C8:1EF9 +$3 ptr24  # figure
+C8:1F01 +$3 ptr24  # figure
+C8:1F09 +$3 ptr24  # figure
+C8:1F14 +$3 ptr24  # figure
+C8:1F1C +$3 ptr24  # figure
+C8:1F24 +$3 ptr24  # figure
+C8:1F2C +$3 ptr24  # figure
+C8:1F34 +$3 ptr24  # figure
+C8:1F3F +$3 ptr24  # figure
+C8:1F47 +$3 ptr24  # figure
+C8:1F4F +$3 ptr24  # figure
+C8:1F57 +$3 ptr24  # figure
+C8:1F5F +$3 ptr24  # figure
+C8:1F67 +$3 ptr24  # figure
+C8:1F72 +$3 ptr24  # figure
+C8:1F7A +$3 ptr24  # figure
+C8:1F82 +$3 ptr24  # figure
+C8:1F8A +$3 ptr24  # figure
+C8:1F92 +$3 ptr24  # figure
+C8:1F9A +$3 ptr24  # figure
+C8:1FA2 +$3 ptr24  # figure
+C8:1FAA +$3 ptr24  # figure
+C8:1FB2 +$3 ptr24  # figure
+C8:1FBD +$3 ptr24  # figure
+C8:1FC5 +$3 ptr24  # figure
+C8:1FCD +$3 ptr24  # figure
+C8:1FD5 +$3 ptr24  # figure
+C8:1FDD +$3 ptr24  # figure
+C8:1FE5 +$3 ptr24  # figure
+C8:1FED +$3 ptr24  # figure
+C8:1FF8 +$3 ptr24  # figure
+C8:2000 +$3 ptr24  # figure
+C8:2008 +$3 ptr24  # figure
+C8:2010 +$3 ptr24  # figure
+C8:2018 +$3 ptr24  # figure
+C8:2023 +$3 ptr24  # figure
+C8:202B +$3 ptr24  # figure
+C8:2033 +$3 ptr24  # figure
+C8:203E +$3 ptr24  # figure
+C8:2046 +$3 ptr24  # figure
+C8:204E +$3 ptr24  # figure
+C8:2056 +$3 ptr24  # figure
+C8:2061 +$3 ptr24  # figure
+C8:2069 +$3 ptr24  # figure
+C8:2071 +$3 ptr24  # figure
+C8:2079 +$3 ptr24  # figure
+C8:2084 +$3 ptr24  # figure
+C8:208C +$3 ptr24  # figure
+C8:2094 +$3 ptr24  # figure
+C8:209C +$3 ptr24  # figure
+C8:20A4 +$3 ptr24  # figure
+C8:20AF +$3 ptr24  # figure
+C8:20B7 +$3 ptr24  # figure
+C8:20C2 +$3 ptr24  # figure
+C8:20CA +$3 ptr24  # figure
+C8:20D2 +$3 ptr24  # figure
+C8:20DA +$3 ptr24  # figure
+C8:20E2 +$3 ptr24  # figure
+C8:20EA +$3 ptr24  # figure
+C8:20F5 +$3 ptr24  # figure
+C8:20FD +$3 ptr24  # figure
+C8:2105 +$3 ptr24  # figure
+C8:210D +$3 ptr24  # figure
+C8:2115 +$3 ptr24  # figure
+C8:2120 +$3 ptr24  # figure
+C8:2128 +$3 ptr24  # figure
+C8:2130 +$3 ptr24  # figure
+C8:2138 +$3 ptr24  # figure
+C8:2143 +$3 ptr24  # figure
+C8:214B +$3 ptr24  # figure
+C8:2153 +$3 ptr24  # figure
+C8:215B +$3 ptr24  # figure
+C8:2163 +$3 ptr24  # figure
+C8:216E +$3 ptr24  # figure
+C8:2176 +$3 ptr24  # figure
+C8:217E +$3 ptr24  # figure
+C8:2186 +$3 ptr24  # figure
+C8:2191 +$3 ptr24  # figure
+C8:2199 +$3 ptr24  # figure
+C8:21A1 +$3 ptr24  # figure
+C8:21A9 +$3 ptr24  # figure
+C8:21B4 +$3 ptr24  # figure
+C8:21BC +$3 ptr24  # figure
+C8:21C4 +$3 ptr24  # figure
+C8:21CC +$3 ptr24  # figure
+C8:21D4 +$3 ptr24  # figure
+C8:21DC +$3 ptr24  # figure
+C8:21E4 +$3 ptr24  # figure
+C8:21EF +$3 ptr24  # figure
+C8:21F7 +$3 ptr24  # figure
+C8:21FF +$3 ptr24  # figure
+C8:2207 +$3 ptr24  # figure
+C8:220F +$3 ptr24  # figure
+C8:2217 +$3 ptr24  # figure
+C8:221F +$3 ptr24  # figure
+C8:222A +$3 ptr24  # figure
+C8:2235 +$3 ptr24  # figure
+C8:223D +$3 ptr24  # figure
+C8:2248 +$3 ptr24  # figure
+C8:2250 +$3 ptr24  # figure
+C8:2258 +$3 ptr24  # figure
+C8:2260 +$3 ptr24  # figure
+C8:226B +$3 ptr24  # figure
+C8:2273 +$3 ptr24  # figure
+C8:227B +$3 ptr24  # figure
+C8:2283 +$3 ptr24  # figure
+C8:228B +$3 ptr24  # figure
+C8:2296 +$3 ptr24  # figure
+C8:229E +$3 ptr24  # figure
+C8:22A6 +$3 ptr24  # figure
+C8:22AE +$3 ptr24  # figure
+C8:22B6 +$3 ptr24  # figure
+C8:22C1 +$3 ptr24  # figure
+C8:22C9 +$3 ptr24  # figure
+C8:22D1 +$3 ptr24  # figure
+C8:22D9 +$3 ptr24  # figure
+C8:22E1 +$3 ptr24  # figure
+C8:22E9 +$3 ptr24  # figure
+C8:22F1 +$3 ptr24  # figure
+C8:22F9 +$3 ptr24  # figure
+C8:2304 +$3 ptr24  # figure
+C8:230C +$3 ptr24  # figure
+C8:2314 +$3 ptr24  # figure
+C8:231C +$3 ptr24  # figure
+C8:2324 +$3 ptr24  # figure
+C8:232C +$3 ptr24  # figure
+C8:2334 +$3 ptr24  # figure
+C8:233C +$3 ptr24  # figure
+C8:2344 +$3 ptr24  # figure
+C8:234C +$3 ptr24  # figure
+C8:2354 +$3 ptr24  # figure
+C8:235C +$3 ptr24  # figure
+C8:2364 +$3 ptr24  # figure
+C8:236F +$3 ptr24  # figure
+C8:2377 +$3 ptr24  # figure
+C8:2382 +$3 ptr24  # figure
+C8:238D +$3 ptr24  # figure
+C8:2395 +$3 ptr24  # figure
+C8:239D +$3 ptr24  # figure
+C8:23A8 +$3 ptr24  # figure
+C8:23B0 +$3 ptr24  # figure
+C8:23B8 +$3 ptr24  # figure
+C8:23C3 +$3 ptr24  # figure
+C8:23CE +$3 ptr24  # figure
+C8:23D6 +$3 ptr24  # figure
+C8:23DE +$3 ptr24  # figure
+C8:23E6 +$3 ptr24  # figure
+C8:23F1 +$3 ptr24  # figure
+C8:23F9 +$3 ptr24  # figure
+C8:2401 +$3 ptr24  # figure
+C8:2409 +$3 ptr24  # figure
+C8:2411 +$3 ptr24  # figure
+C8:2419 +$3 ptr24  # figure
+C8:2421 +$3 ptr24  # figure
+C8:242C +$3 ptr24  # figure
+C8:2434 +$3 ptr24  # figure
+C8:243C +$3 ptr24  # figure
+C8:2444 +$3 ptr24  # figure
+C8:244C +$3 ptr24  # figure
+C8:2457 +$3 ptr24  # figure
+C8:245F +$3 ptr24  # figure
+C8:2467 +$3 ptr24  # figure
+C8:246F +$3 ptr24  # figure
+C8:2477 +$3 ptr24  # figure
+C8:247F +$3 ptr24  # figure
+C8:2487 +$3 ptr24  # figure
+C8:248F +$3 ptr24  # figure
+C8:2497 +$3 ptr24  # figure
+C8:249F +$3 ptr24  # figure
+C8:24A7 +$3 ptr24  # figure
+C8:24B2 +$3 ptr24  # figure
+C8:24BA +$3 ptr24  # figure
+C8:24C2 +$3 ptr24  # figure
+C8:24CA +$3 ptr24  # figure
+C8:24D2 +$3 ptr24  # figure
+C8:24DA +$3 ptr24  # figure
+C8:24E2 +$3 ptr24  # figure
+C8:24EA +$3 ptr24  # figure
+C8:24F2 +$3 ptr24  # figure
+C8:24FA +$3 ptr24  # figure
+C8:2502 +$3 ptr24  # figure
+C8:250D +$3 ptr24  # figure
+C8:2515 +$3 ptr24  # figure
+C8:251D +$3 ptr24  # figure
+C8:2525 +$3 ptr24  # figure
+C8:252D +$3 ptr24  # figure
+C8:2538 +$3 ptr24  # figure
+C8:2540 +$3 ptr24  # figure
+C8:254B +$3 ptr24  # figure
+C8:2553 +$3 ptr24  # figure
+C8:255B +$3 ptr24  # figure
+C8:2563 +$3 ptr24  # figure
+C8:256E +$3 ptr24  # figure
+C8:2576 +$3 ptr24  # figure
+C8:257E +$3 ptr24  # figure
+C8:2586 +$3 ptr24  # figure
+C8:258E +$3 ptr24  # figure
+C8:2596 +$3 ptr24  # figure
+C8:259E +$3 ptr24  # figure
+C8:25A6 +$3 ptr24  # figure
+C8:25B1 +$3 ptr24  # figure
+C8:25B9 +$3 ptr24  # figure
+C8:25C1 +$3 ptr24  # figure
+C8:25C9 +$3 ptr24  # figure
+C8:25D1 +$3 ptr24  # figure
+C8:25D9 +$3 ptr24  # figure
+C8:25E1 +$3 ptr24  # figure
+C8:25E9 +$3 ptr24  # figure
+C8:25F4 +$3 ptr24  # figure
+C8:25FC +$3 ptr24  # figure
+C8:2604 +$3 ptr24  # figure
+C8:260C +$3 ptr24  # figure
+C8:2617 +$3 ptr24  # figure
+C8:261F +$3 ptr24  # figure
+C8:2627 +$3 ptr24  # figure
+C8:262F +$3 ptr24  # figure
+C8:2637 +$3 ptr24  # figure
+C8:2642 +$3 ptr24  # figure
+C8:264A +$3 ptr24  # figure
+C8:2652 +$3 ptr24  # figure
+C8:265A +$3 ptr24  # figure
+C8:2665 +$3 ptr24  # figure
+C8:266D +$3 ptr24  # figure
+C8:2675 +$3 ptr24  # figure
+C8:2680 +$3 ptr24  # figure
+C8:2688 +$3 ptr24  # figure
+C8:2690 +$3 ptr24  # figure
+C8:269B +$3 ptr24  # figure
+C8:26A3 +$3 ptr24  # figure
+C8:26AB +$3 ptr24  # figure
+C8:26B3 +$3 ptr24  # figure
+C8:26BE +$3 ptr24  # figure
+C8:26C6 +$3 ptr24  # figure
+C8:26CE +$3 ptr24  # figure
+C8:26D9 +$3 ptr24  # figure
+C8:26E1 +$3 ptr24  # figure
+C8:26E9 +$3 ptr24  # figure
+C8:26F1 +$3 ptr24  # figure
+C8:26F9 +$3 ptr24  # figure
+C8:2704 +$3 ptr24  # figure
+C8:270C +$3 ptr24  # figure
+C8:2714 +$3 ptr24  # figure
+C8:271C +$3 ptr24  # figure
+C8:2727 +$3 ptr24  # figure
+C8:272F +$3 ptr24  # figure
+C8:2737 +$3 ptr24  # figure
+C8:273F +$3 ptr24  # figure
+C8:2747 +$3 ptr24  # figure
+C8:274F +$3 ptr24  # figure
+C8:275A +$3 ptr24  # figure
+C8:2762 +$3 ptr24  # figure
+C8:276A +$3 ptr24  # figure
+C8:2772 +$3 ptr24  # figure
+C8:277D +$3 ptr24  # figure
+C8:2785 +$3 ptr24  # figure
+C8:278D +$3 ptr24  # figure
+C8:2795 +$3 ptr24  # figure
+C8:27A0 +$3 ptr24  # figure
+C8:27A8 +$3 ptr24  # figure
+C8:27B0 +$3 ptr24  # figure
+C8:27BB +$3 ptr24  # figure
+C8:27C3 +$3 ptr24  # figure
+C8:27CB +$3 ptr24  # figure
+C8:27D6 +$3 ptr24  # figure
+C8:27DE +$3 ptr24  # figure
+C8:27E9 +$3 ptr24  # figure
+C8:27F1 +$3 ptr24  # figure
+C8:27F9 +$3 ptr24  # figure
+C8:2801 +$3 ptr24  # figure
+C8:2809 +$3 ptr24  # figure
+C8:2814 +$3 ptr24  # figure
+C8:281C +$3 ptr24  # figure
+C8:2824 +$3 ptr24  # figure
+C8:282C +$3 ptr24  # figure
+C8:2834 +$3 ptr24  # figure
+C8:283C +$3 ptr24  # figure
+C8:2847 +$3 ptr24  # figure
+C8:284F +$3 ptr24  # figure
+C8:2857 +$3 ptr24  # figure
+C8:285F +$3 ptr24  # figure
+C8:2867 +$3 ptr24  # figure
+C8:2872 +$3 ptr24  # figure
+C8:287A +$3 ptr24  # figure
+C8:2882 +$3 ptr24  # figure
+C8:288A +$3 ptr24  # figure
+C8:2892 +$3 ptr24  # figure
+C8:289A +$3 ptr24  # figure
+C8:28A5 +$3 ptr24  # figure
+C8:28AD +$3 ptr24  # figure
+C8:28B5 +$3 ptr24  # figure
+C8:28BD +$3 ptr24  # figure
+C8:28C5 +$3 ptr24  # figure
+C8:28CD +$3 ptr24  # figure
+C8:28D8 +$3 ptr24  # figure
+C8:28E0 +$3 ptr24  # figure
+C8:28EB +$3 ptr24  # figure
+C8:28F3 +$3 ptr24  # figure
+C8:28FB +$3 ptr24  # figure
+C8:2906 +$3 ptr24  # figure
+C8:290E +$3 ptr24  # figure
+C8:2916 +$3 ptr24  # figure
+C8:291E +$3 ptr24  # figure
+C8:2929 +$3 ptr24  # figure
+C8:2934 +$3 ptr24  # figure
+C8:293F +$3 ptr24  # figure
+C8:294A +$3 ptr24  # figure
+C8:2952 +$3 ptr24  # figure
+C8:295A +$3 ptr24  # figure
+C8:2965 +$3 ptr24  # figure
+C8:296D +$3 ptr24  # figure
+C8:2975 +$3 ptr24  # figure
+C8:297D +$3 ptr24  # figure
+C8:2985 +$3 ptr24  # figure
+C8:298D +$3 ptr24  # figure
+C8:2998 +$3 ptr24  # figure
+C8:29A0 +$3 ptr24  # figure
+C8:29A8 +$3 ptr24  # figure
+C8:29B0 +$3 ptr24  # figure
+C8:29BB +$3 ptr24  # figure
+C8:29C3 +$3 ptr24  # figure
+C8:29CB +$3 ptr24  # figure
+C8:29D3 +$3 ptr24  # figure
+C8:29DB +$3 ptr24  # figure
+C8:29E3 +$3 ptr24  # figure
+C8:29EE +$3 ptr24  # figure
+C8:29F6 +$3 ptr24  # figure
+C8:29FE +$3 ptr24  # figure
+C8:2A09 +$3 ptr24  # figure
+C8:2A11 +$3 ptr24  # figure
+C8:2A19 +$3 ptr24  # figure
+C8:2A21 +$3 ptr24  # figure
+C8:2A29 +$3 ptr24  # figure
+C8:2A34 +$3 ptr24  # figure
+C8:2A3C +$3 ptr24  # figure
+C8:2A44 +$3 ptr24  # figure
+C8:2A4C +$3 ptr24  # figure
+C8:2A54 +$3 ptr24  # figure
+C8:2A5F +$3 ptr24  # figure
+C8:2A6A +$3 ptr24  # figure
+C8:2A72 +$3 ptr24  # figure
+C8:2A7A +$3 ptr24  # figure
+C8:2A82 +$3 ptr24  # figure
+C8:2A8A +$3 ptr24  # figure
+C8:2A95 +$3 ptr24  # figure
+C8:2A9D +$3 ptr24  # figure
+C8:2AA5 +$3 ptr24  # figure
+C8:2AAD +$3 ptr24  # figure
+C8:2AB5 +$3 ptr24  # figure
+C8:2ABD +$3 ptr24  # figure
+C8:2AC5 +$3 ptr24  # figure
+C8:2AD0 +$3 ptr24  # figure
+C8:2AD8 +$3 ptr24  # figure
+C8:2AE0 +$3 ptr24  # figure
+C8:2AE8 +$3 ptr24  # figure
+C8:2AF0 +$3 ptr24  # figure
+C8:2AF8 +$3 ptr24  # figure
+C8:2B03 +$3 ptr24  # figure
+C8:2B0B +$3 ptr24  # figure
+C8:2B13 +$3 ptr24  # figure
+C8:2B1B +$3 ptr24  # figure
+C8:2B23 +$3 ptr24  # figure
+C8:2B2B +$3 ptr24  # figure
+C8:2B36 +$3 ptr24  # figure
+C8:2B3E +$3 ptr24  # figure
+C8:2B46 +$3 ptr24  # figure
+C8:2B4E +$3 ptr24  # figure
+C8:2B56 +$3 ptr24  # figure
+C8:2B61 +$3 ptr24  # figure
+C8:2B69 +$3 ptr24  # figure
+C8:2B71 +$3 ptr24  # figure
+C8:2B79 +$3 ptr24  # figure
+C8:2B81 +$3 ptr24  # figure
+C8:2B8C +$3 ptr24  # figure
+C8:2B94 +$3 ptr24  # figure
+C8:2B9C +$3 ptr24  # figure
+C8:2BA4 +$3 ptr24  # figure
+C8:2BAC +$3 ptr24  # figure
+C8:2BB4 +$3 ptr24  # figure
+C8:2BBF +$3 ptr24  # figure
+C8:2BC7 +$3 ptr24  # figure
+C8:2BCF +$3 ptr24  # figure
+C8:2BD7 +$3 ptr24  # figure
+C8:2BDF +$3 ptr24  # figure
+C8:2BE7 +$3 ptr24  # figure
+C8:2BEF +$3 ptr24  # figure
+C8:2BF7 +$3 ptr24  # figure
+C8:2BFF +$3 ptr24  # figure
+C8:2C0A +$3 ptr24  # figure
+C8:2C12 +$3 ptr24  # figure
+C8:2C1A +$3 ptr24  # figure
+C8:2C22 +$3 ptr24  # figure
+C8:2C2A +$3 ptr24  # figure
+C8:2C32 +$3 ptr24  # figure
+C8:2C3A +$3 ptr24  # figure
+C8:2C42 +$3 ptr24  # figure
+C8:2C4A +$3 ptr24  # figure
+C8:2C55 +$3 ptr24  # figure
+C8:2C5D +$3 ptr24  # figure
+C8:2C65 +$3 ptr24  # figure
+C8:2C6D +$3 ptr24  # figure
+C8:2C75 +$3 ptr24  # figure
+C8:2C80 +$3 ptr24  # figure
+C8:2C88 +$3 ptr24  # figure
+C8:2C90 +$3 ptr24  # figure
+C8:2C98 +$3 ptr24  # figure
+C8:2CA0 +$3 ptr24  # figure
+C8:2CA8 +$3 ptr24  # figure
+C8:2CB0 +$3 ptr24  # figure
+C8:2CBB +$3 ptr24  # figure
+C8:2CC3 +$3 ptr24  # figure
+C8:2CCB +$3 ptr24  # figure
+C8:2CD3 +$3 ptr24  # figure
+C8:2CDB +$3 ptr24  # figure
+C8:2CE3 +$3 ptr24  # figure
+C8:2CEB +$3 ptr24  # figure
+C8:2CF3 +$3 ptr24  # figure
+C8:2CFB +$3 ptr24  # figure
+C8:2D06 +$3 ptr24  # figure
+C8:2D0E +$3 ptr24  # figure
+C8:2D16 +$3 ptr24  # figure
+C8:2D1E +$3 ptr24  # figure
+C8:2D26 +$3 ptr24  # figure
+C8:2D2E +$3 ptr24  # figure
+C8:2D36 +$3 ptr24  # figure
+C8:2D3E +$3 ptr24  # figure
+C8:2D46 +$3 ptr24  # figure
+C8:2D4E +$3 ptr24  # figure
+C8:2D59 +$3 ptr24  # figure
+C8:2D61 +$3 ptr24  # figure
+C8:2D69 +$3 ptr24  # figure
+C8:2D71 +$3 ptr24  # figure
+C8:2D79 +$3 ptr24  # figure
+C8:2D81 +$3 ptr24  # figure
+C8:2D89 +$3 ptr24  # figure
+C8:2D91 +$3 ptr24  # figure
+C8:2D99 +$3 ptr24  # figure
+C8:2DA4 +$3 ptr24  # figure
+C8:2DAC +$3 ptr24  # figure
+C8:2DB4 +$3 ptr24  # figure
+C8:2DBC +$3 ptr24  # figure
+C8:2DC4 +$3 ptr24  # figure
+C8:2DCC +$3 ptr24  # figure
+C8:2DD4 +$3 ptr24  # figure
+C8:2DDC +$3 ptr24  # figure
+C8:2DE7 +$3 ptr24  # figure
+C8:2DEF +$3 ptr24  # figure
+C8:2DF7 +$3 ptr24  # figure
+C8:2DFF +$3 ptr24  # figure
+C8:2E07 +$3 ptr24  # figure
+C8:2E0F +$3 ptr24  # figure
+C8:2E17 +$3 ptr24  # figure
+C8:2E1F +$3 ptr24  # figure
+C8:2E2A +$3 ptr24  # figure
+C8:2E32 +$3 ptr24  # figure
+C8:2E3A +$3 ptr24  # figure
+C8:2E42 +$3 ptr24  # figure
+C8:2E4A +$3 ptr24  # figure
+C8:2E52 +$3 ptr24  # figure
+C8:2E5A +$3 ptr24  # figure
+C8:2E65 +$3 ptr24  # figure
+C8:2E6D +$3 ptr24  # figure
+C8:2E75 +$3 ptr24  # figure
+C8:2E7D +$3 ptr24  # figure
+C8:2E85 +$3 ptr24  # figure
+C8:2E8D +$3 ptr24  # figure
+C8:2E95 +$3 ptr24  # figure
+C8:2E9D +$3 ptr24  # figure
+C8:2EA5 +$3 ptr24  # figure
+C8:2EB0 +$3 ptr24  # figure
+C8:2EBB +$3 ptr24  # figure
+C8:2EC3 +$3 ptr24  # figure
+C8:2ECB +$3 ptr24  # figure
+C8:2ED3 +$3 ptr24  # figure
+C8:2EDB +$3 ptr24  # figure
+C8:2EE3 +$3 ptr24  # figure
+C8:2EEE +$3 ptr24  # figure
+C8:2EF6 +$3 ptr24  # figure
+C8:2EFE +$3 ptr24  # figure
+C8:2F06 +$3 ptr24  # figure
+C8:2F11 +$3 ptr24  # figure
+C8:2F19 +$3 ptr24  # figure
+C8:2F21 +$3 ptr24  # figure
+C8:2F29 +$3 ptr24  # figure
+C8:2F31 +$3 ptr24  # figure
+C8:2F39 +$3 ptr24  # figure
+C8:2F44 +$3 ptr24  # figure
+C8:2F4C +$3 ptr24  # figure
+C8:2F54 +$3 ptr24  # figure
+C8:2F5C +$3 ptr24  # figure
+C8:2F67 +$3 ptr24  # figure
+C8:2F6F +$3 ptr24  # figure
+C8:2F77 +$3 ptr24  # figure
+C8:2F7F +$3 ptr24  # figure
+C8:2F87 +$3 ptr24  # figure
+C8:2F8F +$3 ptr24  # figure
+C8:2F9A +$3 ptr24  # figure
+C8:2FA2 +$3 ptr24  # figure
+C8:2FAA +$3 ptr24  # figure
+C8:2FB2 +$3 ptr24  # figure
+C8:2FBA +$3 ptr24  # figure
+C8:2FC2 +$3 ptr24  # figure
+C8:2FCA +$3 ptr24  # figure
+C8:2FD5 +$3 ptr24  # figure
+C8:2FDD +$3 ptr24  # figure
+C8:2FE5 +$3 ptr24  # figure
+C8:2FED +$3 ptr24  # figure
+C8:2FF5 +$3 ptr24  # figure
+C8:2FFD +$3 ptr24  # figure
+C8:3005 +$3 ptr24  # figure
+C8:3010 +$3 ptr24  # figure
+C8:3018 +$3 ptr24  # figure
+C8:3020 +$3 ptr24  # figure
+C8:3028 +$3 ptr24  # figure
+C8:3030 +$3 ptr24  # figure
+C8:303B +$3 ptr24  # figure
+C8:3043 +$3 ptr24  # figure
+C8:304B +$3 ptr24  # figure
+C8:3053 +$3 ptr24  # figure
+C8:305B +$3 ptr24  # figure
+C8:3066 +$3 ptr24  # figure
+C8:306E +$3 ptr24  # figure
+C8:3076 +$3 ptr24  # figure
+C8:307E +$3 ptr24  # figure
+C8:3086 +$3 ptr24  # figure
+C8:3091 +$3 ptr24  # figure
+C8:3099 +$3 ptr24  # figure
+C8:30A1 +$3 ptr24  # figure
+C8:30A9 +$3 ptr24  # figure
+C8:30B1 +$3 ptr24  # figure
+C8:30BC +$3 ptr24  # figure
+C8:30C4 +$3 ptr24  # figure
+C8:30CC +$3 ptr24  # figure
+C8:30D4 +$3 ptr24  # figure
+C8:30DC +$3 ptr24  # figure
+C8:30E7 +$3 ptr24  # figure
+C8:30EF +$3 ptr24  # figure
+C8:30F7 +$3 ptr24  # figure
+C8:30FF +$3 ptr24  # figure
+C8:310A +$3 ptr24  # figure
+C8:3112 +$3 ptr24  # figure
+C8:311A +$3 ptr24  # figure
+C8:3122 +$3 ptr24  # figure
+C8:312D +$3 ptr24  # figure
+C8:3135 +$3 ptr24  # figure
+C8:313D +$3 ptr24  # figure
+C8:3145 +$3 ptr24  # figure
+C8:3150 +$3 ptr24  # figure
+C8:3158 +$3 ptr24  # figure
+C8:3160 +$3 ptr24  # figure
+C8:3168 +$3 ptr24  # figure
+C8:3170 +$3 ptr24  # figure
+C8:3178 +$3 ptr24  # figure
+C8:3183 +$3 ptr24  # figure
+C8:318B +$3 ptr24  # figure
+C8:3193 +$3 ptr24  # figure
+C8:319B +$3 ptr24  # figure
+C8:31A6 +$3 ptr24  # figure
+C8:31AE +$3 ptr24  # figure
+C8:31B6 +$3 ptr24  # figure
+C8:31BE +$3 ptr24  # figure
+C8:31C6 +$3 ptr24  # figure
+C8:31CE +$3 ptr24  # figure
+C8:31D6 +$3 ptr24  # figure
+C8:31E1 +$3 ptr24  # figure
+C8:31E9 +$3 ptr24  # figure
+C8:31F1 +$3 ptr24  # figure
+C8:31F9 +$3 ptr24  # figure
+C8:3201 +$3 ptr24  # figure
+C8:3209 +$3 ptr24  # figure
+C8:3214 +$3 ptr24  # figure
+C8:321C +$3 ptr24  # figure
+C8:3224 +$3 ptr24  # figure
+C8:322C +$3 ptr24  # figure
+C8:3234 +$3 ptr24  # figure
+C8:323C +$3 ptr24  # figure
+C8:3244 +$3 ptr24  # figure
+C8:324C +$3 ptr24  # figure
+C8:3257 +$3 ptr24  # figure
+C8:325F +$3 ptr24  # figure
+C8:3267 +$3 ptr24  # figure
+C8:3272 +$3 ptr24  # figure
+C8:327A +$3 ptr24  # figure
+C8:3282 +$3 ptr24  # figure
+C8:328A +$3 ptr24  # figure
+C8:3295 +$3 ptr24  # figure
+C8:329D +$3 ptr24  # figure
+C8:32A5 +$3 ptr24  # figure
+C8:32AD +$3 ptr24  # figure
+C8:32B5 +$3 ptr24  # figure
+C8:32BD +$3 ptr24  # figure
+C8:32C5 +$3 ptr24  # figure
+C8:32D0 +$3 ptr24  # figure
+C8:32D8 +$3 ptr24  # figure
+C8:32E0 +$3 ptr24  # figure
+C8:32E8 +$3 ptr24  # figure
+C8:32F0 +$3 ptr24  # figure
+C8:32FB +$3 ptr24  # figure
+C8:3303 +$3 ptr24  # figure
+C8:330B +$3 ptr24  # figure
+C8:3313 +$3 ptr24  # figure
+C8:331B +$3 ptr24  # figure
+C8:3326 +$3 ptr24  # figure
+C8:332E +$3 ptr24  # figure
+C8:3336 +$3 ptr24  # figure
+C8:333E +$3 ptr24  # figure
+C8:3349 +$3 ptr24  # figure
+C8:3351 +$3 ptr24  # figure
+C8:3359 +$3 ptr24  # figure
+C8:3364 +$3 ptr24  # figure
+C8:336C +$3 ptr24  # figure
+C8:3374 +$3 ptr24  # figure
+C8:337C +$3 ptr24  # figure
+C8:3384 +$3 ptr24  # figure
+C8:338C +$3 ptr24  # figure
+C8:3394 +$3 ptr24  # figure
+C8:339C +$3 ptr24  # figure
+C8:33A4 +$3 ptr24  # figure
+C8:33AF +$3 ptr24  # figure
+C8:33B7 +$3 ptr24  # figure
+C8:33BF +$3 ptr24  # figure
+C8:33C7 +$3 ptr24  # figure
+C8:33CF +$3 ptr24  # figure
+C8:33D7 +$3 ptr24  # figure
+C8:33DF +$3 ptr24  # figure
+C8:33E7 +$3 ptr24  # figure
+C8:33EF +$3 ptr24  # figure
+C8:33FA +$3 ptr24  # figure
+C8:3402 +$3 ptr24  # figure
+C8:340A +$3 ptr24  # figure
+C8:3412 +$3 ptr24  # figure
+C8:341A +$3 ptr24  # figure
+C8:3422 +$3 ptr24  # figure
+C8:342A +$3 ptr24  # figure
+C8:3432 +$3 ptr24  # figure
+C8:343A +$3 ptr24  # figure
+C8:3442 +$3 ptr24  # figure
+C8:344D +$3 ptr24  # figure
+C8:3455 +$3 ptr24  # figure
+C8:345D +$3 ptr24  # figure
+C8:3465 +$3 ptr24  # figure
+C8:346D +$3 ptr24  # figure
+C8:3475 +$3 ptr24  # figure
+C8:347D +$3 ptr24  # figure
+C8:3485 +$3 ptr24  # figure
+C8:3490 +$3 ptr24  # figure
+C8:3498 +$3 ptr24  # figure
+C8:34A0 +$3 ptr24  # figure
+C8:34A8 +$3 ptr24  # figure
+C8:34B0 +$3 ptr24  # figure
+C8:34B8 +$3 ptr24  # figure
+C8:34C0 +$3 ptr24  # figure
+C8:34C8 +$3 ptr24  # figure
+C8:34D0 +$3 ptr24  # figure
+C8:34DB +$3 ptr24  # figure
+C8:34E3 +$3 ptr24  # figure
+C8:34EB +$3 ptr24  # figure
+C8:34F3 +$3 ptr24  # figure
+C8:34FB +$3 ptr24  # figure
+C8:3503 +$3 ptr24  # figure
+C8:350B +$3 ptr24  # figure
+C8:3513 +$3 ptr24  # figure
+C8:351B +$3 ptr24  # figure
+C8:3526 +$3 ptr24  # figure
+C8:352E +$3 ptr24  # figure
+C8:3536 +$3 ptr24  # figure
+C8:353E +$3 ptr24  # figure
+C8:3546 +$3 ptr24  # figure
+C8:354E +$3 ptr24  # figure
+C8:3556 +$3 ptr24  # figure
+C8:355E +$3 ptr24  # figure
+C8:3566 +$3 ptr24  # figure
+C8:3571 +$3 ptr24  # figure
+C8:3579 +$3 ptr24  # figure
+C8:3581 +$3 ptr24  # figure
+C8:3589 +$3 ptr24  # figure
+C8:3591 +$3 ptr24  # figure
+C8:3599 +$3 ptr24  # figure
+C8:35A1 +$3 ptr24  # figure
+C8:35AC +$3 ptr24  # figure
+C8:35B4 +$3 ptr24  # figure
+C8:35BC +$3 ptr24  # figure
+C8:35C7 +$3 ptr24  # figure
+C8:35CF +$3 ptr24  # figure
+C8:35D7 +$3 ptr24  # figure
+C8:35DF +$3 ptr24  # figure
+C8:35E7 +$3 ptr24  # figure
+C8:35EF +$3 ptr24  # figure
+C8:35F7 +$3 ptr24  # figure
+C8:35FF +$3 ptr24  # figure
+C8:3607 +$3 ptr24  # figure
+C8:360F +$3 ptr24  # figure
+C8:3617 +$3 ptr24  # figure
+C8:3622 +$3 ptr24  # figure
+C8:362A +$3 ptr24  # figure
+C8:3632 +$3 ptr24  # figure
+C8:363A +$3 ptr24  # figure
+C8:3642 +$3 ptr24  # figure
+C8:364A +$3 ptr24  # figure
+C8:3652 +$3 ptr24  # figure
+C8:365A +$3 ptr24  # figure
+C8:3662 +$3 ptr24  # figure
+C8:366A +$3 ptr24  # figure
+C8:3672 +$3 ptr24  # figure
+C8:367D +$3 ptr24  # figure
+C8:3685 +$3 ptr24  # figure
+C8:368D +$3 ptr24  # figure
+C8:3695 +$3 ptr24  # figure
+C8:369D +$3 ptr24  # figure
+C8:36A5 +$3 ptr24  # figure
+C8:36AD +$3 ptr24  # figure
+C8:36B5 +$3 ptr24  # figure
+C8:36BD +$3 ptr24  # figure
+C8:36C8 +$3 ptr24  # figure
+C8:36D0 +$3 ptr24  # figure
+C8:36D8 +$3 ptr24  # figure
+C8:36E3 +$3 ptr24  # figure
+C8:36EB +$3 ptr24  # figure
+C8:36F3 +$3 ptr24  # figure
+C8:36FB +$3 ptr24  # figure
+C8:3706 +$3 ptr24  # figure
+C8:370E +$3 ptr24  # figure
+C8:3716 +$3 ptr24  # figure
+C8:371E +$3 ptr24  # figure
+C8:3726 +$3 ptr24  # figure
+C8:372E +$3 ptr24  # figure
+C8:3736 +$3 ptr24  # figure
+C8:3741 +$3 ptr24  # figure
+C8:3749 +$3 ptr24  # figure
+C8:3751 +$3 ptr24  # figure
+C8:3759 +$3 ptr24  # figure
+C8:3764 +$3 ptr24  # figure
+C8:376C +$3 ptr24  # figure
+C8:3774 +$3 ptr24  # figure
+C8:377C +$3 ptr24  # figure
+C8:3787 +$3 ptr24  # figure
+C8:378F +$3 ptr24  # figure
+C8:3797 +$3 ptr24  # figure
+C8:379F +$3 ptr24  # figure
+C8:37AA +$3 ptr24  # figure
+C8:37B2 +$3 ptr24  # figure
+C8:37BA +$3 ptr24  # figure
+C8:37C2 +$3 ptr24  # figure
+C8:37CD +$3 ptr24  # figure
+C8:37D8 +$3 ptr24  # figure
+C8:37E3 +$3 ptr24  # figure
+C8:37EE +$3 ptr24  # figure
+C8:37F9 +$3 ptr24  # figure
+C8:3801 +$3 ptr24  # figure
+C8:3809 +$3 ptr24  # figure
+C8:3811 +$3 ptr24  # figure
+C8:3819 +$3 ptr24  # figure
+C8:3821 +$3 ptr24  # figure
+C8:3829 +$3 ptr24  # figure
+C8:3831 +$3 ptr24  # figure
+C8:3839 +$3 ptr24  # figure
+C8:3841 +$3 ptr24  # figure
+C8:3849 +$3 ptr24  # figure
+C8:3851 +$3 ptr24  # figure
+C8:385C +$3 ptr24  # figure
+C8:3864 +$3 ptr24  # figure
+C8:386C +$3 ptr24  # figure
+C8:3874 +$3 ptr24  # figure
+C8:387C +$3 ptr24  # figure
+C8:3884 +$3 ptr24  # figure
+C8:388C +$3 ptr24  # figure
+C8:3894 +$3 ptr24  # figure
+C8:389C +$3 ptr24  # figure
+C8:38A7 +$3 ptr24  # figure
+C8:38AF +$3 ptr24  # figure
+C8:38B7 +$3 ptr24  # figure
+C8:38BF +$3 ptr24  # figure
+C8:38C7 +$3 ptr24  # figure
+C8:38CF +$3 ptr24  # figure
+C8:38D7 +$3 ptr24  # figure
+C8:38DF +$3 ptr24  # figure
+C8:38E7 +$3 ptr24  # figure
+C8:38F2 +$3 ptr24  # figure
+C8:38FA +$3 ptr24  # figure
+C8:3902 +$3 ptr24  # figure
+C8:390A +$3 ptr24  # figure
+C8:3912 +$3 ptr24  # figure
+C8:391A +$3 ptr24  # figure
+C8:3922 +$3 ptr24  # figure
+C8:392A +$3 ptr24  # figure
+C8:3932 +$3 ptr24  # figure
+C8:393A +$3 ptr24  # figure
+C8:3945 +$3 ptr24  # figure
+C8:394D +$3 ptr24  # figure
+C8:3955 +$3 ptr24  # figure
+C8:395D +$3 ptr24  # figure
+C8:3965 +$3 ptr24  # figure
+C8:396D +$3 ptr24  # figure
+C8:3975 +$3 ptr24  # figure
+C8:397D +$3 ptr24  # figure
+C8:3985 +$3 ptr24  # figure
+C8:398D +$3 ptr24  # figure
+C8:3998 +$3 ptr24  # figure
+C8:39A0 +$3 ptr24  # figure
+C8:39A8 +$3 ptr24  # figure
+C8:39B0 +$3 ptr24  # figure
+C8:39B8 +$3 ptr24  # figure
+C8:39C0 +$3 ptr24  # figure
+C8:39C8 +$3 ptr24  # figure
+C8:39D0 +$3 ptr24  # figure
+C8:39D8 +$3 ptr24  # figure
+C8:39E0 +$3 ptr24  # figure
+C8:39E8 +$3 ptr24  # figure
+C8:39F3 +$3 ptr24  # figure
+C8:39FB +$3 ptr24  # figure
+C8:3A03 +$3 ptr24  # figure
+C8:3A0B +$3 ptr24  # figure
+C8:3A16 +$3 ptr24  # figure
+C8:3A1E +$3 ptr24  # figure
+C8:3A26 +$3 ptr24  # figure
+C8:3A2E +$3 ptr24  # figure
+C8:3A36 +$3 ptr24  # figure
+C8:3AC7 +$3 ptr24  # figure
+C8:3AD2 +$3 ptr24  # figure
+C8:3ADD +$3 ptr24  # figure
+C8:3AE8 +$3 ptr24  # figure
+C8:3AF0 +$3 ptr24  # figure
+C8:3AF8 +$3 ptr24  # figure
+C8:3B00 +$3 ptr24  # figure
+C8:3B0B +$3 ptr24  # figure
+C8:3B13 +$3 ptr24  # figure
+C8:3B1B +$3 ptr24  # figure
+C8:3B23 +$3 ptr24  # figure
+C8:3B2E +$3 ptr24  # figure
+C8:3B36 +$3 ptr24  # figure
+C8:3B3E +$3 ptr24  # figure
+C8:3B46 +$3 ptr24  # figure
+C8:3B51 +$3 ptr24  # figure
+C8:3B5C +$3 ptr24  # figure
+C8:3B67 +$3 ptr24  # figure
+C8:3B72 +$3 ptr24  # figure
+C8:3B7D +$3 ptr24  # figure
+C8:3B88 +$3 ptr24  # figure
+C8:3B93 +$3 ptr24  # figure
+C8:3B9E +$3 ptr24  # figure
+C8:3BA9 +$3 ptr24  # figure
+C8:3BB4 +$3 ptr24  # figure
+C8:3BBF +$3 ptr24  # figure
+C8:3BCA +$3 ptr24  # figure
+C8:3BD5 +$3 ptr24  # figure
+C8:3BDD +$3 ptr24  # figure
+C8:3BE5 +$3 ptr24  # figure
+C8:3BED +$3 ptr24  # figure
+C8:3BF8 +$3 ptr24  # figure
+C8:3C00 +$3 ptr24  # figure
+C8:3C08 +$3 ptr24  # figure
+C8:3C10 +$3 ptr24  # figure
+C8:3C1B +$3 ptr24  # figure
+C8:3C23 +$3 ptr24  # figure
+C8:3C2B +$3 ptr24  # figure
+C8:3C33 +$3 ptr24  # figure
+C8:3C3E +$3 ptr24  # figure
+C8:3C46 +$3 ptr24  # figure
+C8:3C4E +$3 ptr24  # figure
+C8:3C56 +$3 ptr24  # figure
+C8:3C61 +$3 ptr24  # figure
+C8:3C69 +$3 ptr24  # figure
+C8:3C71 +$3 ptr24  # figure
+C8:3C79 +$3 ptr24  # figure
+C8:3C84 +$3 ptr24  # figure
+C8:3C8C +$3 ptr24  # figure
+C8:3C94 +$3 ptr24  # figure
+C8:3C9C +$3 ptr24  # figure
+C8:3CA7 +$3 ptr24  # figure
+C8:3CAF +$3 ptr24  # figure
+C8:3CB7 +$3 ptr24  # figure
+C8:3CBF +$3 ptr24  # figure
+C8:3CCA +$3 ptr24  # figure
+C8:3CD2 +$3 ptr24  # figure
+C8:3CDA +$3 ptr24  # figure
+C8:3CE2 +$3 ptr24  # figure
+C8:3CED +$3 ptr24  # figure
+C8:3CF5 +$3 ptr24  # figure
+C8:3CFD +$3 ptr24  # figure
+C8:3D05 +$3 ptr24  # figure
+C8:3D10 +$3 ptr24  # figure
+C8:3D18 +$3 ptr24  # figure
+C8:3D20 +$3 ptr24  # figure
+C8:3D28 +$3 ptr24  # figure
+C8:3D30 +$3 ptr24  # figure
+C8:3D3B +$3 ptr24  # figure
+C8:3D43 +$3 ptr24  # figure
+C8:3D4B +$3 ptr24  # figure
+C8:3D53 +$3 ptr24  # figure
+C8:3D5B +$3 ptr24  # figure
+C8:3D63 +$3 ptr24  # figure
+C8:3D6B +$3 ptr24  # figure
+C8:3D73 +$3 ptr24  # figure
+C8:3D7E +$3 ptr24  # figure
+C8:3D86 +$3 ptr24  # figure
+C8:3D8E +$3 ptr24  # figure
+C8:3D96 +$3 ptr24  # figure
+C8:3D9E +$3 ptr24  # figure
+C8:3DA6 +$3 ptr24  # figure
+C8:3DAE +$3 ptr24  # figure
+C8:3DB9 +$3 ptr24  # figure
+C8:3DC1 +$3 ptr24  # figure
+C8:3DC9 +$3 ptr24  # figure
+C8:3DD1 +$3 ptr24  # figure
+C8:3DD9 +$3 ptr24  # figure
+C8:3DE4 +$3 ptr24  # figure
+C8:3DEC +$3 ptr24  # figure
+C8:3DF4 +$3 ptr24  # figure
+C8:3DFC +$3 ptr24  # figure
+C8:3E07 +$3 ptr24  # figure
+C8:3E0F +$3 ptr24  # figure
+C8:3E17 +$3 ptr24  # figure
+C8:3E1F +$3 ptr24  # figure
+C8:3E2A +$3 ptr24  # figure
+C8:3E32 +$3 ptr24  # figure
+C8:3E3A +$3 ptr24  # figure
+C8:3E42 +$3 ptr24  # figure
+C8:3E4D +$3 ptr24  # figure
+C8:3E55 +$3 ptr24  # figure
+C8:3E5D +$3 ptr24  # figure
+C8:3E65 +$3 ptr24  # figure
+C8:3E70 +$3 ptr24  # figure
+C8:3E78 +$3 ptr24  # figure
+C8:3E80 +$3 ptr24  # figure
+C8:3E88 +$3 ptr24  # figure
+C8:3E90 +$3 ptr24  # figure
+C8:3E98 +$3 ptr24  # figure
+C8:3EA0 +$3 ptr24  # figure
+C8:3EA8 +$3 ptr24  # figure
+C8:3EB0 +$3 ptr24  # figure
+C8:3EB8 +$3 ptr24  # figure
+C8:3EC3 +$3 ptr24  # figure
+C8:3ECB +$3 ptr24  # figure
+C8:3ED3 +$3 ptr24  # figure
+C8:3EDB +$3 ptr24  # figure
+C8:3EE3 +$3 ptr24  # figure
+C8:3EEB +$3 ptr24  # figure
+C8:3EF3 +$3 ptr24  # figure
+C8:3EFB +$3 ptr24  # figure
+C8:3F03 +$3 ptr24  # figure
+C8:3F0E +$3 ptr24  # figure
+C8:3F16 +$3 ptr24  # figure
+C8:3F1E +$3 ptr24  # figure
+C8:3F26 +$3 ptr24  # figure
+C8:3F2E +$3 ptr24  # figure
+C8:3F36 +$3 ptr24  # figure
+C8:3F3E +$3 ptr24  # figure
+C8:3F46 +$3 ptr24  # figure
+C8:3F4E +$3 ptr24  # figure
+C8:3F56 +$3 ptr24  # figure
+C8:3F61 +$3 ptr24  # figure
+C8:3F69 +$3 ptr24  # figure
+C8:3F71 +$3 ptr24  # figure
+C8:3F7C +$3 ptr24  # figure
+C8:3F84 +$3 ptr24  # figure
+C8:3F8F +$3 ptr24  # figure
+C8:3F9A +$3 ptr24  # figure
+C8:3FA2 +$3 ptr24  # figure
+C8:3FAD +$3 ptr24  # figure
+C8:3FB5 +$3 ptr24  # figure
+C8:3FC0 +$3 ptr24  # figure
+C8:3FCB +$3 ptr24  # figure
+C8:3FD6 +$3 ptr24  # figure
+C8:3FDE +$3 ptr24  # figure
+C8:3FE9 +$3 ptr24  # figure
+C8:3FF1 +$3 ptr24  # figure
+C8:3FFC +$3 ptr24  # figure
+C8:4007 +$3 ptr24  # figure
+C8:400F +$3 ptr24  # figure
+C8:4017 +$3 ptr24  # figure
+C8:4022 +$3 ptr24  # figure
+C8:402A +$3 ptr24  # figure
+C8:4032 +$3 ptr24  # figure
+C8:403A +$3 ptr24  # figure
+C8:4045 +$3 ptr24  # figure
+C8:404D +$3 ptr24  # figure
+C8:4055 +$3 ptr24  # figure
+C8:405D +$3 ptr24  # figure
+C8:4068 +$3 ptr24  # figure
+C8:4073 +$3 ptr24  # figure
+C8:407E +$3 ptr24  # figure
+C8:4086 +$3 ptr24  # figure
+C8:4091 +$3 ptr24  # figure
+C8:4099 +$3 ptr24  # figure
+C8:40A4 +$3 ptr24  # figure
+C8:40AF +$3 ptr24  # figure
+C8:40B7 +$3 ptr24  # figure
+C8:40C2 +$3 ptr24  # figure
+C8:40CD +$3 ptr24  # figure
+C8:40D8 +$3 ptr24  # figure
+C8:40E3 +$3 ptr24  # figure
+C8:40EE +$3 ptr24  # figure
+C8:40F9 +$3 ptr24  # figure
+C8:4104 +$3 ptr24  # figure
+C8:410F +$3 ptr24  # figure
+C8:411A +$3 ptr24  # figure
+C8:4125 +$3 ptr24  # figure
+C8:4130 +$3 ptr24  # figure
+C8:413B +$3 ptr24  # figure
+C8:4146 +$3 ptr24  # figure
+C8:4151 +$3 ptr24  # figure
+C8:415C +$3 ptr24  # figure
+C8:4167 +$3 ptr24  # figure
+C8:4172 +$3 ptr24  # figure
+C8:417D +$3 ptr24  # figure
+C8:4185 +$3 ptr24  # figure
+C8:418D +$3 ptr24  # figure
+C8:4195 +$3 ptr24  # figure
+C8:419D +$3 ptr24  # figure
+C8:41A8 +$3 ptr24  # figure
+C8:41B0 +$3 ptr24  # figure
+C8:41B8 +$3 ptr24  # figure
+C8:41C0 +$3 ptr24  # figure
+C8:41C8 +$3 ptr24  # figure
+C8:41D3 +$3 ptr24  # figure
+C8:41DB +$3 ptr24  # figure
+C8:41E3 +$3 ptr24  # figure
+C8:41EB +$3 ptr24  # figure
+C8:41F3 +$3 ptr24  # figure
+C8:41FB +$3 ptr24  # figure
+C8:4206 +$3 ptr24  # figure
+C8:420E +$3 ptr24  # figure
+C8:4216 +$3 ptr24  # figure
+C8:421E +$3 ptr24  # figure
+C8:4226 +$3 ptr24  # figure
+C8:4231 +$3 ptr24  # figure
+C8:4239 +$3 ptr24  # figure
+C8:4241 +$3 ptr24  # figure
+C8:4249 +$3 ptr24  # figure
+C8:4254 +$3 ptr24  # figure
+C8:425C +$3 ptr24  # figure
+C8:4264 +$3 ptr24  # figure
+C8:426F +$3 ptr24  # figure
+C8:4277 +$3 ptr24  # figure
+C8:427F +$3 ptr24  # figure
+C8:428A +$3 ptr24  # figure
+C8:4292 +$3 ptr24  # figure
+C8:429A +$3 ptr24  # figure
+C8:42A2 +$3 ptr24  # figure
+C8:42AA +$3 ptr24  # figure
+C8:42B5 +$3 ptr24  # figure
+C8:42BD +$3 ptr24  # figure
+C8:42C5 +$3 ptr24  # figure
+C8:42CD +$3 ptr24  # figure
+C8:42D5 +$3 ptr24  # figure
+C8:42DD +$3 ptr24  # figure
+C8:42E8 +$3 ptr24  # figure
+C8:42F0 +$3 ptr24  # figure
+C8:42F8 +$3 ptr24  # figure
+C8:4300 +$3 ptr24  # figure
+C8:4323 +$3 ptr24  # figure
+C8:432B +$3 ptr24  # figure
+C8:4333 +$3 ptr24  # figure
+C8:433E +$3 ptr24  # figure
+C8:4346 +$3 ptr24  # figure
+C8:434E +$3 ptr24  # figure
+C8:4356 +$3 ptr24  # figure
+C8:435E +$3 ptr24  # figure
+C8:4366 +$3 ptr24  # figure
+C8:4371 +$3 ptr24  # figure
+C8:4379 +$3 ptr24  # figure
+C8:4381 +$3 ptr24  # figure
+C8:4389 +$3 ptr24  # figure
+C8:4394 +$3 ptr24  # figure
+C8:439C +$3 ptr24  # figure
+C8:43A4 +$3 ptr24  # figure
+C8:43AC +$3 ptr24  # figure
+C8:43B4 +$3 ptr24  # figure
+C8:43BC +$3 ptr24  # figure
+C8:43C7 +$3 ptr24  # figure
+C8:43D2 +$3 ptr24  # figure
+C8:43DD +$3 ptr24  # figure
+C8:43E5 +$3 ptr24  # figure
+C8:43ED +$3 ptr24  # figure
+C8:43F5 +$3 ptr24  # figure
+C8:4400 +$3 ptr24  # figure
+C8:4408 +$3 ptr24  # figure
+C8:4410 +$3 ptr24  # figure
+C8:4418 +$3 ptr24  # figure
+C8:4423 +$3 ptr24  # figure
+C8:442B +$3 ptr24  # figure
+C8:4433 +$3 ptr24  # figure
+C8:443B +$3 ptr24  # figure
+C8:4446 +$3 ptr24  # figure
+C8:444E +$3 ptr24  # figure
+C8:4456 +$3 ptr24  # figure
+C8:4461 +$3 ptr24  # figure
+C8:446C +$3 ptr24  # figure
+C8:4474 +$3 ptr24  # figure
+C8:447C +$3 ptr24  # figure
+C8:4487 +$3 ptr24  # figure
+C8:448F +$3 ptr24  # figure
+C8:4497 +$3 ptr24  # figure
+C8:44A2 +$3 ptr24  # figure
+C8:44AA +$3 ptr24  # figure
+C8:44B5 +$3 ptr24  # figure
+C8:44BD +$3 ptr24  # figure
+C8:44C8 +$3 ptr24  # figure
+C8:44D0 +$3 ptr24  # figure
+C8:44D8 +$3 ptr24  # figure
+C8:44E0 +$3 ptr24  # figure
+C8:44EB +$3 ptr24  # figure
+C8:44F3 +$3 ptr24  # figure
+C8:44FB +$3 ptr24  # figure
+C8:4503 +$3 ptr24  # figure
+C8:450E +$3 ptr24  # figure
+C8:4516 +$3 ptr24  # figure
+C8:451E +$3 ptr24  # figure
+C8:4526 +$3 ptr24  # figure
+C8:4531 +$3 ptr24  # figure
+C8:4539 +$3 ptr24  # figure
+C8:4541 +$3 ptr24  # figure
+C8:4549 +$3 ptr24  # figure
+C8:4554 +$3 ptr24  # figure
+C8:455C +$3 ptr24  # figure
+C8:4564 +$3 ptr24  # figure
+C8:456C +$3 ptr24  # figure
+C8:4577 +$3 ptr24  # figure
+C8:4582 +$3 ptr24  # figure
+C8:458D +$3 ptr24  # figure
+C8:4595 +$3 ptr24  # figure
+C8:459D +$3 ptr24  # figure
+C8:45A5 +$3 ptr24  # figure
+C8:45B0 +$3 ptr24  # figure
+C8:45B8 +$3 ptr24  # figure
+C8:45C0 +$3 ptr24  # figure
+C8:45C8 +$3 ptr24  # figure
+C8:45D3 +$3 ptr24  # figure
+C8:45DB +$3 ptr24  # figure
+C8:45E3 +$3 ptr24  # figure
+C8:45EB +$3 ptr24  # figure
+C8:45F6 +$3 ptr24  # figure
+C8:45FE +$3 ptr24  # figure
+C8:4606 +$3 ptr24  # figure
+C8:460E +$3 ptr24  # figure
+C8:4616 +$3 ptr24  # figure
+C8:4621 +$3 ptr24  # figure
+C8:462C +$3 ptr24  # figure
+C8:4637 +$3 ptr24  # figure
+C8:4642 +$3 ptr24  # figure
+C8:464D +$3 ptr24  # figure
+C8:4658 +$3 ptr24  # figure
+C8:4663 +$3 ptr24  # figure
+C8:466E +$3 ptr24  # figure
+C8:4679 +$3 ptr24  # figure
+C8:4681 +$3 ptr24  # figure
+C8:4689 +$3 ptr24  # figure
+C8:4691 +$3 ptr24  # figure
+C8:469C +$3 ptr24  # figure
+C8:46A4 +$3 ptr24  # figure
+C8:46AF +$3 ptr24  # figure
+C8:46B7 +$3 ptr24  # figure
+C8:46BF +$3 ptr24  # figure
+C8:46C7 +$3 ptr24  # figure
+C8:46CF +$3 ptr24  # figure
+C8:46DA +$3 ptr24  # figure
+C8:46E2 +$3 ptr24  # figure
+C8:46EA +$3 ptr24  # figure
+C8:46F2 +$3 ptr24  # figure
+C8:46FD +$3 ptr24  # figure
+C8:4708 +$3 ptr24  # figure
+C8:4713 +$3 ptr24  # figure
+C8:471B +$3 ptr24  # figure
+C8:4726 +$3 ptr24  # figure
+C8:472E +$3 ptr24  # figure
+C8:4739 +$3 ptr24  # figure
+C8:4744 +$3 ptr24  # figure
+C8:474C +$3 ptr24  # figure
+C8:4754 +$3 ptr24  # figure
+C8:475F +$3 ptr24  # figure
+C8:4767 +$3 ptr24  # figure
+C8:476F +$3 ptr24  # figure
+C8:4777 +$3 ptr24  # figure
+C8:4782 +$3 ptr24  # figure
+C8:478A +$3 ptr24  # figure
+C8:4792 +$3 ptr24  # figure
+C8:479A +$3 ptr24  # figure
+C8:47A5 +$3 ptr24  # figure
+C8:47B0 +$3 ptr24  # figure
+C8:47BB +$3 ptr24  # figure
+C8:47C6 +$3 ptr24  # figure
+C8:47CE +$3 ptr24  # figure
+C8:47D6 +$3 ptr24  # figure
+C8:47DE +$3 ptr24  # figure
+C8:47E6 +$3 ptr24  # figure
+C8:47EE +$3 ptr24  # figure
+C8:47F6 +$3 ptr24  # figure
+C8:47FE +$3 ptr24  # figure
+C8:4806 +$3 ptr24  # figure
+C8:4811 +$3 ptr24  # figure
+C8:4819 +$3 ptr24  # figure
+C8:4821 +$3 ptr24  # figure
+C8:4829 +$3 ptr24  # figure
+C8:4831 +$3 ptr24  # figure
+C8:4839 +$3 ptr24  # figure
+C8:4841 +$3 ptr24  # figure
+C8:484C +$3 ptr24  # figure
+C8:4854 +$3 ptr24  # figure
+C8:485C +$3 ptr24  # figure
+C8:4864 +$3 ptr24  # figure
+C8:486C +$3 ptr24  # figure
+C8:4874 +$3 ptr24  # figure
+C8:487C +$3 ptr24  # figure
+C8:4887 +$3 ptr24  # figure
+C8:488F +$3 ptr24  # figure
+C8:4897 +$3 ptr24  # figure
+C8:489F +$3 ptr24  # figure
+C8:48A7 +$3 ptr24  # figure
+C8:48AF +$3 ptr24  # figure
+C8:48B7 +$3 ptr24  # figure
+C8:48BF +$3 ptr24  # figure
+C8:48C7 +$3 ptr24  # figure
+C8:48D2 +$3 ptr24  # figure
+C8:48DA +$3 ptr24  # figure
+C8:48E2 +$3 ptr24  # figure
+C8:48EA +$3 ptr24  # figure
+C8:48F2 +$3 ptr24  # figure
+C8:48FA +$3 ptr24  # figure
+C8:4902 +$3 ptr24  # figure
+C8:490A +$3 ptr24  # figure
+C8:4912 +$3 ptr24  # figure
+C8:491D +$3 ptr24  # figure
+C8:4925 +$3 ptr24  # figure
+C8:492D +$3 ptr24  # figure
+C8:4935 +$3 ptr24  # figure
+C8:493D +$3 ptr24  # figure
+C8:4945 +$3 ptr24  # figure
+C8:494D +$3 ptr24  # figure
+C8:4955 +$3 ptr24  # figure
+C8:495D +$3 ptr24  # figure
+C8:4968 +$3 ptr24  # figure
+C8:4970 +$3 ptr24  # figure
+C8:4978 +$3 ptr24  # figure
+C8:4980 +$3 ptr24  # figure
+C8:4988 +$3 ptr24  # figure
+C8:4990 +$3 ptr24  # figure
+C8:4998 +$3 ptr24  # figure
+C8:49A3 +$3 ptr24  # figure
+C8:49AB +$3 ptr24  # figure
+C8:49B3 +$3 ptr24  # figure
+C8:49BB +$3 ptr24  # figure
+C8:49C3 +$3 ptr24  # figure
+C8:49CB +$3 ptr24  # figure
+C8:49D3 +$3 ptr24  # figure
+C8:49DE +$3 ptr24  # figure
+C8:49E6 +$3 ptr24  # figure
+C8:49EE +$3 ptr24  # figure
+C8:49F6 +$3 ptr24  # figure
+C8:49FE +$3 ptr24  # figure
+C8:4A06 +$3 ptr24  # figure
+C8:4A0E +$3 ptr24  # figure
+C8:4A19 +$3 ptr24  # figure
+C8:4A21 +$3 ptr24  # figure
+C8:4A29 +$3 ptr24  # figure
+C8:4A31 +$3 ptr24  # figure
+C8:4A39 +$3 ptr24  # figure
+C8:4A41 +$3 ptr24  # figure
+C8:4A49 +$3 ptr24  # figure
+C8:4A51 +$3 ptr24  # figure
+C8:4A59 +$3 ptr24  # figure
+C8:4A64 +$3 ptr24  # figure
+C8:4A6C +$3 ptr24  # figure
+C8:4A74 +$3 ptr24  # figure
+C8:4A7C +$3 ptr24  # figure
+C8:4A84 +$3 ptr24  # figure
+C8:4A8C +$3 ptr24  # figure
+C8:4A94 +$3 ptr24  # figure
+C8:4A9F +$3 ptr24  # figure
+C8:4AA7 +$3 ptr24  # figure
+C8:4AAF +$3 ptr24  # figure
+C8:4AB7 +$3 ptr24  # figure
+C8:4ABF +$3 ptr24  # figure
+C8:4AC7 +$3 ptr24  # figure
+C8:4ACF +$3 ptr24  # figure
+C8:4ADA +$3 ptr24  # figure
+C8:4AE2 +$3 ptr24  # figure
+C8:4AEA +$3 ptr24  # figure
+C8:4AF2 +$3 ptr24  # figure
+C8:4AFA +$3 ptr24  # figure
+C8:4B02 +$3 ptr24  # figure
+C8:4B0A +$3 ptr24  # figure
+C8:4B15 +$3 ptr24  # figure
+C8:4B1D +$3 ptr24  # figure
+C8:4B25 +$3 ptr24  # figure
+C8:4B2D +$3 ptr24  # figure
+C8:4B35 +$3 ptr24  # figure
+C8:4B3D +$3 ptr24  # figure
+C8:4B45 +$3 ptr24  # figure
+C8:4B50 +$3 ptr24  # figure
+C8:4B58 +$3 ptr24  # figure
+C8:4B60 +$3 ptr24  # figure
+C8:4B68 +$3 ptr24  # figure
+C8:4B70 +$3 ptr24  # figure
+C8:4B78 +$3 ptr24  # figure
+C8:4B80 +$3 ptr24  # figure
+C8:4B8B +$3 ptr24  # figure
+C8:4B93 +$3 ptr24  # figure
+C8:4B9B +$3 ptr24  # figure
+C8:4BA3 +$3 ptr24  # figure
+C8:4BAB +$3 ptr24  # figure
+C8:4BB3 +$3 ptr24  # figure
+C8:4BBB +$3 ptr24  # figure
+C8:4BC3 +$3 ptr24  # figure
+C8:4BCB +$3 ptr24  # figure
+C8:4BD6 +$3 ptr24  # figure
+C8:4BDE +$3 ptr24  # figure
+C8:4BE6 +$3 ptr24  # figure
+C8:4BEE +$3 ptr24  # figure
+C8:4BF6 +$3 ptr24  # figure
+C8:4BFE +$3 ptr24  # figure
+C8:4C06 +$3 ptr24  # figure
+C8:4C0E +$3 ptr24  # figure
+C8:4C16 +$3 ptr24  # figure
+C8:4C21 +$3 ptr24  # figure
+C8:4C29 +$3 ptr24  # figure
+C8:4C31 +$3 ptr24  # figure
+C8:4C39 +$3 ptr24  # figure
+C8:4C41 +$3 ptr24  # figure
+C8:4C49 +$3 ptr24  # figure
+C8:4C51 +$3 ptr24  # figure
+C8:4C59 +$3 ptr24  # figure
+C8:4C64 +$3 ptr24  # figure
+C8:4C6C +$3 ptr24  # figure
+C8:4C74 +$3 ptr24  # figure
+C8:4C7C +$3 ptr24  # figure
+C8:4C84 +$3 ptr24  # figure
+C8:4C8C +$3 ptr24  # figure
+C8:4C94 +$3 ptr24  # figure
+C8:4C9F +$3 ptr24  # figure
+C8:4CA7 +$3 ptr24  # figure
+C8:4CAF +$3 ptr24  # figure
+C8:4CB7 +$3 ptr24  # figure
+C8:4CBF +$3 ptr24  # figure
+C8:4CC7 +$3 ptr24  # figure
+C8:4CCF +$3 ptr24  # figure
+C8:4CDA +$3 ptr24  # figure
+C8:4CE2 +$3 ptr24  # figure
+C8:4CEA +$3 ptr24  # figure
+C8:4CF2 +$3 ptr24  # figure
+C8:4CFA +$3 ptr24  # figure
+C8:4D02 +$3 ptr24  # figure
+C8:4D0A +$3 ptr24  # figure
+C8:4D15 +$3 ptr24  # figure
+C8:4D1D +$3 ptr24  # figure
+C8:4D25 +$3 ptr24  # figure
+C8:4D2D +$3 ptr24  # figure
+C8:4D35 +$3 ptr24  # figure
+C8:4D3D +$3 ptr24  # figure
+C8:4D45 +$3 ptr24  # figure
+C8:4D4D +$3 ptr24  # figure
+C8:4D55 +$3 ptr24  # figure
+C8:4D60 +$3 ptr24  # figure
+C8:4D68 +$3 ptr24  # figure
+C8:4D70 +$3 ptr24  # figure
+C8:4D78 +$3 ptr24  # figure
+C8:4D80 +$3 ptr24  # figure
+C8:4D88 +$3 ptr24  # figure
+C8:4D90 +$3 ptr24  # figure
+C8:4D98 +$3 ptr24  # figure
+C8:4DA3 +$3 ptr24  # figure
+C8:4DAB +$3 ptr24  # figure
+C8:4DB3 +$3 ptr24  # figure
+C8:4DBB +$3 ptr24  # figure
+C8:4DC3 +$3 ptr24  # figure
+C8:4DCB +$3 ptr24  # figure
+C8:4DD3 +$3 ptr24  # figure
+C8:4DDB +$3 ptr24  # figure
+C8:4DE6 +$3 ptr24  # figure
+C8:4DEE +$3 ptr24  # figure
+C8:4DF6 +$3 ptr24  # figure
+C8:4DFE +$3 ptr24  # figure
+C8:4E06 +$3 ptr24  # figure
+C8:4E0E +$3 ptr24  # figure
+C8:4E19 +$3 ptr24  # figure
+C8:4E21 +$3 ptr24  # figure
+C8:4E29 +$3 ptr24  # figure
+C8:4E31 +$3 ptr24  # figure
+C8:4E39 +$3 ptr24  # figure
+C8:4E41 +$3 ptr24  # figure
+C8:4E4C +$3 ptr24  # figure
+C8:4E54 +$3 ptr24  # figure
+C8:4E5C +$3 ptr24  # figure
+C8:4E64 +$3 ptr24  # figure
+C8:4E6C +$3 ptr24  # figure
+C8:4E74 +$3 ptr24  # figure
+C8:4E7F +$3 ptr24  # figure
+C8:4E87 +$3 ptr24  # figure
+C8:4E8F +$3 ptr24  # figure
+C8:4E97 +$3 ptr24  # figure
+C8:4E9F +$3 ptr24  # figure
+C8:4EA7 +$3 ptr24  # figure
+C8:4EB2 +$3 ptr24  # figure
+C8:4EBA +$3 ptr24  # figure
+C8:4EC2 +$3 ptr24  # figure
+C8:4ECA +$3 ptr24  # figure
+C8:4ED2 +$3 ptr24  # figure
+C8:4EDA +$3 ptr24  # figure
+C8:4EE5 +$3 ptr24  # figure
+C8:4EED +$3 ptr24  # figure
+C8:4EF5 +$3 ptr24  # figure
+C8:4EFD +$3 ptr24  # figure
+C8:4F05 +$3 ptr24  # figure
+C8:4F0D +$3 ptr24  # figure
+C8:4F18 +$3 ptr24  # figure
+C8:4F23 +$3 ptr24  # figure
+C8:4F2E +$3 ptr24  # figure
+C8:4F39 +$3 ptr24  # figure
+C8:4F41 +$3 ptr24  # figure
+C8:4F4C +$3 ptr24  # figure
+C8:4F54 +$3 ptr24  # figure
+C8:4F5C +$3 ptr24  # figure
+C8:4F67 +$3 ptr24  # figure
+C8:4F6F +$3 ptr24  # figure
+C8:4F7A +$3 ptr24  # figure
+C8:4F82 +$3 ptr24  # figure
+C8:4F8A +$3 ptr24  # figure
+C8:4F95 +$3 ptr24  # figure
+C8:4FA0 +$3 ptr24  # figure
+C8:4FAB +$3 ptr24  # figure
+C8:4FB6 +$3 ptr24  # figure
+C8:4FC1 +$3 ptr24  # figure
+C8:4FCC +$3 ptr24  # figure
+C8:4FD7 +$3 ptr24  # figure
+C8:4FE2 +$3 ptr24  # figure
+C8:4FEA +$3 ptr24  # figure
+C8:4FF5 +$3 ptr24  # figure
+C8:4FFD +$3 ptr24  # figure
+C8:5008 +$3 ptr24  # figure
+C8:5010 +$3 ptr24  # figure
+C8:501B +$3 ptr24  # figure
+C8:5023 +$3 ptr24  # figure
+C8:502E +$3 ptr24  # figure
+C8:5036 +$3 ptr24  # figure
+C8:5041 +$3 ptr24  # figure
+C8:5049 +$3 ptr24  # figure
+C8:5054 +$3 ptr24  # figure
+C8:505C +$3 ptr24  # figure
+C8:5067 +$3 ptr24  # figure
+C8:506F +$3 ptr24  # figure
+C8:507A +$3 ptr24  # figure
+C8:5085 +$3 ptr24  # figure
+C8:5090 +$3 ptr24  # figure
+C8:509B +$3 ptr24  # figure
+C8:50A6 +$3 ptr24  # figure
+C8:50AE +$3 ptr24  # figure
+C8:50B6 +$3 ptr24  # figure
+C8:50BE +$3 ptr24  # figure
+C8:50C9 +$3 ptr24  # figure
+C8:50D1 +$3 ptr24  # figure
+C8:50D9 +$3 ptr24  # figure
+C8:50E1 +$3 ptr24  # figure
+C8:50EC +$3 ptr24  # figure
+C8:50F4 +$3 ptr24  # figure
+C8:50FC +$3 ptr24  # figure
+C8:5104 +$3 ptr24  # figure
+C8:510F +$3 ptr24  # figure
+C8:5117 +$3 ptr24  # figure
+C8:511F +$3 ptr24  # figure
+C8:5127 +$3 ptr24  # figure
+C8:5132 +$3 ptr24  # figure
+C8:513A +$3 ptr24  # figure
+C8:5142 +$3 ptr24  # figure
+C8:514A +$3 ptr24  # figure
+C8:5155 +$3 ptr24  # figure
+C8:515D +$3 ptr24  # figure
+C8:5165 +$3 ptr24  # figure
+C8:516D +$3 ptr24  # figure
+C8:5178 +$3 ptr24  # figure
+C8:5180 +$3 ptr24  # figure
+C8:5188 +$3 ptr24  # figure
+C8:5190 +$3 ptr24  # figure
+C8:519B +$3 ptr24  # figure
+C8:51A3 +$3 ptr24  # figure
+C8:51AB +$3 ptr24  # figure
+C8:51B3 +$3 ptr24  # figure
+C8:51BE +$3 ptr24  # figure
+C8:51C6 +$3 ptr24  # figure
+C8:51CE +$3 ptr24  # figure
+C8:51D6 +$3 ptr24  # figure
+C8:51E1 +$3 ptr24  # figure
+C8:51E9 +$3 ptr24  # figure
+C8:51F1 +$3 ptr24  # figure
+C8:51F9 +$3 ptr24  # figure
+C8:5204 +$3 ptr24  # figure
+C8:520C +$3 ptr24  # figure
+C8:5214 +$3 ptr24  # figure
+C8:521C +$3 ptr24  # figure
+C8:5227 +$3 ptr24  # figure
+C8:522F +$3 ptr24  # figure
+C8:523A +$3 ptr24  # figure
+C8:5242 +$3 ptr24  # figure
+C8:524D +$3 ptr24  # figure
+C8:5255 +$3 ptr24  # figure
+C8:525D +$3 ptr24  # figure
+C8:5265 +$3 ptr24  # figure
+C8:526D +$3 ptr24  # figure
+C8:5275 +$3 ptr24  # figure
+C8:527D +$3 ptr24  # figure
+C8:5285 +$3 ptr24  # figure
+C8:528D +$3 ptr24  # figure
+C8:5295 +$3 ptr24  # figure
+C8:529D +$3 ptr24  # figure
+C8:52A5 +$3 ptr24  # figure
+C8:52B0 +$3 ptr24  # figure
+C8:52B8 +$3 ptr24  # figure
+C8:52C0 +$3 ptr24  # figure
+C8:52C8 +$3 ptr24  # figure
+C8:52D0 +$3 ptr24  # figure
+C8:52D8 +$3 ptr24  # figure
+C8:52E0 +$3 ptr24  # figure
+C8:52E8 +$3 ptr24  # figure
+C8:52F0 +$3 ptr24  # figure
+C8:52F8 +$3 ptr24  # figure
+C8:5300 +$3 ptr24  # figure
+C8:5308 +$3 ptr24  # figure
+C8:5310 +$3 ptr24  # figure
+C8:5318 +$3 ptr24  # figure
+C8:5320 +$3 ptr24  # figure
+C8:5328 +$3 ptr24  # figure
+C8:5330 +$3 ptr24  # figure
+C8:5338 +$3 ptr24  # figure
+C8:5343 +$3 ptr24  # figure
+C8:534B +$3 ptr24  # figure
+C8:5353 +$3 ptr24  # figure
+C8:535B +$3 ptr24  # figure
+C8:5363 +$3 ptr24  # figure
+C8:536B +$3 ptr24  # figure
+C8:5373 +$3 ptr24  # figure
+C8:537B +$3 ptr24  # figure
+C8:5383 +$3 ptr24  # figure
+C8:538B +$3 ptr24  # figure
+C8:5393 +$3 ptr24  # figure
+C8:539B +$3 ptr24  # figure
+C8:53A3 +$3 ptr24  # figure
+C8:53AB +$3 ptr24  # figure
+C8:53B3 +$3 ptr24  # figure
+C8:53BB +$3 ptr24  # figure
+C8:53C3 +$3 ptr24  # figure
+C8:53CB +$3 ptr24  # figure
+C8:53D6 +$3 ptr24  # figure
+C8:53DE +$3 ptr24  # figure
+C8:53E6 +$3 ptr24  # figure
+C8:53EE +$3 ptr24  # figure
+C8:53F6 +$3 ptr24  # figure
+C8:53FE +$3 ptr24  # figure
+C8:5406 +$3 ptr24  # figure
+C8:540E +$3 ptr24  # figure
+C8:5416 +$3 ptr24  # figure
+C8:541E +$3 ptr24  # figure
+C8:5426 +$3 ptr24  # figure
+C8:542E +$3 ptr24  # figure
+C8:5436 +$3 ptr24  # figure
+C8:543E +$3 ptr24  # figure
+C8:5446 +$3 ptr24  # figure
+C8:544E +$3 ptr24  # figure
+C8:5456 +$3 ptr24  # figure
+C8:545E +$3 ptr24  # figure
+C8:5469 +$3 ptr24  # figure
+C8:5471 +$3 ptr24  # figure
+C8:5479 +$3 ptr24  # figure
+C8:5481 +$3 ptr24  # figure
+C8:5489 +$3 ptr24  # figure
+C8:5491 +$3 ptr24  # figure
+C8:5499 +$3 ptr24  # figure
+C8:54A1 +$3 ptr24  # figure
+C8:54A9 +$3 ptr24  # figure
+C8:54B1 +$3 ptr24  # figure
+C8:54B9 +$3 ptr24  # figure
+C8:54C1 +$3 ptr24  # figure
+C8:54C9 +$3 ptr24  # figure
+C8:54D1 +$3 ptr24  # figure
+C8:54D9 +$3 ptr24  # figure
+C8:54E1 +$3 ptr24  # figure
+C8:54E9 +$3 ptr24  # figure
+C8:54F1 +$3 ptr24  # figure
+C8:54FC +$3 ptr24  # figure
+C8:5504 +$3 ptr24  # figure
+C8:550C +$3 ptr24  # figure
+C8:5514 +$3 ptr24  # figure
+C8:551C +$3 ptr24  # figure
+C8:5524 +$3 ptr24  # figure
+C8:552C +$3 ptr24  # figure
+C8:5534 +$3 ptr24  # figure
+C8:553C +$3 ptr24  # figure
+C8:5544 +$3 ptr24  # figure
+C8:554C +$3 ptr24  # figure
+C8:5554 +$3 ptr24  # figure
+C8:555C +$3 ptr24  # figure
+C8:5564 +$3 ptr24  # figure
+C8:556C +$3 ptr24  # figure
+C8:5574 +$3 ptr24  # figure
+C8:557C +$3 ptr24  # figure
+C8:5584 +$3 ptr24  # figure
+C8:558F +$3 ptr24  # figure
+C8:5597 +$3 ptr24  # figure
+C8:559F +$3 ptr24  # figure
+C8:55A7 +$3 ptr24  # figure
+C8:55AF +$3 ptr24  # figure
+C8:55B7 +$3 ptr24  # figure
+C8:55BF +$3 ptr24  # figure
+C8:55C7 +$3 ptr24  # figure
+C8:55CF +$3 ptr24  # figure
+C8:55D7 +$3 ptr24  # figure
+C8:55DF +$3 ptr24  # figure
+C8:55E7 +$3 ptr24  # figure
+C8:55EF +$3 ptr24  # figure
+C8:55F7 +$3 ptr24  # figure
+C8:55FF +$3 ptr24  # figure
+C8:5607 +$3 ptr24  # figure
+C8:560F +$3 ptr24  # figure
+C8:5617 +$3 ptr24  # figure
+C8:5622 +$3 ptr24  # figure
+C8:562A +$3 ptr24  # figure
+C8:5632 +$3 ptr24  # figure
+C8:563A +$3 ptr24  # figure
+C8:5642 +$3 ptr24  # figure
+C8:564A +$3 ptr24  # figure
+C8:5652 +$3 ptr24  # figure
+C8:565A +$3 ptr24  # figure
+C8:5662 +$3 ptr24  # figure
+C8:566A +$3 ptr24  # figure
+C8:5672 +$3 ptr24  # figure
+C8:567A +$3 ptr24  # figure
+C8:5682 +$3 ptr24  # figure
+C8:568A +$3 ptr24  # figure
+C8:5692 +$3 ptr24  # figure
+C8:569A +$3 ptr24  # figure
+C8:56A2 +$3 ptr24  # figure
+C8:56AA +$3 ptr24  # figure
+C8:56B2 +$3 ptr24  # figure
+C8:56BA +$3 ptr24  # figure
+C8:56C2 +$3 ptr24  # figure
+C8:56CA +$3 ptr24  # figure
+C8:56D5 +$3 ptr24  # figure
+C8:56DD +$3 ptr24  # figure
+C8:56E5 +$3 ptr24  # figure
+C8:56ED +$3 ptr24  # figure
+C8:56F5 +$3 ptr24  # figure
+C8:56FD +$3 ptr24  # figure
+C8:5705 +$3 ptr24  # figure
+C8:570D +$3 ptr24  # figure
+C8:5715 +$3 ptr24  # figure
+C8:571D +$3 ptr24  # figure
+C8:5725 +$3 ptr24  # figure
+C8:572D +$3 ptr24  # figure
+C8:5735 +$3 ptr24  # figure
+C8:573D +$3 ptr24  # figure
+C8:5745 +$3 ptr24  # figure
+C8:5750 +$3 ptr24  # figure
+C8:575B +$3 ptr24  # figure
+C8:5763 +$3 ptr24  # figure
+C8:576E +$3 ptr24  # figure
+C8:5776 +$3 ptr24  # figure
+C8:577E +$3 ptr24  # figure
+C8:5786 +$3 ptr24  # figure
+C8:578E +$3 ptr24  # figure
+C8:5799 +$3 ptr24  # figure
+C8:57A1 +$3 ptr24  # figure
+C8:57A9 +$3 ptr24  # figure
+C8:57B1 +$3 ptr24  # figure
+C8:57BC +$3 ptr24  # figure
+C8:57C7 +$3 ptr24  # figure
+C8:57CF +$3 ptr24  # figure
+C8:57D7 +$3 ptr24  # figure
+C8:57DF +$3 ptr24  # figure
+C8:57E7 +$3 ptr24  # figure
+C8:57F2 +$3 ptr24  # figure
+C8:57FA +$3 ptr24  # figure
+C8:5802 +$3 ptr24  # figure
+C8:580A +$3 ptr24  # figure
+C8:5812 +$3 ptr24  # figure
+C8:581A +$3 ptr24  # figure
+C8:5825 +$3 ptr24  # figure
+C8:582D +$3 ptr24  # figure
+C8:5835 +$3 ptr24  # figure
+C8:583D +$3 ptr24  # figure
+C8:5845 +$3 ptr24  # figure
+C8:584D +$3 ptr24  # figure
+C8:5858 +$3 ptr24  # figure
+C8:5860 +$3 ptr24  # figure
+C8:5868 +$3 ptr24  # figure
+C8:5870 +$3 ptr24  # figure
+C8:5878 +$3 ptr24  # figure
+C8:5880 +$3 ptr24  # figure
+C8:5888 +$3 ptr24  # figure
+C8:5890 +$3 ptr24  # figure
+C8:589B +$3 ptr24  # figure
+C8:58A3 +$3 ptr24  # figure
+C8:58AB +$3 ptr24  # figure
+C8:58B3 +$3 ptr24  # figure
+C8:58BB +$3 ptr24  # figure
+C8:58C3 +$3 ptr24  # figure
+C8:58CB +$3 ptr24  # figure
+C8:58D3 +$3 ptr24  # figure
+C8:58DB +$3 ptr24  # figure
+C8:58E3 +$3 ptr24  # figure
+C8:58EE +$3 ptr24  # figure
+C8:58F6 +$3 ptr24  # figure
+C8:58FE +$3 ptr24  # figure
+C8:5906 +$3 ptr24  # figure
+C8:590E +$3 ptr24  # figure
+C8:5916 +$3 ptr24  # figure
+C8:591E +$3 ptr24  # figure
+C8:5926 +$3 ptr24  # figure
+C8:592E +$3 ptr24  # figure
+C8:5936 +$3 ptr24  # figure
+C8:5941 +$3 ptr24  # figure
+C8:5949 +$3 ptr24  # figure
+C8:5951 +$3 ptr24  # figure
+C8:5959 +$3 ptr24  # figure
+C8:5961 +$3 ptr24  # figure
+C8:5969 +$3 ptr24  # figure
+C8:5971 +$3 ptr24  # figure
+C8:5979 +$3 ptr24  # figure
+C8:5984 +$3 ptr24  # figure
+C8:598C +$3 ptr24  # figure
+C8:5994 +$3 ptr24  # figure
+C8:599C +$3 ptr24  # figure
+C8:59A4 +$3 ptr24  # figure
+C8:59AC +$3 ptr24  # figure
+C8:59B4 +$3 ptr24  # figure
+C8:59BC +$3 ptr24  # figure
+C8:59C7 +$3 ptr24  # figure
+C8:59CF +$3 ptr24  # figure
+C8:59D7 +$3 ptr24  # figure
+C8:59DF +$3 ptr24  # figure
+C8:59E7 +$3 ptr24  # figure
+C8:59EF +$3 ptr24  # figure
+C8:59F7 +$3 ptr24  # figure
+C8:59FF +$3 ptr24  # figure
+C8:5A07 +$3 ptr24  # figure
+C8:5A0F +$3 ptr24  # figure
+C8:5A17 +$3 ptr24  # figure
+C8:5A1F +$3 ptr24  # figure
+C8:5A2A +$3 ptr24  # figure
+C8:5A32 +$3 ptr24  # figure
+C8:5A3A +$3 ptr24  # figure
+C8:5A42 +$3 ptr24  # figure
+C8:5A4A +$3 ptr24  # figure
+C8:5A52 +$3 ptr24  # figure
+C8:5A5A +$3 ptr24  # figure
+C8:5A62 +$3 ptr24  # figure
+C8:5A6A +$3 ptr24  # figure
+C8:5A72 +$3 ptr24  # figure
+C8:5A7A +$3 ptr24  # figure
+C8:5A82 +$3 ptr24  # figure
+C8:5A8A +$3 ptr24  # figure
+C8:5A92 +$3 ptr24  # figure
+C8:5A9A +$3 ptr24  # figure
+C8:5AA5 +$3 ptr24  # figure
+C8:5AAD +$3 ptr24  # figure
+C8:5AB8 +$3 ptr24  # figure
+C8:5AC0 +$3 ptr24  # figure
+C8:5ACB +$3 ptr24  # figure
+C8:5AD3 +$3 ptr24  # figure
+C8:5ADB +$3 ptr24  # figure
+C8:5AE3 +$3 ptr24  # figure
+C8:5AEE +$3 ptr24  # figure
+C8:5AF6 +$3 ptr24  # figure
+C8:5AFE +$3 ptr24  # figure
+C8:5B06 +$3 ptr24  # figure
+C8:5B11 +$3 ptr24  # figure
+C8:5B19 +$3 ptr24  # figure
+C8:5B21 +$3 ptr24  # figure
+C8:5B29 +$3 ptr24  # figure
+C8:5B31 +$3 ptr24  # figure
+C8:5B39 +$3 ptr24  # figure
+C8:5B41 +$3 ptr24  # figure
+C8:5B49 +$3 ptr24  # figure
+C8:5B54 +$3 ptr24  # figure
+C8:5B5C +$3 ptr24  # figure
+C8:5B67 +$3 ptr24  # figure
+C8:5B6F +$3 ptr24  # figure
+C8:5B77 +$3 ptr24  # figure
+C8:5B7F +$3 ptr24  # figure
+C8:5B87 +$3 ptr24  # figure
+C8:5B8F +$3 ptr24  # figure
+C8:5B9A +$3 ptr24  # figure
+C8:5BA2 +$3 ptr24  # figure
+C8:5BAA +$3 ptr24  # figure
+C8:5BB2 +$3 ptr24  # figure
+C8:5BBA +$3 ptr24  # figure
+C8:5BC2 +$3 ptr24  # figure
+C8:5BCA +$3 ptr24  # figure
+C8:5BD2 +$3 ptr24  # figure
+C8:5BDD +$3 ptr24  # figure
+C8:5BE5 +$3 ptr24  # figure
+C8:5BED +$3 ptr24  # figure
+C8:5BF5 +$3 ptr24  # figure
+C8:5C00 +$3 ptr24  # figure
+C8:5C08 +$3 ptr24  # figure
+C8:5C10 +$3 ptr24  # figure
+C8:5C18 +$3 ptr24  # figure
+C8:5C20 +$3 ptr24  # figure
+C8:5C28 +$3 ptr24  # figure
+C8:5C30 +$3 ptr24  # figure
+C8:5C38 +$3 ptr24  # figure
+C8:5C43 +$3 ptr24  # figure
+C8:5C4B +$3 ptr24  # figure
+C8:5C53 +$3 ptr24  # figure
+C8:5C5B +$3 ptr24  # figure
+C8:5C63 +$3 ptr24  # figure
+C8:5C6B +$3 ptr24  # figure
+C8:5C73 +$3 ptr24  # figure
+C8:5C7E +$3 ptr24  # figure
+C8:5C86 +$3 ptr24  # figure
+C8:5C8E +$3 ptr24  # figure
+C8:5C96 +$3 ptr24  # figure
+C8:5C9E +$3 ptr24  # figure
+C8:5CA6 +$3 ptr24  # figure
+C8:5CAE +$3 ptr24  # figure
+C8:5CB9 +$3 ptr24  # figure
+C8:5CC1 +$3 ptr24  # figure
+C8:5CC9 +$3 ptr24  # figure
+C8:5CD1 +$3 ptr24  # figure
+C8:5CD9 +$3 ptr24  # figure
+C8:5CE4 +$3 ptr24  # figure
+C8:5CEC +$3 ptr24  # figure
+C8:5CF4 +$3 ptr24  # figure
+C8:5CFF +$3 ptr24  # figure
+C8:5D07 +$3 ptr24  # figure
+C8:5D0F +$3 ptr24  # figure
+C8:5D17 +$3 ptr24  # figure
+C8:5D22 +$3 ptr24  # figure
+C8:5D2A +$3 ptr24  # figure
+C8:5D32 +$3 ptr24  # figure
+C8:5D3A +$3 ptr24  # figure
+C8:5D45 +$3 ptr24  # figure
+C8:5D4D +$3 ptr24  # figure
+C8:5D55 +$3 ptr24  # figure
+C8:5D5D +$3 ptr24  # figure
+C8:5D68 +$3 ptr24  # figure
+C8:5D70 +$3 ptr24  # figure
+C8:5D78 +$3 ptr24  # figure
+C8:5D80 +$3 ptr24  # figure
+C8:5D8B +$3 ptr24  # figure
+C8:5D93 +$3 ptr24  # figure
+C8:5D9B +$3 ptr24  # figure
+C8:5DA3 +$3 ptr24  # figure
+C8:5DAE +$3 ptr24  # figure
+C8:5DB9 +$3 ptr24  # figure
+C8:5DC4 +$3 ptr24  # figure
+C8:5DCF +$3 ptr24  # figure
+C8:5DDA +$3 ptr24  # figure
+C8:5DE5 +$3 ptr24  # figure
+C8:5DF0 +$3 ptr24  # figure
+C8:5DFB +$3 ptr24  # figure
+C8:5E06 +$3 ptr24  # figure
+C8:5E11 +$3 ptr24  # figure
+C8:5E1C +$3 ptr24  # figure
+C8:5E27 +$3 ptr24  # figure
+C8:5E32 +$3 ptr24  # figure
+C8:5E3A +$3 ptr24  # figure
+C8:5E42 +$3 ptr24  # figure
+C8:5E4A +$3 ptr24  # figure
+C8:5E52 +$3 ptr24  # figure
+C8:5E5A +$3 ptr24  # figure
+C8:5E62 +$3 ptr24  # figure
+C8:5E6A +$3 ptr24  # figure
+C8:5E72 +$3 ptr24  # figure
+C8:5E7A +$3 ptr24  # figure
+C8:5E82 +$3 ptr24  # figure
+C8:5E8D +$3 ptr24  # figure
+C8:5E95 +$3 ptr24  # figure
+C8:5E9D +$3 ptr24  # figure
+C8:5EA5 +$3 ptr24  # figure
+C8:5EAD +$3 ptr24  # figure
+C8:5EB8 +$3 ptr24  # figure
+C8:5EC0 +$3 ptr24  # figure
+C8:5EC8 +$3 ptr24  # figure
+C8:5ED3 +$3 ptr24  # figure
+C8:5EDB +$3 ptr24  # figure
+C8:5EE3 +$3 ptr24  # figure
+C8:5EEE +$3 ptr24  # figure
+C8:5EF9 +$3 ptr24  # figure
+C8:5F04 +$3 ptr24  # figure
+C8:5F0F +$3 ptr24  # figure
+C8:5F17 +$3 ptr24  # figure
+C8:5F1F +$3 ptr24  # figure
+C8:5F2A +$3 ptr24  # figure
+C8:5F32 +$3 ptr24  # figure
+C8:5F3A +$3 ptr24  # figure
+C8:5F42 +$3 ptr24  # figure
+C8:5F4A +$3 ptr24  # figure
+C8:5F52 +$3 ptr24  # figure
+C8:5F5A +$3 ptr24  # figure
+C8:5F62 +$3 ptr24  # figure
+C8:5F6D +$3 ptr24  # figure
+C8:5F75 +$3 ptr24  # figure
+C8:5F7D +$3 ptr24  # figure
+C8:5F85 +$3 ptr24  # figure
+C8:5F8D +$3 ptr24  # figure
+C8:5F95 +$3 ptr24  # figure
+C8:5F9D +$3 ptr24  # figure
+C8:5FA8 +$3 ptr24  # figure
+C8:5FB0 +$3 ptr24  # figure
+C8:5FB8 +$3 ptr24  # figure
+C8:5FC0 +$3 ptr24  # figure
+C8:5FCB +$3 ptr24  # figure
+C8:5FD6 +$3 ptr24  # figure
+C8:5FDE +$3 ptr24  # figure
+C8:5FE9 +$3 ptr24  # figure
+C8:5FF4 +$3 ptr24  # figure
+C8:5FFF +$3 ptr24  # figure
+C8:600A +$3 ptr24  # figure
+C8:6015 +$3 ptr24  # figure
+C8:6020 +$3 ptr24  # figure
+C8:602B +$3 ptr24  # figure
+C8:6036 +$3 ptr24  # figure
+C8:6041 +$3 ptr24  # figure
+C8:604C +$3 ptr24  # figure
+C8:6054 +$3 ptr24  # figure
+C8:605C +$3 ptr24  # figure
+C8:6067 +$3 ptr24  # figure
+C8:606F +$3 ptr24  # figure
+C8:607A +$3 ptr24  # figure
+C8:6085 +$3 ptr24  # figure
+C8:608D +$3 ptr24  # figure
+C8:6098 +$3 ptr24  # figure
+C8:60A0 +$3 ptr24  # figure
+C8:60AB +$3 ptr24  # figure
+C8:60B3 +$3 ptr24  # figure
+C8:60BB +$3 ptr24  # figure
+C8:60C3 +$3 ptr24  # figure
+C8:60CB +$3 ptr24  # figure
+C8:60D3 +$3 ptr24  # figure
+C8:60DE +$3 ptr24  # figure
+C8:60E6 +$3 ptr24  # figure
+C8:60EE +$3 ptr24  # figure
+C8:60F6 +$3 ptr24  # figure
+C8:6101 +$3 ptr24  # figure
+C8:6109 +$3 ptr24  # figure
+C8:6111 +$3 ptr24  # figure
+C8:6119 +$3 ptr24  # figure
+C8:6124 +$3 ptr24  # figure
+C8:612C +$3 ptr24  # figure
+C8:6134 +$3 ptr24  # figure
+C8:613C +$3 ptr24  # figure
+C8:6144 +$3 ptr24  # figure
+C8:614C +$3 ptr24  # figure
+C8:6157 +$3 ptr24  # figure
+C8:6162 +$3 ptr24  # figure
+C8:616D +$3 ptr24  # figure
+C8:6178 +$3 ptr24  # figure
+C8:6183 +$3 ptr24  # figure
+C8:618B +$3 ptr24  # figure
+C8:6196 +$3 ptr24  # figure
+C8:619E +$3 ptr24  # figure
+C8:61A6 +$3 ptr24  # figure
+C8:61AE +$3 ptr24  # figure
+C8:61B6 +$3 ptr24  # figure
+C8:61C1 +$3 ptr24  # figure
+C8:61C9 +$3 ptr24  # figure
+C8:61D1 +$3 ptr24  # figure
+C8:61D9 +$3 ptr24  # figure
+C8:61E1 +$3 ptr24  # figure
+C8:61E9 +$3 ptr24  # figure
+C8:61F4 +$3 ptr24  # figure
+C8:61FC +$3 ptr24  # figure
+C8:6204 +$3 ptr24  # figure
+C8:620C +$3 ptr24  # figure
+C8:6214 +$3 ptr24  # figure
+C8:621C +$3 ptr24  # figure
+C8:6224 +$3 ptr24  # figure
+C8:622C +$3 ptr24  # figure
+C8:6234 +$3 ptr24  # figure
+C8:623C +$3 ptr24  # figure
+C8:6247 +$3 ptr24  # figure
+C8:624F +$3 ptr24  # figure
+C8:6257 +$3 ptr24  # figure
+C8:625F +$3 ptr24  # figure
+C8:6267 +$3 ptr24  # figure
+C8:626F +$3 ptr24  # figure
+C8:6277 +$3 ptr24  # figure
+C8:627F +$3 ptr24  # figure
+C8:6287 +$3 ptr24  # figure
+C8:628F +$3 ptr24  # figure
+C8:629A +$3 ptr24  # figure
+C8:62A2 +$3 ptr24  # figure
+C8:62AA +$3 ptr24  # figure
+C8:62B2 +$3 ptr24  # figure
+C8:62BA +$3 ptr24  # figure
+C8:62C2 +$3 ptr24  # figure
+C8:62CA +$3 ptr24  # figure
+C8:62D2 +$3 ptr24  # figure
+C8:62DD +$3 ptr24  # figure
+C8:62E5 +$3 ptr24  # figure
+C8:62ED +$3 ptr24  # figure
+C8:62F5 +$3 ptr24  # figure
+C8:62FD +$3 ptr24  # figure
+C8:6305 +$3 ptr24  # figure
+C8:630D +$3 ptr24  # figure
+C8:6315 +$3 ptr24  # figure
+C8:6320 +$3 ptr24  # figure
+C8:6328 +$3 ptr24  # figure
+C8:6330 +$3 ptr24  # figure
+C8:6338 +$3 ptr24  # figure
+C8:6340 +$3 ptr24  # figure
+C8:6348 +$3 ptr24  # figure
+C8:6353 +$3 ptr24  # figure
+C8:635B +$3 ptr24  # figure
+C8:6363 +$3 ptr24  # figure
+C8:636B +$3 ptr24  # figure
+C8:6373 +$3 ptr24  # figure
+C8:637B +$3 ptr24  # figure
+C8:6386 +$3 ptr24  # figure
+C8:638E +$3 ptr24  # figure
+C8:6396 +$3 ptr24  # figure
+C8:63A1 +$3 ptr24  # figure
+C8:63A9 +$3 ptr24  # figure
+C8:63B1 +$3 ptr24  # figure
+C8:63B9 +$3 ptr24  # figure
+C8:63C4 +$3 ptr24  # figure
+C8:63CC +$3 ptr24  # figure
+C8:63D4 +$3 ptr24  # figure
+C8:63DC +$3 ptr24  # figure
+C8:63E7 +$3 ptr24  # figure
+C8:63EF +$3 ptr24  # figure
+C8:63F7 +$3 ptr24  # figure
+C8:63FF +$3 ptr24  # figure
+C8:640A +$3 ptr24  # figure
+C8:6412 +$3 ptr24  # figure
+C8:641A +$3 ptr24  # figure
+C8:6422 +$3 ptr24  # figure
+C8:642D +$3 ptr24  # figure
+C8:6435 +$3 ptr24  # figure
+C8:643D +$3 ptr24  # figure
+C8:6445 +$3 ptr24  # figure
+C8:644D +$3 ptr24  # figure
+C8:6458 +$3 ptr24  # figure
+C8:6460 +$3 ptr24  # figure
+C8:6468 +$3 ptr24  # figure
+C8:6470 +$3 ptr24  # figure
+C8:6478 +$3 ptr24  # figure
+C8:6480 +$3 ptr24  # figure
+C8:6488 +$3 ptr24  # figure
+C8:6490 +$3 ptr24  # figure
+C8:6498 +$3 ptr24  # figure
+C8:64A0 +$3 ptr24  # figure
+C8:64AB +$3 ptr24  # figure
+C8:64B3 +$3 ptr24  # figure
+C8:64BB +$3 ptr24  # figure
+C8:64C3 +$3 ptr24  # figure
+C8:64CB +$3 ptr24  # figure
+C8:64D3 +$3 ptr24  # figure
+C8:64DB +$3 ptr24  # figure
+C8:64E6 +$3 ptr24  # figure
+C8:64EE +$3 ptr24  # figure
+C8:64F6 +$3 ptr24  # figure
+C8:64FE +$3 ptr24  # figure
+C8:6506 +$3 ptr24  # figure
+C8:650E +$3 ptr24  # figure
+C8:6516 +$3 ptr24  # figure
+C8:651E +$3 ptr24  # figure
+C8:6526 +$3 ptr24  # figure
+C8:6531 +$3 ptr24  # figure
+C8:6539 +$3 ptr24  # figure
+C8:6541 +$3 ptr24  # figure
+C8:6549 +$3 ptr24  # figure
+C8:6551 +$3 ptr24  # figure
+C8:6559 +$3 ptr24  # figure
+C8:6561 +$3 ptr24  # figure
+C8:6569 +$3 ptr24  # figure
+C8:6574 +$3 ptr24  # figure
+C8:657C +$3 ptr24  # figure
+C8:6584 +$3 ptr24  # figure
+C8:658C +$3 ptr24  # figure
+C8:6594 +$3 ptr24  # figure
+C8:659C +$3 ptr24  # figure
+C8:65A4 +$3 ptr24  # figure
+C8:65AC +$3 ptr24  # figure
+C8:65B4 +$3 ptr24  # figure
+C8:65BF +$3 ptr24  # figure
+C8:65C7 +$3 ptr24  # figure
+C8:65CF +$3 ptr24  # figure
+C8:65D7 +$3 ptr24  # figure
+C8:65E2 +$3 ptr24  # figure
+C8:65EA +$3 ptr24  # figure
+C8:65F2 +$3 ptr24  # figure
+C8:65FA +$3 ptr24  # figure
+C8:6602 +$3 ptr24  # figure
+C8:660A +$3 ptr24  # figure
+C8:6612 +$3 ptr24  # figure
+C8:661A +$3 ptr24  # figure
+C8:6625 +$3 ptr24  # figure
+C8:662D +$3 ptr24  # figure
+C8:6635 +$3 ptr24  # figure
+C8:663D +$3 ptr24  # figure
+C8:6645 +$3 ptr24  # figure
+C8:664D +$3 ptr24  # figure
+C8:6655 +$3 ptr24  # figure
+C8:665D +$3 ptr24  # figure
+C8:6665 +$3 ptr24  # figure
+C8:666D +$3 ptr24  # figure
+C8:6678 +$3 ptr24  # figure
+C8:6680 +$3 ptr24  # figure
+C8:6688 +$3 ptr24  # figure
+C8:6690 +$3 ptr24  # figure
+C8:6698 +$3 ptr24  # figure
+C8:66A0 +$3 ptr24  # figure
+C8:66A8 +$3 ptr24  # figure
+C8:66B0 +$3 ptr24  # figure
+C8:66B8 +$3 ptr24  # figure
+C8:66C0 +$3 ptr24  # figure
+C8:66C8 +$3 ptr24  # figure
+C8:66D3 +$3 ptr24  # figure
+C8:66DB +$3 ptr24  # figure
+C8:66E3 +$3 ptr24  # figure
+C8:66EB +$3 ptr24  # figure
+C8:66F3 +$3 ptr24  # figure
+C8:66FB +$3 ptr24  # figure
+C8:6703 +$3 ptr24  # figure
+C8:670B +$3 ptr24  # figure
+C8:6713 +$3 ptr24  # figure
+C8:671B +$3 ptr24  # figure
+C8:6723 +$3 ptr24  # figure
+C8:672E +$3 ptr24  # figure
+C8:6736 +$3 ptr24  # figure
+C8:673E +$3 ptr24  # figure
+C8:6746 +$3 ptr24  # figure
+C8:674E +$3 ptr24  # figure
+C8:6756 +$3 ptr24  # figure
+C8:675E +$3 ptr24  # figure
+C8:6766 +$3 ptr24  # figure
+C8:676E +$3 ptr24  # figure
+C8:6776 +$3 ptr24  # figure
+C8:6781 +$3 ptr24  # figure
+C8:6789 +$3 ptr24  # figure
+C8:6791 +$3 ptr24  # figure
+C8:6799 +$3 ptr24  # figure
+C8:67A1 +$3 ptr24  # figure
+C8:67A9 +$3 ptr24  # figure
+C8:67B1 +$3 ptr24  # figure
+C8:67B9 +$3 ptr24  # figure
+C8:67C1 +$3 ptr24  # figure
+C8:67CC +$3 ptr24  # figure
+C8:67D4 +$3 ptr24  # figure
+C8:67DC +$3 ptr24  # figure
+C8:67E4 +$3 ptr24  # figure
+C8:67EC +$3 ptr24  # figure
+C8:67F4 +$3 ptr24  # figure
+C8:67FC +$3 ptr24  # figure
+C8:6804 +$3 ptr24  # figure
+C8:680C +$3 ptr24  # figure
+C8:6814 +$3 ptr24  # figure
+C8:681F +$3 ptr24  # figure
+C8:6827 +$3 ptr24  # figure
+C8:682F +$3 ptr24  # figure
+C8:6837 +$3 ptr24  # figure
+C8:683F +$3 ptr24  # figure
+C8:6847 +$3 ptr24  # figure
+C8:684F +$3 ptr24  # figure
+C8:6857 +$3 ptr24  # figure
+C8:685F +$3 ptr24  # figure
+C8:6867 +$3 ptr24  # figure
+C8:6872 +$3 ptr24  # figure
+C8:687A +$3 ptr24  # figure
+C8:6882 +$3 ptr24  # figure
+C8:688A +$3 ptr24  # figure
+C8:6892 +$3 ptr24  # figure
+C8:689A +$3 ptr24  # figure
+C8:68A2 +$3 ptr24  # figure
+C8:68AA +$3 ptr24  # figure
+C8:68B2 +$3 ptr24  # figure
+C8:68BA +$3 ptr24  # figure
+C8:68C5 +$3 ptr24  # figure
+C8:68CD +$3 ptr24  # figure
+C8:68D5 +$3 ptr24  # figure
+C8:68DD +$3 ptr24  # figure
+C8:68E5 +$3 ptr24  # figure
+C8:68ED +$3 ptr24  # figure
+C8:68F5 +$3 ptr24  # figure
+C8:6900 +$3 ptr24  # figure
+C8:6908 +$3 ptr24  # figure
+C8:6910 +$3 ptr24  # figure
+C8:6918 +$3 ptr24  # figure
+C8:6920 +$3 ptr24  # figure
+C8:6928 +$3 ptr24  # figure
+C8:6930 +$3 ptr24  # figure
+C8:6938 +$3 ptr24  # figure
+C8:6940 +$3 ptr24  # figure
+C8:6948 +$3 ptr24  # figure
+C8:6953 +$3 ptr24  # figure
+C8:695B +$3 ptr24  # figure
+C8:6963 +$3 ptr24  # figure
+C8:696B +$3 ptr24  # figure
+C8:6973 +$3 ptr24  # figure
+C8:697B +$3 ptr24  # figure
+C8:6983 +$3 ptr24  # figure
+C8:698B +$3 ptr24  # figure
+C8:6993 +$3 ptr24  # figure
+C8:699E +$3 ptr24  # figure
+C8:69A6 +$3 ptr24  # figure
+C8:69AE +$3 ptr24  # figure
+C8:69B6 +$3 ptr24  # figure
+C8:69BE +$3 ptr24  # figure
+C8:69C6 +$3 ptr24  # figure
+C8:69CE +$3 ptr24  # figure
+C8:69D6 +$3 ptr24  # figure
+C8:69DE +$3 ptr24  # figure
+C8:69E9 +$3 ptr24  # figure
+C8:69F1 +$3 ptr24  # figure
+C8:69F9 +$3 ptr24  # figure
+C8:6A01 +$3 ptr24  # figure
+C8:6A09 +$3 ptr24  # figure
+C8:6A14 +$3 ptr24  # figure
+C8:6A1C +$3 ptr24  # figure
+C8:6A24 +$3 ptr24  # figure
+C8:6A2C +$3 ptr24  # figure
+C8:6A34 +$3 ptr24  # figure
+C8:6A3C +$3 ptr24  # figure
+C8:6A44 +$3 ptr24  # figure
+C8:6A4C +$3 ptr24  # figure
+C8:6A57 +$3 ptr24  # figure
+C8:6A5F +$3 ptr24  # figure
+C8:6A67 +$3 ptr24  # figure
+C8:6A6F +$3 ptr24  # figure
+C8:6A77 +$3 ptr24  # figure
+C8:6A7F +$3 ptr24  # figure
+C8:6A87 +$3 ptr24  # figure
+C8:6A8F +$3 ptr24  # figure
+C8:6A97 +$3 ptr24  # figure
+C8:6AA2 +$3 ptr24  # figure
+C8:6AAA +$3 ptr24  # figure
+C8:6AB2 +$3 ptr24  # figure
+C8:6ABA +$3 ptr24  # figure
+C8:6AC2 +$3 ptr24  # figure
+C8:6ACA +$3 ptr24  # figure
+C8:6AD5 +$3 ptr24  # figure
+C8:6ADD +$3 ptr24  # figure
+C8:6AE5 +$3 ptr24  # figure
+C8:6AED +$3 ptr24  # figure
+C8:6AF8 +$3 ptr24  # figure
+C8:6B00 +$3 ptr24  # figure
+C8:6B08 +$3 ptr24  # figure
+C8:6B10 +$3 ptr24  # figure
+C8:6B18 +$3 ptr24  # figure
+C8:6B23 +$3 ptr24  # figure
+C8:6B2B +$3 ptr24  # figure
+C8:6B33 +$3 ptr24  # figure
+C8:6B3B +$3 ptr24  # figure
+C8:6B43 +$3 ptr24  # figure
+C8:6B4E +$3 ptr24  # figure
+C8:6B56 +$3 ptr24  # figure
+C8:6B5E +$3 ptr24  # figure
+C8:6B66 +$3 ptr24  # figure
+C8:6B6E +$3 ptr24  # figure
+C8:6B76 +$3 ptr24  # figure
+C8:6B81 +$3 ptr24  # figure
+C8:6B89 +$3 ptr24  # figure
+C8:6B91 +$3 ptr24  # figure
+C8:6B9C +$3 ptr24  # figure
+C8:6BA4 +$3 ptr24  # figure
+C8:6BAC +$3 ptr24  # figure
+C8:6BB7 +$3 ptr24  # figure
+C8:6BBF +$3 ptr24  # figure
+C8:6BCA +$3 ptr24  # figure
+C8:6BD2 +$3 ptr24  # figure
+C8:6BDD +$3 ptr24  # figure
+C8:6BE5 +$3 ptr24  # figure
+C8:6BF0 +$3 ptr24  # figure
+C8:6BF8 +$3 ptr24  # figure
+C8:6C00 +$3 ptr24  # figure
+C8:6C08 +$3 ptr24  # figure
+C8:6C10 +$3 ptr24  # figure
+C8:6C18 +$3 ptr24  # figure
+C8:6C20 +$3 ptr24  # figure
+C8:6C28 +$3 ptr24  # figure
+C8:6C30 +$3 ptr24  # figure
+C8:6C3B +$3 ptr24  # figure
+C8:6C43 +$3 ptr24  # figure
+C8:6C4B +$3 ptr24  # figure
+C8:6C53 +$3 ptr24  # figure
+C8:6C5B +$3 ptr24  # figure
+C8:6C63 +$3 ptr24  # figure
+C8:6C6B +$3 ptr24  # figure
+C8:6C73 +$3 ptr24  # figure
+C8:6C7E +$3 ptr24  # figure
+C8:6C86 +$3 ptr24  # figure
+C8:6C8E +$3 ptr24  # figure
+C8:6C96 +$3 ptr24  # figure
+C8:6C9E +$3 ptr24  # figure
+C8:6CA6 +$3 ptr24  # figure
+C8:6CAE +$3 ptr24  # figure
+C8:6CB9 +$3 ptr24  # figure
+C8:6CC1 +$3 ptr24  # figure
+C8:6CC9 +$3 ptr24  # figure
+C8:6CD1 +$3 ptr24  # figure
+C8:6CD9 +$3 ptr24  # figure
+C8:6CE1 +$3 ptr24  # figure
+C8:6CE9 +$3 ptr24  # figure
+C8:6CF1 +$3 ptr24  # figure
+C8:6CFC +$3 ptr24  # figure
+C8:6D04 +$3 ptr24  # figure
+C8:6D0C +$3 ptr24  # figure
+C8:6D14 +$3 ptr24  # figure
+C8:6D1F +$3 ptr24  # figure
+C8:6D27 +$3 ptr24  # figure
+C8:6D2F +$3 ptr24  # figure
+C8:6D37 +$3 ptr24  # figure
+C8:6D3F +$3 ptr24  # figure
+C8:6D47 +$3 ptr24  # figure
+C8:6D4F +$3 ptr24  # figure
+C8:6D57 +$3 ptr24  # figure
+C8:6D62 +$3 ptr24  # figure
+C8:6D6A +$3 ptr24  # figure
+C8:6D72 +$3 ptr24  # figure
+C8:6D7A +$3 ptr24  # figure
+C8:6D82 +$3 ptr24  # figure
+C8:6D8A +$3 ptr24  # figure
+C8:6D95 +$3 ptr24  # figure
+C8:6D9D +$3 ptr24  # figure
+C8:6DA5 +$3 ptr24  # figure
+C8:6DAD +$3 ptr24  # figure
+C8:6DB5 +$3 ptr24  # figure
+C8:6DC0 +$3 ptr24  # figure
+C8:6DC8 +$3 ptr24  # figure
+C8:6DD3 +$3 ptr24  # figure
+C8:6DDB +$3 ptr24  # figure
+C8:6DE3 +$3 ptr24  # figure
+C8:6DEE +$3 ptr24  # figure
+C8:6DF6 +$3 ptr24  # figure
+C8:6DFE +$3 ptr24  # figure
+C8:6E06 +$3 ptr24  # figure
+C8:6E11 +$3 ptr24  # figure
+C8:6E19 +$3 ptr24  # figure
+C8:6E21 +$3 ptr24  # figure
+C8:6E29 +$3 ptr24  # figure
+C8:6E31 +$3 ptr24  # figure
+C8:6E39 +$3 ptr24  # figure
+C8:6E41 +$3 ptr24  # figure
+C8:6E4C +$3 ptr24  # figure
+C8:6E54 +$3 ptr24  # figure
+C8:6E5C +$3 ptr24  # figure
+C8:6E64 +$3 ptr24  # figure
+C8:6E6C +$3 ptr24  # figure
+C8:6E74 +$3 ptr24  # figure
+C8:6E7C +$3 ptr24  # figure
+C8:6E84 +$3 ptr24  # figure
+C8:6E8C +$3 ptr24  # figure
+C8:6E97 +$3 ptr24  # figure
+C8:6E9F +$3 ptr24  # figure
+C8:6EA7 +$3 ptr24  # figure
+C8:6EAF +$3 ptr24  # figure
+C8:6EB7 +$3 ptr24  # figure
+C8:6EBF +$3 ptr24  # figure
+C8:6EC7 +$3 ptr24  # figure
+C8:6ED2 +$3 ptr24  # figure
+C8:6EDA +$3 ptr24  # figure
+C8:6EE2 +$3 ptr24  # figure
+C8:6EEA +$3 ptr24  # figure
+C8:6EF2 +$3 ptr24  # figure
+C8:6EFA +$3 ptr24  # figure
+C8:6F02 +$3 ptr24  # figure
+C8:6F0A +$3 ptr24  # figure
+C8:6F12 +$3 ptr24  # figure
+C8:6F1D +$3 ptr24  # figure
+C8:6F25 +$3 ptr24  # figure
+C8:6F2D +$3 ptr24  # figure
+C8:6F35 +$3 ptr24  # figure
+C8:6F3D +$3 ptr24  # figure
+C8:6F45 +$3 ptr24  # figure
+C8:6F50 +$3 ptr24  # figure
+C8:6F58 +$3 ptr24  # figure
+C8:6F60 +$3 ptr24  # figure
+C8:6F68 +$3 ptr24  # figure
+C8:6F70 +$3 ptr24  # figure
+C8:6F78 +$3 ptr24  # figure
+C8:6F80 +$3 ptr24  # figure
+C8:6F88 +$3 ptr24  # figure
+C8:6F90 +$3 ptr24  # figure
+C8:6F98 +$3 ptr24  # figure
+C8:6FA3 +$3 ptr24  # figure
+C8:6FAB +$3 ptr24  # figure
+C8:6FB3 +$3 ptr24  # figure
+C8:6FBB +$3 ptr24  # figure
+C8:6FC3 +$3 ptr24  # figure
+C8:6FCB +$3 ptr24  # figure
+C8:6FD3 +$3 ptr24  # figure
+C8:6FDB +$3 ptr24  # figure
+C8:6FE6 +$3 ptr24  # figure
+C8:6FEE +$3 ptr24  # figure
+C8:6FF6 +$3 ptr24  # figure
+C8:6FFE +$3 ptr24  # figure
+C8:7006 +$3 ptr24  # figure
+C8:700E +$3 ptr24  # figure
+C8:7016 +$3 ptr24  # figure
+C8:701E +$3 ptr24  # figure
+C8:7026 +$3 ptr24  # figure
+C8:702E +$3 ptr24  # figure
+C8:7039 +$3 ptr24  # figure
+C8:7041 +$3 ptr24  # figure
+C8:7049 +$3 ptr24  # figure
+C8:7051 +$3 ptr24  # figure
+C8:7059 +$3 ptr24  # figure
+C8:7061 +$3 ptr24  # figure
+C8:706C +$3 ptr24  # figure
+C8:7077 +$3 ptr24  # figure
+C8:7082 +$3 ptr24  # figure
+C8:708D +$3 ptr24  # figure
+C8:7095 +$3 ptr24  # figure
+C8:709D +$3 ptr24  # figure
+C8:70A8 +$3 ptr24  # figure
+C8:70B0 +$3 ptr24  # figure
+C8:70B8 +$3 ptr24  # figure
+C8:70C0 +$3 ptr24  # figure
+C8:70CB +$3 ptr24  # figure
+C8:70D3 +$3 ptr24  # figure
+C8:70DE +$3 ptr24  # figure
+C8:70E9 +$3 ptr24  # figure
+C8:70F1 +$3 ptr24  # figure
+C8:70F9 +$3 ptr24  # figure
+C8:7101 +$3 ptr24  # figure
+C8:710C +$3 ptr24  # figure
+C8:7114 +$3 ptr24  # figure
+C8:711C +$3 ptr24  # figure
+C8:7124 +$3 ptr24  # figure
+C8:712C +$3 ptr24  # figure
+C8:7134 +$3 ptr24  # figure
+C8:713C +$3 ptr24  # figure
+C8:7144 +$3 ptr24  # figure
+C8:714C +$3 ptr24  # figure
+C8:7154 +$3 ptr24  # figure
+C8:715C +$3 ptr24  # figure
+C8:7167 +$3 ptr24  # figure
+C8:716F +$3 ptr24  # figure
+C8:7177 +$3 ptr24  # figure
+C8:717F +$3 ptr24  # figure
+C8:7187 +$3 ptr24  # figure
+C8:718F +$3 ptr24  # figure
+C8:7197 +$3 ptr24  # figure
+C8:719F +$3 ptr24  # figure
+C8:71A7 +$3 ptr24  # figure
+C8:71AF +$3 ptr24  # figure
+C8:71B7 +$3 ptr24  # figure
+C8:71C2 +$3 ptr24  # figure
+C8:71CA +$3 ptr24  # figure
+C8:71D2 +$3 ptr24  # figure
+C8:71DA +$3 ptr24  # figure
+C8:71E2 +$3 ptr24  # figure
+C8:71EA +$3 ptr24  # figure
+C8:71F2 +$3 ptr24  # figure
+C8:71FA +$3 ptr24  # figure
+C8:7202 +$3 ptr24  # figure
+C8:720A +$3 ptr24  # figure
+C8:7212 +$3 ptr24  # figure
+C8:721D +$3 ptr24  # figure
+C8:7225 +$3 ptr24  # figure
+C8:722D +$3 ptr24  # figure
+C8:7235 +$3 ptr24  # figure
+C8:723D +$3 ptr24  # figure
+C8:7245 +$3 ptr24  # figure
+C8:724D +$3 ptr24  # figure
+C8:7255 +$3 ptr24  # figure
+C8:7260 +$3 ptr24  # figure
+C8:7268 +$3 ptr24  # figure
+C8:7270 +$3 ptr24  # figure
+C8:7278 +$3 ptr24  # figure
+C8:7280 +$3 ptr24  # figure
+C8:7288 +$3 ptr24  # figure
+C8:7290 +$3 ptr24  # figure
+C8:7298 +$3 ptr24  # figure
+C8:72A0 +$3 ptr24  # figure
+C8:72AB +$3 ptr24  # figure
+C8:72B3 +$3 ptr24  # figure
+C8:72BB +$3 ptr24  # figure
+C8:72C3 +$3 ptr24  # figure
+C8:72CB +$3 ptr24  # figure
+C8:72D3 +$3 ptr24  # figure
+C8:72DB +$3 ptr24  # figure
+C8:72E3 +$3 ptr24  # figure
+C8:72EB +$3 ptr24  # figure
+C8:72F3 +$3 ptr24  # figure
+C8:72FE +$3 ptr24  # figure
+C8:7306 +$3 ptr24  # figure
+C8:730E +$3 ptr24  # figure
+C8:7316 +$3 ptr24  # figure
+C8:731E +$3 ptr24  # figure
+C8:7326 +$3 ptr24  # figure
+C8:732E +$3 ptr24  # figure
+C8:7336 +$3 ptr24  # figure
+C8:733E +$3 ptr24  # figure
+C8:7346 +$3 ptr24  # figure
+C8:734E +$3 ptr24  # figure
+C8:7356 +$3 ptr24  # figure
+C8:735E +$3 ptr24  # figure
+C8:7366 +$3 ptr24  # figure
+C8:736E +$3 ptr24  # figure
+C8:7376 +$3 ptr24  # figure
+C8:7381 +$3 ptr24  # figure
+C8:7389 +$3 ptr24  # figure
+C8:7391 +$3 ptr24  # figure
+C8:7399 +$3 ptr24  # figure
+C8:73A1 +$3 ptr24  # figure
+C8:73A9 +$3 ptr24  # figure
+C8:73B1 +$3 ptr24  # figure
+C8:73B9 +$3 ptr24  # figure
+C8:73C1 +$3 ptr24  # figure
+C8:73C9 +$3 ptr24  # figure
+C8:73D4 +$3 ptr24  # figure
+C8:73DC +$3 ptr24  # figure
+C8:73E4 +$3 ptr24  # figure
+C8:73EC +$3 ptr24  # figure
+C8:73F4 +$3 ptr24  # figure
+C8:73FC +$3 ptr24  # figure
+C8:7407 +$3 ptr24  # figure
+C8:740F +$3 ptr24  # figure
+C8:7417 +$3 ptr24  # figure
+C8:741F +$3 ptr24  # figure
+C8:7427 +$3 ptr24  # figure
+C8:742F +$3 ptr24  # figure
+C8:7437 +$3 ptr24  # figure
+C8:743F +$3 ptr24  # figure
+C8:7447 +$3 ptr24  # figure
+C8:744F +$3 ptr24  # figure
+C8:745A +$3 ptr24  # figure
+C8:7462 +$3 ptr24  # figure
+C8:746A +$3 ptr24  # figure
+C8:7472 +$3 ptr24  # figure
+C8:747A +$3 ptr24  # figure
+C8:7482 +$3 ptr24  # figure
+C8:748A +$3 ptr24  # figure
+C8:7492 +$3 ptr24  # figure
+C8:749A +$3 ptr24  # figure
+C8:74A2 +$3 ptr24  # figure
+C8:74AD +$3 ptr24  # figure
+C8:74B5 +$3 ptr24  # figure
+C8:74BD +$3 ptr24  # figure
+C8:74C5 +$3 ptr24  # figure
+C8:74D0 +$3 ptr24  # figure
+C8:74D8 +$3 ptr24  # figure
+C8:74E0 +$3 ptr24  # figure
+C8:74E8 +$3 ptr24  # figure
+C8:74F3 +$3 ptr24  # figure
+C8:74FB +$3 ptr24  # figure
+C8:7503 +$3 ptr24  # figure
+C8:750B +$3 ptr24  # figure
+C8:7516 +$3 ptr24  # figure
+C8:751E +$3 ptr24  # figure
+C8:7526 +$3 ptr24  # figure
+C8:752E +$3 ptr24  # figure
+C8:7536 +$3 ptr24  # figure
+C8:753E +$3 ptr24  # figure
+C8:7546 +$3 ptr24  # figure
+C8:754E +$3 ptr24  # figure
+C8:7556 +$3 ptr24  # figure
+C8:755E +$3 ptr24  # figure
+C8:7569 +$3 ptr24  # figure
+C8:7571 +$3 ptr24  # figure
+C8:7579 +$3 ptr24  # figure
+C8:7581 +$3 ptr24  # figure
+C8:7589 +$3 ptr24  # figure
+C8:7591 +$3 ptr24  # figure
+C8:7599 +$3 ptr24  # figure
+C8:75A1 +$3 ptr24  # figure
+C8:75A9 +$3 ptr24  # figure
+C8:75B1 +$3 ptr24  # figure
+C8:75B9 +$3 ptr24  # figure
+C8:75C1 +$3 ptr24  # figure
+C8:75CC +$3 ptr24  # figure
+C8:75D4 +$3 ptr24  # figure
+C8:75DC +$3 ptr24  # figure
+C8:75E4 +$3 ptr24  # figure
+C8:75EC +$3 ptr24  # figure
+C8:75F4 +$3 ptr24  # figure
+C8:75FC +$3 ptr24  # figure
+C8:7604 +$3 ptr24  # figure
+C8:760C +$3 ptr24  # figure
+C8:7614 +$3 ptr24  # figure
+C8:761C +$3 ptr24  # figure
+C8:7624 +$3 ptr24  # figure
+C8:762F +$3 ptr24  # figure
+C8:7637 +$3 ptr24  # figure
+C8:763F +$3 ptr24  # figure
+C8:7647 +$3 ptr24  # figure
+C8:764F +$3 ptr24  # figure
+C8:7657 +$3 ptr24  # figure
+C8:765F +$3 ptr24  # figure
+C8:7667 +$3 ptr24  # figure
+C8:766F +$3 ptr24  # figure
+C8:767A +$3 ptr24  # figure
+C8:7682 +$3 ptr24  # figure
+C8:768A +$3 ptr24  # figure
+C8:7692 +$3 ptr24  # figure
+C8:769A +$3 ptr24  # figure
+C8:76A2 +$3 ptr24  # figure
+C8:76AD +$3 ptr24  # figure
+C8:76B5 +$3 ptr24  # figure
+C8:76BD +$3 ptr24  # figure
+C8:76C5 +$3 ptr24  # figure
+C8:76CD +$3 ptr24  # figure
+C8:76D5 +$3 ptr24  # figure
+C8:76E0 +$3 ptr24  # figure
+C8:76E8 +$3 ptr24  # figure
+C8:76F0 +$3 ptr24  # figure
+C8:76F8 +$3 ptr24  # figure
+C8:7700 +$3 ptr24  # figure
+C8:7708 +$3 ptr24  # figure
+C8:7710 +$3 ptr24  # figure
+C8:7718 +$3 ptr24  # figure
+C8:7720 +$3 ptr24  # figure
+C8:772B +$3 ptr24  # figure
+C8:7733 +$3 ptr24  # figure
+C8:773B +$3 ptr24  # figure
+C8:7743 +$3 ptr24  # figure
+C8:774B +$3 ptr24  # figure
+C8:7753 +$3 ptr24  # figure
+C8:775B +$3 ptr24  # figure
+C8:7763 +$3 ptr24  # figure
+C8:776B +$3 ptr24  # figure
+C8:7776 +$3 ptr24  # figure
+C8:777E +$3 ptr24  # figure
+C8:7789 +$3 ptr24  # figure
+C8:7791 +$3 ptr24  # figure
+C8:779C +$3 ptr24  # figure
+C8:77A4 +$3 ptr24  # figure
+C8:77AC +$3 ptr24  # figure
+C8:77B7 +$3 ptr24  # figure
+C8:77BF +$3 ptr24  # figure
+C8:77CA +$3 ptr24  # figure
+C8:77D2 +$3 ptr24  # figure
+C8:77DA +$3 ptr24  # figure
+C8:77E5 +$3 ptr24  # figure
+C8:77ED +$3 ptr24  # figure
+C8:77F5 +$3 ptr24  # figure
+C8:7800 +$3 ptr24  # figure
+C8:7808 +$3 ptr24  # figure
+C8:7810 +$3 ptr24  # figure
+C8:781B +$3 ptr24  # figure
+C8:7826 +$3 ptr24  # figure
+C8:782E +$3 ptr24  # figure
+C8:7839 +$3 ptr24  # figure
+C8:7841 +$3 ptr24  # figure
+C8:784C +$3 ptr24  # figure
+C8:7854 +$3 ptr24  # figure
+C8:785F +$3 ptr24  # figure
+C8:7867 +$3 ptr24  # figure
+C8:786F +$3 ptr24  # figure
+C8:787A +$3 ptr24  # figure
+C8:7882 +$3 ptr24  # figure
+C8:788A +$3 ptr24  # figure
+C8:7892 +$3 ptr24  # figure
+C8:789D +$3 ptr24  # figure
+C8:78A8 +$3 ptr24  # figure
+C8:78B0 +$3 ptr24  # figure
+C8:78B8 +$3 ptr24  # figure
+C8:78C3 +$3 ptr24  # figure
+C8:78CB +$3 ptr24  # figure
+C8:78D3 +$3 ptr24  # figure
+C8:78DB +$3 ptr24  # figure
+C8:78E3 +$3 ptr24  # figure
+C8:78EB +$3 ptr24  # figure
+C8:78F6 +$3 ptr24  # figure
+C8:78FE +$3 ptr24  # figure
+C8:7906 +$3 ptr24  # figure
+C8:790E +$3 ptr24  # figure
+C8:7916 +$3 ptr24  # figure
+C8:791E +$3 ptr24  # figure
+C8:7926 +$3 ptr24  # figure
+C8:792E +$3 ptr24  # figure
+C8:7936 +$3 ptr24  # figure
+C8:7941 +$3 ptr24  # figure
+C8:7949 +$3 ptr24  # figure
+C8:7951 +$3 ptr24  # figure
+C8:7959 +$3 ptr24  # figure
+C8:7961 +$3 ptr24  # figure
+C8:7969 +$3 ptr24  # figure
+C8:7971 +$3 ptr24  # figure
+C8:7979 +$3 ptr24  # figure
+C8:7981 +$3 ptr24  # figure
+C8:7989 +$3 ptr24  # figure
+C8:7994 +$3 ptr24  # figure
+C8:799C +$3 ptr24  # figure
+C8:79A4 +$3 ptr24  # figure
+C8:79AC +$3 ptr24  # figure
+C8:79B4 +$3 ptr24  # figure
+C8:79BC +$3 ptr24  # figure
+C8:79C4 +$3 ptr24  # figure
+C8:79CC +$3 ptr24  # figure
+C8:79D4 +$3 ptr24  # figure
+C8:79DC +$3 ptr24  # figure
+C8:79E4 +$3 ptr24  # figure
+C8:79EF +$3 ptr24  # figure
+C8:79F7 +$3 ptr24  # figure
+C8:79FF +$3 ptr24  # figure
+C8:7A07 +$3 ptr24  # figure
+C8:7A12 +$3 ptr24  # figure
+C8:7A1A +$3 ptr24  # figure
+C8:7A22 +$3 ptr24  # figure
+C8:7A2A +$3 ptr24  # figure
+C8:7A35 +$3 ptr24  # figure
+C8:7A3D +$3 ptr24  # figure
+C8:7A45 +$3 ptr24  # figure
+C8:7A4D +$3 ptr24  # figure
+C8:7A58 +$3 ptr24  # figure
+C8:7A60 +$3 ptr24  # figure
+C8:7A68 +$3 ptr24  # figure
+C8:7A70 +$3 ptr24  # figure
+C8:7A7B +$3 ptr24  # figure
+C8:7A83 +$3 ptr24  # figure
+C8:7A8B +$3 ptr24  # figure
+C8:7A93 +$3 ptr24  # figure
+C8:7A9E +$3 ptr24  # figure
+C8:7AA6 +$3 ptr24  # figure
+C8:7AAE +$3 ptr24  # figure
+C8:7AB6 +$3 ptr24  # figure
+C8:7AC1 +$3 ptr24  # figure
+C8:7AC9 +$3 ptr24  # figure
+C8:7AD1 +$3 ptr24  # figure
+C8:7AD9 +$3 ptr24  # figure
+C8:7AE1 +$3 ptr24  # figure
+C8:7AE9 +$3 ptr24  # figure
+C8:7AF1 +$3 ptr24  # figure
+C8:7AF9 +$3 ptr24  # figure
+C8:7B01 +$3 ptr24  # figure
+C8:7B09 +$3 ptr24  # figure
+C8:7B14 +$3 ptr24  # figure
+C8:7B1C +$3 ptr24  # figure
+C8:7B24 +$3 ptr24  # figure
+C8:7B2C +$3 ptr24  # figure
+C8:7B34 +$3 ptr24  # figure
+C8:7B3C +$3 ptr24  # figure
+C8:7B44 +$3 ptr24  # figure
+C8:7B4C +$3 ptr24  # figure
+C8:7B54 +$3 ptr24  # figure
+C8:7B5C +$3 ptr24  # figure
+C8:7B67 +$3 ptr24  # figure
+C8:7B6F +$3 ptr24  # figure
+C8:7B77 +$3 ptr24  # figure
+C8:7B7F +$3 ptr24  # figure
+C8:7B87 +$3 ptr24  # figure
+C8:7B8F +$3 ptr24  # figure
+C8:7B97 +$3 ptr24  # figure
+C8:7B9F +$3 ptr24  # figure
+C8:7BA7 +$3 ptr24  # figure
+C8:7BAF +$3 ptr24  # figure
+C8:7BBA +$3 ptr24  # figure
+C8:7BC2 +$3 ptr24  # figure
+C8:7BCA +$3 ptr24  # figure
+C8:7BD2 +$3 ptr24  # figure
+C8:7BDA +$3 ptr24  # figure
+C8:7BE2 +$3 ptr24  # figure
+C8:7BEA +$3 ptr24  # figure
+C8:7BF2 +$3 ptr24  # figure
+C8:7BFA +$3 ptr24  # figure
+C8:7C02 +$3 ptr24  # figure
+C8:7C0D +$3 ptr24  # figure
+C8:7C15 +$3 ptr24  # figure
+C8:7C1D +$3 ptr24  # figure
+C8:7C25 +$3 ptr24  # figure
+C8:7C2D +$3 ptr24  # figure
+C8:7C35 +$3 ptr24  # figure
+C8:7C3D +$3 ptr24  # figure
+C8:7C45 +$3 ptr24  # figure
+C8:7C4D +$3 ptr24  # figure
+C8:7C55 +$3 ptr24  # figure
+C8:7C60 +$3 ptr24  # figure
+C8:7C68 +$3 ptr24  # figure
+C8:7C70 +$3 ptr24  # figure
+C8:7C78 +$3 ptr24  # figure
+C8:7C80 +$3 ptr24  # figure
+C8:7C88 +$3 ptr24  # figure
+C8:7C90 +$3 ptr24  # figure
+C8:7C98 +$3 ptr24  # figure
+C8:7CA0 +$3 ptr24  # figure
+C8:7CA8 +$3 ptr24  # figure
+C8:7CB3 +$3 ptr24  # figure
+C8:7CBB +$3 ptr24  # figure
+C8:7CC3 +$3 ptr24  # figure
+C8:7CCB +$3 ptr24  # figure
+C8:7CD3 +$3 ptr24  # figure
+C8:7CDB +$3 ptr24  # figure
+C8:7CE6 +$3 ptr24  # figure
+C8:7CEE +$3 ptr24  # figure
+C8:7CF6 +$3 ptr24  # figure
+C8:7CFE +$3 ptr24  # figure
+C8:7D06 +$3 ptr24  # figure
+C8:7D0E +$3 ptr24  # figure
+C8:7D19 +$3 ptr24  # figure
+C8:7D21 +$3 ptr24  # figure
+C8:7D29 +$3 ptr24  # figure
+C8:7D31 +$3 ptr24  # figure
+C8:7D39 +$3 ptr24  # figure
+C8:7D41 +$3 ptr24  # figure
+C8:7D4C +$3 ptr24  # figure
+C8:7D54 +$3 ptr24  # figure
+C8:7D5C +$3 ptr24  # figure
+C8:7D64 +$3 ptr24  # figure
+C8:7D6C +$3 ptr24  # figure
+C8:7D74 +$3 ptr24  # figure
+C8:7D7C +$3 ptr24  # figure
+C8:7D87 +$3 ptr24  # figure
+C8:7D8F +$3 ptr24  # figure
+C8:7D97 +$3 ptr24  # figure
+C8:7D9F +$3 ptr24  # figure
+C8:7DA7 +$3 ptr24  # figure
+C8:7DAF +$3 ptr24  # figure
+C8:7DB7 +$3 ptr24  # figure
+C8:7DC2 +$3 ptr24  # figure
+C8:7DCD +$3 ptr24  # figure
+C8:7DD8 +$3 ptr24  # figure
+C8:7DE3 +$3 ptr24  # figure
+C8:7DEE +$3 ptr24  # figure
+C8:7DF6 +$3 ptr24  # figure
+C8:7DFE +$3 ptr24  # figure
+C8:7E09 +$3 ptr24  # figure
+C8:7E14 +$3 ptr24  # figure
+C8:7E1F +$3 ptr24  # figure
+C8:7E2A +$3 ptr24  # figure
+C8:7E35 +$3 ptr24  # figure
+C8:7E40 +$3 ptr24  # figure
+C8:7E4B +$3 ptr24  # figure
+C8:7E56 +$3 ptr24  # figure
+C8:7E61 +$3 ptr24  # figure
+C8:7E6C +$3 ptr24  # figure
+C8:7E77 +$3 ptr24  # figure
+C8:7E7F +$3 ptr24  # figure
+C8:7E87 +$3 ptr24  # figure
+C8:7E8F +$3 ptr24  # figure
+C8:7E97 +$3 ptr24  # figure
+C8:7EA2 +$3 ptr24  # figure
+C8:7EAA +$3 ptr24  # figure
+C8:7EB2 +$3 ptr24  # figure
+C8:7EBA +$3 ptr24  # figure
+C8:7EC2 +$3 ptr24  # figure
+C8:7ECD +$3 ptr24  # figure
+C8:7ED5 +$3 ptr24  # figure
+C8:7EDD +$3 ptr24  # figure
+C8:7EE5 +$3 ptr24  # figure
+C8:7EED +$3 ptr24  # figure
+C8:7EF5 +$3 ptr24  # figure
+C8:7F00 +$3 ptr24  # figure
+C8:7F08 +$3 ptr24  # figure
+C8:7F10 +$3 ptr24  # figure
+C8:7F18 +$3 ptr24  # figure
+C8:7F20 +$3 ptr24  # figure
+C8:7F28 +$3 ptr24  # figure
+C8:7F30 +$3 ptr24  # figure
+C8:7F3B +$3 ptr24  # figure
+C8:7F46 +$3 ptr24  # figure
+C8:7F4E +$3 ptr24  # figure
+C8:7F56 +$3 ptr24  # figure
+C8:7F5E +$3 ptr24  # figure
+C8:7F69 +$3 ptr24  # figure
+C8:7F71 +$3 ptr24  # figure
+C8:7F79 +$3 ptr24  # figure
+C8:7F81 +$3 ptr24  # figure
+C8:7F8C +$3 ptr24  # figure
+C8:7F94 +$3 ptr24  # figure
+C8:7F9C +$3 ptr24  # figure
+C8:7FA4 +$3 ptr24  # figure
+C8:7FAF +$3 ptr24  # figure
+C8:7FB7 +$3 ptr24  # figure
+C8:7FBF +$3 ptr24  # figure
+C8:7FC7 +$3 ptr24  # figure
+C8:7FD2 +$3 ptr24  # figure
+C8:7FDA +$3 ptr24  # figure
+C8:7FE2 +$3 ptr24  # figure
+C8:7FEA +$3 ptr24  # figure
+C8:7FF5 +$3 ptr24  # figure
+C8:7FFD +$3 ptr24  # figure
+C8:8005 +$3 ptr24  # figure
+C8:800D +$3 ptr24  # figure
+C8:8018 +$3 ptr24  # figure
+C8:8020 +$3 ptr24  # figure
+C8:8028 +$3 ptr24  # figure
+C8:8030 +$3 ptr24  # figure
+C8:803B +$3 ptr24  # figure
+C8:8043 +$3 ptr24  # figure
+C8:804B +$3 ptr24  # figure
+C8:8053 +$3 ptr24  # figure
+C8:805E +$3 ptr24  # figure
+C8:8066 +$3 ptr24  # figure
+C8:806E +$3 ptr24  # figure
+C8:8076 +$3 ptr24  # figure
+C8:8081 +$3 ptr24  # figure
+C8:8089 +$3 ptr24  # figure
+C8:8091 +$3 ptr24  # figure

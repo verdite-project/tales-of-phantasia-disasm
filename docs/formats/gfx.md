@@ -35,9 +35,9 @@ The palette is:
 
 ## Not among the pictures
 
-- The pictures of persons and fighters are cut into tiles, and the lists that put them together are not decoded; the sheets show the tiles as they lie in the ROM.
+- The pictures of fighters are cut into tiles, and the sheets show them as they lie in the ROM; the lists that put them together are in `assets/figure/` ([figure.md](figure.md)). The lists of the persons on maps are not decoded.
 - Packed blocks that hold no plain tiles, or whose form is not known: `0000`, `0306` and others; `cli.py list` names them all. Known among them are the kinds of ground of the maps' metatiles (in `assets/maps/metatiles`), the matrix tables of the world maps
   (`0185`, `0191`), an attribute for each tile of the near backgrounds of fights (`0304`, `0305`, `C3:B838`), the program of the sound CPU (`0215`), scripts and samples.
-- Rests of tiles between the ranges, which nothing names: `D9:E8B0-FFAF`, `E0:6A62-7001`, `E0:FE3C` on, `EF:2E78-3077`, `EF:360C-370B`, `FF:9E0F` on, `4B:A429` on, and the leftover `4B:C000-FFFF`.
+- Between the ranges: `D9:E8B0-FFAF` is a table for mode 7 (`Effect_Mode7Scales`), `E0:6A62-7001` cosine and sine of 360 degrees, 256 for 1; `E0:FE3C` and `FF:9E0F` on are read by scenes in bank C0 (`C0:AD75`, `C0:9C97`). Rests that nothing names: `EF:2E78-3077`, `EF:360C-370B`, `4B:A429` on, and the leftover `4B:C000-FFFF`.
 
 A change of a packed picture has to fit into its bank ([packing.md](packing.md)); plain tiles keep their size.

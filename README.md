@@ -61,14 +61,15 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x` |
-| Code found | 481,767 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
+| Code found | 481,813 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
 | Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
 | Maps | 544 maps and 4 worlds for the editor Tiled, their tilesets, 282 files of other graphics: rebuilt byte-identical | `python tools/formats/maps/cli.py verify`, `python tools/formats/gfx/cli.py verify` |
 | Scripts, texts | 50 event scripts for 548 maps with 3,201 texts, and 955 short and 650 long texts of menus and battles: as text files, rebuilt byte-identical | `python tools/formats/script/cli.py verify`, `python tools/formats/text/cli.py verify` |
 | Battles | rules with the address of each step; 176 enemies, 372 groups, 319 things, spells, shops as TOML; 9,204 numbers of played battles as the rules reckon them | [docs/battle.md](docs/battle.md), `python tools/game/fightlog.py check` |
 | Menus, saves | every page and button, shops, inns, the save field by field; words, windows and lists as text files; 144 results predicted and played | [docs/menu.md](docs/menu.md), `python tools/game/menuplay.py` |
+| Figures and effects | 53 figures of enemies, 10 of members and guests, 115 kinds of missiles, 58 pictures of spells: poses, films and pictures as text, rebuilt byte-identical; 227,875 pictures of running battles against the files, 5 not as in them | [docs/figure.md](docs/figure.md), [docs/effect.md](docs/effect.md), `python tools/game/figureview.py battle GROUP...`, `spell SKILL...` |
 | Engine | from power-on to the frame, interrupts, copies, memory; one changed value predicted and played | [docs/engine.md](docs/engine.md), `python tools/emu/frame.py map` |
 | Scenes in code | 142, each with what it shows and the scripts that start it, all played | [docs/scene.md](docs/scene.md), `python tools/game/scenepage.py check` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
 | Run in the emulator | 70.2 % of the code bytes without the scenes; 1,870 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
-| Names | begun | `python tools/lint.py` |
+| Names | 5,312, nearly all code outside the engine core and the persons on maps | `python tools/lint.py` |
