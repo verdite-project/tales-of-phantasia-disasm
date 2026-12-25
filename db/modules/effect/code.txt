@@ -6,34 +6,6 @@
 #   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
-code C3:ABE2-C3:ABED m8 x16 t1
-code C3:ABED-C3:AC76 m16 x16 t1
-code C3:ACF0-C3:B1E1 m8 x16 t1
-jumptable C3:B1E1-C3:B23B site=C3:B186 bank=C3 m16 x16 call
-code C3:B330-C3:B61A m16 x16 t1
-code C3:B61A-C3:B685 m16 x16 t2
-code C3:B685-C3:B9EF m16 x16 t1
-code C3:B9EF-C3:BA30 m8 x16 t1
-jumptable C3:BA30-C3:BA40 site=C3:BA2D bank=C3 m8 x16
-code C3:BA40-C3:BBD2 m8 x16 t1
-code C3:BBD2-C3:BC9B m8 x16 t1
-code C3:BC9B-C3:BDFF m8 x16 t1
-code C3:BDFF-C3:C087 m8 x16 t1
-code C3:C087-C3:C826 m16 x16 t1
-code C3:C826-C3:CBFD m16 x16 t1
-code C3:CBFD-C3:D23A m16 x16 t1
-code C3:D25C-C3:D48B m16 x16 t1
-code C3:D48B-C3:D74E m16 x16 t1
-code C3:D74E-C3:DF45 m16 x16 t1
-code C3:DF69-C3:E08A m16 x16 t1
-code C3:E08A-C3:E110 m8 x16 t2
-code C3:E110-C3:E111 m8 x16 t2
-jumptable C3:E137-C3:E191 site=C3:DF7B bank=C3 m16 x16 call
-code C3:E191-C3:E2A6 m16 x16 t1
-code C3:E2A6-C3:E2BE m8 x16 t1
-code C3:E2BE-C3:E2EA m8 x16 t1
-jumptable C3:E2EA-C3:E34A site=C3:E2BA bank=C3 m16 x16 call
-code C3:E34A-C3:E3A6 m16 x16 t1
 code C5:0000-C5:0026 m16 x16 t1
 jumptable C5:0026-C5:009A site=C5:0020 bank=C5 m16 x16 call
 code C5:009A-C5:00A5 m16 x16 t1

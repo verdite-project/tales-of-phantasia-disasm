@@ -2,7 +2,7 @@
 
     python tools/game/figureview.py draw enemies/skeleton Skeleton1_0 [OUT.png]        a picture; more names, or the start of names with *, make a sheet
     python tools/game/figureview.py check                       every tile that the files name lies in a PNG sheet, every picture can be drawn; no emulator
-    python tools/game/figureview.py battle GROUP... [--frames N] [--every N] [--rom ROM] [--tree DIR]
+    python tools/game/figureview.py battle GROUP... [--frames N] [--every N] [--kept] [--rom ROM] [--tree DIR]
                                                                  the battles against these groups (hexadecimal): the sprites of the files against those in
                                                                  OAM and VRAM; the picture of one step goes to build/figureview/
 
@@ -21,13 +21,16 @@ import sys
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(TOOLS)
-for _p in (TOOLS, os.path.join(TOOLS, "formats"), os.path.join(TOOLS, "formats", "figure"), os.path.join(TOOLS, "formats", "gfx")):
+for _p in (TOOLS, os.path.join(TOOLS, "formats"), os.path.join(TOOLS, "formats", "figure"), os.path.join(TOOLS, "formats", "gfx"),
+           os.path.join(TOOLS, "formats", "packing"), os.path.join(TOOLS, "formats", "packed")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
 import figbase as B             # noqa: E402
 import figbuild                 # noqa: E402
 import gfxsheets                # noqa: E402
+import packed_list              # noqa: E402
+import packing                  # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import to_off, to_off as rom_off     # noqa: E402
 from snesdis.codec import png, tiles    # noqa: E402
@@ -151,7 +154,15 @@ def build(files, rom, shown, camera, quake, priority, odd, numbers):
         if r["scrolls"]:
             y += quake
         x, y = x + (4 * s.size[0] if h else 0), y + (4 * s.size[1] if v else 0)
-        for big, flip, ex, ey, tile in s.sprites:
+        lost, listed = 0, b"".join(bytes((flip | big,)) + (ex & 0xFFFF).to_bytes(2, "little") + (ey & 0xFFFF).to_bytes(2, "little") + (tile & 0xFFFFFF).to_bytes(3, "little")
+                                   for big, flip, ex, ey, tile in s.sprites) if not s.fixed else b""
+        for k, (big, flip, ex, ey, tile) in enumerate(s.sprites):
+            if lost:
+                e = listed[8 * k - lost:][:8]
+                big, flip, ex, ey, tile = e[0] & 1, e[0] & 0xC0, signed(word(e, 1)), signed(word(e, 3)), word(e, 5) | e[7] << 16
+
+            def tile_at(n):
+                return (files.tile(tile + 32 * n) if file and not lost else None) or rom[to_off(tile) + 32 * n:][:32]
             sx = x - ex - (12 if big else 4) if h else x + ex
             sy = y - ey - (12 if big or odd else 4) if v else y + ey
             if outside(sx, 0xFFF0, 0x100):
@@ -163,33 +174,36 @@ def build(files, rom, shown, camera, quake, priority, odd, numbers):
                 if sy & 0xFFFF >= 0x89:
                     cut = 2 if v else 1
             if s.fixed:
-                word = tile | attr << 8
-                word ^= flip << 8
+                fixed = tile | attr << 8
+                fixed ^= flip << 8
                 if cut and (big or odd):
                     down = 0x10 if v else 0
-                    pair = (word + down + (1 if h else 0), word + down + (0 if h else 1)) if v else (word + (1 if h else 0), word + (0 if h else 1))
+                    pair = (fixed + down + (1 if h else 0), fixed + down + (0 if h else 1))
                     entry[3].append(Sprite(sx, sy, 0, pair[0], None))
-                    entry[3].append(Sprite((sx & 0xFF) + 8, sy, 0, pair[1], None))
-                    made += 2
+                    entry[3].append(Sprite((sx & 0x100 if (sx & 0xFF) < 0xF8 else 0) | sx + 8 & 0xFF, sy, 0, pair[1], None))
+                    made, odd = made + 2, 0                 # C1:FA1B clears both cells
                     continue
-                entry[3].append(Sprite(sx, sy, big, word, None))
+                entry[3].append(Sprite(sx, sy, big, fixed, None))
             elif big or odd:
-                if big_at + 0x240 > 0x10000 or big_at + 0x240 > small_at:
+                if big_at + 0x240 >= small_at:
+                    lost += 3                               # C1:FC9F gives Y back as it was at the address of the tile: all that follows is read 3 bytes too early
                     continue
                 number, big_at, big_no = big_no, big_at + 0x40, big_no + 2
                 if not big_no & 0xF:
                     big_no, big_at = big_no + 0x10, big_at + 0x200
-                four = [(files.tile(tile + 32 * n) if file else rom[to_off(tile) + 32 * n:][:32]) for n in range(4)]
+                four = [tile_at(n) for n in range(4)]
                 if cut == 1:
                     four = four[:2] + [b"", b""]
                 elif cut == 2:
                     four = [b"", b""] + four[:2]            # C1:FB2C goes on without having sent the first two: they land below
                 entry[3].append(Sprite(sx, sy, big, (number | attr << 8) ^ flip << 8, four if big else four[:1]))
             else:
-                if small_at - 32 < big_at:
+                small_at -= 32
+                if small_at < big_at:
+                    lost += 3
                     continue
-                small_at, small_no = small_at - 32, small_no - 1
-                entry[3].append(Sprite(sx, sy, 0, (small_no | attr << 8) ^ flip << 8, [files.tile(tile) if file else rom[to_off(tile):][:32]]))
+                small_no -= 1
+                entry[3].append(Sprite(sx, sy, 0, (small_no | attr << 8) ^ flip << 8, [tile_at(0)]))
             made += 1
             if made == 127:
                 return out
@@ -303,9 +317,7 @@ def compare(files, s):
             first = got[3] & 0xFF
             for number, want in zip((first, first + 1, first + 16, first + 17), e.tiles):
                 there = s["vram"][32 * number:32 * number + 32]
-                if want is None:
-                    wrong = "sprite %d has a tile that no sheet has" % k
-                elif there != (want or bytes(32)):
+                if there != (want or bytes(32)):
                     wrong = "sprite %d: tile $%02X in VRAM is another" % (k, number)
         out.append((file, name, r["tag"], len(sprites), wrong))
     left = [k for k in range(n, 128) if entry(s["oam"], k)[1] < 0xE0]
@@ -316,6 +328,18 @@ def compare(files, s):
 
 def colours(cgram):
     return [tuple(c << 3 | c >> 2 for c in (v & 31, v >> 5 & 31, v >> 10 & 31)) for v in (word(cgram, 2 * i) for i in range(256))]
+
+
+def palettes(rom, group):
+    """The eight palettes of the sprites in a battle: five of the members and all that is shared (C3:ACF0), three that the group names (C8:01CC)."""
+    start = 0x4920                                          # Map_ColoursDA, of the codec maps: taken from the ROM
+    ground = rom[to_off(0xDA0000 | start):][:0x17E8]
+    number, block = int(group, 16), next(b.off for b in packed_list.blocks(rom) if b.number == 0)
+    groups = packing.unpack(rom, block)[0]
+    at = word(groups, 2 * number) & 0x3FFF
+    while groups[at]:
+        at += 7
+    return [ground[p:p + 32] for p in (3976, 4200, 4008, 4232, 4168)] + [ground[p - start:][:32] for p in (word(groups, at + 2 + 2 * k) for k in range(3))]
 
 
 def raster(sprites, tile_of):
@@ -360,19 +384,27 @@ def write_screens(path, screens, cgram):
 FILES = None
 
 
-def battle(group, rom, top, labels, frames, every, profile_="fight", state=STATE):
+def battle(group, rom, top, labels, frames, every, kept=False, profile_="fight", state=STATE):
     """A battle: Counter of (file, picture, exact), the reasons, steps, pixels that are the same and not."""
     global FILES
     FILES = FILES or Files(top, labels)
     out = "build/figureview/%s" % group
     spec = {"id": "figure", "state": state, "action": {"battle": group}, "frames": frames, "set": "forced", "profile": profile_, "seed": 5, "input_after": 30}
-    data = play(spec, rom, out, every)
+    if kept:
+        with open(os.path.join(out, "steps.bin"), "rb") as f:
+            data = f.read()
+    else:
+        data = play(spec, rom, out, every)
     with open(rom, "rb") as f:
         code = f.read()
     seen, why, count, best = collections.Counter(), collections.Counter(), collections.Counter(), None
+    wanted = palettes(code, group)
     for s in steps(data):
         s["rom"] = code
         count["steps"] += 1
+        for k, want in enumerate(wanted):
+            same = s["cgram"][256 + 32 * k + 2:][:30] == want[2:]
+            count["palettes" if same else "other palettes"] += 1
         if s["buffer"] != s["oam"]:
             count["not sent"] += 1
             continue
@@ -392,10 +424,10 @@ def battle(group, rom, top, labels, frames, every, profile_="fight", state=STATE
     return group, seen, why, count
 
 
-def battles(groups, rom, top, labels, frames, every, jobs_=4):
+def battles(groups, rom, top, labels, frames, every, jobs_=4, kept=False):
     seen, why, count = collections.Counter(), collections.Counter(), collections.Counter()
-    with cf.ProcessPoolExecutor(jobs_) as pool:
-        todo = [pool.submit(battle, g, rom, top, labels, frames, every) for g in groups]
+    with cf.ProcessPoolExecutor(jobs_, max_tasks_per_child=1) as pool:
+        todo = [pool.submit(battle, g, rom, top, labels, frames, every, kept) for g in groups]
         for t in todo:
             _g, a, b, c = t.result()
             seen, why, count = seen + a, why + b, count + c
@@ -414,6 +446,7 @@ def report(seen, why, count):
     exact = sum(v for (_f, _n, ok, some), v in seen.items() if ok and some)
     print("pictures on the screen: %d, exact %d; %d different ones, %d always exact" % (total, exact, len(good | bad), len(good - bad)))
     print("pixels: %d the same, %d not" % (count["pixels"], count["other pixels"]))
+    print("palettes of the sprites: %d as in the ROM, %d not (the pictures of spells change them)" % (count["palettes"], count["other palettes"]))
     for text, n in why.most_common(12):
         print("%6d  %s" % (n, text))
     return int(bool(bad))
@@ -452,8 +485,12 @@ def draw(files, file, names, path):
     print("%s: %d pictures of %s, %d x %d each" % (path, len(want), file, w, h))
 
 
+# Tiles that lie beside the sheets: four behind the end of fighters/FF_A031, the acid of the lizard flies (named with bank 00, which shows 40:F6E0), a spark at the end of 5F.
+BESIDE = ((0xFFA137, 0xFFA1B7), (0x00F6E0, 0x00F9E0), (0x5FFF74, 0x5FFFF4))
+
+
 def check(files):
-    count, wrong = collections.Counter(), []
+    count, wrong, beside = collections.Counter(), [], set()
     for (file, kind, name), i in files.items.items():
         if kind != "picture":
             continue
@@ -468,13 +505,15 @@ def check(files):
         for big, _f, _x, _y, t in s.sprites:
             for k in range(4 if big else 1):
                 count["tiles named"] += 1
-                if files.tile(t + 32 * k) is None:
+                if files.tile(t + 32 * k) is None and any(a <= t + 32 * k < b for a, b in BESIDE):
+                    beside.add(t + 32 * k)
+                elif files.tile(t + 32 * k) is None:
                     wrong.append("%s %s: no sheet has the tile at %02X:%04X" % (file, name, t >> 16, t + 32 * k & 0xFFFF))
         if s.sprites and not picture(files, file, name):
             count["without a pixel"] += 1
     print(", ".join("%s %d" % e for e in count.items()))
     print("\n".join(sorted(set(wrong))))
-    print("figureview check: %d tiles that no sheet has" % len(set(wrong)))
+    print("figureview check: %d tiles beside the sheets that are known, %d more that no sheet has" % (len(beside), len(set(wrong))))
     return wrong
 
 
@@ -488,13 +527,14 @@ def main():
     a.add_argument("--frames", type=int, default=1200)
     a.add_argument("--every", type=int, default=7)
     a.add_argument("--jobs", type=int, default=4)
+    a.add_argument("--kept", action="store_true", help="reads what the last run of these battles wrote, without the emulator")
     o = a.parse_args()
     labels = None
     if o.labels:
         with open(o.labels, encoding="utf-8") as f:
             labels = {m[2]: int(m[1], 16) for m in re.finditer(r"^al (\w+) \.(\w+)$", f.read(), re.M)}
     if o.what == "battle":
-        return report(*battles(o.names, o.rom, o.tree, labels, o.frames, o.every, o.jobs))
+        return report(*battles(o.names, o.rom, o.tree, labels, o.frames, o.every, o.jobs, o.kept))
     files = Files(o.tree, labels)
     if o.what == "check":
         return int(bool(check(files)))

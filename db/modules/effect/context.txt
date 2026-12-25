@@ -1,5 +1,4 @@
 # Which registers point to a record, and that the names of the battle hold (docs/effect.md)
-C3:ABE2-C3:E3A7 scope=battle
 C5:0000-C6:0000 scope=battle
 C6:0000-C6:00DC scope=battle
 C8:061A-C8:8094 scope=battle

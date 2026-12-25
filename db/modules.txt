@@ -13,8 +13,7 @@ C1:F3E0-C1:FD44  figure  figure/sprites.s
 C1:FD44-C2:0000  unsorted  unsorted/bank_c1_fd44.s
 C2:0000-C3:0000  unsorted  unsorted/bank_c2.s
 C3:0000-C3:ABE2  figure  figure/members.s
-C3:ABE2-C3:E3A7  effect  effect/scenes.s
-C3:E3A7-C4:0000  unsorted  unsorted/bank_c3.s
+C3:ABE2-C4:0000  unsorted  unsorted/bank_c3.s
 C4:0000-C4:0D76  unsorted  unsorted/bank_c4.s
 C4:0D76-C4:0E88  map  map/zones.s
 C4:0E88-C4:154F  unsorted  unsorted/bank_c4_0e88.s
