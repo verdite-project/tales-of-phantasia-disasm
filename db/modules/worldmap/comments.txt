@@ -75,7 +75,8 @@ CA:8C3C head flightHeight; with targetButton held and flightSpeed below $40 the 
 CA:8C3C head matrix is built for the new angle and height. Called with jsl. In: DB = 0, D = 0, 16-bit index registers,
 CA:8C3C head any width of A. Clobbers A, X, Y, $00-$12, $14-$16, $18, $19, $1E-$23, and what Sound_SendCommand clobbers;
 CA:8C3C head keeps DB and all flags.
-CA:9068 head Not used: World_FinishFlight as a routine of its own.
+CA:9068 head Not used: World_FinishFlight as a routine of its own; nothing leads here (tools/unrefcheck.py). In: DB = 0.
+CA:9068 head Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $0A-$12, $14-$16, $18-$19, $1E-$23, $92.
 CA:906A head The end of World_Fly: moves the sky with turnSpeed, keeps the place on the map below 2048 pixels, and
 CA:906A head builds the tables of the matrix in the other of the two sets. In: P and DB of the caller on the stack.
 CA:90ED head Leaves World_Fly. In: P and DB of the caller on the stack.

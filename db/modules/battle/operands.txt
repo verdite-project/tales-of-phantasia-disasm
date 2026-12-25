@@ -117,3 +117,7 @@ C8:00A1 Fighter::kind+$400
 C8:00A4 Fighter::kind+$500
 C8:00A7 Fighter::kind+$600
 C8:00AA Fighter::kind+$700
+# the bank of a far address in a table, and the second byte of a step
+C1:CCC2 Battle_SignTiles+2
+C1:DE2A Battle_ArtCommands+1
+C8:0465 Battle_EnemyDrawRoutines+2
