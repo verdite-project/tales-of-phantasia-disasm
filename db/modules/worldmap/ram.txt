@@ -1,0 +1,58 @@
+# RAM of module worldmap. frontX, frontY and the cells frontCellX, frontCellY of module map are the place on a world map here: whole pixels,
+# with a byte of fractions in front.
+7E:12DE 2 matrixA              note=of mode 7, 8 bits behind the point; for the lines that no HDMA table gives
+7E:12E0 2 matrixB
+7E:12E2 2 matrixC
+7E:12E4 2 matrixD
+7E:12EE 1 viewXFraction
+7E:12F1 1 viewYFraction
+7E:12F4 1 groundXFraction
+7E:12FA 1 thirdXFraction
+7E:1304 1 viewMovedXFraction
+7E:1307 1 viewMovedYFraction
+7E:12CC 2 viewScale            note=of the view from above, 256 is 1:1; larger numbers make the picture smaller
+7E:1357 2 viewHeight           note=of the flight above the ground; 0 on foot
+7E:1359 2 viewLift             note=taken from the vertical scroll, a third of the height
+7E:135C 2 flightHeight         note=what viewHeight goes to, $90 to $100
+7E:135E 1 viewAngleFraction
+7E:135F 1 viewAngle            note=256 steps for the whole circle
+7E:1360 2 horizonLine
+7E:1362 2 worldRowPlace        note=offset in worldCells of the upper row in memory
+7E:1364 2 worldRowSource       in=CA:74BA-CA:A671   note=the two rows of tiles of a new row of squares, and their places in VRAM
+7E:1366 2 worldRowPlaceUpper   in=CA:74BA-CA:A671
+7E:1368 2 worldRowSourceLower  in=CA:74BA-CA:A671
+7E:136A 2 worldRowPlaceLower   in=CA:74BA-CA:A671
+7E:136C 2 worldColumnSource    in=CA:74BA-CA:A671   note=the same for a new column
+7E:136E 2 worldColumnPlace     in=CA:74BA-CA:A671
+7E:1370 2 worldColumnSourceRight in=CA:74BA-CA:A671
+7E:1372 2 worldColumnPlaceRight  in=CA:74BA-CA:A671
+7E:1382 3 worldRowTable        in=CA:74BA-CA:A671   note=address of the table of packed rows of this world map
+7E:13DE 3 waterPicture         in=CA:74BA-CA:A671   note=address of the picture of the moving tiles
+7E:13E7 1 waterCurrent         in=CA:74BA-CA:A671   note=0 to 7
+7E:1460 1 smallMapFlags        note=bit 0 closed, bit 1 the needle of the compass is shown
+7E:1461 1 compassRadius        note=grows to 32 pixels and shrinks
+7E:1462 2 slideStep            note=how far the party goes to the side at a corner of the land
+7E:1464 2 walkTable            note=address of the first entry of the matrix table of the walk
+7E:1466 1 worldView            note=0 on foot, 1 flight, 2 far view
+7E:1467 2 worldZonesEnd        note=bytes used in worldZones
+7E:146C 2 squareAhead          note=offset in worldCells
+7E:1491 2 flightSpeed          note=0 to 255
+7E:1495 2 turnSpeed            note=8 bits behind the point, added to the angle in each frame
+7E:1499 2 scriptButtons        note=buttons that a script presses
+7E:9E4B 4096 worldZones        in=CA:74BA-CA:A671   note=5 bytes each: x and y of the first square, x and y of the last, number
+7E:AE4B 1024 worldSquares      in=CA:74BA-CA:A671   note=four tiles for each metatile: the upper two, the lower two
+7E:3180 256 worldRowTiles      in=CA:74BA-CA:A671
+7E:4180 256 worldColumnTiles   in=CA:74BA-CA:A671
+7E:8169 512 viewDistances      in=CA:74BA-CA:A671   note=a word for each second line
+7E:E000 8192 waterPictures     in=CA:74BA-CA:A671   note=8 pictures of the 16 tiles from 240 on
+7E:8C4B 512 matrixTableA       in=CA:74BA-CA:A671   note=HDMA tables; a second set of all is 2048 bytes behind, and they are used in turn
+7E:8E4B 512 matrixTableB       in=CA:74BA-CA:A671
+7E:904B 512 matrixTableC       in=CA:74BA-CA:A671
+7E:924B 32 modeTable           in=CA:74BA-CA:A671   note=mode 1 for the sky, mode 7 below the horizon
+7E:926B 512 fadeTable          in=CA:74BA-CA:A671   note=COLDATA below the horizon
+7F:8200 256 worldSquareKinds   in=CA:74BA-CA:A671   note=for each metatile; from 32 on nobody walks there
+7F:8300 8192 worldCells        in=CA:74BA-CA:A671   note=64 rows of the world map, a byte for each square
+7F:F000 4096 fadeColours       in=CA:74BA-CA:A671   note=16 copies of the colours 16 to 143, from the full ones to those of the haze
+7E:10AC 512 spriteList         note=copied to OAM
+7E:12AC 32 spriteListHigh
+7E:001E 2 worldRecord          in=CA:74BA-CA:8204   note=place of the record in World_Records

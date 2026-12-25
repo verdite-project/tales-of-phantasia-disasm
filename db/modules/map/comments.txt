@@ -1,0 +1,299 @@
+C4:0D76 head Script command 33: makes a cell a zone. Reads x, y and the number of the zone. On a world map (bit 5 of
+C4:0D76 head 7E:137D) it adds an entry of five bytes to the list at 7E:9E4B instead: x, y, x, y, number. In: Y = place
+C4:0D76 head in the script, DB = $7E, D = 0, 16-bit index registers. Out: Y behind the command; A is 8 bits wide on a
+C4:0D76 head map, 16 on a world map. Clobbers A, X, $00-$02, $10-$12, $20-$23.
+C4:0DE2 head Script command 34: makes a rectangle of cells a zone. Reads x and y of the first cell, x and y of the last,
+C4:0DE2 head and the number; on a world map it adds them to the list at 7E:9E4B. In, out: as Map_SetZone. Clobbers A, X,
+C4:0DE2 head $00-$04, $10-$12, $20-$23.
+C4:154F head Script command 35: runs a change of the map (Map_Changes). Reads its number. 0 to 127 last and are done
+C4:154F head only once: their bit of keptChanges is set. 128 to 255 take away the bit of the change 128 lower and are
+C4:154F head done only when it was set. From 256 on the change is temporary, and its bit of temporaryChanges is set
+C4:154F head unless bit 1 of its list is. A change of another map does nothing. Then the layers that do not move by
+C4:154F head themselves are drawn again and copied in blanks; HDMA channels 1, 2 and 7 or 1 are off for it when bit 7 of
+C4:154F head 7E:137E or bit 1 of 7E:137F is set. While rows, columns or a window wait for the interrupt nothing is read,
+C4:154F head Y goes back by one and 7E:13C0 is 4: the command runs again in the next frame. In: Y = place in the script,
+C4:154F head DB = $7E, D = 0, 16-bit index registers. Out: Y as told; A is 8 or 16 bits wide. Clobbers A, X, $00-$12,
+C4:154F head $16, $20-$23, $2E-$31.
+C4:177A head Writes a list of changed cells to the layers in memory: front layer, ground layer, third layer, each closed
+C4:177A head by $FFFF. An entry is a cell (offset, metatile), a run ($FFFE: numbers that go up) or a rectangle (bit 15
+C4:177A head of the offset). For the ground layer groundKinds follows the metatile; bit 7, the zone, stays. Called with
+C4:177A head jsl. In: X = place of the first entry, counted from Map_Changes + 620, less 1; $0C = offset that is added
+C4:177A head to all cells (a copy of a list for another place); DB = $7F, D = 0, 16-bit index registers, any width of A.
+C4:177A head Out: $04 has bit 2 set for the third layer, 1 for the ground, 0 for the front layer when it has changed.
+C4:177A head Clobbers A, X, Y, $00, $02-$04, $06-$0A, $10, $11; keeps $0C-$0F, DB and all flags.
+C4:18A0 head One cell of Map_ApplyChange. In: X = place of the entry (offset of the cell, metatile), $00 = 3 front, 2
+C4:18A0 head ground, 1 third layer, $0C and $10 = what is added for groundKinds and for the layer, DB = $7F, D = 0,
+C4:18A0 head 16-bit index registers, any width of A. Clobbers A, Y, $02; keeps X and all flags.
+C4:1A8F head Script command 31: puts a metatile into a cell. Reads the layer (1 front, 2 ground, else third), x, y and
+C4:1A8F head the number of the metatile, and draws the layer again. The width of the ground layer is used for all three.
+C4:1A8F head In: Y = place in the script, DB = $7E, D = 0, 16-bit index registers. 16-bit A. Out: Y behind the command,
+C4:1A8F head 8-bit A. Clobbers A, X, $00-$12, $16, $1C-$23, $2E-$31.
+C4:1B07 head Script command 32: fills a rectangle of cells with a metatile. Reads the layer (as Map_SetCell), x and y of
+C4:1B07 head the first cell, x and y of the last, and the metatile. A fault of the game: for the ground layer the
+C4:1B07 head attributes of the metatile are kept in $0C, but groundKinds gets x of the first cell ($02) instead, and
+C4:1B07 head always in the first cell of the rectangle. In, out, clobbers: as Map_SetCell.
+C4:1BB9 head Draws a layer again and copies it to VRAM in the next blank. Nothing is done for a layer that moves by
+C4:1BB9 head itself. Called with jsl. In: $00 = 1 front, 2 ground, else third layer; D = 0, DB = $7E, 16-bit index
+C4:1BB9 head registers, any width of A. Clobbers A, X, $00-$12, $16, $20-$22, $2E-$31; keeps Y, DB and all flags.
+C4:1EB2 head Script command 54: takes the zone from a cell. Reads x and y. In: Y = place in the script, DB = $7E, D = 0,
+C4:1EB2 head 16-bit index registers. Out: Y behind the command, 8-bit A. Clobbers A, X, $00-$02, $10-$12, $20-$23.
+C4:1EEE head Script command 55: takes the zones from a rectangle of cells. Reads x and y of the first and of the last
+C4:1EEE head cell. In, out: as Map_RemoveZone. Clobbers A, X, $00-$03, $10-$12, $20-$23.
+C6:6E4B head Loads what all maps have in common, and forgets which script, tiles and colours are in memory, so that the
+C6:6E4B head next map loads all of its own: two blocks of tiles, two rows of sprite colours, and the colours 0 to 15 for
+C6:6E4B head the texts. The first things of the map are set: 7E:2000 is of kind 3, the next three and the one behind the
+C6:6E4B head player are none. The screen is off afterwards. Called with jsl. In: D = 0, 16-bit index registers, any
+C6:6E4B head width of A. Clobbers A, X, Y, packedSource, unpackDest and the cells of Packing_Unpack; keeps DB and all
+C6:6E4B head flags.
+C6:6E75 head Like Map_LoadCommon, but remembers what was loaded; after a fight.
+C6:6E7D head The common end of Map_LoadCommon and Map_ReloadCommon. In: DB = 0, and P and DB of the caller on the stack.
+C6:6F0A head Loads colours of the sprites (rows 3 and 7) and two blocks of tiles: 3584 bytes to VRAM $6C00 and 3072 to
+C6:6F0A head $7A00. The screen must be off. Called with jsl. In: DB = 0, D = 0, 16-bit index registers, any width of A.
+C6:6F0A head Clobbers A, X, Y, packedSource, unpackDest, the cells of Packing_Unpack and 7F:D100 on; keeps DB and all
+C6:6F0A head flags.
+C6:6FC0 head Clears the record of the player (7E:2140) and gives it the values of a new game: kind 12, looking down,
+C6:6FC0 head picture and pose from CA:A893. Called with jsl. In: D = 0, 16-bit index registers, any width of A. Clobbers
+C6:6FC0 head A, X, Y, $00-$02, $04, $05; keeps DB and all flags.
+C6:7089 head Loads a map and shows it, still dark: record, script, attributes, tiles, layers, metatiles, colours, moving
+C6:7089 head tiles, and all of the registers. Blocks that are in memory already (lowTiles, highTiles, thirdTiles,
+C6:7089 head mapScriptNumber) are not unpacked again. The first six things stay, the others are cleared, and the changes
+C6:7089 head that last are done (Map_ApplyKeptChanges). Called with jsl. In: mapNumber, groundCellX and groundCellY =
+C6:7089 head where the player stands; D = 0, 16-bit index registers, any width of A. Out: 7E:13BE = place of the
+C6:7089 head script's first command. Clobbers A, X, Y and most cells of the maps; keeps DB and all flags. The record is
+C6:7089 head described in docs/map.md.
+C6:7947 head Runs the changes 0 to 127 of Map_Changes that belong to this map and whose bit of keptChanges is set.
+C6:7947 head Called with jsr. In: DB shows the low cells, D = 0, 16-bit index registers, any width of A. Clobbers A, X,
+C6:7947 head Y, $00, $02-$04, $06-$11; keeps DB and all flags.
+C6:7A3E head Sets the tracks 14 and 15 of the sound CPU, those of the effects: volume (soundEffectVolume * 4), transpose
+C6:7A3E head 0, bend $40. Called with jsl. In: D = 0, 16-bit index registers, any width of A. Clobbers A and $34-$38;
+C6:7A3E head keeps X, Y, DB and all flags.
+C6:7A6F head Unpacks the kinds of ground of the metatiles to squareKinds and copies the seven rows of sprite colours of
+C6:7A6F head a map to CGRAM, from colour 128 on. Called with jsr. In: X = place of the pointer of the attributes in
+C6:7A6F head mapRecord, DB = 0, D = 0, 16-bit index registers, any width of A. Out: X = place behind the 24 bytes. A row
+C6:7A6F head whose pointer is 0 is left as it is. Clobbers A, Y, $00-$02, $12-$14, packedSource, unpackDest and the
+C6:7A6F head cells of Packing_Unpack; keeps DB and all flags.
+C6:7AFF head Loads the map again after a fight. All tiles are unpacked; the temporary changes are done too, the layers
+C6:7AFF head are drawn where they were, and the script does not begin anew. The numbers of the persons in
+C6:7AFF head objectsByNumber are looked up again. Called with jsl. In: 16-bit index registers, D = 0, any width of A.
+C6:7AFF head Clobbers A, X, Y and many cells of the maps; keeps DB and all flags.
+C6:7FF6 head Goes to another map in the middle of a script, while the picture is shown or black: the tiles are copied in
+C6:7FF6 head pieces of 6000 bytes, one for each blank. The things of the old map stay, with $FF at $1B of their records.
+C6:7FF6 head Colours go to memory only: the backgrounds' to 7F:CD20, the sprites' to 7F:CE00 on. The zones that the
+C6:7FF6 head script has set stay in groundKinds. A record whose tiles for the third layer begin farther on (bit 12 of
+C6:7FF6 head mapColourMath) is read wrongly here, as the word is not skipped. Called with jsl. In: mapNumber,
+C6:7FF6 head groundCellX and groundCellY, D = 0, 16-bit index registers, any width of A. Clobbers A, X, Y and many cells
+C6:7FF6 head of the maps; keeps DB and all flags.
+C6:86D3 head Draws all layers around the cell of the player and copies them to VRAM $5000, $5400 and $5800. Also puts
+C6:86D3 head the player there. Called with jsr. In: 8-bit A = 0: the screen is off; else the copy waits for a blank and
+C6:86D3 head the screen is off for its time; 16-bit index registers, D = 0. Clobbers A, X, Y, $00, $02-$12, $16,
+C6:86D3 head $20-$22, $2E-$31; keeps DB and all flags.
+C6:8764 head Finds the cells of the front layer that belong to the cell of the player, and draws them. A layer with
+C6:8764 head another speed than the ground goes speed / 512 cells for each cell of the ground; at the edges it stops,
+C6:8764 head and a layer that repeats begins at its first cell. DB must be $7E. Called with jsl. In: DB shows the low
+C6:8764 head cells and bank 7E, D = 0, 16-bit index registers, any width of A. Out: frontCellX, frontCellY, frontMovedX,
+C6:8764 head frontMovedY and frontX, frontY plus what has moved. Clobbers A, X, Y, $00, $02-$12, $16, $20-$22, $2E-$31;
+C6:8764 head keeps DB and all flags.
+C6:8858 head Draws the front layer around frontCellX and frontCellY as they are. DB must be $7E. Called with jsl. In: DB
+C6:8858 head shows the low cells and bank 7E, D = 0, 16-bit index registers, any width of A. Adds what has moved to
+C6:8858 head frontX and frontY. Clobbers A, X, Y, $00, $02-$12, $16, $20-$22, $2E-$31; keeps DB and all flags.
+C6:887D head The common end of Map_PlaceFront and Map_DrawFront. In: drawX, drawY, drawWidth, drawHeight; 16-bit A; P of
+C6:887D head the caller on the stack.
+C6:88A3 head Like Map_PlaceFront for the ground layer: keeps the 16 x 16 cells inside the map, and draws them. DB must
+C6:88A3 head be $7E. Called with jsl. In: DB shows the low cells and bank 7E, D = 0, 16-bit index registers, any width
+C6:88A3 head of A. Out: groundCellX, groundCellY, groundX, groundY. Clobbers A, X, Y, $00, $02-$12, $16, $20-$22,
+C6:88A3 head $2E-$31; keeps DB and all flags.
+C6:8916 head Draws the ground layer around groundCellX and groundCellY as they are. DB must be $7E. Called with jsl. In:
+C6:8916 head DB shows the low cells and bank 7E, D = 0, 16-bit index registers, any width of A. Adds what has moved to
+C6:8916 head groundX and groundY. Clobbers A, X, Y, $00, $02-$12, $16, $20-$22, $2E-$31; keeps DB and all flags.
+C6:8935 head The common end of Map_PlaceGround and Map_DrawGround. In: as Map_DrawFrontCells.
+C6:895E head Like Map_PlaceFront for the third layer; nothing when the map has none. DB must be $7E. Called with jsl.
+C6:895E head In: DB shows the low cells and bank 7E, D = 0, 16-bit index registers, any width of A. Out: thirdCellX,
+C6:895E head thirdCellY, thirdMovedX, thirdMovedY, thirdX, thirdY. Clobbers A, X, Y, $00, $02-$12, $16, $20-$22,
+C6:895E head $2E-$31; keeps DB and all flags.
+C6:8A5C head Draws the third layer around thirdCellX and thirdCellY as they are. It does not look whether the map has
+C6:8A5C head one. DB must be $7E. Called with jsl. In: DB shows the low cells and bank 7E, D = 0, 16-bit index
+C6:8A5C head registers, any width of A. Adds what has moved to thirdX and thirdY. Clobbers A, X, Y, $00, $02-$12, $16,
+C6:8A5C head $20-$22, $2E-$31; keeps DB and all flags.
+C6:8A81 head The common end of Map_PlaceThird and Map_DrawThird. In: as Map_DrawFrontCells.
+C6:8AAD head Writes the tile words of 16 x 16 cells, 32 x 32 tiles, in rows. A cell outside of the layer shows metatile
+C6:8AAD head 0, or the layer goes on at its other side when it repeats. Called with jsl. In: drawX, drawY, drawWidth,
+C6:8AAD head drawHeight, drawLayer, drawSquares, drawRepeats; X = where the words go in the bank DB ($7E); D = 0, 16-bit
+C6:8AAD head index registers, any width of A. Out: X behind the words. Clobbers A, Y, $00, $01, drawX and drawY,
+C6:8AAD head $06-$09, $0E, $16, $20-$22, $2E; keeps DB and all flags.
+C6:8C50 head Copies the 256 colours of CGRAM to shownColours and to fullColours. Called with jsl while the screen is off
+C6:8C50 head or in a blank. In: DB shows the registers, 16-bit index registers, any width of A. Clobbers A, Y, WMADD;
+C6:8C50 head keeps X, DB and all flags.
+C6:9ACD head The step of the player in this frame. As long as the screen can go along, the layers move and the player
+C6:9ACD head stays in the middle; near an edge of the map the player moves instead. The bits 4 (up, down) and 3 (left,
+C6:9ACD head right) of stepFlags say which it was. A layer that moves by itself stays out. Called with jsl. In: X = the
+C6:9ACD head player, frontStepX to thirdStepY, stepButtons, stepLeft; DB = $7E, D = 0, 16-bit index registers, any width
+C6:9ACD head of A. Out: stepLeft less the step. Clobbers A, $22, $24; keeps X, Y, DB and all flags.
+C6:9D67 head Moves the layers that move by themselves, and draws the new row and column of each layer that has gone 16
+C6:9D67 head pixels: tile words, their place in VRAM and the bit of vramCopies. In a map that repeats, the cell of a
+C6:9D67 head layer goes on at the other side. The own motion of the ground layer is loaded with the map, but it is not
+C6:9D67 head added here. Called with jsl. In: DB = $7E, D = 0, 16-bit index registers, any width of A. Clobbers A, X, Y,
+C6:9D67 head $00-$11, $14, $15, $18, $19, $20-$25, $30, $31; keeps DB and all flags.
+C6:A08B head What Map_DrawColumn needs of the front layer. Called with jsr. In: 16-bit registers, DB = $7E, D = 0. Out:
+C6:A08B head $00, $02 = cell under the middle, $06, $08 = scroll in pixels, lineWidth, lineHeight, lineSquares,
+C6:A08B head lineLayer, lineWords, lineRepeats, X = 4. Clobbers A.
+C6:A095 head What Map_DrawRow needs of the front layer. Called with jsr. In: 16-bit registers, DB = $7E, D = 0. Out:
+C6:A095 head $00, $02 = cell under the middle, $06, $08 = scroll in pixels, lineWidth, lineHeight, lineSquares,
+C6:A095 head lineLayer, lineWords, lineRepeats, X = 0, the distance of frontRowPlace from frontRowPlace. Clobbers A.
+C6:A0C0 head What Map_DrawColumn needs of the ground layer. Called with jsr. In: 16-bit registers, DB = $7E, D = 0. Out:
+C6:A0C0 head $00, $02 = cell under the middle, $06, $08 = scroll in pixels, lineWidth, lineHeight, lineSquares,
+C6:A0C0 head lineLayer, lineWords, lineRepeats, X = 12. Clobbers A.
+C6:A0CA head What Map_DrawRow needs of the ground layer. Called with jsr. In: 16-bit registers, DB = $7E, D = 0. Out:
+C6:A0CA head $00, $02 = cell under the middle, $06, $08 = scroll in pixels, lineWidth, lineHeight, lineSquares,
+C6:A0CA head lineLayer, lineWords, lineRepeats, X = 8, the distance of groundRowPlace from frontRowPlace. Clobbers A.
+C6:A101 head What Map_DrawColumn needs of the third layer. Called with jsr. In: 16-bit registers, DB = $7E, D = 0. Out:
+C6:A101 head $00, $02 = cell under the middle, $06, $08 = scroll in pixels, lineWidth, lineHeight, lineSquares,
+C6:A101 head lineLayer, lineWords, lineRepeats, X = 18. Clobbers A.
+C6:A10B head What Map_DrawRow needs of the third layer. Called with jsr. In: 16-bit registers, DB = $7E, D = 0. Out:
+C6:A10B head $00, $02 = cell under the middle, $06, $08 = scroll in pixels, lineWidth, lineHeight, lineSquares,
+C6:A10B head lineLayer, lineWords, lineRepeats, X = 16, the distance of thirdRowPlace from frontRowPlace. Clobbers A.
+C6:A13C head The middle of the screen and its upper left corner in pixels of the ground layer, with the shake of the
+C6:A13C head ground. Called with jsl. In: DB shows the low cells, D = 0, any widths. Out: centreX, centreY, cameraX,
+C6:A13C head cameraY. Clobbers A; keeps X, Y, $00, $01, DB and all flags.
+C6:A192 head Twelve routines that nothing calls: six add $20 to one of the scroll values and to what has moved, six take
+C6:A192 head it away.
+C6:A1F0 head Writes the row of 16 cells above the screen as tile words, and its place in VRAM. Called with jsl. In:
+C6:A1F0 head 16-bit A = bit for vramCopies, the values of one of the Map_Take...Row routines; 16-bit index registers, D
+C6:A1F0 head = 0, DB shows the low cells. Out: $20 = offset of the row in the tile map, also in frontRowPlace,x, to
+C6:A1F0 head which the caller adds the start of the tile map. Clobbers A, Y, $04, $05, $0A, $0B, $20-$25; keeps X, DB
+C6:A1F0 head and all flags.
+C6:A219 head Like Map_DrawRowAbove for the row below the screen.
+C6:A240 head The common end of Map_DrawRowAbove and Map_DrawRowBelow. In: 16-bit A = scroll of the row in pixels, $04 =
+C6:A240 head row of cells.
+C6:A43E head Like Map_DrawRowAbove, for the column of cells left of the screen; the tile words of its left half come
+C6:A43E head first, those of the right are 64 bytes behind them. In: the values of one of the Map_Take...Column
+C6:A43E head routines. Out: $20 = offset of the column in the tile map. Clobbers A, X, Y, $04, $05, $0A, $0B, $20-$25;
+C6:A43E head keeps DB and all flags.
+C6:A46A head Like Map_DrawColumnLeft for the column right of the screen.
+C6:A494 head The common end of Map_DrawColumnLeft and Map_DrawColumnRight. In: 16-bit A = scroll of the column in
+C6:A494 head pixels, $02 = column of cells.
+C6:A6C8 head The turn of one of the four sets of moving tiles; each has its turn in every fourth frame. After `frames`
+C6:A6C8 head turns the next picture is copied to VRAM; the first one stands `pause` turns, or a random time up to 127
+C6:A6C8 head when `pause` is $FF. Bit 2 of 7E:137F stops them all. Called with jsl. In: DB = 0, D = 0, 16-bit index
+C6:A6C8 head registers, any width of A. Out: movingSet, bit 0 of frameCopies. Clobbers A, Y, $00, $01, $85, M7A, M7B;
+C6:A6C8 head keeps X, DB and all flags.
+C6:A864 head Gets ready what the next vertical interrupt copies: places of the moving tiles, of windows and of texts,
+C6:A864 head and the number of sprite tiles that still fit. Called with jsl. In: DB = 0, D = 0, 16-bit index registers,
+C6:A864 head any width of A. Out: movingSource to movingBytes, textSources to windowPlace, spriteCopyLimit,
+C6:A864 head spriteCopyBytes. Clobbers A, X, $00, $01; keeps Y, DB and all flags.
+C6:A98E head The work of the vertical blank on a map: tables of the HDMA, new rows and columns, moving tiles, window,
+C6:A98E head texts, colours, sprites, scroll registers with their shakes. Then it asks for nothing more. The screen is
+C6:A98E head switched on again as soon as all is copied, but the layers only at the end of the line. Called with jsl.
+C6:A98E head In: DB = 0, D = 0, 16-bit index registers, any width of A. Clobbers A, X; keeps Y, DB and all flags.
+C6:CC4F head What the ground does to the player: a zone of the floor (numbers from 128 on) begins its script once when
+C6:CC4F head it is entered, and the kind of ground runs its routine of Ground_Actions. Nothing happens while bit 2 of
+C6:CC4F head 7E:137D is set. Called with jsl. In: X = the player, the step as for Map_MovePlayer; DB = $7E, D = 0,
+C6:CC4F head 16-bit index registers, any width of A. Out: checkedX, checkedY, lastGround of the player; the step may be
+C6:CC4F head another. Clobbers A, Y and $20-$31, $88-$89 and what the kind of ground clobbers; keeps X, DB and all
+C6:CC4F head flags.
+C6:CCFD head The same for another person, without zones; nothing for one that is 32 or more above the ground or outside
+C6:CCFD head of the map. Called with jsl. In: X = the person; else as Ground_ActOnPlayer.
+C6:CDAF head Ground 20: a footprint behind a person that leaves some. Every 8 frames for the player and from speed 512
+C6:CDAF head on, 16 at speed 256, 32 from 128 on, else 64. Called through Ground_Actions. In: X = the person,
+C6:CDAF head groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: 8 or 16-bit A. Clobbers A, X,
+C6:CDAF head $0E, $2C-$2F.
+C6:CE7E head Kinds of ground that do nothing to a person who stands there.
+C6:CE87 head A footprint, kind 80 of the things on a map: it lasts 80 frames; in the last 29 it is shown in every second
+C6:CE87 head frame only. Called with jsl from the list of the things. In: X = the thing, D = 0, 16-bit index registers,
+C6:CE87 head any width of A. Out: DB = $7E, 8 or 16-bit A. Clobbers A, Y, $20-$23; keeps X.
+C6:CED8 head Ground 19: half the speed for all layers. Between two rows of cells always; on a row only when the cell to
+C6:CED8 head which the person goes up or down is of the same kind or closed (32 and more). Called through
+C6:CED8 head Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A.
+C6:CED8 head Out: 16-bit A. Clobbers A, Y; keeps X.
+C6:CF1E head Ground 4: the wall behind shows the person as a mirror. Draws it a second time, turned round, as far above
+C6:CF1E head the wall's foot as the person stands before it. Called through Ground_Actions. In: X = the person,
+C6:CF1E head groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A. Out: 8-bit A. Clobbers A, Y, $02-$0F,
+C6:CF1E head $12-$31, $88, $89; keeps X, $00, $10 and the person, but for its byte $1B.
+C6:CF81 head Where the picture in the mirror is, and how it looks: the direction is turned round, and the priority is
+C6:CF81 head that of the wall. The mirror ends at the first cell above that is not of kind 4. Called with jsl. In: X =
+C6:CF81 head the person, Y = offset of its cell in groundKinds; DB = $7E, D = 0, 16-bit index registers, any width of A.
+C6:CF81 head Out: yPos, pose and drawFlags of the person are those of the picture, so the caller has to restore them;
+C6:CF81 head carry set: not on the screen. Clobbers A, Y, $00, $01, $20-$23; keeps X, DB and all other flags.
+C6:D01D head Ground 2 hurts: every 16 frames of walking each of the four members in the party loses 1/64 of the full
+C6:D01D head life, at least 1, but keeps 1; four colours of the sprites flash white. Only for the player on the ground.
+C6:D01D head Called through Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any
+C6:D01D head width of A. Clobbers A, X, $20, $21; the step ($00-$05) stays.
+C6:D0BD head Ground 18: the same with a sound, and the screen turns red. Called through Ground_Actions. In: X = the
+C6:D0BD head person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A. Clobbers A, X, $20, $21, $2E,
+C6:D0BD head $2F and the cells of Sound_PlayEffect.
+C6:D0F7 head Takes 1/64 of the full life from the four members in the party, at least 1; none falls below 1. Members
+C6:D0F7 head that are down or absent are left out. Then the screen turns red. Called with jsl. In: DB = $7E, D = 0,
+C6:D0F7 head 16-bit index registers, any width of A. Clobbers A, X, $20, $21, $2E, $2F; keeps Y, DB and all flags.
+C6:D149 head Turns the screen red for a moment: makes the thing that flashes four colours (Ground_RunFlash) and the one
+C6:D149 head that brings the colours back, and adds 8 to the red of the colours 32 to 111. Called with jsl. In: DB =
+C6:D149 head $7E, D = 0, 16-bit index registers, any width of A. Clobbers A, $2E, $2F; keeps X, Y, DB and all flags.
+C6:D1C3 head A flash, kind 58 of the things on a map: the colours 177, 180, 241 and 244 are in turn the word at $1F of
+C6:D1C3 head the record and what they were, each for 2 frames, as often as the byte at $1D says. Called with jsl from
+C6:D1C3 head the list of the things. In: X = the thing, D = 0, 16-bit index registers. Out: DB = $7E or as it was, 8 or
+C6:D1C3 head 16-bit A. Clobbers A; keeps X, Y.
+C6:D225 head Ground 16 draws a small sprite at the feet of the person, over them; only below a height of 32 and on the
+C6:D225 head screen. Called through Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index
+C6:D225 head registers, any width of A. Clobbers A, Y, $20-$23; keeps X.
+C6:D268 head Ground 17 draws another small sprite at the feet of the person, over them; only below a height of 32 and on
+C6:D268 head the screen. Called through Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index
+C6:D268 head registers, any width of A. Clobbers A, Y, $20-$23; keeps X.
+C6:D2AB head Ground 3: the floor shows the person as a mirror; bit 2 of stepFlags asks for it. Called through
+C6:D2AB head Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A.
+C6:D2AB head Out: 8-bit A. Clobbers A; keeps X, Y.
+C6:D2B6 head Ground 11, steep stairs: a person on the ground who goes up or down stands still in 3 of 8 frames. Called
+C6:D2B6 head through Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width
+C6:D2B6 head of A. Out: 8-bit A. Clobbers A; keeps X, Y.
+C6:D2DE head Ground 7, a slope of 1:2 up to the right. A person who goes sideways goes up or down as well. When it comes
+C6:D2DE head to the slope the ends of it are looked up: slopeX, slopeY and slopeEnd. The player may go up and down there
+C6:D2DE head too, as far as the slope reaches; the step is changed so that it stays on it. Called through
+C6:D2DE head Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A.
+C6:D2DE head Clobbers A, Y, stepLeft, $20, $21, $30, $8D, $8F, the step; keeps X.
+C6:D2E6 head Ground 5, like 7, but in 3 of 8 frames a person who goes sideways stands still; the player does not while
+C6:D2E6 head bit 6 of its moveFlags is set.
+C6:D2EC head The slopes 5 and 7. In: slopeKind; 8-bit A; else as Ground_SlopeUpRight.
+C6:D51A head The cell of slopeX and slopeY. Called with jsr. In: X = the person, DB = $7E, 16-bit index registers, any
+C6:D51A head width of A. Out: 16-bit A = offset of the cell in groundKinds, plus 1. Keeps X, Y.
+C6:D540 head Ground 8, a slope of 1:2 down to the right. A person who goes sideways goes up or down as well. When it
+C6:D540 head comes to the slope the ends of it are looked up: slopeX, slopeY and slopeEnd. The player may go up and down
+C6:D540 head there too, as far as the slope reaches; the step is changed so that it stays on it. Called through
+C6:D540 head Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A.
+C6:D540 head Clobbers A, Y, stepLeft, $20, $21, $30, $8D, $8F, the step; keeps X.
+C6:D548 head Ground 6, like 8, but in 3 of 8 frames a person who goes sideways stands still; the player does not while
+C6:D548 head bit 6 of its moveFlags is set.
+C6:D54E head The slopes 6 and 8. In: slopeKind; 8-bit A; else as Ground_SlopeDownRight.
+C6:D775 head Ground 12: from here on the person is on the lower level; when sprites are not in front of all layers of
+C6:D775 head this map, its priority goes from 3 to 2. Called through Ground_Actions. In: X = the person, groundCell; DB
+C6:D775 head = $7E, D = 0, 16-bit index registers, any width of A. Out: 8-bit A. Clobbers A; keeps X, Y.
+C6:D793 head Ground 13: from here on the person is on the upper level; its priority goes from 2 to 3. Called through
+C6:D793 head Ground_Actions. In: X = the person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A.
+C6:D793 head Out: 8-bit A. Clobbers A; keeps X, Y.
+C6:D7B1 head Ground 9, a slope of 1:1 up to the right; as 5 in all else. Called through Ground_Actions. In: X = the
+C6:D7B1 head person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A. Clobbers A, Y, stepLeft, $20,
+C6:D7B1 head $21, $8D, $8F, the step; keeps X.
+C6:D9D9 head Ground 10, a slope of 1:1 down to the right; as 6 in all else. Called through Ground_Actions. In: X = the
+C6:D9D9 head person, groundCell; DB = $7E, D = 0, 16-bit index registers, any width of A. Clobbers A, Y, stepLeft, $20,
+C6:D9D9 head $21, $8D, $8F, the step; keeps X.
+C6:DBFE head The player presses the button: looks for a zone with a number below 96 in the cell before it (8 pixels up
+C6:DBFE head or left, 16 down or right), or in the one beside that when it stands between two cells, and begins its
+C6:DBFE head script. Called with jsl. In: X = the player, DB = $7E, D = 0, 16-bit index registers, any width of A. Out:
+C6:DBFE head carry set: a script begins, and 7E:13C6 is 0. Clobbers A, Y, $20-$25, $2E-$31, $88, $89; keeps X, DB and
+C6:DBFE head all other flags.
+C6:DCA7 head The place 8 pixels above that in $20, $22. Called through the table C6:E8DB by the direction. In, out:
+C6:DCA7 head 16-bit A. Clobbers A.
+C6:DCB0 head The place 16 pixels below. In, out: as Zone_LookUp.
+C6:DCB9 head The place 8 pixels to the left. In, out: as Zone_LookUp.
+C6:DCC2 head The place 16 pixels to the right. In, out: as Zone_LookUp.
+C6:DCCB head A thing on a map looks whether it stands in a zone with a number from 96 to 127, and begins its script.
+C6:DCCB head Called with jsl. In: X = the thing, DB = $7E, D = 0, 16-bit index registers, any width of A. Out: carry
+C6:DCCB head clear: a script begins. Clobbers A, Y, $20; keeps X, DB and all other flags.
+C6:DD11 head Zone_RunNumber for other banks. Called with jsl. In: $20 = number of the zone; D = 0, 16-bit index
+C6:DD11 head registers, any width of A. Clobbers A, X, Y; keeps DB. The carry of Zone_RunNumber is lost.
+C6:DD1F head Begins the script of a zone. The first part of the map's script lists the starts, four bytes each: kind,
+C6:DD1F head number, place of the commands; $80 or more ends them, and kind 2 is a zone. A zone that runs already does
+C6:DD1F head not begin again. The place where the running script stands goes to the stack at $D5, the number of the zone
+C6:DD1F head to the list at $DB, and bit 6 of 7E:137C is set. Called with jsr. In: $20 = number of the zone, DB = $7E, D
+C6:DD1F head = 0, 16-bit index registers, any width of A. Out: carry clear: it begins, 7E:13BE = place of its commands;
+C6:DD1F head carry set: there is none, or it runs. Clobbers A, X, Y; keeps all other flags.
+C6:DD7C head Is a person behind the layers? Always on a map with bit 15 of mapFlags or with bit 4 of its coverFlags;
+C6:DD7C head with bit 11, where the third layer is not empty. Never when it is 32 or more above the ground or has bit 0
+C6:DD7C head of coverFlags. Called with jsl. In: X = the person, DB = $7E, D = 0, 16-bit index registers, any width of
+C6:DD7C head A. Out: carry set and bit 3 of drawFlags: covered. Clobbers A; keeps X, Y, DB and all other flags.
