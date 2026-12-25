@@ -54,7 +54,7 @@ Between the two commands edit a file in `build/my-files/`, for example `maps/map
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
 callers, or every use of a RAM address.
 
-What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/formats/README.md](docs/formats/README.md).
+How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/formats/README.md](docs/formats/README.md).
 
 ## Where it stands
 
@@ -67,6 +67,8 @@ What lies where: [docs/survey.md](docs/survey.md). Formats of the data: [docs/fo
 | Scripts, texts | 50 event scripts for 548 maps with 3,201 texts, and 955 short and 650 long texts of menus and battles: as text files, rebuilt byte-identical | `python tools/formats/script/cli.py verify`, `python tools/formats/text/cli.py verify` |
 | Battles | rules with the address of each step; 176 enemies, 372 groups, 319 things, spells, shops as TOML; 9,204 numbers of played battles as the rules reckon them | [docs/battle.md](docs/battle.md), `python tools/game/fightlog.py check` |
 | Menus, saves | every page and button, shops, inns, the save field by field; words, windows and lists as text files; 144 results predicted and played | [docs/menu.md](docs/menu.md), `python tools/game/menuplay.py` |
+| Engine | from power-on to the frame, interrupts, copies, memory; one changed value predicted and played | [docs/engine.md](docs/engine.md), `python tools/emu/frame.py map` |
+| Scenes in code | 142, each with what it shows and the scripts that start it, all played | [docs/scene.md](docs/scene.md), `python tools/game/scenepage.py check` |
 | Sound | 80 songs, 227 effects, 249 samples, the sound program: as files, rebuilt byte-identical | `python tools/formats/sound/cli.py verify`, `stats` |
-| Run in the emulator | 70.2 % of the code bytes, 1,719 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
+| Run in the emulator | 70.2 % of the code bytes without the scenes; 1,870 jobs | [docs/emulator-runs.md](docs/emulator-runs.md) |
 | Names | begun | `python tools/lint.py` |

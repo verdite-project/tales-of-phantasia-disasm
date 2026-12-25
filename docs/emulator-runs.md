@@ -56,6 +56,13 @@ out the scenes of the opening: A held, B with A, and Start do not get further th
 `prove` writes the slot of the game anew from what it has read, and compares; then it changes many cells, lets the game load the file and compares the work RAM. The example is
 made on the spot and not tracked.
 
+## The order of a frame
+
+    python tools/emu/frame.py map|world|menu|battle|scene      calls of the loop, interrupts, DMA, HDMA, each with the line of the picture
+    python tools/emu/frame.py pad                              in which frames a held button counts
+
+What it shows is explained in [engine.md](engine.md).
+
 ## Jobs
 
 `python tools/emu/joblists/make.py` writes the lists; its first lines say what each is.
@@ -77,8 +84,9 @@ requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/ex
 | `things_a`, `things_b` | 319 | 204,160 | 319 things in the menu: 238 used or put on |
 | `shops.jsonl` | 56 | 42,560 | 56 windows of the scripts: the keys for buying and selling, and control again behind it |
 | `menu.jsonl` | 24 | 21,600 | the eight entries of the menu, three ways each |
+| `scenes.jsonl` | 151 | 83,930 | the 142 scenes in code, begun by the interpreter; an address in each that runs only near its end or at the step it is played for: [scene.md](scene.md#played) |
 
-1,719 jobs, 1,454,540 frames; `jobcmp.py run` prints the time of each list.
+1,870 jobs, 1,538,470 frames; `jobcmp.py run` prints the time of each list.
 
 Some requirements prove less than others: `shops`, `menu` ask that the window was opened and, for shops, that the player had control again, not that something was bought or
 changed. A battle counts when the group was there and somebody lost life. That takes up to 2,400 frames with the groups in `SLOW`, 1,000 with the others. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.
@@ -101,6 +109,6 @@ What the jobs met:
 
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
 
-All lists together, but without `skill_88`, run 338,396 of the 481,759 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
+All lists together, but without `scenes` and `skill_88`, run 338,396 of the 481,759 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
 
 These runs showed one stretch that the code map lacked, C6:0A16-0A35 (script command $0A, by the constant of C4:1D65). It is in the map now.

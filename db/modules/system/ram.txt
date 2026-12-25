@@ -41,7 +41,7 @@
 7E:141A 1 fadeStep             note=steps done
 
 # Chance
-7E:0083 2 randomSeed           in=C0:0000-C4:0000   note=counts from power-on; Random_Fill begins with it
+7E:0083 2 randomSeed           in=C0:0000-C4:0000   note=what the work RAM holds at power-on: Title_Restart keeps it, nothing else writes it; Random_Fill begins with it
 7E:0085 1 randomPlace          note=how many of the 55 numbers have been taken
 7E:103E $6E randomNumbers      note=55 words
 7E:142D 1 windDirection        note=0 to 7

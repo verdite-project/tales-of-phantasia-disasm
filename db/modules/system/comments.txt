@@ -237,11 +237,11 @@ C3:E881 head Tangent of 5, 15, ... degrees and the step of 10 degrees that begin
 C3:E8A5 head Cosine and sine of 0 to 350 degrees in steps of 10, 256 = 1.
 C3:E939 head Cosine and sine in steps of 2.5 degrees, 144 pairs.
 C7:F724 head The game on maps, on the world map and in its menu: starts it (Game_Start) and turns once a frame until
-C7:F724 head sceneFlags has bit 3, or, in the demonstration, a button is pressed. In: $00 = 0 new game, 1 saved game that is
-C7:F724 head loaded already, 2 the scenes before the title. Out: the picture is off, HDMA, colour effects and sound effects
-C7:F724 head are stopped; $22 says to Title_Restart what comes next. Clobbers everything. Called with jsl. Needs 16-bit
-C7:F724 head index; returns with 8-bit A. Clobbers A, X, Y, DB, $B0, $C1 and in what it calls more of the direct page. What
-C7:F724 head it calls through a pointer is not counted.
+C7:F724 head sceneFlags has bit 3, or, in the demonstration, a button is pressed. In: $00 = 0 new game, 1 load a saved game,
+C7:F724 head 2 the scenes before the title. Out: the picture is off, HDMA, colour effects and sound effects are stopped; $22
+C7:F724 head says to Title_Restart what comes next. Clobbers everything. Called with jsl. Needs 16-bit index; returns with
+C7:F724 head 8-bit A. Clobbers A, X, Y, DB, $B0, $C1 and in what it calls more of the direct page. What it calls through a
+C7:F724 head pointer is not counted.
 C7:F84D head Waits until a new blank begins: first until none is on. So a frame that was late waits for the one after. Called
 C7:F84D head with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
 C7:F85A head Reads the first pad: pad1Pressed = buttons that are new, pad1Held = those that are down, pad1Fresh = new ones
@@ -265,10 +265,10 @@ C7:FC00 head Two values that change by chance: every now and then (windWait, up 
 C7:FC00 head eight steps and windForce goes up or down by one, 0 to 3. The flags and weather cocks of maps follow them.
 C7:FC00 head Called with jsr. Needs 16-bit index. Clobbers A, $85; keeps X, Y.
 C7:FC4A head Sets up the game: clears 7E:12EE-15A3, puts a wrong number of the last save slot right (saveSlot from 3 on
-C7:FC4A head becomes 0), then by $00: 2 the scenes before the title: hero alone, map 4, demoRuns; 1 a saved game: fades in;
-C7:FC4A head else a new game: default settings, map script $FFFF, text speed 3, time played 0, names (C2:A892). In: $00. DB
-C7:FC4A head is kept. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $20, $E2-$E5 and in what it calls more
-C7:FC4A head of the direct page.
+C7:FC4A head becomes 0), then by $00: 2 the scenes before the title: hero alone, map 4, demoRuns; 1 the menu opens at the
+C7:FC4A head page for loading a saved game; else a new game: default settings, map script $FFFF, text speed 3, time played 0,
+C7:FC4A head name entry (Menu_OpenName). In: $00. DB is kept. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$01,
+C7:FC4A head $20, $E2-$E5 and in what it calls more of the direct page.
 C7:FD5E head Sine as words, 256 = 1: 128 steps for a circle, then half a circle more for cosines (64 steps further on). It
 C7:FD5E head goes on at C7:FEDE with a circle of 64 steps and a half.
 C8:EFEA head Shape_Multiply for this bank. In: $20, $22. Out: $24-$27. Called with jsr. Any widths. Clobbers A, $24-$27;
