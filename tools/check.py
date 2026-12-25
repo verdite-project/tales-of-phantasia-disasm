@@ -39,6 +39,9 @@ def parts(build):
     yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
     yield "maps-errors", [py, "tools/formats/maps/cli.py", "errors"]
     yield "gfx", [py, "tools/formats/gfx/cli.py", "verify", "--build-dir", build + "-gfx"]
+    yield "figure", [py, "tools/formats/figure/cli.py", "verify", "--build-dir", build + "-figure"]
+    yield "effect", [py, "tools/formats/effect/cli.py", "verify", "--build-dir", build + "-effect"]
+    yield "figure-pictures", [py, "tools/game/figureview.py", "check"]
     yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
     yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
     yield "script-fields", [py, "tools/formats/script/cli.py", "fields", "--check"]
@@ -47,12 +50,16 @@ def parts(build):
     yield "script-mod", [py, "tools/formats/script/scripttest.py", "mod", "--build-dir", build + "-script-mod"]
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-errors", [py, "tools/formats/text/cli.py", "errors", "--build-dir", build + "-text"]
+    yield "menu", [py, "tools/formats/menu/cli.py", "verify", "--build-dir", build + "-menu"]
+    yield "menu-errors", [py, "tools/formats/menu/menutest.py", "errors"]
+    yield "menu-mod", [py, "tools/formats/menu/menutest.py", "mod", "--build-dir", build + "-menu-mod"]
+    yield "menu-page", [py, "tools/game/menupage.py", "check"]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
 
 
 # These copy assets/, which the build writes in a fresh clone or after a codec changed: they wait for its end.
-AFTER_BUILD = {"packed-mod", "sound-errors", "script-mod", "stats-mod"}
+AFTER_BUILD = {"packed-mod", "sound-errors", "script-mod", "stats-mod", "menu-mod"}
 
 
 def test_classes():

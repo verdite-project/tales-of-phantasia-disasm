@@ -1,15 +1,3 @@
 # Operands by hand (docs/database.md of the toolkit). A plain number: this is no address.
-C2:8CF2 $02          # a count: it is decreased at C2:8D51. The address at C2:8CDA is of work RAM, for the DMA from $7F
-C2:8CDA $D100
-C5:D5B1 $8E4B        # a store that has no effect: the data bank is 00, which has ROM there. The table for the DMA (C5:D5BF) is at 7E:8E4B
-
-# The tables of the packed blocks (docs/formats/packing.md): the index register holds only the distance from the start of the bank or table.
-C2:C7F2 $FFE0   # a distance for the letters of a text (C9:D746), as at C2:2696, C4:9195 and other calls
-C2:81E0 data_420000   # X counts from 0
-C2:81E7 data_420000+1
-C2:884C data_420000   # X counts from 0
-C2:A910 data_420000   # X counts from 0
 C4:6DC6 World_Records+8
 C4:6DCC World_Records+10
-C5:5811 $0006          # added to a line on the screen (C5:591C), then `sta $22`; the picture in Y comes from the table at C5:591E
-C5:581B $00C5          # the bank of the pictures of that table

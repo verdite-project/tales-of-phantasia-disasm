@@ -1,0 +1,127 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C2:2263 .loword(Menu_ItemsLayers)  # ptrimm, seeds.txt:307
+C2:235D .loword(Menu_SpellsLayers)  # ptrimm, seeds.txt:308
+C2:23AC .loword(Menu_ItemsLayers)  # ptrimm, seeds.txt:309
+C2:2477 .loword(Menu_ItemsLayers)  # ptrimm, seeds.txt:310
+C2:2502 .loword(Menu_ItemsLayers)  # ptrimm, seeds.txt:311
+C2:28CB .loword(Menu_BattleRateLayers)  # ptrimm, seeds.txt:312
+C2:28F9 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C2:290B
+C2:28FD .loword(Packed_Block0367)  # ptrarg $F1 of the call at C2:290B
+C2:31B0 .loword(Shop_HeadLayers)  # ptrimm, seeds.txt:313
+C2:33B5 ^Shop_Texts  # ptr24 bank byte of the pointer at C2:33B9
+C2:33B9 .loword(Shop_Texts)  # ptr24 low word to C2:33B9, used by [$0088]
+C2:33E7 ^Shop_Lists  # ptr24 bank byte of the pointer at C2:33EC
+C2:33EC .loword(Shop_Lists)  # ptr24 low word to C2:33EC, used by [$001A]
+C2:34AF .loword(Shop_ListLayers)  # ptrimm, seeds.txt:314
+C2:4571 ^data_4BA485  # ptr24 bank byte of the pointer at C2:4575
+C2:4575 .loword(data_4BA485)  # ptr24 low word to C2:4575, used by [$0010]
+C2:457A ^(Gfx_Actors427100+36592)  # ptr24 bank byte of the pointer at C2:457E
+C2:457E .loword(Gfx_Actors427100+36592)  # ptr24 low word to C2:457E, used by [$0014]
+C2:4583 ^data_4BA429  # ptr24 bank byte of the pointer at C2:4587
+C2:4587 .loword(data_4BA429)  # ptr24 low word to C2:4587, used by [$0018]
+C2:50BA ^Menu_SwapTexts  # ptr24 bank byte of the pointer at C2:50C0
+C2:50C0 .loword(Menu_SwapTexts)  # ptr24 low word to C2:50C0, used by [$0088]
+C2:70F9 ^Packed_Block0312  # ptrarg bank (DMA source bank register) of the call at C2:710B
+C2:70FD .loword(Packed_Block0312)  # ptrarg $F1 of the call at C2:710B
+C2:713D ^Packed_Block0347  # ptrarg bank (DMA source bank register) of the call at C2:714F
+C2:7141 .loword(Packed_Block0347)  # ptrarg $F1 of the call at C2:714F
+C2:73C8 ^Packed_Block0194  # ptrarg bank (DMA source bank register) of the call at C2:73DA
+C2:73CC .loword(Packed_Block0194)  # ptrarg $F1 of the call at C2:73DA
+C2:7559 ^Packed_Block0355  # ptrarg bank (DMA source bank register) of the call at C2:756B
+C2:755D .loword(Packed_Block0355)  # ptrarg $F1 of the call at C2:756B
+C2:756F ^Menu_MainTexts  # ptr24 bank byte of the pointer at C2:7573
+C2:7573 .loword(Menu_MainTexts)  # ptr24 low word to C2:7573, used by [$0088]
+C2:761D .loword(Menu_MainScroll)  # ptrimm, seeds.txt:315
+C2:780A ^Menu_MemberTexts  # ptr24 bank byte of the pointer at C2:7810
+C2:7810 .loword(Menu_MemberTexts)  # ptr24 low word to C2:7810, used by [$0088]
+C2:7A0A ^Packed_Block0313  # ptrarg bank (DMA source bank register) of the call at C2:7A1C
+C2:7A0E .loword(Packed_Block0313)  # ptrarg $F1 of the call at C2:7A1C
+C2:7A54 .loword(Text_ShortOffsets)  # ptr24 table base added to an offset, stored to [$4302] (bank $EF)
+C2:7B5C .loword(Menu_ItemsLayers)  # ptr24 low word to C2:7B5C, used by [$4352]
+C2:7B65 ^Menu_ItemsLayers  # ptr24 bank byte of the pointer at C2:7B5C
+C2:7B89 .loword(Menu_ItemsScroll)  # ptr24 low word to C2:7B89, used by [$4332]
+C2:7B8F ^Menu_ItemsScroll  # ptr24 bank byte of the pointer at C2:7B89
+C2:7E1E ^Packed_Block0360  # ptrarg bank (DMA source bank register) of the call at C2:7E30
+C2:7E22 .loword(Packed_Block0360)  # ptrarg $F1 of the call at C2:7E30
+C2:81FD ^Packed_Block0356  # ptrarg bank (DMA source bank register) of the call at C2:820F
+C2:8201 .loword(Packed_Block0356)  # ptrarg $F1 of the call at C2:820F
+C2:8228 ^Menu_EquipTexts  # ptr24 bank byte of the pointer at C2:822C
+C2:822C .loword(Menu_EquipTexts)  # ptr24 low word to C2:822C, used by [$0088]
+C2:825C .loword(Menu_EquipHeadScroll)  # ptrimm, seeds.txt:316
+C2:8272 .loword(Menu_EquipLayers)  # ptr24 low word to C2:8272, used by [$4352]
+C2:827B ^Menu_EquipLayers  # ptr24 bank byte of the pointer at C2:8272
+C2:87DE ^Menu_EquipPlaceTexts  # ptr24 bank byte of the pointer at C2:87E2
+C2:87E2 .loword(Menu_EquipPlaceTexts)  # ptr24 low word to C2:87E2, used by [$0088]
+C2:8865 ^Packed_Block0359  # ptrarg bank (DMA source bank register) of the call at C2:8877
+C2:8869 .loword(Packed_Block0359)  # ptrarg $F1 of the call at C2:8877
+C2:8989 ^Menu_StatusTexts  # ptr24 bank byte of the pointer at C2:898D
+C2:898D .loword(Menu_StatusTexts)  # ptr24 low word to C2:898D, used by [$0088]
+C2:89ED .loword(Menu_StatusScroll)  # ptr24 low word to C2:89ED, used by [$4342]
+C2:89F6 ^Menu_StatusScroll  # ptr24 bank byte of the pointer at C2:89ED
+C2:8B80 .loword(Menu_StatusThereScroll)  # ptrimm, seeds.txt:317
+C2:8C0A .loword(Menu_StatusAbsentScroll)  # ptrimm, seeds.txt:318
+C2:8E59 ^Menu_HeroTexts  # ptr24 bank byte of the pointer at C2:8E5D
+C2:8E5D .loword(Menu_HeroTexts)  # ptr24 low word to C2:8E5D, used by [$0088]
+C2:9243 ^Packed_Block0354  # ptrarg bank (DMA source bank register) of the call at C2:9255
+C2:9247 .loword(Packed_Block0354)  # ptrarg $F1 of the call at C2:9255
+C2:92C0 .loword(Menu_OrderScroll)  # ptrimm, seeds.txt:319
+C2:92F8 ^Menu_OrderTexts  # ptr24 bank byte of the pointer at C2:92FE
+C2:92FE .loword(Menu_OrderTexts)  # ptr24 low word to C2:92FE, used by [$0088]
+C2:96BD ^Packed_Block0314  # ptrarg bank (DMA source bank register) of the call at C2:96CF
+C2:96C1 .loword(Packed_Block0314)  # ptrarg $F1 of the call at C2:96CF
+C2:9702 ^Packed_Block0345  # ptrarg bank (DMA source bank register) of the call at C2:9714
+C2:9706 .loword(Packed_Block0345)  # ptrarg $F1 of the call at C2:9714
+C2:9730 ^Menu_SettingTexts  # ptr24 bank byte of the pointer at C2:9734
+C2:9734 .loword(Menu_SettingTexts)  # ptr24 low word to C2:9734, used by [$0088]
+C2:9A43 .loword(Menu_SettingScroll)  # ptr24 low word to C2:9A43, used by [$0010]
+C2:9A4A ^Menu_SettingScroll  # ptr24 bank byte of the pointer at C2:9A43
+C2:9D96 ^Packed_Block0357  # ptrarg bank (DMA source bank register) of the call at C2:9DA8
+C2:9D9A .loword(Packed_Block0357)  # ptrarg $F1 of the call at C2:9DA8
+C2:9E73 .loword(Menu_StrategyGradient)  # ptrimm, seeds.txt:320
+C2:A035 ^Packed_Block0358  # ptrarg bank (DMA source bank register) of the call at C2:A047
+C2:A039 .loword(Packed_Block0358)  # ptrarg $F1 of the call at C2:A047
+C2:A088 .loword(Menu_SaveScroll)  # ptrimm, seeds.txt:321
+C2:A4C8 ^Menu_SlotTexts  # ptr24 bank byte of the pointer at C2:A4CE
+C2:A4CE .loword(Menu_SlotTexts)  # ptr24 low word to C2:A4CE, used by [$0088]
+C2:A929 ^Packed_Block0366  # ptrarg bank (DMA source bank register) of the call at C2:A93B
+C2:A92D .loword(Packed_Block0366)  # ptrarg $F1 of the call at C2:A93B
+C2:A968 ^Menu_NameTexts  # ptr24 bank byte of the pointer at C2:A96C
+C2:A96C .loword(Menu_NameTexts)  # ptr24 low word to C2:A96C, used by [$0088]
+C2:AA1B .loword(Menu_NameLayers)  # ptr24 low word to C2:AA1B, used by [$4352]
+C2:AA24 ^Menu_NameLayers  # ptr24 bank byte of the pointer at C2:AA1B
+C2:AA33 .loword(Menu_NameScroll)  # ptrimm, seeds.txt:285
+C2:AD91 ^Menu_ZeroTiles  # ptr24 bank byte of the pointer at C2:AD96
+C2:AD96 .loword(Menu_ZeroTiles)  # ptr24 low word to C2:AD96, used by [$4302]
+C2:ADFF .loword(Menu_SkillsHeadScroll)  # ptr24 low word to C2:ADFF, used by [$4352]
+C2:AE08 ^Menu_SkillsHeadScroll  # ptr24 bank byte of the pointer at C2:ADFF
+C2:AE17 .loword(Menu_SkillsScroll)  # ptr24 low word to C2:AE17, used by [$4342]
+C2:AE20 ^Menu_SkillsScroll  # ptr24 bank byte of the pointer at C2:AE17
+C2:AF0C ^Packed_Block0362  # ptrarg bank (DMA source bank register) of the call at C2:AF1E
+C2:AF10 .loword(Packed_Block0362)  # ptrarg $F1 of the call at C2:AF1E
+C2:AF2D ^Packed_Block0365  # ptrarg bank (DMA source bank register) of the call at C2:AF3F
+C2:AF31 .loword(Packed_Block0365)  # ptrarg $F1 of the call at C2:AF3F
+C2:B041 .loword(Menu_SkillsLayers)  # ptrimm, seeds.txt:322
+C2:B127 .loword(Menu_SpellsLayers)  # ptrimm, seeds.txt:323
+C2:B23D ^Packed_Block0363  # ptrarg bank (DMA source bank register) of the call at C2:B24F
+C2:B241 .loword(Packed_Block0363)  # ptrarg $F1 of the call at C2:B24F
+C2:B307 .loword(Shop_HeadLayers)  # ptrimm, seeds.txt:324
+C2:C0F2 ^Menu_LetterOrder  # ptr24 bank byte of the pointer at C2:C0FD
+C2:C0FD .loword(Menu_LetterOrder)  # ptr24 low word to C2:C0FD, used by [$0018]
+C2:C4FA ^Menu_ButtonPlaces  # ptr24 bank byte of the pointer at C2:C4FE
+C2:C4FE .loword(Menu_ButtonPlaces)  # ptr24 low word to C2:C4FE, used by [$0010]
+C2:F1E9 ^Menu_EquipHeroTexts  # ptr24 bank byte of the pointer at C2:F1F7
+C2:F1F7 .loword(Menu_EquipHeroTexts)  # ptr24 low word to C2:F1F7, used by [$0088]
+C2:F1FE .loword(Menu_EquipOtherTexts)  # ptr24 low word to C2:F1FE, used by [$0088]
+C6:F297 .loword(Menu_UseLayers)  # ptrimm, seeds.txt:325
+C6:F29F ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F2B1
+C6:F2A3 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F2B1
+C6:F6CE ^Menu_MusicTexts  # ptr24 bank byte of the pointer at C6:F6D4
+C6:F6D4 .loword(Menu_MusicTexts)  # ptr24 low word to C6:F6D4, used by [$0088]
+C6:F754 .loword(Menu_BattleRateLayers)  # ptrimm, seeds.txt:326
+C6:F764 .loword(Menu_NameWindowLayers)  # ptrimm, seeds.txt:327
+C6:F77E ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F790
+C6:F782 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F790
+C6:F8AC .loword(Menu_CastLayers)  # ptrimm, seeds.txt:328
+C6:F8B5 ^Packed_Block0367  # ptrarg bank (DMA source bank register) of the call at C6:F8C7
+C6:F8B9 .loword(Packed_Block0367)  # ptrarg $F1 of the call at C6:F8C7

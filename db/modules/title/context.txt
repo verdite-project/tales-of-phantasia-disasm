@@ -1,0 +1,23 @@
+# Names of the battle that the title uses.
+C0:BF72-C0:C4FF scope=battle
+C0:7915-C0:A309 scope=battle
+# X and Y are addresses in work RAM.
+C0:82D4-C0:82D7 Y=ptr
+C0:8626-C0:8629 Y=ptr
+C0:87F8-C0:87FB Y=ptr
+C0:87FF-C0:8802 Y=ptr
+C0:8806-C0:8809 Y=ptr
+C0:880D-C0:8810 Y=ptr
+C0:8814-C0:8817 Y=ptr
+C0:889F-C0:88A9 X=ptr
+C0:88B0-C0:88BA X=ptr
+C0:88CF-C0:88D2 X=ptr
+C0:9474-C0:9526 X=Spark
+C0:9540-C0:9551 Y=ptr
+C0:9560-C0:9563 Y=ptr
+C0:956D-C0:9570 Y=ptr
+C0:9936-C0:9939 X=ptr
+C0:9A31-C0:9A34 X=ptr
+C0:C51F-C0:C522 X=ptr
+C0:E1DF-C0:E1EC Y=ptr
+C0:E216-C0:E23A Y=ptr

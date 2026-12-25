@@ -6,17 +6,19 @@ C0:0269  code   sub_C00269
 C0:1F26  code   sub_C01F26
 C0:214E  code   sub_C0214E
 C0:4912  code   sub_C04912
+C0:85B1  code   Title_PutStar
 C0:85B1  code   sub_C085B1
+C0:9A7D  code   Title_MakeTurnFar
 C0:9A7D  code   sub_C09A7D
 C0:A404  code   sub_C0A404
 C0:A4A4  code   sub_C0A4A4
 C0:AD1E  code   sub_C0AD1E
 C0:AD3C  code   sub_C0AD3C
-C0:C36B  code   sub_C0C36B
-C0:C3FD  code   sub_C0C3FD
-C0:DC79  code   sub_C0DC79
-C0:F01A  code   sub_C0F01A
-C0:F0F0  code   sub_C0F0F0
+C0:C36B  code   Title_WindowTest
+C0:C3FD  code   Title_ChooseGroup
+C0:DC79  code   SoundTest_ForgetChannel
+C0:F01A  code   Title_OldReset
+C0:F0F0  code   Title_OldUploadDriver
 C1:142B  code   sub_C1142B
 C1:272D  code   sub_C1272D
 C1:5C7D  code   sub_C15C7D
@@ -25,31 +27,31 @@ C1:9D17  code   sub_C19D17
 C1:C7D3  code   sub_C1C7D3
 C1:D256  code   sub_C1D256
 C2:1041  code   sub_C21041
-C2:240E  code   sub_C2240E
-C2:34CC  code   sub_C234CC
-C2:34E1  code   sub_C234E1
-C2:34F6  code   sub_C234F6
-C2:350B  code   sub_C2350B
-C2:3526  code   sub_C23526
-C2:3BB4  code   sub_C23BB4
-C2:4C94  code   sub_C24C94
-C2:4CF7  code   sub_C24CF7
-C2:518D  code   sub_C2518D
-C2:579A  code   sub_C2579A
-C2:57B9  code   sub_C257B9
-C2:57D0  code   sub_C257D0
-C2:590E  code   sub_C2590E
-C2:603A  code   sub_C2603A
-C2:6050  code   sub_C26050
-C2:6066  code   sub_C26066
-C2:607C  code   sub_C2607C
-C2:630A  code   sub_C2630A
-C2:63DD  code   sub_C263DD
-C2:669F  code   sub_C2669F
-C2:9B84  code   sub_C29B84
-C2:B779  code   sub_C2B779
-C2:B838  code   sub_C2B838
-C2:E7AF  code   sub_C2E7AF
+C2:240E  code   Menu_LeaveBattles
+C2:34CC  code   Shop_SellWeapons
+C2:34E1  code   Shop_SellArmour
+C2:34F6  code   Shop_SellEquipment
+C2:350B  code   Shop_SellTools
+C2:3526  code   Shop_SellFood
+C2:3BB4  code   Menu_Nothing
+C2:4C94  code   Menu_DeadReturn1
+C2:4CF7  code   Menu_DeadReturn2
+C2:518D  code   Menu_DeadReturn3
+C2:579A  code   Menu_OldSpeedCancel
+C2:57B9  code   Menu_OldSpeedTake
+C2:57D0  code   Menu_OldSpeedBegin
+C2:590E  code   Menu_OldOrderLeave
+C2:603A  code   Menu_DeadReturn4
+C2:6050  code   Menu_DeadReturn5
+C2:6066  code   Menu_DeadReturn6
+C2:607C  code   Menu_DeadReturn7
+C2:630A  code   Menu_EquipDeadBranch
+C2:63DD  code   Menu_EquipListLeave
+C2:669F  code   Menu_DeadReturn8
+C2:9B84  code   Menu_GetButtonTile
+C2:B779  code   Menu_ShowYesNo
+C2:B838  code   Menu_HideYesNo
+C2:E7AF  code   Menu_ShowThing
 C3:B61A  code   sub_C3B61A
 C3:E54C  code   sub_C3E54C
 C3:E670  code   sub_C3E670
@@ -140,3 +142,14 @@ C6:F891  table  data_C6F891
 # module packing: two packed blocks whose address stands nowhere in the ROM (docs/formats/packing.md)
 56:FEEA  codec  Packed_Unused0720
 5B:E027  codec  Packed_Unused1010
+
+# Data of the menus and the title that nothing reads (docs/menu.md)
+C0:E249  raw    SoundTest_PowersLong
+C2:83B3  raw    Menu_EquipScroll
+C2:D8EA  raw    Menu_UnusedPlaces
+# module figure: the pose routine of a figure that no monster has (docs/figure.md), and tiles that no list of sprites names
+C9:BE13  code   Figure_PoseUnused
+DE:FCB4  codec  Gfx_FightersDEFCB4
+
+# module effect: 12 bytes behind the last picture out of tiles (docs/effect.md)
+C5:FFF4  raw    Effect_UnusedTail

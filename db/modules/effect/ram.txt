@@ -1,0 +1,29 @@
+# RAM of the pictures of spells, the missiles and the shaking and flashing of the screen (docs/effect.md)
+7E:03D0 2 cameraTarget         scope=battle   note=where the left edge of the picture is to go
+7E:03D2 2 battleCameraX        scope=battle   note=left edge of the picture on the battlefield
+7E:064A 1 quakeFrames          scope=battle   note=not 0: the picture shakes (C1:AFA6)
+7E:064B 1 quakeHeight          scope=battle   note=lines
+7E:064C 1 quakeWait            scope=battle
+7E:064D 1 quakePeriod          scope=battle   note=frames from up to down
+7E:066B 1 whiteFlashFrames     scope=battle   note=the picture is added to itself (C1:05E0)
+7E:066C 1 flashFrames          scope=battle   note=flashColour is added to all lines above the windows
+7E:066D 1 flashColour          scope=battle   note=a value for COLDATA
+7E:066E 1 flashKeepsMath       scope=battle   note=not 0: the picture of a spell has set CGADSUB itself
+7E:066F 1 flashChange          scope=battle   note=added to flashColour every frame
+7E:06EA 1 battleEffect         scope=battle   note=picture of a spell that runs (Effect_Routines), 0 none
+7E:06EB 1 spellNumber          scope=battle   note=set by Battle_BeginSpell
+7E:06EC 2 effectStep           scope=battle   note=step of the picture
+7E:06EE 2 effectFrame          scope=battle   note=frames of the step; some steps count something else in it
+7E:06F0 2 effectCount          scope=battle   note=pictures, rounds or places of the step
+7E:06F8 2 effectTarget         scope=battle   note=record of a fighter
+7E:070E 2 effectCaster         scope=battle   note=record of a fighter
+7E:0710 1 effectSide           scope=battle   note=0 a member has cast it, 1 an enemy
+7E:0711 1 effectMissed         scope=battle   note=1: the target withstood
+7E:0712 1 effectSignal         scope=battle   note=between a picture and the missiles that it has made
+7E:0713 1 effectMissiles       scope=battle   note=how many of them are still there
+7E:0715 $12 effectTargets      scope=battle   note=records of those who are in the beam or the hole, 0 behind the last
+7E:0758 1 cameraFree           scope=battle   note=1: the camera goes to cameraTarget and not after the hero
+7E:0809 2 effectX              scope=battle   note=place of the picture across: on the battlefield, or a column of the tile map
+7E:080B 2 effectY              scope=battle
+7E:0943 1 dimmed               scope=battle   note=1: the feathered dhaos has dimmed the background
+7E:0944 1 dimFrames            scope=battle   note=until it is undone, counted down by FeatheredDhaos_Special

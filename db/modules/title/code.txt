@@ -1,0 +1,147 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code C0:7915-C0:793F m16 x16 t1
+code C0:793F-C0:796A m16 x16 t1
+code C0:796A-C0:7995 m16 x16 t1
+code C0:7995-C0:7E50 m16 x16 t1
+code C0:7E50-C0:7F33 m16 x16 t1
+code C0:7F33-C0:8214 m8 x16 t1
+code C0:8214-C0:8286 m16 x16 t1
+code C0:8286-C0:82CD m16 x16 t1
+code C0:82CD-C0:82CE m16 x16 t1
+code C0:82CE-C0:82F0 m8 x16 t1
+code C0:830F-C0:8433 m16 x16 t1
+code C0:8513-C0:857D m8 x16 t1
+code C0:85B1-C0:85FC m16 x16 t2
+code C0:8612-C0:8686 m8 x16 t1
+code C0:8686-C0:86E6 m8 x16 t1
+code C0:86E6-C0:87C0 m8 x16 t1
+code C0:87EA-C0:893E m8 x16 t1
+code C0:898E-C0:89FC m8 x16 t1
+code C0:89FC-C0:8A1D m8 x16 t1
+code C0:8A1D-C0:8AA9 m8 x16 t1
+code C0:8AA9-C0:8AAA m8 x16 t1
+code C0:8AAA-C0:8ACD m16 x16 t1
+code C0:8ACD-C0:8ACF m8 x16 t1
+code C0:8ACF-C0:8F5C m16 x16 t1
+code C0:8F5C-C0:919F m16 x16 t1
+code C0:919F-C0:926B m16 x16 t1
+code C0:926B-C0:92FF m16 x16 t1
+code C0:92FF-C0:9338 m16 x16 t1
+code C0:93D2-C0:944F m16 x16 t1
+code C0:945F-C0:9529 m16 x16 t1
+code C0:9529-C0:95A5 m8 x16 t1
+code C0:98D7-C0:9920 m16 x16 t1
+jumptable C0:9920-C0:9928 site=C0:9911 bank=C0 m16 x16 call
+jumptable C0:9928-C0:9930 site=C0:991B bank=C0 m16 x16 call
+code C0:9930-C0:9A7D m16 x16 t1
+code C0:9A7D-C0:9A80 m16 x16 t2
+code C0:9A80-C0:9D4E m16 x16 t1
+code C0:9D4E-C0:9DA6 m16 x16 t1
+code C0:9DA6-C0:9DA7 m16 x16 t1
+code C0:9DA7-C0:9DD4 m8 x16 t1
+code C0:9DD4-C0:9E3B m16 x16 t1
+code C0:9E3B-C0:9ECF m8 x16 t1
+code C0:9ECF-C0:9F02 m8 x16 t1
+code C0:BF73-C0:C140 m16 x16 t1
+code C0:C140-C0:C180 m8 x16 t1
+code C0:C180-C0:C1A9 m8 x16 t1
+code C0:C1A9-C0:C1E6 m16 x16 t1
+code C0:C1E6-C0:C277 m16 x16 t1
+code C0:C36B-C0:C3FE m8 x16 t2
+code C0:C3FE-C0:C4FF m8 x16 t1
+code C0:C4FF-C0:C6F5 m16 x16 t1
+code C0:C6F5-C0:C79E m16 x16 t1
+code C0:C79E-C0:CD7E m16 x16 t1
+code C0:CD7E-C0:CD9A m8 x16 t1
+code C0:CD9A-C0:CDE8 m16 x16 t1
+code C0:CDE8-C0:CDE9 m16 x16 t1
+code C0:CDE9-C0:CDEC m8 x16 t1
+code C0:CDEC-C0:CE1A m16 x16 t1
+code C0:CE1A-C0:CE1B m16 x16 t1
+code C0:CE1B-C0:CE1E m8 x16 t1
+code C0:CE1E-C0:CE4A m16 x16 t1
+code C0:CE4A-C0:CE4B m16 x16 t1
+code C0:CE4B-C0:CE67 m8 x16 t1
+code C0:CE67-C0:CE68 m16 x16 t1
+jumptable C0:CE68-C0:CE7C site=C0:CE8A bank=C0 m16 x16
+code C0:CE7C-C0:CEC0 m8 x16 t1
+code C0:CEC0-C0:CEC1 m16 x16 t1
+code C0:CEC1-C0:CEE4 m8 x16 t1
+code C0:CEE4-C0:CEE5 m16 x16 t1
+jumptable C0:CEE5-C0:CEF9 site=C0:CF07 bank=C0 m16 x16
+code C0:CEF9-C0:CF8E m8 x16 t1
+code C0:CF8E-C0:CF92 m16 x16 t1
+code C0:CF92-C0:D045 m8 x16 t1
+code C0:D045-C0:D064 m16 x16 t1
+code C0:D064-C0:D078 m16 x16 t1
+code C0:D078-C0:D079 m16 x16 t1
+jumptable C0:D079-C0:D087 site=C0:D094 bank=C0 m16 x16
+code C0:D087-C0:D17D m8 x16 t1
+code C0:D17D-C0:D17E m16 x16 t1
+code C0:D17E-C0:D20B m8 x16 t1
+code C0:D20B-C0:D233 m16 x16 t1
+code C0:D233-C0:D23E m16 x16 t1
+code C0:D23E-C0:D23F m16 x16 t1
+code C0:D23F-C0:D271 m8 x16 t1
+code C0:D271-C0:D272 m16 x16 t1
+code C0:D272-C0:D282 m8 x16 t1
+code C0:D282-C0:D28D m16 x16 t1
+code C0:D28D-C0:D28E m16 x16 t1
+code C0:D28E-C0:D2A3 m8 x16 t1
+code C0:D2A3-C0:D2CD m16 x16 t1
+code C0:D2CD-C0:D2F7 m16 x16 t1
+code C0:D2F7-C0:D34D m16 x16 t1
+code C0:D34D-C0:D394 m8 x16 t1
+code C0:D394-C0:D3C6 m16 x16 t1
+code C0:D3C6-C0:D3F1 m16 x16 t1
+code C0:D3F1-C0:D41C m16 x16 t1
+code C0:D41C-C0:D41D m16 x16 t1
+code C0:D41D-C0:D42B m8 x16 t1
+code C0:D42B-C0:D42D m8 x16 t1
+jumptable C0:D42D-C0:D433 site=C0:D428 bank=C0 m16 x16 call
+code C0:D433-C0:D44A m16 x16 t1
+code C0:D44A-C0:D45B m16 x16 t1
+code C0:D45B-C0:D472 m16 x16 t1
+code C0:D472-C0:D499 m16 x16 t1
+code C0:D499-C0:D4C1 m16 x16 t1
+code C0:D4C1-C0:D4E9 m16 x16 t1
+code C0:D4E9-C0:D511 m16 x16 t1
+code C0:D511-C0:D551 m16 x16 t1
+code C0:D551-C0:D58F m16 x16 t1
+code C0:D58F-C0:D5CD m16 x16 t1
+code C0:D5CD-C0:D609 m16 x16 t1
+code C0:D609-C0:D64E m16 x16 t1
+code C0:D64E-C0:D68F m16 x16 t1
+code C0:D68F-C0:D69A m16 x16 t1
+code C0:D69A-C0:D69B m16 x16 t1
+code C0:D69B-C0:D6D7 m8 x16 t1
+code C0:D6D7-C0:D6E2 m16 x16 t1
+code C0:D6E2-C0:D6E3 m16 x16 t1
+code C0:D6E3-C0:D71B m8 x16 t1
+code C0:D71B-C0:D726 m16 x16 t1
+code C0:D726-C0:D727 m16 x16 t1
+code C0:D727-C0:D761 m8 x16 t1
+code C0:D761-C0:D76C m16 x16 t1
+code C0:D76C-C0:D76D m16 x16 t1
+code C0:D76D-C0:D7A3 m8 x16 t1
+code C0:D7A3-C0:D7A4 m16 x16 t1
+code C0:D7A4-C0:D7EE m8 x16 t1
+code C0:D7EE-C0:D7EF m16 x16 t1
+code C0:D7EF-C0:D839 m8 x16 t1
+code C0:D839-C0:D83D m16 x16 t1
+code C0:D83D-C0:DA21 m8 x16 t1
+code C0:DBC8-C0:DC79 m8 x16 t1
+code C0:DC79-C0:DC7E m8 x16 t2
+code C0:DC7E-C0:E164 m8 x16 t1
+code C0:E164-C0:E249 m16 x16 t1
+code C0:E275-C0:E28C m16 x16 t1
+code C0:F01A-C0:F0F0 m16 x16 t3
+code C0:F0F0-C0:F0F1 m16 x16 t2
+code C0:F0F1-C0:F186 m16 x16 t1

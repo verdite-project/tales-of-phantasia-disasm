@@ -1,0 +1,209 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C5:0123 .loword(Distortion_ScreenLines)  # ptr24 low word to C5:0123, used by [$4322]
+C5:0129 ^Distortion_ScreenLines  # ptr24 bank byte of the pointer at C5:0123
+C5:026A .loword(Distortion_ZeroByte)  # ptr24 low word to C5:026A, used by [$4302]
+C5:0270 ^Distortion_ZeroByte  # ptr24 bank byte of the pointer at C5:026A
+C5:02C4 .loword(Distortion_ModeLines)  # ptr24 low word to C5:02C4, used by [$4322]
+C5:02CA ^Distortion_ModeLines  # ptr24 bank byte of the pointer at C5:02C4
+C5:10E9 .loword(Distortion_FlashLines)  # ptr24 low word to C5:10E9, used by [$4322]
+C5:10EF ^Distortion_FlashLines  # ptr24 bank byte of the pointer at C5:10E9
+C5:170B .loword(Map_ColoursDA+104)  # xptr X holds the address, used as the index of C9:CF0B
+C5:1C23 .loword(Map_ColoursDA+128)  # xptr X holds the address, used as the index of C9:CF0B
+C5:1C31 .loword(Map_ColoursDA+4040)  # xptr X holds the address, used as the index of C9:CF0B
+C5:2208 .loword(Map_ColoursDA+136)  # xptr X holds the address, used as the index of C9:CF0B
+C5:2301 .loword(Map_ColoursDA+144)  # xptr X holds the address, used as the index of C9:CF0B
+C5:263D .loword(Map_ColoursDA+152)  # xptr X holds the address, used as the index of C9:CF0B
+C5:264B .loword(Map_ColoursDA+4072)  # xptr X holds the address, used as the index of C9:CF0B
+C5:29C1 .loword(Map_ColoursDA+4104)  # xptr X holds the address, used as the index of C9:CF0B
+C5:2A35 .loword(DeepMist_ShownLines)  # ptr24 low word to C5:2A35, used by [$4332]
+C5:2A3A ^DeepMist_ShownLines  # ptr24 bank byte of the pointer at C5:2A35
+C5:2E30 .loword(Map_ColoursDA+160)  # xptr X holds the address, used as the index of C9:CF0B
+C5:3212 .loword(Map_ColoursDA+168)  # xptr X holds the address, used as the index of C9:CF0B
+C5:345D .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
+C5:396A .loword(Packed_Block0300)  # ptrarg Y of the call at C5:396F
+C5:396D ^Packed_Block0300  # ptrarg bank of the call at C5:396F
+C5:3A4A .loword(Resurrection_ShownLines)  # ptr24 low word to C5:3A4A, used by [$4342]
+C5:3A50 ^Resurrection_ShownLines  # ptr24 bank byte of the pointer at C5:3A4A
+C5:3DD8 .loword(Map_ColoursDA+184)  # xptr X holds the address, used as the index of C9:CF0B
+C5:3ECE .loword(Effect_Blocks1+2198)  # ptrarg Y of the call at C5:3ED4
+C5:3ED1 ^(Effect_Blocks1+2198)  # ptrarg bank of the call at C5:3ED4
+C5:3ED8 .loword(Effect_Blocks1+2198)  # ptrimm, seeds.txt:300
+C5:3F10 .loword(Effect_Blocks1+2068)  # ptrarg Y of the call at C5:3F16
+C5:3F13 ^(Effect_Blocks1+2068)  # ptrarg bank of the call at C5:3F16
+C5:3F3D .loword(Effect_Blocks1+2068)  # ptrarg Y of the call at C5:3F43
+C5:3F40 ^(Effect_Blocks1+2068)  # ptrarg bank of the call at C5:3F43
+C5:40D2 .loword(Map_ColoursDA+200)  # xptr X holds the address, used as the index of C9:CF0B
+C5:41B2 .loword(Effect_Blocks1+2232)  # ptrarg Y of the call at C5:41B8
+C5:41B5 ^(Effect_Blocks1+2232)  # ptrarg bank of the call at C5:41B8
+C5:4280 .loword(Effect_Blocks1+2330)  # ptrarg Y of the call at C5:4286
+C5:4283 ^(Effect_Blocks1+2330)  # ptrarg bank of the call at C5:4286
+C5:45F4 .loword(Effect_Blocks1+3100)  # ptrarg Y of the call at C5:45FA
+C5:45F7 ^(Effect_Blocks1+3100)  # ptrarg bank of the call at C5:45FA
+C5:461A .loword(Map_ColoursDA+240)  # xptr Y holds the address, used as the index of C5:35C9
+C5:479A .loword(Map_ColoursDA+240)  # xptr Y holds the address, used as the index of C5:3685
+C5:4A32 .loword(Packed_Block0074)  # ptrarg Y of the call at C5:4A37
+C5:4A35 ^Packed_Block0074  # ptrarg bank of the call at C5:4A37
+C5:4A48 .loword(Map_ColoursDA+248)  # xptr X holds the address, used as the index of C9:CF0B
+C5:4D37 .loword(Packed_Block0076)  # ptrarg Y of the call at C5:4D3C
+C5:4D3A ^Packed_Block0076  # ptrarg bank of the call at C5:4D3C
+C5:4D4D .loword(Map_ColoursDA+256)  # xptr X holds the address, used as the index of C9:CF0B
+C5:5444 .loword(Packed_Block0059)  # ptrarg Y of the call at C5:5449
+C5:5447 ^Packed_Block0059  # ptrarg bank of the call at C5:5449
+C5:545A .loword(Map_ColoursDA+272)  # xptr X holds the address, used as the index of C9:CF0B
+C5:5639 .loword(Effect_Blocks1+6334)  # ptrarg Y of the call at C5:5651
+C5:564E ^(Effect_Blocks1+6334)  # ptrarg bank of the call at C5:5651
+C5:5748 .loword(Map_ColoursDA+280)  # xptr X holds the address, used as the index of C9:CF0B
+C5:609B .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
+C5:60F3 .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
+C5:616D .loword(Map_ColoursDA+288)  # xptr X holds the address, used as the index of C9:CF0B
+C5:647F .loword(Packed_Block0301)  # ptrarg Y of the call at C5:6484
+C5:6482 ^Packed_Block0301  # ptrarg bank of the call at C5:6484
+C5:649C .loword(Map_ColoursDA+288)  # xptr X holds the address, used as the index of C9:CF0B
+C5:69B3 .loword(Effect_ShowLines)  # ptr24 low word to C5:69B3, used by [$4342]
+C5:69B9 ^Effect_ShowLines  # ptr24 bank byte of the pointer at C5:69B3
+C5:8709 .loword(Map_ColoursDA+304)  # xptr X holds the address, used as the index of C9:CF0B
+C5:88BB .loword(Map_ColoursDA+296)  # xptr X holds the address, used as the index of C9:CF0B
+C5:88CD .loword(Map_ColoursDA+328)  # xptr X holds the address, used as the index of C9:CF0B
+C5:8906 .loword(Map_ColoursDA+336)  # xptr X holds the address, used as the index of C9:CF0B
+C5:8959 .loword(Map_ColoursDA+296)  # xptr X holds the address, used as the index of C9:CF0B
+C5:8EB9 .loword(Packed_Block0302)  # ptrarg Y of the call at C5:8EBE
+C5:8EBC ^Packed_Block0302  # ptrarg bank of the call at C5:8EBE
+C5:8F3C .loword(HellMasterSpell_FlashLines)  # ptr24 low word to C5:8F3C, used by [$4322]
+C5:8F42 ^HellMasterSpell_FlashLines  # ptr24 bank byte of the pointer at C5:8F3C
+C5:8FD7 .loword(Map_ColoursDA+576)  # xptr X holds the address, used as the index of C9:CF0B
+C5:8FE9 .loword(Map_ColoursDA+608)  # xptr X holds the address, used as the index of C9:CF0B
+C5:90A5 .loword(Effect_ShowLines)  # ptr24 low word to C5:90A5, used by [$4342]
+C5:90AB ^Effect_ShowLines  # ptr24 bank byte of the pointer at C5:90A5
+C5:91E0 .loword(Effect_Blocks2+1050)  # ptrarg Y of the call at C5:91E6
+C5:91E3 ^(Effect_Blocks2+1050)  # ptrarg bank of the call at C5:91E6
+C5:91F6 .loword(Effect_Blocks2+1012)  # ptrarg Y of the call at C5:91FC
+C5:91F9 ^(Effect_Blocks2+1012)  # ptrarg bank of the call at C5:91FC
+C5:9208 .loword(Effect_Blocks2+974)  # ptrarg Y of the call at C5:920E
+C5:920B ^(Effect_Blocks2+974)  # ptrarg bank of the call at C5:920E
+C5:930F .loword(HellMasterSpell_FlashLines)  # ptr24 low word to C5:930F, used by [$4322]
+C5:9315 ^HellMasterSpell_FlashLines  # ptr24 bank byte of the pointer at C5:930F
+C5:9B47 .loword(Map_ColoursDA+368)  # xptr X holds the address, used as the index of C9:CF0B
+C5:9BF6 .loword(Effect_Blocks2+1172)  # ptrarg Y of the call at C5:9BFC
+C5:9BF9 ^(Effect_Blocks2+1172)  # ptrarg bank of the call at C5:9BFC
+C5:9D64 .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
+C5:9DD3 .loword(Map_ColoursDA+392)  # xptr X holds the address, used as the index of C9:CF0B
+C5:9E59 .loword(Effect_Blocks2+1526)  # ptrarg Y of the call at C5:9E5F
+C5:9E5C ^(Effect_Blocks2+1526)  # ptrarg bank of the call at C5:9E5F
+C5:9E6A .loword(Effect_Blocks2+1532)  # ptrarg Y of the call at C5:9E70
+C5:9E6D ^(Effect_Blocks2+1532)  # ptrarg bank of the call at C5:9E70
+C5:9E7B .loword(Effect_Blocks2+1538)  # ptrarg Y of the call at C5:9E81
+C5:9E7E ^(Effect_Blocks2+1538)  # ptrarg bank of the call at C5:9E81
+C5:9E8F .loword(Effect_Blocks2+1568)  # ptrarg Y of the call at C5:9E95
+C5:9E92 ^(Effect_Blocks2+1568)  # ptrarg bank of the call at C5:9E95
+C5:A026 .loword(Map_ColoursDA+416)  # xptr X holds the address, used as the index of C9:CF0B
+C5:A0B3 .loword(Effect_Blocks2+1587)  # ptr24 low word to C5:A0B3, used by [$0088]
+C5:A0BA ^(Effect_Blocks2+1587)  # ptr24 bank byte of the pointer at C5:A0B3
+C5:A3C1 .loword(Map_ColoursDA+432)  # xptr X holds the address, used as the index of C9:CF0B
+C5:A3D4 .loword(Gfx_FightersFF57C1+2304)  # ptr24 low word to C5:A3D4, used by [$4302]
+C5:A3DA ^(Gfx_FightersFF57C1+2304)  # ptr24 bank byte of the pointer at C5:A3D4
+C5:A470 .loword(Effect_Blocks2+1716)  # ptrarg Y of the call at C5:A476
+C5:A473 ^(Effect_Blocks2+1716)  # ptrarg bank of the call at C5:A476
+C5:A47F .loword(Effect_Blocks2+1716)  # ptrarg Y of the call at C5:A485
+C5:A482 ^(Effect_Blocks2+1716)  # ptrarg bank of the call at C5:A485
+C5:A48E .loword(Effect_Blocks2+1716)  # ptrarg Y of the call at C5:A494
+C5:A491 ^(Effect_Blocks2+1716)  # ptrarg bank of the call at C5:A494
+C5:A6AE .loword(Map_ColoursDA+64)  # xptr X holds the address, used as the index of C9:CF0B
+C5:A727 .loword(Map_ColoursDA+456)  # xptr X holds the address, used as the index of C9:CF0B
+C5:A972 .loword(Map_ColoursDA+472)  # xptr X holds the address, used as the index of C9:CF0B
+C5:A980 .loword(Map_ColoursDA+496)  # xptr X holds the address, used as the index of C9:CF0B
+C5:ABDA .loword(Map_ColoursDA+472)  # xptr X holds the address, used as the index of C9:CF0B
+C5:AE63 .loword(Effect_Blocks2+2358)  # ptrarg Y of the call at C5:AE69
+C5:AE66 ^(Effect_Blocks2+2358)  # ptrarg bank of the call at C5:AE69
+C5:AE74 .loword(Effect_Blocks2+2358)  # ptrarg Y of the call at C5:AE7A
+C5:AE77 ^(Effect_Blocks2+2358)  # ptrarg bank of the call at C5:AE7A
+C5:AE95 .loword(Map_ColoursDA+504)  # xptr Y holds the address, used as the index of C5:35C9
+C5:AEA0 .loword(Map_ColoursDA+504)  # xptr Y holds the address, used as the index of C5:35C9
+C5:AF24 .loword(Map_ColoursDA+520)  # xptr X holds the address, used as the index of C9:CF0B
+C5:AF45 .loword(Map_ColoursDA+504)  # xptr X holds the address, used as the index of C9:CF0B
+C5:B288 .loword(Map_ColoursDA+528)  # xptr X holds the address, used as the index of C9:CF0B
+C5:B53D .loword(Map_ColoursDA+552)  # xptr X holds the address, used as the index of C9:CF0B
+C5:B5D2 .loword(Effect_Blocks2+2888)  # ptrarg Y of the call at C5:B5D8
+C5:B5D5 ^(Effect_Blocks2+2888)  # ptrarg bank of the call at C5:B5D8
+C5:B5E1 .loword(Effect_Blocks2+2888)  # ptrarg Y of the call at C5:B5E7
+C5:B5E4 ^(Effect_Blocks2+2888)  # ptrarg bank of the call at C5:B5E7
+C5:B697 .loword(Effect_Blocks2+2948)  # ptrarg Y of the call at C5:B69D
+C5:B69A ^(Effect_Blocks2+2948)  # ptrarg bank of the call at C5:B69D
+C5:B6A6 .loword(Effect_Blocks2+2948)  # ptrarg Y of the call at C5:B6AC
+C5:B6A9 ^(Effect_Blocks2+2948)  # ptrarg bank of the call at C5:B6AC
+C5:B6B5 .loword(Effect_Blocks2+3004)  # ptrarg Y of the call at C5:B6BB
+C5:B6B8 ^(Effect_Blocks2+3004)  # ptrarg bank of the call at C5:B6BB
+C5:B6CA .loword(Effect_Blocks2+2974)  # ptrarg Y of the call at C5:B6D0
+C5:B6CD ^(Effect_Blocks2+2974)  # ptrarg bank of the call at C5:B6D0
+C5:B6D9 .loword(Effect_Blocks2+2974)  # ptrarg Y of the call at C5:B6DF
+C5:B6DC ^(Effect_Blocks2+2974)  # ptrarg bank of the call at C5:B6DF
+C5:B6E8 .loword(Effect_Blocks2+3014)  # ptrarg Y of the call at C5:B6EE
+C5:B6EB ^(Effect_Blocks2+3014)  # ptrarg bank of the call at C5:B6EE
+C5:B766 .loword(Effect_Blocks2+3024)  # ptrarg Y of the call at C5:B76C
+C5:B769 ^(Effect_Blocks2+3024)  # ptrarg bank of the call at C5:B76C
+C5:B775 .loword(Effect_Blocks2+3024)  # ptrarg Y of the call at C5:B77B
+C5:B778 ^(Effect_Blocks2+3024)  # ptrarg bank of the call at C5:B77B
+C5:B784 .loword(Effect_Blocks2+3107)  # ptrarg Y of the call at C5:B78A
+C5:B787 ^(Effect_Blocks2+3107)  # ptrarg bank of the call at C5:B78A
+C5:B7A8 .loword(Effect_Blocks2+3131)  # ptrarg Y of the call at C5:B7AE
+C5:B7AB ^(Effect_Blocks2+3131)  # ptrarg bank of the call at C5:B7AE
+C5:B7B7 .loword(Effect_Blocks2+3131)  # ptrarg Y of the call at C5:B7BD
+C5:B7BA ^(Effect_Blocks2+3131)  # ptrarg bank of the call at C5:B7BD
+C5:B7C6 .loword(Effect_Blocks2+3217)  # ptrarg Y of the call at C5:B7CC
+C5:B7C9 ^(Effect_Blocks2+3217)  # ptrarg bank of the call at C5:B7CC
+C5:B7EA .loword(Effect_Blocks2+3239)  # ptrarg Y of the call at C5:B7F0
+C5:B7ED ^(Effect_Blocks2+3239)  # ptrarg bank of the call at C5:B7F0
+C5:B7F9 .loword(Effect_Blocks2+3239)  # ptrarg Y of the call at C5:B7FF
+C5:B7FC ^(Effect_Blocks2+3239)  # ptrarg bank of the call at C5:B7FF
+C5:B808 .loword(Effect_Blocks2+3326)  # ptrarg Y of the call at C5:B80E
+C5:B80B ^(Effect_Blocks2+3326)  # ptrarg bank of the call at C5:B80E
+C5:B82C .loword(Effect_Blocks2+3346)  # ptrarg Y of the call at C5:B832
+C5:B82F ^(Effect_Blocks2+3346)  # ptrarg bank of the call at C5:B832
+C5:B83B .loword(Effect_Blocks2+3346)  # ptrarg Y of the call at C5:B841
+C5:B83E ^(Effect_Blocks2+3346)  # ptrarg bank of the call at C5:B841
+C5:B84A .loword(Effect_Blocks2+3415)  # ptrarg Y of the call at C5:B850
+C5:B84D ^(Effect_Blocks2+3415)  # ptrarg bank of the call at C5:B850
+C5:B872 .loword(Effect_Blocks2+3431)  # ptrarg Y of the call at C5:B878
+C5:B875 ^(Effect_Blocks2+3431)  # ptrarg bank of the call at C5:B878
+C5:B881 .loword(Effect_Blocks2+3431)  # ptrarg Y of the call at C5:B887
+C5:B884 ^(Effect_Blocks2+3431)  # ptrarg bank of the call at C5:B887
+C5:B9F3 .loword(Packed_Block0296)  # ptrarg Y of the call at C5:B9F8
+C5:B9F6 ^Packed_Block0296  # ptrarg bank of the call at C5:B9F8
+C5:BA0D .loword(Map_ColoursDA+4136)  # xptr X holds the address, used as the index of C9:CF0B
+C5:BB7C .loword(MeteorSwarm_ZeroByte)  # ptr24 low word to C5:BB7C, used by [$4302]
+C5:BB82 ^MeteorSwarm_ZeroByte  # ptr24 bank byte of the pointer at C5:BB7C
+C5:BBC8 .loword(MeteorSwarm_ModeLines)  # ptr24 low word to C5:BBC8, used by [$4322]
+C5:BBCE ^MeteorSwarm_ModeLines  # ptr24 bank byte of the pointer at C5:BBC8
+C5:BC36 .loword(Map_ColoursDA+640)  # xptr X holds the address, used as the index of C9:CF0B
+C5:BFD9 .loword(HellMasterSpell_FlashLines)  # ptr24 low word to C5:BFD9, used by [$4322]
+C5:BFDF ^HellMasterSpell_FlashLines  # ptr24 bank byte of the pointer at C5:BFD9
+C5:CBBC .loword(Packed_Block0064)  # ptrarg Y of the call at C5:CBC1
+C5:CBBF ^Packed_Block0064  # ptrarg bank of the call at C5:CBC1
+C5:CBD6 .loword(Map_ColoursDA+696)  # xptr X holds the address, used as the index of C9:CF0B
+C5:CD58 .loword(Effect_Blocks2+3586)  # ptrimm, seeds.txt:301
+C5:CD64 .loword(Effect_Blocks2+3796)  # ptrimm, seeds.txt:302
+C5:CD92 .loword(Effect_Blocks2+3500)  # ptrarg Y of the call at C5:CD98
+C5:CD95 ^(Effect_Blocks2+3500)  # ptrarg bank of the call at C5:CD98
+C5:CDAA .loword(Effect_Blocks2+3500)  # ptrarg Y of the call at C5:CDB0
+C5:CDAD ^(Effect_Blocks2+3500)  # ptrarg bank of the call at C5:CDB0
+C5:CEDD .loword(Packed_Block0064)  # ptrarg Y of the call at C5:CEE2
+C5:CEE0 ^Packed_Block0064  # ptrarg bank of the call at C5:CEE2
+C5:CEF7 .loword(Map_ColoursDA+696)  # xptr X holds the address, used as the index of C9:CF0B
+C5:D0D6 .loword(Effect_Blocks2+3586)  # ptrimm, seeds.txt:303
+C5:D0E2 .loword(Effect_Blocks2+3796)  # ptrimm, seeds.txt:304
+C5:D10C .loword(Effect_Blocks2+3500)  # ptrarg Y of the call at C5:D112
+C5:D10F ^(Effect_Blocks2+3500)  # ptrarg bank of the call at C5:D112
+C5:D122 .loword(Effect_Blocks2+3500)  # ptrarg Y of the call at C5:D128
+C5:D125 ^(Effect_Blocks2+3500)  # ptrarg bank of the call at C5:D128
+C5:E630 .loword(Map_ColoursDA+5192)  # mvn source of C5:E636
+C5:E636 Map_ColoursDA+5192,$7E0000  # mvn bank of C5:E636
+C5:E719 .loword(Map_ColoursDA+3272)  # mvn source of C5:E71F
+C5:E71F Map_ColoursDA+3272,$7E0000  # mvn bank of C5:E71F
+C5:E725 .loword(Map_ColoursDA+5192)  # mvn source of C5:E72B
+C5:E72B Map_ColoursDA+5192,$7E0000  # mvn bank of C5:E72B
+C5:F007 .loword(HellMasterSpell_FlashLines)  # ptr24 low word to C5:F007, used by [$4322]
+C5:F00D ^HellMasterSpell_FlashLines  # ptr24 bank byte of the pointer at C5:F007
+C5:F029 .loword(Collapse_EmptyByte)  # ptr24 low word to C5:F029, used by [$4302]
+C5:F02F ^Collapse_EmptyByte  # ptr24 bank byte of the pointer at C5:F029
+C5:F04F .loword(Collapse_EmptyByte)  # ptr24 low word to C5:F04F, used by [$4302]
+C5:F055 ^Collapse_EmptyByte  # ptr24 bank byte of the pointer at C5:F04F

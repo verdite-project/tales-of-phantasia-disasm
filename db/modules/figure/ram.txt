@@ -1,0 +1,22 @@
+# RAM of the figures of a battle (docs/figure.md)
+7E:00A2 2 freeShown            scope=battle   note=the free record of shownPictures where the search begins
+7E:00A4 2 firstShown           scope=battle   note=first record of the list of shown pictures, 0: none
+7E:00A6 2 newShown             scope=battle   note=the record that is put into the list; in Figure_PackShown the free place
+7E:00A8 2 bigTilePlace         scope=battle   note=where in 7F:E000 the tiles of the next sprite of 16x16 go
+7E:00AA 2 smallTilePlace       scope=battle   note=where in 7F:E000 the tile of the last sprite of 8x8 went
+7E:00AC 2 bigTileNumber        scope=battle
+7E:00AE 2 smallTileNumber      scope=battle
+7E:05B9 1 shownAttributes      scope=battle   note=attributes for new pictures of fighters: priority in bits 0 and 1
+7E:05BA 1 shownPriority        scope=battle   note=not 0: all shown pictures get this less 1 as priority
+7E:073D 2 doubleFrame          scope=battle   note=the double of the hero (Figure_HeroDouble)
+7E:073F 2 doublePicture        scope=battle
+7E:0741 1 doubleFacing         scope=battle
+7E:08B0 2 bigTileBytes         scope=battle   note=how much of 7F:E000 goes to VRAM $6000
+7E:08B2 2 smallTileBytes       scope=battle
+7E:08B4 2 smallTileVram        scope=battle   note=address in VRAM, in words
+7E:093B 1 pegasusPose          scope=battle
+7E:093C 2 pegasusPicture       scope=battle
+7E:093E 1 heroHoverStep        scope=battle   note=poses $29 to $2B float
+7E:093F 2 heroHoverY           scope=battle
+7E:0E5C $200 shownOfTag        scope=battle   note=a word for each tag: its record in shownPictures, 0 none
+7E:65E1 $4B0 shownPictures     of=ShownPicture scope=battle note=80 records
