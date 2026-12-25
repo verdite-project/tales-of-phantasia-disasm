@@ -64,7 +64,7 @@ How the game runs, read this first: [docs/engine.md](docs/engine.md). What lies 
 | Code found | 481,813 bytes; nothing left that looks like code | `python tools/dis/trace.py --check` |
 | Packed data | 1,186 blocks unpacked and packed again; all but five by the original rule | `python tools/formats/packing.py verify` |
 | Maps | 544 maps and 4 worlds for the editor Tiled, their tilesets, 282 files of other graphics: rebuilt byte-identical | `python tools/formats/maps/cli.py verify`, `python tools/formats/gfx/cli.py verify` |
-| Scripts, texts | 50 event scripts for 548 maps with 3,201 texts, and 955 short and 650 long texts of menus and battles: as text files, rebuilt byte-identical | `python tools/formats/script/cli.py verify`, `python tools/formats/text/cli.py verify` |
+| Scripts, texts | 50 event scripts for 548 maps with 3,201 texts, and 926 short and 620 long texts of menus and battles: as text files, rebuilt byte-identical | `python tools/formats/script/cli.py verify`, `python tools/formats/text/cli.py verify` |
 | Battles | rules with the address of each step; 176 enemies, 372 groups, 319 things, spells, shops as TOML; 9,204 numbers of played battles as the rules reckon them | [docs/battle.md](docs/battle.md), `python tools/game/fightlog.py check` |
 | Menus, saves | every page and button, shops, inns, the save field by field; words, windows and lists as text files; 144 results predicted and played | [docs/menu.md](docs/menu.md), `python tools/game/menuplay.py` |
 | Persons on maps | 97 behaviours, how they go and collide; 255 pictures with 2,891 poses and 31 animations as text; sprites and ways compared with the running game | [docs/actor.md](docs/actor.md), `python tools/game/actorview.py maps`, `walk` |

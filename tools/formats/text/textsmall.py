@@ -133,7 +133,7 @@ def pack_long(lines):
                 if c not in L.GLYPH_OF:
                     raise TextError("the font has no letter %s (U+%04X)" % (c, ord(c)))
                 out += (L.GLYPH_OF[c] + FIRST).to_bytes(2, "little")
-            elif c == "glyph" and n + FIRST < LONG_END:
+            elif c == "glyph" and n < L.PICTURES:
                 out += (n + FIRST).to_bytes(2, "little")
             elif c == "text" and n <= 0xFFFF:
                 out += INCLUDE.to_bytes(2, "little") + n.to_bytes(2, "little")
@@ -154,6 +154,15 @@ def decode(which, rom):
         first[offset] = number
         out.append((number, (show_short if which.short else show_long)(data, offset)[0]))
     return out
+
+
+def short_numbers(assets, rom):
+    """The numbers of the short texts: those of `assets`/text/short.txt, or those of the ROM when that file is not there."""
+    path = os.path.join(assets, "text", "short.txt")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8-sig", errors="replace") as f:
+            return {int(n) for n in re.findall(r"^\s*(\d+)\s*[\"=]", f.read(), re.M)}
+    return {n for n, _lines in decode(SHORT, rom)}
 
 
 def encode(which, entries):

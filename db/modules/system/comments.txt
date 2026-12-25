@@ -22,8 +22,8 @@ C0:01A1 head $0F for transfers. Needs 16-bit index.
 C0:01D5 head line $D0: the picture goes off
 C0:0269 head An older lower half of Irq_RunBattle without the tables, or the interrupt of another part: asks for line $0F and
 C0:0269 head switches the picture off, then jumps into Irq_Run at the modes 4 and 5. Nothing leads here. Needs 16-bit index.
-C0:0287 head The sound test: while soundTestState is not 0 and not 3 it counts two clocks (seconds and minutes since the song
-C0:0287 head began, 7E:0322 and 7E:0325), then the sound works. Needs 8-bit A and 16-bit index.
+C0:0287 head The sound test: while testState is not 0 and not 3 it counts two clocks (seconds and minutes since the song
+C0:0287 head began, testMinutes and testAllMinutes), then the sound works. Needs 8-bit A and 16-bit index.
 C0:02D8 head Maps, menus and the world map: counts framesPassed and the time played, and lets the sound work. NMITIMEN is $21
 C0:02D8 head with VTIME 0, so it comes once a frame at line 0. Needs 8-bit A and 16-bit index.
 C0:02EB head The last picture of the flight before the title goes on while the title is loaded: the 16 large sprites of

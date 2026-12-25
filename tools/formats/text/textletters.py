@@ -41,6 +41,7 @@ LMNOPQRSTUVWXYZ～♥一二＆三十人・＋，－．／：魔＜＝＞（）�
 """
 GLYPHS = ROWS.replace("\n", "")
 FONT_ADDRESS = 0xF00000
+PICTURES = 0xCC00 // 32              # of the font; behind it are other data
 GLYPH_OF = {c: i for i, c in enumerate(GLYPHS)}
 GLYPH_OF[" "] = 0                   # the blank of the font is as wide as every other letter
 GLYPH_OF.update({chr(0xFEE0 + ord(c)): GLYPH_OF[c] for c in "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"})

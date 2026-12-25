@@ -18,7 +18,7 @@ C0:8286 head Writes the three words, the one with number $22 in the light palett
 C0:8286 head A, X, Y, $20.
 C0:82CE head Writes tiles up to a 0 into the map 7E:5180. In: Y = address in this bank, X = place, $20 = high byte of the
 C0:82CE head tiles less 1, 16-bit index. Clobbers A, X, Y.
-C0:830F head Sprites of the light that uncovers the letters: a column of eight that changes and fades, four that hide the
+C0:830F head Sprites of the light that uncovers the letters: eight, two by four, that change and fade, four that hide the
 C0:830F head edge, and 32 that travel right. In: $20 = x, $22 = shape 0 to 10 or $FF for none, $24 = step of the shape, $26 =
 C0:830F head frame, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00-$06, $22, $24.
 C0:8433 head Tiles of the 32 sprites.
@@ -36,7 +36,7 @@ C0:8687 head Adds two of 31 to each part of the colours at 7E:D440; what would p
 C0:8687 head $00 = how many colours, $20, $22, $24 = greatest red, green, blue, 16-bit index. Clobbers A, X, Y, $00-$03,
 C0:8687 head $0E-$0F.
 C0:86E7 head Shows the finished title picture at once: letters, colours, all layers. In: DB = $00, 16-bit index. Out: 8-bit
-C0:86E7 head A. Clobbers A, X, Y, $00, $02-$04, $06-$07, $22, cells of the sound.
+C0:86E7 head A. Clobbers A, X, Y, $00, $02-$04, $06-$07, cells of the sound.
 C0:8775 head Waits for the next vertical blank and until the pad has been read. Out: carry set when a button of $F0F0 (all
 C0:8775 head but the cross) is held. Clobbers A.
 C0:87C0 head Four sparkles, ten bytes each: place, step, first picture. 0 ends it.
@@ -79,12 +79,13 @@ C0:9529 head Puts the sprites of a spark and takes its next picture every other 
 C0:9529 head free. In: X = Spark, sparkSprites = place in spriteList, 16-bit index. Out: A 8 or 16 bits wide. Clobbers A, Y,
 C0:9529 head $20-$23.
 C0:95A7 head Which pictures a spark shows, then the lists of pictures and the pictures: x, y, tile, colours for each sprite.
-C0:98D7 head Shows the names on the flight, one after the other: from the right to the left edge, 250 frames, up; the next
-C0:98D7 head from below, up, 250 frames, to the right. Only in the long flight. In: $10 = program, 16-bit index. Clobbers A,
-C0:98D7 head X, Y, $00-$01, $20-$23.
+C0:98D7 head Shows the names on the flight, one after the other: the first comes in from the right to the top right corner,
+C0:98D7 head stays 250 frames and goes up; the next comes from below to the bottom right corner, stays 250 frames and goes to
+C0:98D7 head the right. Only in the long flight. In: $10 = program, 16-bit index. Clobbers A, X, Y, $00-$01, $20-$23.
 C0:9920 head Four steps of a name at an even place of the list, by its state.
 C0:9928 head The same at an odd place.
-C0:9930 head Step 0 of a name that comes from the right: its place, x = $100, y = $B8. In: 16-bit A and index. Clobbers A, X.
+C0:9930 head Step 0 of a name that comes from the right: x = $100 and 8 for each letter of its width, y = 8. In: 16-bit A and
+C0:9930 head index. Clobbers A, X.
 C0:9955 head Step 1: moves it left to its place. In: 16-bit A and index. Clobbers A, X, Y, $00-$01, $20-$23.
 C0:9977 head Step 2: 250 frames. In: 16-bit A and index. Clobbers A, X, Y, $00-$01, $20-$23.
 C0:9998 head Step 3: moves it up out of the picture, then the next name. In: 16-bit A and index. Clobbers A, X, Y, $00-$01,
@@ -97,7 +98,8 @@ C0:9A1A head $20-$23.
 C0:9A5B head Makes the HDMA tables of the four matrix values for an angle, 112 lines. In: $00 = angle in degrees, 0 to 359,
 C0:9A5B head 16 bits, 16-bit index. Clobbers A, X, Y, $04-$09, $20-$23.
 C0:9A7D head Not used: a jump to Title_MakeTurn270. In: 16-bit A and index. Clobbers A, X, Y, $08-$09.
-C0:9A80 head A part of Title_MakeTurnFar that others jump to. In: 16-bit A and index. Clobbers A, X, Y, $04-$09, $20-$23.
+C0:9A80 head The tables for all other angles, with multiplying. A tail of Title_MakeTurn: its flags are on the stack. In: A =
+C0:9A80 head angle in degrees, 16-bit A and index. Clobbers A, X, Y, $04-$09, $20-$23.
 C0:9B62 head The tables for the angle 0, without multiplying. A tail of Title_MakeTurn: its flags are on the stack. In:
 C0:9B62 head 16-bit A and index. Clobbers A, X, Y, $08-$09.
 C0:9BA3 head The tables for the angle 270. A tail of Title_MakeTurn: its flags are on the stack. In: 16-bit A and index.
@@ -127,7 +129,9 @@ C0:BF73 head the pad, and goes on in Title_Restart. Never returns. In: 16-bit X.
 C0:BFDE head Start of the game proper: clears video RAM and work RAM, keeps the time counter $83, sets the default settings,
 C0:BFDE head shows the words and pictures before the title (C7:F724) and stays in the loop: title, then a new game, a saved
 C0:BFDE head one, the sound test, or the show again. Holding A, X, B, Y while choosing makes enemiesDoubled 1, which outlives
-C0:BFDE head the clearing. Never returns.
+C0:BFDE head the clearing. Never returns. The ten levels of the curve go to its places 0, 2 ... 18, while its places are 0, 4
+C0:BFDE head ... 32 (docs/formats/sound.md) and there are nine of them: until a slider is moved the curve is not the one of
+C0:BFDE head the settings. The same in SoundTest_Reset.
 C0:C180 head A new game: clears the party, sets up member 1, and hands $00 = choice of the title (0 new, 1 load) to C7:F724.
 C0:C1A9 head Settings of a new game: colours of the windows, buttons, both voices on. The speed of the texts, the targeting
 C0:C1A9 head and the notice of battles come later, at C7:FC4A. Clobbers A.
@@ -135,7 +139,8 @@ C0:C1E7 head Clears video RAM, the colours, 7E:2000 to 7E:FFFF and all of 7F. No
 C0:C1E7 head index. Clobbers A, X, Y.
 C0:C36B head Not used: a trial of the windows with four HDMA tables that never ends.
 C0:C3FD head Not used: shows a number in battleGroup, 0 to $152, right and left one step, up and down one a press, and leaves
-C0:C3FD head when X is pressed. In: 16-bit index. Clobbers A, X, Y, $00-$01, $04-$07, $20-$23, cells of the sound.
+C0:C3FD head when X is pressed. In: 16-bit index. Clobbers A, X, Y, $00-$01, $04-$07, $20-$23, $8C-$8F, $B2, cells of the
+C0:C3FD head sound.
 C0:C4FF head The sound test, third word of the title: sets up its page and runs SoundTest_Step until "end" is chosen. In:
 C0:C4FF head 16-bit index. Out: DB = $00. Clobbers A, X, Y, cells of $00-$31, $88-$8A, cells of the sound.
 C0:C750 head Waits for the vertical blank and sends the page and the sprites. In: DB = $00, 16-bit index. Clobbers A, X.
@@ -152,8 +157,8 @@ C0:CAB4 head $20-$25.
 C0:CAD5 head Writes after how many rounds it fades (testLoopLimit). In: 16-bit index. Clobbers A, X, $00-$01, $04-$07,
 C0:CAD5 head $20-$25.
 C0:CAF6 head Writes minutes and seconds that the song plays. In: 16-bit index. Clobbers A, X, $00-$01, $04-$07, $20-$25.
-C0:CB2E head Writes the other two numbers of the clock. Nothing counts them: they stay 0. In: 16-bit index. Clobbers A, X,
-C0:CB2E head $00-$01, $04-$07, $20-$25.
+C0:CB2E head Writes the second clock, minutes and seconds since the last "play": unlike the first one it goes on when the
+C0:CB2E head next song starts by itself. In: 16-bit index. Clobbers A, X, $00-$01, $04-$07, $20-$25.
 C0:CB66 head Writes the volume of the effects and puts its slider. In: 16-bit index. Clobbers A, X, $00-$01, $04-$07,
 C0:CB66 head $20-$25.
 C0:CBA3 head Writes the volume of the songs and puts its slider. In: 16-bit index. Clobbers A, X, $00-$01, $04-$07, $20-$25.
@@ -184,8 +189,8 @@ C0:CEF9 head Clobbers A, X, $00-$07, $20-$25, cells of the sound.
 C0:CF0A head L: SoundTest_PreviousSong from any row. In: 16-bit index. Clobbers A, X, $00-$01, $04-$07, $20-$25.
 C0:CF22 head R: SoundTest_NextSong from any row. In: 16-bit index. Clobbers A, X, $00-$01, $04-$07, $20-$25.
 C0:CF3A head Puts the sprite of the cursor by row and column, or by the slider. Clobbers A.
-C0:CF8E head Start: default settings of the sound, sent to the sound chip. In: 16-bit index. Out: 8-bit A. Clobbers A, X, Y,
-C0:CF8E head $00-$07, $20-$25, cells of the sound.
+C0:CF8E head Start: default settings of the sound, sent to the sound chip; the levels of the curve go to wrong places, see
+C0:CF8E head Title_Restart. In: 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00-$07, $20-$25, cells of the sound.
 C0:CFC4 head Default settings of the sound in the save RAM: letter $94 at B0:7F00, curve 7, stereo, volumes $30 and $3F. The
 C0:CFC4 head checks behind it find nothing to mend, and the last reads $7F0C in the bank of the caller. In: 16-bit index.
 C0:CFC4 head Out: 8-bit A. Clobbers A, X.
@@ -202,8 +207,9 @@ C0:D09F head $127 play. A tail: flags and DB are on the stack. In: 16-bit index.
 C0:D09F head the sound.
 C0:D17E head May the song not be played? Always carry clear: it may. Keeps all registers.
 C0:D180 head Empties testShuffle, 100 bytes. In: 16-bit index. Clobbers A, X.
-C0:D196 head Makes a random order of the songs 2 to 65 in testShuffle, from 150 to 181 exchanges, and begins with the first.
-C0:D196 head In: 16-bit index. Clobbers A, X, Y, $00-$01, $04-$07, $20-$25.
+C0:D196 head Makes a random order of the songs 2 to 65 in testShuffle, from 150 to 181 exchanges among the first 30 places
+C0:D196 head only (the random number has five bits), so that the songs 32 to 65 always come last and in order; begins with
+C0:D196 head the first. In: 16-bit index. Clobbers A, X, Y, $00-$01, $04-$07, $20-$25.
 C0:D20B head Command "fade": only while a song plays. A tail: flags and DB are on the stack. Clobbers A, cells of the sound.
 C0:D234 head Command "pause": stops the song or lets it go on. Not for song 2. A tail: flags and DB are on the stack.
 C0:D234 head Clobbers A, cells of the sound.
@@ -266,9 +272,10 @@ C0:D7EF head The value of the slider one lower, down to 0. A tail: the flags are
 C0:D7EF head X, Y, $00, cells of the sound.
 C0:D83A head Song, clock, beat, channels and bands, one after the other. In: DB = $00, 16-bit index. Out: 8-bit A. Clobbers
 C0:D83A head A, X, Y, $00-$07, $1E-$25, $2A, cells of the sound.
-C0:D84D head Asks the sound chip how often the song has been round; starts what comes next when it has ended: nothing, the
-C0:D84D head next song, or the next of the shuffled ones, after 180 frames. In: DB = $00, 16-bit index. Out: 8-bit A.
-C0:D84D head Clobbers A, X, Y, $00-$07, $1E-$25, $2A, cells of the sound.
+C0:D84D head Asks the sound chip how often the song has been round; with testOrder 1 or 2 fades it out once that is
+C0:D84D head testLoopLimit; starts what comes next when it has ended: nothing, the next song, or the next of the shuffled
+C0:D84D head ones, after 180 frames. In: DB = $00, 16-bit index. Out: 8-bit A. Clobbers A, X, Y, $00-$07, $1E-$25, $2A, cells
+C0:D84D head of the sound.
 C0:D9B8 head testSong = the next song, in a ring. In: 8-bit A. Clobbers A.
 C0:D9CE head testSong = the next of testShuffle; behind the last a new order is made. In: 8-bit A, 16-bit index. Clobbers A,
 C0:D9CE head X, Y, $00-$01, $04-$07, $20-$25.
@@ -296,8 +303,8 @@ C0:E144 head $00, $02, $06.
 C0:E164 head Writes a small text into the page. In: A = number of the text, X = place, $06 = palette, 16-bit index. Goes on
 C0:E164 head in Text_DrawShortFrom, which returns. Clobbers A, X, $20-$25.
 C0:E179 head Clears the page 7E:5180, $800 bytes. In: 16-bit index. Clobbers A, X, Y.
-C0:E1B0 head Writes a number. In: $00 = number, A = digits, $04 = 0 blanks in front, else zeros, $06 = palette, X = place,
-C0:E1B0 head 16-bit index. Clobbers A, X, $00-$01, $20-$25.
+C0:E1B0 head Writes a number. In: $00 = number, A = digits, $04 = what a leading zero is: 0 nothing, the number moves to the
+C0:E1B0 head left, 1 a blank, 2 the digit 0, $06 = palette, X = place, 16-bit index. Clobbers A, X, $00-$01, $20-$25.
 C0:E249 head Not read: powers of ten from 1,000,000,000 down to 100,000, four bytes each.
 C0:E25D head Powers of ten from 10,000 on, four bytes each.
 C0:E275 head Writes blanks. In: X = place, A = how many, 16-bit index. Clobbers A, X, $20-$21.

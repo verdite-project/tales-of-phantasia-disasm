@@ -81,6 +81,7 @@ C0:700D routine Battle_SummonerBlow
 C0:70D5 routine Battle_SummonerPushed
 C0:71C1 routine Battle_SummonerCast
 C0:723B routine Battle_SummonerRelease
+C0:7378 data Battle_SummonerSpellVoices
 C0:7384 routine Battle_StrikeEnemiesBySummoner
 C0:746E routine Battle_SummonerFrozen
 C0:748D routine Battle_SummonerStopped
