@@ -79,7 +79,9 @@ def errors(rom):
         def prop(name, new, want):
             text(tmx, 'name="%s" value="%s"' % (name, v[name]), 'name="%s" value="%s"' % (name, new), read_map, want)
         prop("script", v["script"], None)
-        prop("script", "70000", "not in 0 to 65535")
+        prop("script", "50", "not in 0 to 49")
+        prop("battleGround", "45", "not in 0 to 44")
+        prop("enemies", "80", "not in 0 to 79")
         prop("script", "x", "is no number")
         prop("tilesLow", "low_99", "is none of")
         prop("tilesThird", "low_01", "is none of")
@@ -106,6 +108,8 @@ def errors(rom):
         text(meta, line, "000: 1024/0 0/0 0/0 0/0 0\n", lambda: mapmeta.load(meta, True), "is no tile")
         text(meta, line, "000: 1/0 0/8 0/0 0/0 0\n", lambda: mapmeta.load(meta, True), "is no tile")
         text(meta, line, "000: 1/0 0/0 0/0 0/0 200\n", lambda: mapmeta.load(meta, True), "not in 0 to 127")
+        text(meta, line, "000: 1/0 0/0 0/0 0/0 21\n", lambda: mapmeta.load(meta, True), "no routine for 21 to 30")
+        text(meta, line, "000: 1/0 0/0 0/0 0/0 31\n", lambda: mapmeta.load(meta, True), None)
         text(meta, line, "000: 1/0hv! 0/0 0/0 0/0 5\n", lambda: mapmeta.load(meta, True), None)
         area = mapcolours.AREAS[0]
         read_colours = lambda: mapcolours.parse(t.names, colours, area[1], area[2])
@@ -121,8 +125,13 @@ def errors(rom):
         text(changes, "\n ground ", "\n ground 900,0=1 ", read_changes, "column 900")
         text(changes, "\n ground ", "\n ground 0,0=256 ", read_changes, "not in 0 to 255")
         text(changes, "\n ground ", "\n ground 0,0=3+1*4 1,1=5:_:6/2 ", read_changes, None)
+        moves = next(m for m, x in enumerate(t.maps) if not isinstance(x, int) and x.values.get("moving1", "-") != "-")
+        text(path("map", "%03d.tmx" % moves), " pictures=", " pictures=9", lambda: record(moves), "has only")
         text(path("directory.txt"), " 007 ", " 007 007 ", lambda: T.read_order(path("directory.txt")), "map 7 is there 2 times")
         text(os.path.join(world, "battles.txt"), "list 2", "list 3", lambda: mapworld.read_tree(world), "here must stand list 2")
+        text(os.path.join(world, "battles.txt"), "\nlist 20\n", "\n", lambda: mapworld.read_tree(world), "there must be 20 lists")
+        text(os.path.join(world, "battles.txt"), "\nlist 2\n", "\n kind=9 ground=1 enemies=1 steps=1\nlist 2\n", lambda: mapworld.built(mapworld.read_tree(world)), "5 bytes too many")
+        text(os.path.join(world, "battles.txt"), " enemies=1", " enemies=8", lambda: mapworld.read_tree(world), "there are the sets 0 to 79")
         text(os.path.join(world, "metatiles.txt"), "007: ", "007: 300 0 0 0 0 # ", lambda: mapworld.read_tree(world), "not in 0 to 255")
         text(os.path.join(world, "world_1025.tmx"), 'csv">\n', 'csv">\n1,', lambda: mapworld.read_tree(world), "cells, not")
 
@@ -138,6 +147,9 @@ def errors(rom):
                 p[at] = value
                 return w, h, p
             return change
+        shutil.copy(tiles, path("tiles", "low_1.png"))
+        check("tiles/low_1.png beside low_01.png", lambda: T.read(top, rom), "the game has no set of tiles of this name")
+        os.remove(path("tiles", "low_1.png"))
         width, height, pixels, _palette, _ = png.read(tiles)
         picture(put(0, (pixels[1] // 16 * 16 + 16) % 128), "colours of several palettes")
         picture(put(0, pixels[1] // 16 * 16 + 15), None)

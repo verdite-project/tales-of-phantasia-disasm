@@ -26,7 +26,10 @@ python tools/formats/gfx/cli.py list         every file with its source, form an
 
 ## The pixels
 
-The index in a PNG **is the value of the pixel in the game**, whatever the palette shows; only the index is read back. A picture may be changed in any program that keeps an indexed palette. Index 255 fills the place behind the last tile.
+The index in a PNG **is the value of the pixel in the game**, whatever the palette shows; only the index is read back. A picture may be changed in any program that keeps an indexed palette. Index 255 fills the place behind the last tile. Size and number of the tiles stay
+as they are: the loaders copy a fixed number. A `.png` or `.txt` file with a name that `sheets.txt` does not have is refused.
+
+A changed block of 16 x 16 pixels in `portraits/person_1.png` stood at the same place in the portrait on the status page of the menu, in the emulator.
 
 The palette is:
 
@@ -35,9 +38,9 @@ The palette is:
 
 ## Not among the pictures
 
-- The pictures of fighters are cut into tiles, and the sheets show them as they lie in the ROM; the lists that put them together are in `assets/figure/` ([figure.md](figure.md)). The lists of the persons on maps are not decoded.
+- The pictures of fighters are cut into tiles, and the sheets show them as they lie in the ROM; the lists that put them together are in `assets/figure/` ([figure.md](figure.md)). Those of the persons on maps are in `assets/actor/` ([actor.md](actor.md)).
 - Packed blocks that hold no plain tiles, or whose form is not known: `0000`, `0306` and others; `cli.py list` names them all. Known among them are the kinds of ground of the maps' metatiles (in `assets/maps/metatiles`), the matrix tables of the world maps
   (`0185`, `0191`), an attribute for each tile of the near backgrounds of fights (`0304`, `0305`, `C3:B838`), the program of the sound CPU (`0215`), scripts and samples.
-- Between the ranges: `D9:E8B0-FFAF` is a table for mode 7 (`Effect_Mode7Scales`), `E0:6A62-7001` cosine and sine of 360 degrees, 256 for 1; `E0:FE3C` and `FF:9E0F` on are read by scenes in bank C0 (`C0:AD75`, `C0:9C97`). Rests that nothing names: `EF:2E78-3077`, `EF:360C-370B`, `4B:A429` on, and the leftover `4B:C000-FFFF`.
+- Between the ranges: `D9:E8B0-FFAF` is a table for mode 7 (`Effect_Mode7Scales`), `E0:6A62-7001` cosine and sine of 360 degrees, 256 for 1; `E0:FE3C` and `FF:9E0F` on are read by scenes in bank C0 (`C0:AD75`, `C0:9C97`). Rests that nothing names: `EF:2E78-3077`, `4B:A429` on, and the leftover `4B:C000-FFFF`.
 
 A change of a packed picture has to fit into its bank ([packing.md](packing.md)); plain tiles keep their size.

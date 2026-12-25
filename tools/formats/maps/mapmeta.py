@@ -11,6 +11,7 @@ from mapbase import At, MapError, number
 
 TILE = re.compile(r"(\d+)/([0-7])(h?)(v?)(!?)")
 MOST = 256
+NO_ROUTINE = 21, 30               # Ground_Actions (C6:CD85) ends with 20, and the game compares with 31 (C6:CD5E): it would jump into other data
 HEAD = """# Metatiles (docs/formats/maps.md): number: tile/palette of the upper left, upper right, lower left, lower right quarter.
 # h, v: turned over; !: in front."""
 KINDS_HEAD = """
@@ -19,7 +20,8 @@ KINDS_HEAD = """
 #  2 hurts                             6, 8 the same down to the right                       13 to the upper level    18 hurts, with a sound
 #  3 mirrors downwards                 9 stairs up to the right, one for one                 14 closed on the lower   19 half as fast
 #  4 mirrors upwards                   10 the same down                                      15 closed on the upper   20 keeps footprints
-#  31 only for the party               11 straight stairs                                    32 closed                33 closed, one speaks across it"""
+#  31 only for the party               11 straight stairs                                    32 closed                33 closed, one speaks across it
+#  21 to 30 have no routine in the game"""
 
 
 def decode(block):
@@ -73,6 +75,8 @@ def load(path, with_kinds):
                 if len(kinds) != len(tiles) - 1:
                     raise MapError("a kind behind a metatile without one")
                 kinds.append(number(rest[4], 127, "kind of the ground"))
+                if NO_ROUTINE[0] <= kinds[-1] <= NO_ROUTINE[1]:
+                    raise MapError("kind of the ground: the game has no routine for %d to %d" % NO_ROUTINE)
     with At(path):
         if not 1 <= len(tiles) <= MOST:
             raise MapError("a set has 1 to %d metatiles, not %d" % (MOST, len(tiles)))

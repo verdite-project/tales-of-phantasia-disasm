@@ -21,6 +21,7 @@ import maptiles
 import maptmx
 import mapworld
 import packed_list
+import textfile
 from mapbase import At, MapError
 from snesdis import profile
 from snesdis.c816 import to_off
@@ -220,6 +221,8 @@ def read_order(path):
                     raise MapError("%r: want the number of a map with three digits, 543=542 or +12" % item)
     maps = [x for x in order if isinstance(x, int)] + list(same)
     with At(path):
+        if not maps:
+            raise MapError("no map stands here; each of the %d maps must be there once" % B.MAPS)
         if sorted(maps) != list(range(B.MAPS)):
             wrong = next((m for m in range(B.MAPS) if maps.count(m) != 1), max(maps))
             raise MapError("map %d is there %d times; each of the %d maps must be there once" % (wrong, maps.count(wrong), B.MAPS))
@@ -232,6 +235,9 @@ def read_order(path):
 def read(top, rom):
     names = B.Names(rom)
     t = Tree(names)
+    textfile.only(os.path.join(top, "palettes"), [name + ".txt" for name, _start, _size in mapcolours.AREAS], ".txt", MapError, "list of colours")
+    textfile.only(os.path.join(top, "metatiles"), [name + ".txt" for kind in METATILES for name, _a in names.all(kind)], ".txt", MapError, "set of metatiles")
+    textfile.only(os.path.join(top, "tiles"), [name + ".png" for kind, _form, _most in TILES for name, _a in names.all(kind)], ".png", MapError, "set of tiles")
     for name, start, size in mapcolours.AREAS:
         t.colours[name] = mapcolours.parse(names, os.path.join(top, "palettes", name + ".txt"), start, size)
     for kind in METATILES:
@@ -254,6 +260,7 @@ def read(top, rom):
         for name in pair:
             if name and m not in same:
                 owner.setdefault(name, m)
+    textfile.only(os.path.join(top, "map"), ["%03d.tmx" % m for m in range(B.MAPS) if m not in same], ".tmx", MapError, "map with a file")
     files = [None if m in same else maptmx.load(os.path.join(top, "map", "%03d.tmx" % m)) for m in range(B.MAPS)]
     for m, x in enumerate(files):
         if x is None:
@@ -297,6 +304,11 @@ def check(t, m):
     front, ground, third = t.layers(m)
     if "tilesThird" in v and third is None:
         raise MapError("a third layer without cells")
+    for n in range(1, maprecord.SETS + 1):
+        name, *rest = v.get("moving%d" % n, "-").split()
+        given = dict(r.partition("=")[::2] for r in rest)
+        if name != "-" and int(given["bytes"]) * int(given["pictures"]) > len(t.tiles[name]):
+            raise MapError("property moving%d: %s pictures of %s bytes, but %s has only %d bytes" % (n, given["pictures"], given["bytes"], name, len(t.tiles[name])))
     for label, layer, name in (("front", front, v["metatilesFront"]), ("ground", ground, v["metatilesGround"]), ("third", third, v.get("metatilesThird"))):
         if layer and max(layer.cells) >= len(t.metatiles[name]):
             i = layer.cells.index(max(layer.cells))

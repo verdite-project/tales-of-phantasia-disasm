@@ -25,6 +25,8 @@ python tools/build.py --build-dir build/x --strict-assets             the ROM fr
 python tools/build.py --build-dir build/x --mod --assets DIR          the ROM from changed files
 ```
 
+The text files of `packed`, `maps`, `gfx` and `sound` are UTF-8, with or without a byte order mark; both kinds of line end are read. A file that is missing from a tree is put back from the ROM by `build.py`, with a note; `--strict-assets` makes it an error.
+
 For changes copy `assets/` with its hidden files (`cp -r assets DIR`): they record what was extracted, and by that the build knows what
 was edited.
 

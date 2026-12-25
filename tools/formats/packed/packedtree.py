@@ -24,6 +24,7 @@ for _p in (os.path.dirname(HERE), HERE):
 import map_directory            # noqa: E402
 import packed_list as L         # noqa: E402
 import packing as P             # noqa: E402
+import textfile                 # noqa: E402
 import world_rows as W          # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import canon, fa, to_off      # noqa: E402
@@ -78,11 +79,7 @@ def _write(path, data):
 
 
 def _read(path):
-    try:
-        with open(path, "rb") as f:
-            return f.read()
-    except OSError:
-        raise TreeError("%s is missing" % path)
+    return textfile.read_bytes(path, TreeError)
 
 
 def extract(top):
@@ -144,6 +141,7 @@ def build(top, out):
     """Write a file for each range of the manifest. -> notes"""
     rom, others = profile.current().read_rom(), given(top)
     lst = own_blocks(rom)
+    textfile.only(top, [file_name(b) for b in lst] + [world_name(address) for address, _data, _used in W.maps(rom)], ".bin", TreeError, "packed block with a file")
     packed, new, notes = {}, {}, []
     for b in lst:
         path = os.path.join(top, file_name(b))
@@ -153,6 +151,8 @@ def build(top, out):
             data = others[b.number]
         else:
             data = _read(path)
+            if not 1 <= len(data) <= 0xFFFF:
+                raise TreeError("%s: a block has 1 to 65535 bytes, not %d" % (path, len(data)))
         packed[b.number] = rom[b.off:b.end]
         if b.address == map_directory.ADDRESS:
             if len(data) != map_directory.SIZE:

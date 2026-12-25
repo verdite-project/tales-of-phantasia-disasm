@@ -49,7 +49,7 @@ at 256 half as far. A layer can also have a motion of its own, added in every fr
 | 2 | `colourMath`, `flags` | `mapColourMath`, below | `C6:72CA` |
 | 1 | `mirrorDistance` | how far below a person its picture in a floor that is a mirror stands, in steps of 2 pixels (`C2:0588`) | `C6:72D3` |
 | 1 | `battleGround` | background of a fight that begins here | `C6:72DA` |
-| 1 | `battleSteps` | steps to the next fight: this number, + 0 to 31 by chance (0 to 63 from 44 on), + an eighth of a value of the party (`C6:942D`), - 16 (`C6:ACAD`); 0: no fights by chance | `C6:72E6` |
+| 1 | `battleSteps` | steps to the next fight: this number, + 0 to 31 by chance (0 to 63 from 44 on), + an eighth of the average luck of the party (`Encounter_AverageLuck`, `C6:942D`), - 16, or 1 when that is below 0 (`Encounter_DrawSteps`, `C6:ACAD`); 0: no fights by chance | `C6:72E6` |
 | 2 | `enemies` | number of the list of enemies (`C6:94A6`) | `C6:72EF` |
 | 2 | `enemiesLater` | only with bit 13 of the second flags: the list that counts while `7E:14A5` is `$0402` | `C6:7316` |
 | 4 x 3 or 10 | `moving1` to `moving4` | only with `movingTiles`: sets of moving tiles, below | `C6:73DA` |
@@ -69,9 +69,9 @@ at 256 half as far. A layer can also have a motion of its own, added in every fr
 | Bit | Name in the file | |
 |---|---|---|
 | 0 | (has a third layer) | the parts from `thirdTo` on are there |
-| 1, 2 | `frontDriftsFree`, `frontDrifts` | either: the front layer has a motion of its own (`C6:9D9A`); bit 1: it does not go with the player (`C6:9B2D`) |
+| 1, 2 | `frontDriftsFree`, `frontDrifts` | either: the front layer has a motion of its own (`C6:9D6D`); bit 1: it does not go with the player (`C6:9B2D`) |
 | 3, 4 | `groundDriftsFree`, `groundDrifts` | the same for the ground: set on no map, and only the loaders look at them |
-| 5, 6 | `thirdDriftsFree`, `thirdDrifts` | the same for the third layer (`C6:9B64`, `C6:9D67`) |
+| 5, 6 | `thirdDriftsFree`, `thirdDrifts` | the same for the third layer (`C6:9D9D`; bit 5: `C6:9B64`) |
 | 7, 9 | `frontRepeats`, `thirdRepeats` | outside of the layer it begins again at the other side (`C6:8B36`, `C6:A293`); without the bit metatile 0 is shown |
 | 8 | `steps` | every 16 frames of walking a small thing appears at the player's feet (`C6:8CD2`) |
 | 10 | `thirdAdded` | the third layer is the sub screen and is added to the others or taken from them (`C6:7791`) |
@@ -142,12 +142,18 @@ the map (`C4:0F4B`), with the map and the cell; so there is no table of exits.
 | 128-255 | undo the number 128 lower |
 | 256-309 | hold until the party leaves; a bit in `temporaryChanges` (`7E:1597`), so that they are there after a fight |
 
-Commands 31 and 32 (`C4:1A8F`, `C4:1B07`) set single cells and rectangles without a list.
+Commands $1F and $20 (`C4:1A8F`, `C4:1B07`) set single cells and rectangles without a list.
 
-## Two faults of the game
+## Faults of the game
 
 - `Map_FillCells` (`C4:1B07`) for the ground layer looks up the kind of the metatile, but writes the number of the rectangle's first column into `groundKinds`, and always into the first cell. The picture changes, the ground does not.
 - `Map_Swap` (`C6:7FF6`) does not know bit 12 of `mapColourMath`. A map with `thirdFrom` that a script goes to in this way is read two bytes off.
+- `Zone_RunNumber` (`C6:DD1F`) should keep a script from beginning twice: the numbers of the zones that run stand in a list of one byte each (`eventStack`), but the search takes
+  steps of 2. While one runs it misses the end of the list and then finds the number in the map's own list of starts, so no zone begins while another one runs.
+- A record without a block of low tiles clears `highTiles`, not `lowTiles` (`C6:717C`, `C6:80C0`). Every map has the block.
+- Ground 19, half the speed, halves only the low byte of each step when the person stands on a row of cells (`C6:CF11`): a step of whole pixels stays.
+- `World_Swap` takes the size of `worldCells` for the height of the map (`CA:7FFA`): with the party in rows 0 to 24 of a world map the first of the 64 rows comes from behind the
+  table, and the others begin at row 0.
 
 ## The world maps
 
@@ -164,19 +170,23 @@ Commands 31 and 32 (`C4:1A8F`, `C4:1B07`) set single cells and rectangles withou
 | 17 | block of the kinds of ground, to `7F:8200` |
 | 20, 22 | width and height in squares |
 
-All four have the same tiles, metatiles, water and kinds. The colours and the squares differ.
+All four have the same tiles, metatiles, water and kinds. The squares differ, and the colours; the third and the fourth have the same.
 
-**The picture.** Mode 7 has room for 64 x 64 squares of 16 pixels. `World_LoadParts` (`CA:74E5`) unpacks 64 rows around the party to `worldCells` (`7F:8300`), and `World_DrawRowAbove` and its neighbours (`CA:95F9`-`979F`) bring the next row or column. The matrix changes from
+**The picture.** Mode 7 has room for 64 x 64 squares of 16 pixels. `World_LoadParts` (`CA:74E5`) unpacks 64 rows around the party to `worldCells` (`7F:8300`), and `World_DrawRowAbove` and its neighbours (`CA:95F9`-`987B`) bring the next row or column. The matrix changes from
 line to line by HDMA. Above the horizon the picture is mode 1 with a sky of two layers.
 
 | `worldView` | | Tables built by |
 |---|---|---|
 | 0 | on foot, seen from above, a little tilted | `World_BuildWalkTables` (`CA:958C`) |
 | 1 | in flight, turned by `viewAngle`, from `viewHeight` | `World_BuildFlightTables` (`CA:9265`) |
-| 2 | the far view, for scenes | `World_BuildFarTables` (`CA:9418`) |
+| 2 | a far view that the game never shows: the program writes 0 and 1, the scripts 1 | `World_BuildFarTables` (`CA:9418`) |
 
 The scales come from a block of columns (`EC:D000`, for the far view `EE:2123`), 65 for the cosine and as many for the sine, 256 bytes each. Far lines fade into the colours of the haze: `World_MakeFade` (`CA:7C04`) makes 16 copies of the colours,
 and near square (64, 240) the whole land takes them. A take-off (`CA:88DE`) and a landing (`CA:8A1C`) go from one view to the other. Scripts can move, raise, turn and scale the view (`CA:A226`-`A5CA`).
+
+**The flight** begins with `confirmButton` when bit 2 of `keyItems + 2` is set (`CA:8456`). In the emulator, from the world map on foot with that bit set by hand: the view rises by 3 in each frame up to `flightHeight` ($FF at first), then `worldView` is 1 and the
+compass is there; left and right turn; `targetButton` with left or right moves without a turn; `confirmButton` adds 8 to `flightSpeed` in each frame up to 255, and `viewHeight` is `flightHeight` - `flightSpeed` / 16; up and down change `flightHeight` by 2 between $8E and $101; `cancelButton` does nothing above
+closed ground, and above open ground turns the view north, goes down by 3 in each frame to $70 and ends on foot. The world goes round: behind row 0 comes row 255. With `worldView` set to 2 before the map is loaded, the far view shows the ground flatter, and above the horizon tiles that make no picture.
 
 **The ground.** Kinds from 32 on are closed for the party; the others choose the enemies. The party's step is half a square; at a corner it slides by. The zones of a world map are rectangles, `worldZones` (`7E:9E4B`), five bytes each; the same script commands make them.
 
@@ -202,7 +212,7 @@ python tools/formats/maps/mapcompare.py compare OUT
 | 8 | something else that the program adds: 47 the light of a lamp, 70 a colour that pulses, 257, 270 and 436 cells that a script changed, 267 and 342 the name of a place, 405 a drawn seal |
 | 1 | 108: the game shows it black |
 
-The world maps on foot (`maprender.world_screen`, with the PPU's way to cut off numbers) came out the same in all 39 pictures of 39 places on the four worlds, haze included. Left out are the party and the small map, sprites that cannot be switched off there;
-51,560 pixels are compared. The flight and the far view were read in the code, but not drawn.
+The world maps on foot (`maprender.world_screen`, with the PPU's way to cut off numbers) came out the same in all 39 pictures of 39 places on the four worlds, haze included; 32 of the places, on three worlds, are in the job lists. Left out are the party and the small map, sprites that cannot be switched off there;
+51,560 pixels are compared. The flight is not drawn from the files.
 
-`play` needs a state of the emulator and lists of jobs, which hold content of the game and are not in the repository, and the action `warp` of `tools/game/emu.py`.
+`play` takes the jobs of `tools/emu/joblists/maps_*.jsonl` when `--jobs` is left out, and one of the start states of [emulator-runs.md](emulator-runs.md), `party.mss`; the way to the maps is the action `warp` of `tools/game/emu.py`.

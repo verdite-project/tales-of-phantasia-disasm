@@ -40,6 +40,8 @@ def load(path, form, most):
         width, height, pixels, _colours, _ = png.read(path)
     except FileNotFoundError:
         raise MapError("%s is missing" % path) from None
+    except OSError as e:
+        raise MapError("%s cannot be read: %s" % (path, e.strerror)) from None
     except ValueError as e:
         raise MapError(str(e) if path in str(e) else "%s: %s" % (path, e)) from None
     out, last, row, columns = bytearray(), None, step(form), width // 8
