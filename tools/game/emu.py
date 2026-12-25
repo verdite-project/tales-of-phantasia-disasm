@@ -43,6 +43,7 @@ Parts of an action; they are done in this order, each when the player has contro
     {"used": "1"}                    there is one less of it than before
     {"flag": "12"}                   the story flag is set ("-12": it is clear)
     {"shop": [0, 1]}                 the window of command 43 is open with this page and number
+    {"voice": "47"}                  this sample is being sent to the sound CPU while it plays (true: any)
     {"menu": true}                   a menu is open, or another page that takes the place of the map
     {"event": [2, "1F"]}             this script of the map was begun by the action "event"
     {"runs": true}                   the game did not come to a BRK and did not start anew
@@ -66,6 +67,7 @@ BAG, COUNTS, BAG_PLACES, STORY_THINGS = 0x8969, 0x8AA9, 0x13F, 0x1593
 GROUP = 0x03C0
 FOES, FOE, FOE_PLACES = 0x8169, 0x100, 8               # +1 kind, +4 x, +7 y
 LIFE = 0x3F
+STREAM, STREAM_LEFT, STREAM_SAMPLE = 0x3A, 0x3E, 0x44
 RESET, BREAK = 0x40F01A, 0x40F002
 GROUPS, SHOPS, EXPERIENCE = 0xC9E000, 0xCB2565, 0xC17B1C
 WALLS, FLOORS, WIDTH, HEIGHT = 0x9E4B, 0xAE4B, 0x133C, 0x133E       # a byte for each square: bit 5 closed, bit 7 the second table has the number of a floor (C6:DCCB)
@@ -361,11 +363,16 @@ def fight(rng, opt):
 
 
 def profile_fight(rng, ctx, opt):
-    """Fights with all commands by turns; opt["attack"]: with A only. Behind the battle A."""
+    """Fights with A only until somebody has lost life, then with all commands by turns; opt["attack"]: with A only to the end. Behind the battle A."""
     from snesdis.emu.inputs import _press, parse_buttons
+    struck, it = Struck(), {"by": 1, "were": {}, "lost": 0}
     while True:
-        if ctx.m.wram()[WINDOWS] & 0x80:
-            yield from fight(rng, opt)
+        w = ctx.m.wram()
+        if w[WINDOWS] & 0x80:
+            if struck.frame(it, w):
+                yield from fight(rng, opt)
+            else:
+                yield from _press(parse_buttons("A"), 3, 9)
         else:
             yield from _press(parse_buttons("A"), 3, 9)
 
@@ -667,6 +674,24 @@ class Menu(Requirement):
         return bool(w[WINDOWS] & 8) and GAME.lit(w)
 
 
+def writer(m):
+    def put(a, b):
+        for i, v in enumerate(b):
+            m.write(a + i, v)
+    return put
+
+
+class Voice(Requirement):
+    """The main CPU sends the bytes of a sample while it is played (docs/formats/sound.md): in two frames one after the other $003E, the groups left, gets less."""
+
+    def prepare(self, v, rom, image):
+        return {"sample": None if v is True else int(v, 16), "left": None}
+
+    def frame(self, it, w):
+        was, it["left"] = it["left"], (word(w, STREAM_SAMPLE), word(w, STREAM_LEFT)) if w[STREAM] == 1 else None
+        return bool(was and it["left"]) and was[0] == it["left"][0] and it["left"][1] < was[1] and it["sample"] in (None, was[0])
+
+
 class Event(Requirement):
     """The interpreter is at a command of the script of the map, or is through with it, after the action has sent it there."""
 
@@ -697,7 +722,7 @@ class Phantasia(EmuGame):
                ("party", "control", ("do:" + json.dumps(PARTY, sort_keys=True), "frames:30")),
                ("archer", "control", ("do:" + json.dumps(ARCHER, sort_keys=True), "frames:30")))
     requirements = {"map": InMap(), "control": Control(), "moved": Moved(), "group": Group(), "fight": Fight(), "hurt": Hurt(), "struck": Struck(), "won": Won(), "does": Does(), "member": Member(),
-                    "level": Level(), "skill": Skill(), "has": Has(), "used": Used(), "flag": FlagSet(), "shop": Shop(), "menu": Menu(), "event": Event(), "runs": Runs()}
+                    "level": Level(), "skill": Skill(), "has": Has(), "used": Used(), "flag": FlagSet(), "shop": Shop(), "menu": Menu(), "voice": Voice(), "event": Event(), "runs": Runs()}
     experience = b""
 
     def use_rom(self, rom_path, shift_map):
@@ -727,9 +752,7 @@ class Phantasia(EmuGame):
         self.next_stage(m)
 
     def next_stage(self, m):
-        def put(a, b):
-            for i, v in enumerate(b):
-                m.write(a + i, v)
+        put = writer(m)
         self.since = 0
         while self.stages:
             s = self.stages.pop(0)
@@ -798,13 +821,22 @@ class Phantasia(EmuGame):
         """The place in work RAM behind the script with this number, where longer ones have their end (the longest goes to 7E:ECD5); 64 bytes more were never seen in use."""
         if number not in self.sizes:
             o = self.image(SCRIPT_TABLE) + 6 * number
-            self.sizes[number] = len(unpack(self.rom, file_offset(int.from_bytes(self.rom[o:o + 3], "little"))))
-        return SCRIPTS + self.sizes[number]
+            self.sizes[number] = unpack(self.rom, file_offset(int.from_bytes(self.rom[o:o + 3], "little")))
+        return SCRIPTS + len(self.sizes[number])
 
     def run_script(self, w, put, script):
         room = self.behind(word(w, NOW))
-        put(W + room, script + b"\xFF" + bytes(ROOM - 1 - len(script)))
+        self.program = room, word(w, NOW), script + b"\xFF" + bytes(ROOM - 1 - len(script))
+        put(W + room, self.program[2])
         self.call(w, put, room - SCRIPTS)
+
+    def keep(self, w, put):
+        """Menus and shops use the place of the scripts for themselves; behind them the game unpacks the script of the map again, but not what was written behind it.
+        So the program is written anew as soon as the whole script is there and the interpreter stands in the program."""
+        room, number, script = self.program
+        if bytes(w[room:room + ROOM]) != script and word(w, NOW) == number and room <= SCRIPTS + word(w, PC) < room + ROOM and word(w, STACK) != STACK_EMPTY \
+                and bytes(w[SCRIPTS:room]) == self.sizes[number]:
+            put(W + room, script)
 
     def call(self, w, put, place):
         """The interpreter goes on at this place of 7E:BFA0; the command FF there leads back to where it is now."""
@@ -816,6 +848,8 @@ class Phantasia(EmuGame):
     def advance(self, m, w):
         """Every frame after start(): the next part of the action when the player has control again."""
         self.since += 1
+        if self.program:
+            self.keep(w, writer(m))
         if self.stages and self.since > 2 and self.ready(w):
             self.next_stage(m)
 
@@ -832,8 +866,8 @@ class Phantasia(EmuGame):
         return not self.stages and self.ready(w)
 
     def new_run(self, job):
-        self.stages, self.m, self.event, self.since = [], None, None, 0
-        return {"maps": [], "last": None, "ready": 0, "foes": [], "texts": 0}
+        self.stages, self.m, self.event, self.since, self.program = [], None, None, 0, None
+        return {"maps": [], "last": None, "ready": 0, "foes": [], "voices": []}
 
     def watch(self, st, w, f):
         if word(w, MAP) != st["last"]:
@@ -844,8 +878,11 @@ class Phantasia(EmuGame):
         if x and self.lit(w) and x not in st["foes"]:
             st["foes"].append(x)
 
+        if w[STREAM] == 1 and word(w, STREAM_SAMPLE) not in st["voices"]:
+            st["voices"].append(word(w, STREAM_SAMPLE))
+
     def result(self, st, w):
-        return {"maps": st["maps"][:64], "end_map": "%04X" % word(w, MAP), "ready_frames": st["ready"], "ready_end": self.ready(w), "foes": st["foes"][:16]}
+        return {"maps": st["maps"][:64], "end_map": "%04X" % word(w, MAP), "ready_frames": st["ready"], "ready_end": self.ready(w), "foes": st["foes"][:16], "voices": ["%X" % v for v in st["voices"]]}
 
 
 GAME = Phantasia()

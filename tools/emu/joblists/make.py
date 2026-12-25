@@ -6,7 +6,7 @@ story            the input scripts, from power-on, from `control` and from `worl
 saved            inputs/load.inp with the example save (tools/game/saveslot.py example build/example.srm)
 maps_a, _b, _c   each map, entered at a square where a script of the game puts the party, then the input profile `visit`; the world maps at every third such square
 events_a, _b     the scripts of persons and floors, as many of each file as it takes to have all its kinds of commands
-groups_a, _b     each group of monsters
+groups_a to _c   each group of monsters
 skills           each skill in a battle
 things_a, _b     each thing used or put on in the menu
 shops            each window that a script opens: bought, sold
@@ -23,10 +23,9 @@ STATES = "build/cmp/states/base/"
 RUNS = {"runs": True}
 NO_BREAK = {"not_exec": "40:F002"}      # from power-on Reset runs, so only the other end of a run that went wild is asked
 GROUNDS = 0x2C                       # backgrounds of battles
-# battles where nobody loses life in the first 550 frames
-SLOW = {0x26, 0x29, 0x38, 0x3D, 0x54, 0x5B, 0x76, 0xA7, 0xC0, 0xDD, 0xE2, 0xE3, 0xEC, *range(0xF6, 0xF9), 0xFE, 0x10D, *range(0x10F, 0x112), 0x117, 0x119, 0x123, 0x129,
-        0x12B, 0x134, 0x13A, 0x13D, *range(0x13F, 0x142), 0x143, 0x145, 0x149, 0x14B, 0x151, 0x152, *range(0x154, 0x157), 0x158, 0x159, 0x15D, 0x160, 0x162, 0x168, 0x16D}
-SLOWER = {0xE2, 0x111, 0x13F, 0x152, 0x155}         # and in the first 1300
+# battles where nobody loses life in the first 1000 frames
+SLOW = {0x77, 0xA7, 0xB7, 0xE2, 0xE4, 0xEC, 0xF0, 0xF1, 0xF8, 0x107, 0x10F, 0x110, 0x117, 0x119, 0x127, 0x128, 0x133, 0x134, 0x13A, 0x13F, 0x141, 0x156,
+        0x158, 0x159, 0x15A, 0x15D}
 THINGS = 0x140                       # numbers of things
 # things the menu does not take away: not identified, for a battle, to trade, used again and again, or worn by the member already who can wear them
 IDLE = {*range(0xE, 0x24), *range(0x25, 0x2E), 0x2F, 0x30, *range(0x32, 0x3D), 0x44, 0x4E, 0x5E, 0x62, 0x67, 0x8F, 0xA3, 0xAD, 0xC6, 0xD9, *range(0xEA, 0xED),
@@ -103,8 +102,12 @@ def group_jobs(rom, maps):
     d = rom.unpack(emu.GROUPS)
     own = {o[0]: o[1] for s in maps.scripts.values() for c, o in s.at.values() if c == 0x15 and all(isinstance(v, int) for v in o)}
     for g in range((d[0] | d[1] << 8) // 2):
-        yield job("group_%03X" % g, {"battle": "%X" % g, "ground": "%X" % own.get(g, g % GROUNDS)}, 2400 if g in SLOWER else 1500 if g in SLOW else 700, [{"group": "%X" % g}, {"struck": 1}],
+        yield job("group_%03X" % g, {"battle": "%X" % g, "ground": "%X" % own.get(g, g % GROUNDS)}, 2400 if g in SLOW else 1000, [{"group": "%X" % g}, {"struck": 1}],
                   profile="fight", seed=g, input_after=30)
+
+
+# skill: the sample that is sent to the sound CPU with it and with no other skill (docs/formats/sound.md, streams)
+VOICES = {0x00: 0xA1, 0x0E: 0xA7, 0x69: 0x64, 0x6F: 0x72, 0x7C: 0x7D, 0x80: 0x82, 0x83: 0x84, 0x84: 0x83, 0x86: 0x85, 0x87: 0x88}
 
 
 def skill_jobs():
@@ -115,7 +118,7 @@ def skill_jobs():
                 a["poke"] = {"7E0728": ("%02X" % (n - 0x63)) * 4}
             if n in CURES:                                          # C1:55C6: only for a member with one of these bits
                 a["poke"] = {"%X" % (0x7E0000 + emu.MEMBERS + 0x1B): "%02X" % CURES[n]}
-            yield job("skill_%02X" % n, a, 900, [{"does": "%X" % n}], state="bare", profile="cast", profile_opt={"skill": "%X" % n})
+            yield job("skill_%02X" % n, a, 900, [{"does": "%X" % n}] + [{"voice": "%X" % v} for k, v in VOICES.items() if k == n], state="bare", profile="cast", profile_opt={"skill": "%X" % n})
 
 
 def event_jobs(maps):
@@ -190,7 +193,7 @@ def main():
     write("story", story_jobs())
     write("saved", saved_jobs())
     parts("maps", map_jobs(maps), 3)
-    parts("groups", group_jobs(rom, maps), 2)
+    parts("groups", group_jobs(rom, maps), 3)
     write("skills", skill_jobs())
     write("shops", shop_jobs(maps))
     parts("events", event_jobs(maps), 2)

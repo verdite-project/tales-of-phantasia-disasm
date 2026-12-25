@@ -72,29 +72,36 @@ requirement that is not met is a line with FAILED. `saved.jsonl` needs `build/ex
 | `saved.jsonl` | 1 | 1,060 | `load.inp` with the example save |
 | `maps_a`, `maps_b`, `maps_c` | 576 | 402,800 | 544 maps and 32 squares of the three world maps: control after the way in, walks, talks, ways out |
 | `events_a`, `events_b` | 275 | 275,000 | scripts of persons and floors, begun by the interpreter: all kinds of commands of each file of scripts |
-| `groups_a`, `groups_b` | 372 | 303,300 | 372 groups of monsters: somebody loses life |
+| `groups_a`, `groups_b`, `groups_c` | 372 | 408,400 | 372 groups of monsters: somebody loses life |
 | `skills.jsonl` | 90 | 81,000 | 90 skills in a battle |
 | `things_a`, `things_b` | 319 | 204,160 | 319 things in the menu: 238 used or put on |
 | `shops.jsonl` | 56 | 42,560 | 56 windows of the scripts: the keys for buying and selling, and control again behind it |
 | `menu.jsonl` | 24 | 21,600 | the eight entries of the menu, three ways each |
 
-1,718 jobs, 1,348,540 frames; `jobcmp.py run` prints the time of each list.
+1,718 jobs, 1,453,640 frames; `jobcmp.py run` prints the time of each list.
 
 Some requirements prove less than others: `shops`, `menu` ask that the window was opened and, for shops, that the player had control again, not that something was bought or
-changed. A battle counts when the group was there and somebody lost life. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.
+changed. A battle counts when the group was there and somebody lost life. That takes up to 2,400 frames with the groups in `SLOW`, 1,000 with the others. The maps in `SCENE` of `make.py` begin with a scene of the story and ask only that the map was there.
 81 things (`IDLE`) are only shown to be in the bag: the menu does not take them away.
 
 What the jobs met:
 
 - Skills: 24 of member 3 (00-17), 18 of member 2 (1E-2F), 12 of member 6 (36-41), 36 of the hero (64-87). Command 44 takes the numbers between them too, and writes a cell that the
   lists of the menu and of the battle do not show.
+- Voices: ten skills send a sample to the sound CPU that no other skill sends (`VOICES` in `make.py`); their jobs ask for it with the requirement `voice`.
+- The menu and the shops use 7E:BFA0 on for themselves, and the game unpacks the script of the map again behind them. What the plug-in wrote behind the script is lost then, and is written anew (`keep`).
 - The skills 22 and 27 can only be chosen for a member with bit 0 of the state set, 2F with bit 1 or 3 (C1:55C6).
 - On map 010F the hero can sit; his direction is then $12, and A before the first step stops the game: C6:DC16 takes the way from a table of four with the direction as its index and
   jumps into data. Seen after the way out of 0110, 0114 and 0119 with a story that was not there yet, not shown to happen in a game played from the start.
-- The skills 67 and 75 on the hero's button stop the game when he begins one in the first 160 frames of a battle: the unpacker (C9:D569, C9:D610) writes over the records of the monsters
+- The skills 67 and 75 on the hero's button stop the game when he begins one in the first 160 frames of a battle: the routine C9:D4CB (its stores C9:D569, C9:D610) writes over the records of the monsters
   (7E:8169 on), and the program jumps into data (BRK at C7:9907). From about 190 frames on they work. Why it takes this place was not looked for.
 
 ## Which code runs
 
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
-    python tools/emu/joblists/unmapped.py                             the same from traced runs (batch.py), with the widths and the instruction that led there
+
+All lists together run 338,396 of the 481,759 bytes in the code map (70.2 %): packing 93.4 %, sound 83.3 %, system 90.8 %, the rest 69.9 %.
+
+One stretch ran that the map does not have: C6:0A16-0A35, 32 bytes, a routine entered with 16-bit A and X. Its address is the constant of C4:1D65 (script command 0A), which goes
+through $88 to the jump in C6:00DC. `audit.py` finds no such code with the input scripts (`--inputs inputs/start.inp`, `--inputs inputs/load.inp --sram build/example.srm`, and
+`--list tools/emu/joblists/story.jsonl --ids input_menu,input_walk,input_battle,input_save --states build/cmp/states/base`): they do not use that command.
